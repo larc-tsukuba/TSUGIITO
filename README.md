@@ -147,5 +147,3 @@ The build writes to `card-build/` and preserves the published card IDs used in t
 ## Licence and citation
 
 [MIT](LICENSE). Please cite the archived release: Kuno A. TSUGIITO v1.0.0. Zenodo. [doi:10.5281/zenodo.24732718](https://doi.org/10.5281/zenodo.24732718). See also [`CITATION.cff`](CITATION.cff).
-
-Related: [TSUMUGI](https://larc-tsukuba.github.io/tsumugi/).
