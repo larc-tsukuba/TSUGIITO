@@ -605,7 +605,10 @@ function renderCard(article, card, geneUrl) {
     if (relation) {
         const rel = sec("How the two genes may relate");
         const head = el(doc, "div", "rel-head");
-        const [cls, label] = RELATION_GRADE[relation.grade === "class" ? relation.class_type : relation.grade];
+        // a missing UniProt description is not the same as two descriptions that name nothing in common
+        const missing = relation.grade === "none" && (!relation.k_sentence || !relation.u_sentence);
+        const [cls, label] = missing ? ["na", "No UniProt description for one gene"]
+            : RELATION_GRADE[relation.grade === "class" ? relation.class_type : relation.grade];
         head.append(el(doc, "span", `chip ${cls}`, label));
         rel.append(head, el(doc, "p", "rel-text", [relation.k_sentence, relation.u_sentence, relation.shared_sentence].filter(Boolean).join(" ")));
         const src = el(doc, "p", "rel-source", "Source: UniProt function description");

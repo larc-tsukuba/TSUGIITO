@@ -274,8 +274,11 @@ def double_knockout_reading(card):
         model = (f"a simple model in which {match[1]} acts through {down}" if down
                  else "a simple model in which the two genes act in one pathway")
         like = f"the {down} single knockout" if down else "one of the single knockouts"
+        conflict = (f" The shared phenotype already conflicts with this model, so a double knockout unlike {like} "
+                    f"would favour another pathway." if card.get("consistency") == "Inconsistent" else "")
         return (f"{compare} A double knockout like {like} is consistent with {model}. A more severe phenotype suggests "
-                f"additional routes, and a milder one (suppression) is not explained by this model. {NOT_INFORMATIVE}")
+                f"additional routes, and a milder one (suppression) is not explained by this model.{conflict} "
+                f"{NOT_INFORMATIVE}")
     if top == "Protein family":
         return (f"{compare} A double knockout more severe than expected from adding the two single-knockout effects is "
                 f"consistent with a shared role; a roughly additive change suggests separate contributions. A milder "
@@ -284,8 +287,8 @@ def double_knockout_reading(card):
     if top in ("Shared receptor", "Shared ligand"):
         partner = "receptors" if top == "Shared receptor" else "ligands"
         return (f"{compare} A double knockout more severe than either single knockout is consistent with both genes "
-                f"acting in parallel through the shared {partner}; a phenotype like one single knockout suggests that "
-                f"only that gene acts through them in this trait. A milder double knockout (suppression) is not covered by "
+                f"acting in parallel through the shared {partner}; a phenotype like one single knockout is also consistent "
+                f"with only that gene acting through them, or with a trait already at its limit. A milder double knockout (suppression) is not covered by "
                 f"this reading. {NOT_INFORMATIVE}")
     if top == "Physical interaction":
         return (f"Compare a mutation that selectively disrupts the {u}–{k} interaction with the {u} single knockout for "

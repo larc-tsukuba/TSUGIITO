@@ -28,7 +28,7 @@ A card is a starting point for an experiment. It is not a finding.
 
 ### How the list is ranked
 
-- **More relation types rank higher.** A pair linked in several independent ways is a better first candidate than a pair linked in one way.
+- **More relation types rank higher.** A pair linked in several ways is a better first candidate than a pair linked in one way. The types are not fully independent evidence, because two types can rest on the same paper.
 - **Among pairs with the same number of types, a directed relation ranks first.** This is a signed regulation, or a ligand acting on its receptor, because it gives the most specific explanation.
 - **Remaining ties are broken by evidence strength.** A pair's evidence strength is how high it stands among all cards carrying the same relation type.
 
@@ -77,6 +77,7 @@ This section has three short statements. The first two say what UniProt reports 
 | Same kind of molecule | Both are the same kind of protein, for example two ion channels. |
 | Same broad process | Both act in the same broad process, for example lipid metabolism. |
 | No link in the descriptions | The descriptions name nothing in common. This does not mean the genes are unrelated. |
+| No UniProt description for one gene | UniProt has no function description for one of the two proteins, so no comparison was possible. |
 
 The statements were written once by a language model under a fixed protocol that requires verbatim quotes ([protocol](notes/relation_protocol.md)). They are stored with the release, so every visit shows the same text.
 
