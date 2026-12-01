@@ -291,8 +291,9 @@ def double_knockout_reading(card):
                 f"with only that gene acting through them, or with a trait already at its limit. A milder double knockout (suppression) is not covered by "
                 f"this reading. {NOT_INFORMATIVE}")
     if top == "Physical interaction":
-        return (f"Compare a mutation that selectively disrupts the {u}–{k} interaction with the {u} single knockout for "
-                f"{p}. A similar phenotype is consistent with the interaction mediating the finding; a weaker one "
+        return (f"Compare a mutation that selectively disrupts the {u}–{k} interaction with wild type and the {u} "
+                f"single knockout for {p}. A similar phenotype is consistent with the interaction mediating the finding, "
+                f"provided the mutation disrupts the interaction and spares other functions of {u}; a weaker one "
                 f"suggests that {u} also acts through other functions.")
     return None
 
