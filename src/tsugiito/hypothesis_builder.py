@@ -278,13 +278,15 @@ def double_knockout_reading(card):
                 f"additional routes, and a milder one (suppression) is not explained by this model. {NOT_INFORMATIVE}")
     if top == "Protein family":
         return (f"{compare} A double knockout more severe than expected from adding the two single-knockout effects is "
-                f"consistent with a shared role; a roughly additive change suggests separate contributions. "
-                f"{NOT_INFORMATIVE}")
+                f"consistent with a shared role; a roughly additive change suggests separate contributions. A milder "
+                f"double knockout (suppression), or single knockouts that change the trait in opposite directions, "
+                f"is not covered by this reading. {NOT_INFORMATIVE}")
     if top in ("Shared receptor", "Shared ligand"):
         partner = "receptors" if top == "Shared receptor" else "ligands"
         return (f"{compare} A double knockout more severe than either single knockout is consistent with both genes "
                 f"acting in parallel through the shared {partner}; a phenotype like one single knockout suggests that "
-                f"only that gene acts through them in this trait. {NOT_INFORMATIVE}")
+                f"only that gene acts through them in this trait. A milder double knockout (suppression) is not covered by "
+                f"this reading. {NOT_INFORMATIVE}")
     if top == "Physical interaction":
         return (f"Compare a mutation that selectively disrupts the {u}–{k} interaction with the {u} single knockout for "
                 f"{p}. A similar phenotype is consistent with the interaction mediating the finding; a weaker one "
