@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>TSUGIITO</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:400,700&display=swap">
+<style>
+/* Three colours in roughly 70 / 25 / 5: base = white panels on the peach page, main = charcoal and greys (text, borders, icons),
+   accent = orange, kept for the brand, the current selection, the underexplored gene and the hypothesis. */
+:root { --bg: #FFEBD8; --panel: #ffffff; --fg: #333333; --accent: #ff8c00; --accent-dark: #d65f00; color-scheme: light; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); font-size: 16px; }
+.wrap { max-width: 1500px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 40px; }
+.main-container { background: var(--panel); border-radius: 20px; min-width: 0; }
+.note { color: #777; font-size: 0.85rem; margin: 10px 4px 0; }
+/* Hypothesis cards page, in the TSUMUGI house style: peach page, white rounded panels, Lato, orange accents. */
+body { background-color: #FFEBD8; }
+.hypothesis-page {
+    font-family: "Lato", "Arial", "Helvetica", sans-serif;
+    color: #333;
+    padding: 28px 40px 50px;
+    line-height: 1.5;
+}
+.hypothesis-page .brand { font-weight: 700; letter-spacing: 0.04em; color: #ff8c00; text-decoration: none; }
+.hypothesis-page .brand:hover { text-decoration: none; opacity: 0.85; }
+.hypothesis-page .brand { display: block; width: fit-content; margin: 0 auto 8px; line-height: 0; }
+.hypothesis-page .brand img { display: block; height: 150px; width: auto; max-width: 100%; }
+@media (max-width: 640px) { .hypothesis-page .brand img { height: 100px; } }
+.hypothesis-page .lead { color: #666; margin: 0 auto 1.2em; max-width: 60ch; }
+.hypothesis-page a { color: #333; text-decoration: underline; text-decoration-color: #bbb; text-underline-offset: 2px; }
+.hypothesis-page a:hover { color: #d65f00; text-decoration-color: currentColor; }
+
+/* search form */
+.hypothesis-form {
+    display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end;
+    background: #f7f7f7; border: 1px solid #ddd; border-radius: 14px; padding: 16px 20px; margin: 0 0 1.4em;
+}
+.hypothesis-form label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; color: #666; min-width: 0; }
+.hypothesis-form select, .hypothesis-form input {
+    border: 2px solid #ccc; border-radius: 10px; padding: 8px 12px; background: #fff; font-size: 1rem; min-width: 12rem; max-width: 100%;
+}
+.hypothesis-form select { min-width: 20rem; }
+.hypothesis-form select:focus, .hypothesis-form input:focus { border-color: #ff8c00; outline: none; }
+.hypothesis-form button[type="submit"] {
+    border: 2px solid #333; background: #333; color: #fff; border-radius: 10px; padding: 9px 20px; font-weight: 700; cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.hypothesis-form button[type="submit"]:hover { background: #555; border-color: #555; }
+
+.hypothesis-page h2 { color: #333; font-size: 1.4rem; margin: 0.4em 0 0.1em; }
+.hypothesis-page #status { color: #666; margin: 0 0 0.8em; }
+
+/* ranked list */
+.hypothesis-table { overflow-x: auto; background: #fff; border: 1px solid #ddd; border-radius: 14px; }
+.hypothesis-page table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.hypothesis-page th {
+    background: #f3f3f3; color: #333; text-align: left; padding: 10px 8px; border-bottom: 2px solid #ccc; font-weight: 700; line-height: 1.25;
+}
+.hypothesis-page td { padding: 9px 8px; border-bottom: 1px solid #eee; vertical-align: middle; }
+.hypothesis-page tbody tr:last-child td { border-bottom: none; }
+.hypothesis-page tbody tr:hover td { background: #f7f7f7; }
+.hypothesis-page td.rank { color: #999; font-variant-numeric: tabular-nums; }
+.hypothesis-page th:first-child, .hypothesis-page td:first-child { padding-left: 14px; }
+.hypothesis-page td button.gene {
+    border: 2px solid #ccc; background: #fff; color: #333; border-radius: 8px; padding: 4px 12px; font-weight: 700; cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.hypothesis-page td button.gene:hover { background: #f3f3f3; border-color: #999; }
+.hypothesis-page td button.gene[aria-current="true"] { border-color: #ff8c00; color: #d65f00; }
+.hypothesis-page tbody tr.selected td { background: #f3f3f3; }
+.hypothesis-page tbody tr.selected td:first-child { box-shadow: inset 3px 0 0 #ff8c00; }
+.hypothesis-page td.relations .relation { display: flex; align-items: center; white-space: nowrap; margin: 1px 0; }
+.chip { display: inline-block; border-radius: 999px; padding: 2px 11px; font-size: 0.85rem; white-space: nowrap; }
+.chip.consistent { background: #333; color: #fff; }
+.chip.inconsistent { background: #eee; color: #555; }
+.chip.na { color: #999; border: 1px solid #ddd; }
+.chip.broad { color: #555; border: 1px solid #bbb; }
+
+/* the card */
+.hypothesis-page article {
+    margin-top: 1.6em; background: #fff; border: 1px solid #ddd; border-radius: 16px; padding: 22px 26px 26px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+.hypothesis-page article:focus { outline: 2px solid #ccc; outline-offset: 2px; }
+.hypothesis-page ul.evidence { padding-left: 0; list-style: none; margin: 4px 0 0; }
+.hypothesis-page ul.evidence li { padding: 5px 0; border-bottom: 1px dashed #e2e2e2; }
+.hypothesis-page ul.evidence li:last-child { border-bottom: none; }
+.hypothesis-page ul.evidence .etype { color: #333; font-weight: 700; margin-right: 6px; }
+.hypothesis-page ul.evidence li.counted .etype::before { content: "●"; color: #333; margin-right: 6px; font-size: 0.7rem; vertical-align: 2px; }
+.hypothesis-page ul.evidence li.shown { color: #777; }
+@media (max-width: 640px) {
+    .hypothesis-page { padding: 18px 16px 40px; }
+    .hypothesis-form select { min-width: 100%; }
+}
+
+/* pictogram card */
+.hypothesis-page td .glyph { vertical-align: middle; height: 24px; width: 40px; margin-right: 4px; }
+.hypothesis-page td .toplabel { vertical-align: middle; }
+.card-head { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 18px 36px; padding-bottom: 14px; border-bottom: 2px solid #ddd; }
+.gene-node { text-align: center; min-width: 72px; }
+.gene-node .gene-name { font-weight: 700; font-size: 1.1rem; margin-top: 4px; }
+.gene-node .gene-name a { color: inherit; }
+.gene-node .gene-mgi { font-size: 0.78rem; }
+.gene-node .gene-mgi a { color: #999; }
+.card-head .times { font-size: 1.6rem; color: #333; align-self: center; }
+.card-head .pheno { text-align: center; max-width: 18rem; }
+.pheno-icon { display: block; margin: 0 auto; }
+.card-head .pheno-name { font-weight: 700; margin-top: 2px; }
+.card-head .pheno-id { color: #999; font-size: 0.8rem; }
+.card-sec { padding: 12px 0 6px; border-bottom: 1px solid #eee; }
+.card-sec:last-of-type { border-bottom: none; }
+.card-sec h4 { color: #777; font-weight: 700; text-transform: uppercase; font-size: 0.78rem; letter-spacing: 0.08em; margin: 0 0 8px; }
+.known-row { display: flex; gap: 14px; align-items: center; }
+.known-main { font-weight: 700; }
+.known-terms { color: #777; font-size: 0.95rem; }
+.glyph-strip { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.glyph-tile { text-align: center; width: 96px; }
+.glyph-tile .glyph { display: block; margin: 0 auto; }
+.glyph-label { color: #555; font-size: 0.85rem; margin-top: 2px; line-height: 1.2; }
+.ev-group { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 10px; align-items: start; margin-top: 10px; }
+.ev-group:first-of-type { margin-top: 0; }
+.ev-group .glyph { width: 44px; height: 27px; margin-top: 1px; }
+.ev-type { font-weight: 700; color: #333; }
+.hypothesis-page ul.ev-list { margin: 2px 0 0; padding-left: 1.2em; }
+.hypothesis-page ul.ev-list li { padding: 1px 0; overflow-wrap: anywhere; }
+.ev-more { margin-top: 4px; }
+.rel-text { margin: 0 0 6px; }
+.rel-head { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; }
+.rel-source { color: #777; font-size: 0.85rem; margin: 0; }
+.ev-more summary { cursor: pointer; color: #777; font-size: 0.9rem; }
+.reg-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.muted { color: #777; }
+.small { font-size: 0.9rem; margin: 6px 0 0; }
+.hyp-row { display: flex; gap: 12px; align-items: flex-start; background: #f7f7f7; border-left: 4px solid #ff8c00; border-radius: 8px; padding: 10px 14px; }
+.hyp-row .qmark { color: #d65f00; font-weight: 700; font-size: 1.8rem; line-height: 1; }
+.hyp-row p { margin: 2px 0 0; }
+.provenance { margin-top: 14px; border-top: 1px solid #eee; padding-top: 8px; }
+.provenance summary { cursor: pointer; color: #333; font-weight: 700; }
+.provenance h5 { margin: 10px 0 2px; color: #555; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* two columns: the list on the left, the card pinned on the right so it is visible without scrolling */
+.hypothesis-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.hypothesis-layout > .hypothesis-table { min-width: 0; }
+.hypothesis-layout > article { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; margin-top: 0; }
+.hypothesis-page article .card-close { display: none; }
+.hypothesis-page article:not([hidden]) ~ .card-hint, .card-hint { color: #999; font-size: 0.9rem; }
+@media (max-width: 980px) {
+    .hypothesis-layout { grid-template-columns: minmax(0, 1fr); }
+    .hypothesis-layout > article:not([hidden]) {
+        position: fixed; inset: 0; z-index: 20; max-height: none; margin: 0; border-radius: 0; overflow: auto;
+        padding: 56px 20px 30px; background: #fff;
+    }
+    .hypothesis-page article .card-close {
+        display: block; position: fixed; top: 12px; right: 16px; z-index: 21;
+        border: 2px solid #333; background: #fff; color: #333; border-radius: 10px; padding: 6px 14px; font-weight: 700; cursor: pointer;
+    }
+}
+
+/* picker with pictograms */
+.hypothesis-form { flex-direction: column; align-items: stretch; gap: 12px; }
+.form-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.form-label { font-size: 0.9rem; color: #666; min-width: 5.5rem; }
+.gene-label { font-size: 0.9rem; color: #666; margin-left: auto; }
+.hypothesis-form input[type="search"] { min-width: 14rem; }
+.level-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.level-tab { border: 2px solid #ccc; background: #fff; color: #333; border-radius: 10px; padding: 7px 16px; cursor: pointer; font-weight: 700; }
+.level-tab:hover { background: #f3f3f3; border-color: #999; }
+.level-tab.selected { background: #fff; border-color: #ff8c00; color: #d65f00; }
+.picker { display: grid; gap: 10px; max-height: 44vh; overflow: auto; padding: 4px 2px; }
+.picker-group { background: #fff; border: 1px solid #e2e2e2; border-radius: 12px; padding: 8px 12px 10px; }
+.picker-head { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 1rem; color: #333; font-weight: 700; }
+.picker-items { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.picker-item {
+    display: inline-flex; align-items: center; gap: 6px; border: 1px solid #ccc; background: #fff; color: #333; font-weight: 400;
+    border-radius: 999px; padding: 4px 10px 4px 12px; cursor: pointer; font-size: 0.95rem; text-align: left;
+}
+.picker-item:hover { background: #f3f3f3; border-color: #999; }
+.picker-item.selected { background: #fff; border-color: #ff8c00; box-shadow: 0 0 0 1px #ff8c00; color: #d65f00; font-weight: 700; }
+.picker-count { font-size: 0.8rem; color: #999; background: #f6f6f6; border-radius: 999px; padding: 1px 7px; }
+.picker-item.selected .picker-count { color: #d65f00; }
+.picker.level-top .picker-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.picker.level-top .picker-item { flex-direction: column; border-radius: 12px; padding: 10px 8px 8px; justify-content: center; text-align: center; }
+.picker-name { min-width: 0; overflow-wrap: break-word; }
+.picker.level-top .picker-name { font-size: 0.9rem; line-height: 1.2; }
+
+/* narrow screens */
+.hypothesis-page { min-width: 0; max-width: 100%; overflow-wrap: break-word; }
+.picker-item { max-width: 100%; }
+.picker-item .picker-name { flex: 1 1 auto; }
+@media (max-width: 640px) {
+    .form-row input { flex: 1 1 10rem; min-width: 0; }
+    .gene-label { margin-left: 0; }
+    .picker { max-height: 50vh; }
+    .picker.level-top .picker-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+/* centred layout: header, form, titles and lists; tables and card text stay left-aligned for reading */
+.hypothesis-page .lead, .hypothesis-page h2, .hypothesis-page #status, .note { text-align: center; }
+.form-row, .level-tabs, .picker-items, .picker-head { justify-content: center; }
+.form-label { min-width: 0; }
+.gene-label { margin-left: 0; }
+.picker-group { text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<main class="main-container hypothesis-page">
+    <a class="brand" href="./"><img src="img/tsugiito-logo.svg" alt="TSUGIITO" width="200" height="92"></a>
+    <p class="lead">Choose a phenotype. Each card pairs a gene with an IMPC finding but no literature annotation with a gene known for that phenotype.</p>
+        <form id="hypothesis-search" class="hypothesis-form">
+            <div class="form-row">
+                <span class="form-label">Resolution</span>
+                <div id="level-tabs" class="level-tabs" role="group" aria-label="Phenotype resolution"></div>
+            </div>
+            <div class="form-row">
+                <label class="form-label" for="picker-filter">Phenotype</label>
+                <input id="picker-filter" type="search" placeholder="filter by name" autocomplete="off" />
+                <label class="gene-label" for="known-gene">Known gene (optional)</label>
+                <input id="known-gene" name="gene" />
+                <button type="submit">Apply</button>
+            </div>
+            <div id="picker" class="picker"></div>
+        </form>
+    <h2 id="phenotype-title"></h2>
+    <p id="status" role="status"></p>
+        <div class="hypothesis-layout">
+        <div class="hypothesis-table" id="results" hidden>
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Rank</th>
+                        <th scope="col">Underexplored gene</th>
+                        <th scope="col">Literature gene (MGI)</th>
+                        <th scope="col" id="term-column" hidden>Phenotype term</th>
+                        <th scope="col">No. of relation types</th>
+                        <th scope="col">Relations</th>
+                    </tr>
+                </thead>
+                <tbody id="cards"></tbody>
+            </table>
+        </div>
+        <article id="card" tabindex="-1" hidden></article>
+        </div>
+    </main>
+<p class="note">2,106 cards · IMPC release 25.0 · MGI · UniProt 2026_04 · relation statements: protocol 0.2</p>
+</div>
+<script type="module">
+const CARDS = await fetch("data/cards.json").then((response) => response.json());
+const LEVELDATA = await fetch("data/hypothesis_levels.json").then((response) => response.json());
+// Hypothesis card rendering with pictograms (same visual language as the paper figures).
+// Accent (orange) marks the underexplored gene; everything else is drawn in the main ink colour.
+const INK = "#444", DARK = "#d65f00", KNOWN = "#0072B2", GREY = "#9a9a9a", LIGHT = "#e6e6e6";
+const KNOWN_SHOWN = 5;
+// relation types whose double-knockout reading is specific (redundancy, epistasis, receptor compensation, separation of function);
+// for the other types the prediction is the same generic sentence on every card and is not shown
+const DKO_DESIGN = new Set(["Protein family", "Direct relation", "Ligand–receptor", "Shared ligand", "Shared receptor", "Physical interaction"]);
+// grades of the relation statement (relation_protocol.md); `class` is split by the shared element into a kind of
+// molecule or a broad process (class_type)
+const RELATION_GRADE = { specific: ["consistent", "Shared molecule or pathway"], molecule: ["inconsistent", "Same kind of molecule"],
+    process: ["broad", "Same broad process"], none: ["na", "No link in the descriptions"] };
+const COUNTED = new Set(["Direct relation", "Ligand–receptor", "Shared ligand", "Shared receptor", "Protein family",
+    "Shared GO-MF", "Shared pathway", "Functional network", "Physical interaction"]);
+const GLYPH_KIND = { "Direct relation": "direct", "Ligand–receptor": "ligand", "Shared ligand": "shared_ligand", "Shared receptor": "shared_receptor",
+    "Protein family": "family", "Shared GO-MF": "function", "Shared pathway": "pathway", "Functional network": "network", "Physical interaction": "physical" };
+const LINK = "#8a8a8a";
+
+/** Source gene and sign of a directed relation ("A ->  (+) B [SIGNOR]", "A (ligand) ->  (+) B (receptor)"). */
+function relationDirection(text) {
+    const match = /^\s*([^\s(]+)(?:\s*\(ligand\))?\s*(?:->|→|⊣)\s*\(([+\-−])\)\s*([^\s(\[]+)/.exec(text || "");
+    return match ? { source: match[1], sign: match[2] === "+" ? "+" : "−", target: match[3] } : null;
+}
+
+/** Pictogram for one relation on one card. The underexplored gene (vermillion) is always on the left and the
+ *  literature gene (blue) on the right; the relation itself is grey. For a directed relation the arrow points
+ *  from the source to the target (reverse = the literature gene acts on the underexplored gene), and its head
+ *  shows the sign: an arrowhead for activation, a flat bar for inhibition. */
+function glyphFor(card, entry) {
+    const kind = GLYPH_KIND[entry.type] || "other";
+    const opts = { reverse: false, sign: "+" };
+    if (kind === "direct" || kind === "ligand") {
+        const dir = relationDirection(entry.text);
+        if (dir) {
+            opts.sign = dir.sign;
+            opts.reverse = dir.source.toLowerCase() === card.known_gene.toLowerCase();
+        }
+    }
+    return glyphSVG(kind, opts);
+}
+
+/** SVG pictogram for one relation type, 72x44 viewBox: underexplored gene left, literature gene right, relation grey. */
+function glyphSVG(kind, { reverse = false, sign = "+" } = {}) {
+    const a = DARK, b = KNOWN;
+    const m = LINK;
+    const disc = (x, y, c, r = 6) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+    let body = "";
+    switch (kind) {
+        case "direct": {
+            // shaft between the two discs; the head sits next to the target
+            const head = reverse
+                ? (sign === "−" ? `<path d="M22 17 V31" stroke="${m}" stroke-width="3"/>` : `<path d="M28 19 L22 24 L28 29 Z" fill="${m}"/>`)
+                : (sign === "−" ? `<path d="M50 17 V31" stroke="${m}" stroke-width="3"/>` : `<path d="M44 19 L50 24 L44 29 Z" fill="${m}"/>`);
+            body = `${disc(14, 24, a)}${disc(58, 24, b)}<path d="M${reverse ? 24 : 22} 24 H${reverse ? 50 : 46}" stroke="${m}" stroke-width="2.5"/>${head}`; break;
+        }
+        case "ligand":
+            // the ligand is a disc, the receptor a cup facing it; the dashed line runs from ligand to receptor
+            body = reverse
+                ? `<path d="M14 12 A13 13 0 0 1 14 36" stroke="${a}" stroke-width="5" fill="none"/><path d="M14 36 V44" stroke="${a}" stroke-width="3"/>` +
+                  `<path d="M28 24 H50" stroke="${m}" stroke-width="2" stroke-dasharray="3 3"/>${disc(58, 24, b)}`
+                : `${disc(14, 24, a)}<path d="M22 24 H44" stroke="${m}" stroke-width="2" stroke-dasharray="3 3"/>` +
+                  `<path d="M58 12 A13 13 0 0 0 58 36" stroke="${b}" stroke-width="5" fill="none"/><path d="M58 36 V44" stroke="${b}" stroke-width="3"/>`;
+            break;
+        case "shared_ligand": // the two genes are receptors for the same ligand
+            body = `${disc(36, 9, m)}<path d="M36 15 L16 24 M36 15 L56 24" stroke="${m}" stroke-width="2" stroke-dasharray="3 3"/>` +
+                `<path d="M8 30 A9 9 0 0 1 24 30" stroke="${a}" stroke-width="4" fill="none"/><path d="M48 30 A9 9 0 0 1 64 30" stroke="${b}" stroke-width="4" fill="none"/>` +
+                `<path d="M16 32 V44" stroke="${a}" stroke-width="3"/><path d="M56 32 V44" stroke="${b}" stroke-width="3"/>`; break;
+        case "shared_receptor": // the two genes are ligands of the same receptor
+            body = `${disc(14, 10, a)}${disc(58, 10, b)}<path d="M18 15 L31 27 M54 15 L41 27" stroke="${m}" stroke-width="2" stroke-dasharray="3 3"/>` +
+                `<path d="M26 32 A10 10 0 0 1 46 32" stroke="${m}" stroke-width="4" fill="none"/><path d="M36 34 V44" stroke="${m}" stroke-width="3"/>`; break;
+        case "family":
+            body = `<polygon points="14,12 24,18 24,30 14,36 4,30 4,18" fill="${a}"/><polygon points="58,12 68,18 68,30 58,36 48,30 48,18" fill="${b}"/>` +
+                `<text x="36" y="29" font-size="16" text-anchor="middle" fill="${m}">≈</text>`; break;
+        case "function":
+            body = `${disc(14, 30, a)}${disc(58, 30, b)}<rect x="29" y="4" width="14" height="14" fill="#fff" stroke="${m}" stroke-width="2"/>` +
+                `<path d="M14 24 L36 18 M58 24 L36 18" stroke="${m}" stroke-width="2"/>`; break;
+        case "pathway":
+            body = `${disc(10, 24, a)}<circle cx="27" cy="24" r="4.5" fill="#fff" stroke="${m}" stroke-width="2"/>` +
+                `<circle cx="45" cy="24" r="4.5" fill="#fff" stroke="${m}" stroke-width="2"/>${disc(62, 24, b)}` +
+                `<path d="M16 24 H22 M31 24 H40 M49 24 H55" stroke="${m}" stroke-width="2"/>`; break;
+        case "network":
+            body = `<path d="M14 24 L30 8 L42 32 L58 24 M14 24 L42 32 M30 8 L58 24 M14 24 L46 14 L58 24" stroke="${LIGHT}" stroke-width="2" fill="none"/>` +
+                `${disc(14, 24, a)}${disc(58, 24, b)}${disc(30, 8, m, 3.5)}${disc(42, 32, m, 3.5)}${disc(46, 14, m, 3.5)}`; break;
+        case "physical":
+            body = `${disc(29, 24, a, 11)}<circle cx="43" cy="24" r="11" fill="${b}" fill-opacity="0.8" stroke="#fff" stroke-width="1.5"/>`; break;
+        default:
+            body = disc(36, 24, m);
+    }
+    return `<svg class="glyph" viewBox="0 0 72 44" width="72" height="44" aria-hidden="true">${body}</svg>`;
+}
+
+
+/** Pictograms for the MP top-level organ systems (48x48 viewBox, near-black), chosen from the card's organ_ids. */
+const ORGAN_ICON = {
+    "MP:0005386": `<ellipse cx="28" cy="28" rx="12" ry="7" fill="#333"/><circle cx="39" cy="26" r="5.5" fill="#333"/><circle cx="37" cy="20" r="3.2" fill="#333" stroke="#fff"/><circle cx="42" cy="25" r="1" fill="#fff"/><path d="M16 28 C13 28 12 24 13 21" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 21 H9 M2 28 H9 M4 35 H11" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+    "MP:0003631": `<circle cx="24" cy="22" r="7" fill="#333"/><path d="M24 29 V44 M24 15 L14 6 M24 15 L34 6 M17 22 L6 20 M31 22 L42 20" stroke="#333" stroke-width="2.5"/>`,
+    "MP:0005389": `<circle cx="18" cy="28" r="8" fill="none" stroke="#333" stroke-width="2.5"/><path d="M18 36 V46 M13 41 H23" stroke="#333" stroke-width="2.5"/><circle cx="32" cy="20" r="7" fill="none" stroke="#333" stroke-width="2.5"/><path d="M37 15 L45 7 M39 7 H45 V13" stroke="#333" stroke-width="2.5" fill="none"/>`,
+    "MP:0005376": `<path d="M24 4 C26 12 36 18 36 29 C36 37 31 43 24 43 C17 43 12 37 12 29 C12 23 16 20 18 15 C20 19 22 20 23 18 C24 14 23 9 24 4 Z" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 43 C20 43 18 39 18 35 C18 31 22 29 24 25 C26 29 30 31 30 35 C30 39 28 43 24 43 Z" fill="#333"/>`,
+    "MP:0005397": `<circle cx="16" cy="18" r="8" fill="none" stroke="#333" stroke-width="2.5"/><circle cx="16" cy="18" r="3" fill="#333"/><circle cx="33" cy="22" r="8" fill="none" stroke="#333" stroke-width="2.5"/><circle cx="33" cy="22" r="3" fill="#333"/><circle cx="23" cy="36" r="8" fill="none" stroke="#333" stroke-width="2.5"/><circle cx="23" cy="36" r="3" fill="#333"/>`,
+    "MP:0005390": `<path d="M12 8 C6 8 6 16 11 16 L31 36 C28 42 34 46 38 42 C42 38 40 32 34 33 L14 13 C18 9 14 6 12 8 Z M9 11 C4 12 6 20 11 17 M37 39 C42 42 44 34 38 33" fill="none" stroke="#333" stroke-width="2.5"/>`,
+    "MP:0005391": `<path d="M4 24 C12 10 36 10 44 24 C36 38 12 38 4 24 Z" fill="none" stroke="#333" stroke-width="2.5"/><circle cx="24" cy="24" r="7" fill="#333"/><circle cx="26" cy="22" r="2" fill="#fff"/>`,
+    "MP:0005387": `<path d="M24 20 V44 M24 20 L10 6 M24 20 L38 6 M14 10 L18 6 M34 10 L30 6" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+    "MP:0005378": `<rect x="6" y="18" width="36" height="12" rx="2" fill="none" stroke="#333" stroke-width="2.5"/><path d="M12 18 V24 M18 18 V22 M24 18 V24 M30 18 V22 M36 18 V24" stroke="#333" stroke-width="2"/>`,
+    "MP:0005375": `<circle cx="24" cy="24" r="16" fill="none" stroke="#333" stroke-width="2.5"/><circle cx="24" cy="24" r="9" fill="#333" fill-opacity="0.15"/><circle cx="34" cy="16" r="3" fill="#333"/>`,
+    "MP:0005377": `<path d="M18 14 C18 4 34 4 34 16 C34 24 26 26 26 34 C26 40 18 42 16 36" fill="none" stroke="#333" stroke-width="2.5"/><path d="M24 14 C24 10 30 10 30 16 C30 20 26 20 26 26" fill="none" stroke="#333" stroke-width="2"/>`,
+    "MP:0010771": `<path d="M6 30 H42 M6 38 H42" stroke="#333" stroke-width="2.5"/><path d="M14 30 C14 20 10 18 12 8 M24 30 C24 20 20 18 22 8 M34 30 C34 20 30 18 32 8" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>`,
+    "MP:0005385": `<path d="M24 42 C8 30 4 20 10 13 C15 8 22 11 24 16 C26 11 33 8 38 13 C44 20 40 30 24 42 Z" fill="#333"/>`,
+    "MP:0005371": `<ellipse cx="24" cy="32" rx="9" ry="8" fill="#333"/><circle cx="11" cy="22" r="4" fill="#333"/><circle cx="19" cy="14" r="4" fill="#333"/><circle cx="29" cy="14" r="4" fill="#333"/><circle cx="37" cy="22" r="4" fill="#333"/>`,
+    "MP:0005382": `<path d="M12 20 C12 8 36 8 36 20 C36 26 32 28 32 32 V38 H16 V32 C16 28 12 26 12 20 Z" fill="none" stroke="#333" stroke-width="2.5"/><circle cx="19" cy="21" r="3" fill="#333"/><circle cx="29" cy="21" r="3" fill="#333"/><path d="M20 38 V43 M24 38 V43 M28 38 V43" stroke="#333" stroke-width="2"/>`,
+    "MP:0005379": `<circle cx="24" cy="24" r="8" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="24" r="2.5" fill="#333"/><path d="M24 14 V4 M20 8 L24 4 L28 8" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="36" r="1.8" fill="#333"/><circle cx="28" cy="36" r="1.8" fill="#333"/><path d="M6 44 C18 40 30 40 42 44" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+    "MP:0005367": `<path d="M30 8 C16 8 10 20 14 30 C17 38 26 40 30 34 C27 30 27 26 30 24 C36 20 38 8 30 8 Z" fill="none" stroke="#333" stroke-width="2.5"/><path d="M30 24 V44" stroke="#333" stroke-width="2.5"/>`,
+    "MP:0001186": `<circle cx="24" cy="24" r="16" fill="none" stroke="#333" stroke-width="2.5"/><path d="M24 8 A16 16 0 0 1 24 40 Z" fill="#333"/>`,
+    "MP:0010768": `<path d="M24 6 V42 M10 18 H38" stroke="#333" stroke-width="3" stroke-linecap="round"/>`,
+    "MP:0005380": `<path d="M24 10 C10 10 8 36 22 38 C34 40 38 28 32 22 C28 18 24 20 24 10 Z" fill="none" stroke="#333" stroke-width="2.5"/><circle cx="29" cy="28" r="2" fill="#333"/>`,
+};
+const MOUSE_ICON = `<ellipse cx="22" cy="28" rx="16" ry="9" fill="#333"/><circle cx="37" cy="25" r="7" fill="#333"/><circle cx="35" cy="18" r="4" fill="#333" stroke="#fff"/><circle cx="42" cy="19" r="4" fill="#333" stroke="#fff"/><circle cx="42" cy="25" r="1.2" fill="#fff"/><path d="M6 28 C2 28 0 22 2 18" stroke="#333" stroke-width="2.5" fill="none"/>`;
+
+/** Organ-system pictogram by MP top-level id (mouse when unknown). */
+function organIcon(id, size = 40) {
+    const body = ORGAN_ICON[id] || MOUSE_ICON;
+    return `<svg class="organ-icon" viewBox="0 0 48 48" width="${size}" height="${size}" aria-hidden="true">${body}</svg>`;
+}
+
+/** Phenotype pictogram: the organ-system icon of the card's term. */
+function phenotypeIcon(card) {
+    const organ = (card.organ_ids || []).find((id) => ORGAN_ICON[id]);
+    const body = organ ? ORGAN_ICON[organ] : MOUSE_ICON;
+    return `<svg class="pheno-icon" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true">${body}</svg>`;
+}
+
+function el(doc, tag, cls, text) {
+    const node = doc.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+}
+
+/** Chip for the direction check. "Not assessed" in the data means there was no direction to compare. */
+function chip(doc, consistency, reason = "") {
+    const span = doc.createElement("span");
+    const cls = consistency === "Consistent" ? "consistent" : consistency === "Inconsistent" ? "inconsistent" : "na";
+    span.className = `chip ${cls}`;
+    span.textContent = cls === "na" ? "Not testable" : consistency;
+    if (reason) span.title = reason;
+    return span;
+}
+
+function renderRows(tbody, cards, onSelect, options = {}) {
+    const doc = tbody.ownerDocument;
+    const rows = cards.map((card) => {
+        const row = doc.createElement("tr");
+        // rank within the list shown: the release rank for a single term, the rank across terms otherwise
+        const shown = options.rankOf ? options.rankOf(card) : card.rank_within_term;
+        const rank = el(doc, "td", "rank", String(shown));
+        const unknown = doc.createElement("td");
+        const button = el(doc, "button", "gene", card.unknown_gene);
+        button.type = "button";
+        button.setAttribute("aria-label", `Open card for ${card.unknown_gene} and ${card.known_gene}`);
+        button.addEventListener("click", () => {
+            for (const other of tbody.querySelectorAll?.("button.gene") ?? []) other.removeAttribute("aria-current");
+            for (const other of tbody.querySelectorAll?.("tr.selected") ?? []) other.classList.remove("selected");
+            button.setAttribute("aria-current", "true");
+            row.classList?.add("selected");
+            onSelect(card);
+        });
+        unknown.append(button);
+        const known = doc.createElement("td");
+        if (card.known_mgi) appendLink(known, card.known_gene, `https://www.informatics.jax.org/marker/${encodeURIComponent(card.known_mgi)}`);
+        else known.textContent = card.known_gene;
+        const cells = [rank, unknown, known];
+        if (options.showTerm) cells.push(el(doc, "td", "term", card.mp_term_name));
+        const count = el(doc, "td", "", String(card.relation_count));
+        const seen = new Set();
+        const top = el(doc, "td", "relations");
+        for (const entry of card.linking_evidence) {
+            if (!COUNTED.has(entry.type) || seen.has(entry.type)) continue;
+            seen.add(entry.type);
+            const item = el(doc, "span", "relation", entry.type);
+            if (item.insertAdjacentHTML) item.insertAdjacentHTML("afterbegin", glyphFor(card, entry));
+            top.append(item);
+        }
+        row.append(...cells, count, top);
+        return row;
+    });
+    tbody.replaceChildren(...rows);
+}
+
+function appendLink(parent, label, url) {
+    const link = parent.ownerDocument.createElement("a");
+    link.textContent = label;
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    parent.append(link);
+}
+
+const ID_LINKS = [
+    [/^IPR\d{6}$/, (id) => `https://www.ebi.ac.uk/interpro/entry/InterPro/${id}/`],
+    [/^GO:\d{7}$/, (id) => `https://amigo.geneontology.org/amigo/term/${id}`],
+    [/^R-HSA-\d+$/, (id) => `https://reactome.org/content/detail/${id}`],
+    [/^MP:\d{7}$/, (id) => `https://www.informatics.jax.org/vocab/mp_ontology/${id}`],
+    [/^HP:\d{7}$/, (id) => `https://hpo.jax.org/browse/term/${id}`],
+];
+
+function appendRich(parent, text) {
+    const links = /\[([^\]]+)\]\((https:\/\/[^\s)]+)\)|\bPMID\s*:?\s*(\d+)|\b(IPR\d{6}|GO:\d{7}|R-HSA-\d+|MP:\d{7}|HP:\d{7})\b/g;
+    let start = 0;
+    for (const match of text.matchAll(links)) {
+        parent.append(text.slice(start, match.index));
+        if (match[4]) appendLink(parent, match[4], ID_LINKS.find(([pattern]) => pattern.test(match[4]))[1](match[4]));
+        else if (match[3]) appendLink(parent, `PMID ${match[3]}`, `https://pubmed.ncbi.nlm.nih.gov/${match[3]}/`);
+        else appendLink(parent, match[1], match[2]);
+        start = match.index + match[0].length;
+    }
+    parent.append(text.slice(start));
+}
+
+// Known evidence as one line per phenotype term: "term (PMID: 1, 2)".
+function knownItems(entries) {
+    const items = [];
+    for (const segment of entries.map((e) => e.text).join("; ").split(/;\s*(?=[^;]*\[PMID )|;\s*(?=[^[;]+$)/)) {
+        const term = segment.split(/\.\s*\[PMID/)[0].replace(/\.$/, "").trim();
+        const pmids = [...new Set([...segment.matchAll(/PMID (\d+)/g)].map((m) => m[1]))];
+        if (!term) continue;
+        const same = items.find((item) => item.term === term);
+        if (same) same.pmids.push(...pmids.filter((p) => !same.pmids.includes(p)));
+        else items.push({ term, pmids });
+    }
+    return items;
+}
+
+// Linking evidence as short items per relation type; member-gene lists and scores stay in the tooltip.
+function linkingItems(entry) {
+    if (entry.type === "Functional network") return [entry.text.split(/[\s(;]/)[0]];
+    return entry.text.split(/;\s*/).map((part) => part.trim()).filter((part) => part && !part.startsWith("other member genes:"));
+}
+
+function appendList(parent, className, build) {
+    const list = el(parent.ownerDocument, "ul", className);
+    build(list);
+    parent.append(list);
+    return list;
+}
+
+function geneNode(doc, letter, symbol, color, url, mgi) {
+    const box = el(doc, "div", "gene-node");
+    const size = letter.length > 3 ? 11 : letter.length > 1 ? 13 : 18;
+    box.innerHTML = `<svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="${color}"/><text x="24" y="${24 + size * 0.36}" font-size="${size}" font-weight="700" text-anchor="middle" fill="#fff">${letter}</text></svg>`;
+    const name = el(doc, "div", "gene-name");
+    appendLink(name, symbol, url);
+    name.style.color = color;
+    box.append(name);
+    if (mgi) {
+        const id = el(doc, "div", "gene-mgi");
+        appendLink(id, mgi, `https://www.mousephenotype.org/data/genes/${encodeURIComponent(mgi)}`);
+        box.append(id);
+    }
+    return box;
+}
+
+function renderCard(article, card, geneUrl) {
+    const doc = article.ownerDocument;
+    article.replaceChildren();
+    const close = el(doc, "button", "card-close", "Close");
+    close.type = "button";
+    close.addEventListener("click", () => { article.hidden = true; });
+    article.append(close);
+    // header: the pair and the phenotype
+    const head = el(doc, "div", "card-head");
+    head.append(geneNode(doc, "IMPC", card.unknown_gene, DARK, geneUrl(card.unknown_gene), card.unknown_mgi));
+    head.append(el(doc, "div", "times", "×"));
+    head.append(geneNode(doc, "MGI", card.known_gene, KNOWN, geneUrl(card.known_gene), card.known_mgi));
+    const pheno = el(doc, "div", "pheno");
+    pheno.innerHTML = phenotypeIcon(card);
+    pheno.append(el(doc, "div", "pheno-name", card.mp_term_name), el(doc, "div", "pheno-id", `${card.mp_term_id} · rank ${card.rank_within_term}`));
+    head.append(pheno);
+    article.append(head);
+
+    const sec = (title) => { const s = el(doc, "section", "card-sec"); s.append(el(doc, "h4", "", title)); article.append(s); return s; };
+
+    // known evidence: one line per term with its papers, closest to the card's phenotype first
+    const known = sec(`Known evidence for ${card.known_gene}`);
+    const kitems = knownItems(card.known_evidence);
+    const knownLine = (list, item) => {
+        const li = el(doc, "li", "", item.term);
+        if (item.pmids.length) {
+            li.append(" (PMID: ");
+            item.pmids.forEach((pmid, i) => { if (i) li.append(", "); appendLink(li, pmid, `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`); });
+            li.append(")");
+        }
+        list.append(li);
+    };
+    appendList(known, "ev-list", (list) => kitems.slice(0, KNOWN_SHOWN).forEach((item) => knownLine(list, item)));
+    if (kitems.length > KNOWN_SHOWN) {
+        const more = doc.createElement("details");
+        more.className = "ev-more";
+        const rest = kitems.length - KNOWN_SHOWN;
+        more.append(el(doc, "summary", "", `${rest} more term${rest === 1 ? "" : "s"}`));
+        appendList(more, "ev-list", (list) => kitems.slice(KNOWN_SHOWN).forEach((item) => knownLine(list, item)));
+        known.append(more);
+    }
+
+    // linking evidence: one block per counted relation type, each item linked to its source
+    const link = sec("Linking evidence");
+    for (const e of card.linking_evidence) {
+        if (!COUNTED.has(e.type)) continue;
+        const group = el(doc, "div", "ev-group");
+        group.title = e.text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+        group.innerHTML = glyphFor(card, e);
+        const body = el(doc, "div", "");
+        body.append(el(doc, "div", "ev-type", `${e.type}:`));
+        appendList(body, "ev-list", (list) => linkingItems(e).forEach((text) => { const li = el(doc, "li", ""); appendRich(li, text.replace(/\[(PMID \d+)\]\([^)]+\)/g, "$1")); list.append(li); }));
+        group.append(body);
+        link.append(group);
+    }
+
+    // regulatory structure
+    const reg = sec("Regulatory structure");
+    const rrow = el(doc, "div", "reg-row");
+    const st = card.structure_type;
+    if (st === "Activation" || st === "Inhibition") {
+        const sign = st === "Activation" ? "+" : "−";
+        const directed = card.linking_evidence.find((e) => e.type === "Direct relation" || e.type === "Ligand–receptor");
+        const dir = directed && relationDirection(directed.text);
+        const reverse = Boolean(dir && dir.source.toLowerCase() === card.known_gene.toLowerCase());
+        // IMPC (underexplored) is always on the left and MGI (literature) on the right; the arrow points to the target
+        const head = st === "Activation"
+            ? (reverse ? `<path d="M60 20 L48 26 L60 32 Z" fill="#333"/>` : `<path d="M120 20 L132 26 L120 32 Z" fill="#333"/>`)
+            : (reverse ? `<path d="M50 14 V38" stroke="#333" stroke-width="3"/>` : `<path d="M130 14 V38" stroke="#333" stroke-width="3"/>`);
+        rrow.innerHTML = `<svg viewBox="0 0 180 52" width="180" height="52" aria-hidden="true"><circle cx="26" cy="26" r="20" fill="${DARK}"/><text x="26" y="30" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">IMPC</text>` +
+            `<path d="M${reverse ? 52 : 48} 26 H${reverse ? 132 : (st === "Activation" ? 120 : 128)}" stroke="#333" stroke-width="2.5"/>${head}<text x="90" y="16" font-size="14" text-anchor="middle" fill="#333">${sign}</text>` +
+            `<circle cx="154" cy="26" r="20" fill="${KNOWN}"/><text x="154" y="30" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">MGI</text></svg>`;
+    } else if (st === "Parallel") {
+        rrow.innerHTML = `<svg viewBox="0 0 190 52" width="190" height="52" aria-hidden="true"><circle cx="50" cy="26" r="20" fill="${DARK}"/><text x="50" y="30" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">IMPC</text><circle cx="130" cy="26" r="20" fill="${KNOWN}"/><text x="130" y="30" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">MGI</text><text x="90" y="31" font-size="16" text-anchor="middle" fill="#333">∥</text></svg>`;
+    } else {
+        rrow.append(el(doc, "span", "muted", "direction unknown"));
+    }
+    rrow.append(chip(doc, card.consistency));
+    reg.append(rrow);
+    if (card.regulatory_structure && !card.regulatory_structure.startsWith("Unknown")) reg.append(el(doc, "p", "muted small", card.regulatory_structure));
+
+    // how the two genes may relate: the stored statement written from the UniProt function descriptions
+    const relation = card.relation;
+    if (relation) {
+        const rel = sec("How the two genes may relate");
+        const head = el(doc, "div", "rel-head");
+        const [cls, label] = RELATION_GRADE[relation.grade === "class" ? relation.class_type : relation.grade];
+        head.append(el(doc, "span", `chip ${cls}`, label));
+        rel.append(head, el(doc, "p", "rel-text", [relation.k_sentence, relation.u_sentence, relation.shared_sentence].filter(Boolean).join(" ")));
+        const src = el(doc, "p", "rel-source", "Source: UniProt function description");
+        if (relation.sources.length) {
+            src.append(" of ");
+            relation.sources.forEach((s, i) => {
+                if (i) src.append(" and ");
+                appendLink(src, `${s.gene} (${s.accession}${s.species === "human" ? ", human ortholog" : ""})`, `https://www.uniprot.org/uniprotkb/${s.accession}/entry#function`);
+            });
+        }
+        src.append(` (release ${relation.uniprot_release})`);
+        src.title = `${relation.protocol}; written ${relation.written}`;
+        rel.append(src);
+    }
+    // hypothesis and prediction, generated from the top-ranked relation type by fixed rules
+    // (a functional-network link alone names no mechanism, so those cards carry no hypothesis)
+    if (card.hypothesis) {
+        const hyp = sec("Hypothesis");
+        const hrow = el(doc, "div", "hyp-row");
+        const htext = el(doc, "p", "");
+        appendRich(htext, card.hypothesis);
+        hrow.append(el(doc, "span", "qmark", "?"), htext);
+        hyp.append(hrow);
+    }
+    // a double-knockout design is shown only when the relation type implies a specific one
+    if (card.prediction && DKO_DESIGN.has(card.top_relation)) {
+        const pred = sec("Double-knockout design");
+        pred.append(el(doc, "p", "", card.prediction));
+    }
+
+    article.hidden = false;
+    if (article.scrollTo) article.scrollTo(0, 0);
+    article.focus({ preventScroll: true });
+}
+
+// Pure helpers for choosing phenotypes at three resolutions (no DOM access, so they are unit-testable).
+const LEVELS = { top: "Top level (organ system)", mid: "Intermediate", term: "Term" };
+
+/** Options for the phenotype select at one resolution: [id, name, number of cards]. */
+function phenotypeOptions(index, levels, level) {
+    if (level === "term") {
+        return Object.entries(index).map(([id, { name, count }]) => [id, name, count]);
+    }
+    const counts = {};
+    for (const [term, { count }] of Object.entries(index)) {
+        for (const id of levels.levels[term]?.[level] ?? []) counts[id] = (counts[id] || 0) + count;
+    }
+    return Object.entries(counts).map(([id, count]) => [id, levels.names[id] || id, count]);
+}
+
+/** Terms whose cards belong to the chosen phenotype at the chosen resolution. */
+function termsUnder(index, levels, level, id) {
+    if (level === "term") return Object.hasOwn(index, id) ? [id] : [];
+    return Object.keys(index).filter((term) => (levels.levels[term]?.[level] ?? []).includes(id));
+}
+
+// the order of relation types used to break ties, as in the release ranking (hypothesis_builder.RELATION_ORDER)
+const RELATION_ORDER = ["Direct relation", "Curated path", "Ligand–receptor", "Shared ligand", "Shared receptor",
+    "Protein family", "Shared GO-MF", "Shared pathway", "Functional network", "Physical interaction"];
+
+const DIRECTED = new Set(["Direct relation", "Ligand–receptor"]);
+const relationPriority = (type) => { const i = RELATION_ORDER.indexOf(type); return i < 0 ? RELATION_ORDER.length : i; };
+const directedFlag = (card) => (card.linking_evidence.some((e) => DIRECTED.has(e.type)) ? 0 : 1);
+
+/** Cards from several terms, ordered by the release rule applied across terms (tsugiito.hypothesis_builder.rank_key):
+ *  number of relation types; then cards with a directed relation (direct or ligand–receptor) first; then evidence
+ *  strength (each type's percentile among all cards carrying it, comparable across terms); then the top relation's
+ *  place in the fixed order and the card id. */
+function orderAcrossTerms(cards) {
+    return [...cards].sort((a, b) => b.relation_count - a.relation_count
+        || directedFlag(a) - directedFlag(b)
+        || (b.evidence_strength ?? 0) - (a.evidence_strength ?? 0)
+        || relationPriority(a.top_relation) - relationPriority(b.top_relation)
+        || a.card_id.localeCompare(b.card_id));
+}
+
+
+/** Phenotype options grouped by organ system: [[groupId, groupName, [[id, name, count], ...]], ...].
+ *  Each phenotype is listed once, under its first top-level parent (lowest MP id: the same rule as the
+ *  card pictogram). Groups and items are alphabetical. */
+function groupedOptions(index, levels, level) {
+    const options = phenotypeOptions(index, levels, level);
+    if (level === "top") return [["", "", options.sort((a, b) => a[1].localeCompare(b[1]))]];
+    const parentOf = (id) => {
+        if (level === "term") return levels.levels?.[id]?.top?.[0] || "";
+        if (levels.parent?.[id]) return levels.parent[id];
+        const tops = Object.values(levels.levels || {}).filter((entry) => (entry.mid || []).includes(id)).flatMap((entry) => entry.top || []);
+        return tops.length ? tops.sort()[0] : "";
+    };
+    const groups = {};
+    for (const option of options) (groups[parentOf(option[0])] ||= []).push(option);
+    const name = (top) => (top ? (levels.names[top] || top) : "other");
+    return Object.entries(groups)
+        .map(([top, items]) => [top, name(top), items.sort((a, b) => a[1].localeCompare(b[1]))])
+        .sort((a, b) => a[1].localeCompare(b[1]));
+}
+
+/** Display name without the redundant " phenotype" suffix of MP top-level and intermediate terms. */
+const shortName = (name) => name.replace(/ phenotype$/, "").replaceAll("/", "/\u200b");
+
+/** Build the phenotype picker: organ-system groups with pictograms, items as buttons. */
+function buildPicker(container, groups, level, current, onPick) {
+    const doc = container.ownerDocument;
+    container.replaceChildren();
+    container.className = `picker level-${level}`;
+    for (const [groupId, groupName, items] of groups) {
+        const box = doc.createElement("section");
+        box.className = "picker-group";
+        if (groupName) {
+            const head = doc.createElement("h3");
+            head.className = "picker-head";
+            head.innerHTML = organIcon(groupId, 32);
+            head.append(shortName(groupName));
+            box.append(head);
+        }
+        const list = doc.createElement("div");
+        list.className = "picker-items";
+        for (const [id, name, count] of items) {
+            const button = doc.createElement("button");
+            button.type = "button";
+            button.className = "picker-item" + (id === current ? " selected" : "");
+            button.dataset.id = id;
+            button.dataset.name = name.toLowerCase();
+            button.title = `${name} (${id})`;
+            if (level === "top") button.innerHTML = organIcon(id, 44);
+            const label = doc.createElement("span");
+            label.className = "picker-name";
+            label.textContent = level === "term" ? name : shortName(name);
+            const n = doc.createElement("span");
+            n.className = "picker-count";
+            n.textContent = String(count);
+            button.append(label, n);
+            button.addEventListener("click", () => onPick(id));
+            list.append(button);
+        }
+        box.append(list);
+        container.append(box);
+    }
+}
+
+/** Hide items (and emptied groups) that do not match the filter text. */
+function filterPicker(container, text) {
+    const needle = text.trim().toLowerCase();
+    for (const group of container.querySelectorAll(".picker-group")) {
+        let shown = 0;
+        for (const item of group.querySelectorAll(".picker-item")) {
+            const hit = !needle || item.dataset.name.includes(needle);
+            item.hidden = !hit;
+            shown += hit;
+        }
+        group.hidden = shown === 0;
+    }
+}
+
+
+const index = {};
+const byTerm = {};
+for (const c of CARDS) {
+    (byTerm[c.mp_term_id] ||= []).push(c);
+    const e = index[c.mp_term_id] ||= { name: c.mp_term_name, count: 0 };
+    e.count += 1;
+}
+const status = document.getElementById("status");
+const geneUrl = (symbol) => `https://www.mousephenotype.org/data/search?term=${encodeURIComponent(symbol)}`;
+const geneInput = document.getElementById("known-gene");
+const tabs = document.getElementById("level-tabs");
+const picker = document.getElementById("picker");
+const filter = document.getElementById("picker-filter");
+let level = "term", id = "MP:0001399";
+try {
+    const l = localStorage.getItem("tsumugi-level"), i = localStorage.getItem("tsumugi-id");
+    if (l && Object.hasOwn(LEVELS, l) && i && termsUnder(index, LEVELDATA, l, i).length) { level = l; id = i; }
+} catch (err) {}
+
+function drawTabs() {
+    tabs.replaceChildren();
+    for (const [key, label] of Object.entries(LEVELS)) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "level-tab" + (key === level ? " selected" : "");
+        button.textContent = label;
+        button.setAttribute("aria-pressed", String(key === level));
+        button.addEventListener("click", () => { level = key; id = ""; drawTabs(); drawPicker(); present(); });
+        tabs.append(button);
+    }
+}
+function drawPicker() {
+    buildPicker(picker, groupedOptions(index, LEVELDATA, level), level, id, (picked) => { id = picked; present(); });
+    filterPicker(picker, filter.value);
+}
+filter.addEventListener("input", () => filterPicker(picker, filter.value));
+document.getElementById("hypothesis-search").addEventListener("submit", (event) => { event.preventDefault(); present(); });
+
+function present() {
+    const gene = geneInput.value.trim();
+    const terms = termsUnder(index, LEVELDATA, level, id);
+    for (const button of picker.querySelectorAll(".picker-item")) button.classList.toggle("selected", button.dataset.id === id);
+    document.getElementById("results").hidden = true;
+    document.getElementById("card").hidden = true;
+    if (!terms.length) {
+        document.getElementById("phenotype-title").textContent = "";
+        status.textContent = id ? "No hypothesis cards for this phenotype." : "Select a phenotype.";
+        return;
+    }
+    document.getElementById("phenotype-title").textContent = level === "term" ? index[id].name : (LEVELDATA.names[id] || id);
+    const all = level === "term" ? [...byTerm[id]].sort((a, b) => a.rank_within_term - b.rank_within_term) : orderAcrossTerms(terms.flatMap((t) => byTerm[t]));
+    const visible = all.filter((c) => !gene || c.known_gene.toLowerCase() === gene.toLowerCase());
+    status.textContent = visible.length
+        ? `${visible.length} of ${all.length} cards` + (level === "term" ? "" : ` in ${terms.length} phenotype term${terms.length === 1 ? "" : "s"}`)
+        : "No cards match the known gene.";
+    document.getElementById("term-column").hidden = level === "term";
+    const position = new Map(all.map((card, i) => [card, i + 1]));
+    renderRows(document.getElementById("cards"), visible, (card) => renderCard(document.getElementById("card"), card, geneUrl), { showTerm: level !== "term", rankOf: (card) => position.get(card) });
+    document.getElementById("results").hidden = !visible.length;
+    if (visible.length && !window.matchMedia("(max-width: 980px)").matches) {
+        renderCard(document.getElementById("card"), visible[0], geneUrl);
+        const first = document.querySelector("#cards button.gene");
+        if (first) { first.setAttribute("aria-current", "true"); first.closest("tr")?.classList.add("selected"); }
+    }
+    try { localStorage.setItem("tsumugi-level", level); localStorage.setItem("tsumugi-id", id); } catch (err) {}
+}
+drawTabs();
+drawPicker();
+present();
+
+
+</script>
+
+</body>
+</html>
