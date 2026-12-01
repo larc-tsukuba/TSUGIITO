@@ -248,11 +248,49 @@ def undirected_hypothesis(card):
     return None
 
 
+COMPARE = "Compare wild type, both single knockouts and the double knockout for {p}, at the same age and sex."
+NOT_INFORMATIVE = "If a single knockout already reaches the limit of the measurement, the comparison cannot decide."
+
+
+def double_knockout_reading(card):
+    """How a double knockout would be read, for the relation types that imply a specific reading (DKO_DESIGN in the
+    web page). Outcomes are stated as consistent or not with one simple model, never as proof of a pathway layout,
+    and the case the comparison cannot decide is named. Returns None for other relation types."""
+    u, k, p = card["unknown_gene"], card["known_gene"], card["mp_term_name"]
+    top = card.get("top_relation")
+    compare = COMPARE.format(p=p)
+    if top in DIRECTED:
+        match = DIRECTED_EDGE.fullmatch(card.get("structure", "").strip())
+        down = match[4] if match and {match[1], match[4]} == {u, k} else None
+        model = (f"a simple model in which {match[1]} acts through {down}" if down
+                 else "a simple model in which the two genes act in one pathway")
+        like = f"the {down} single knockout" if down else "one of the single knockouts"
+        return (f"{compare} A double knockout like {like} is consistent with {model}. A more severe phenotype suggests "
+                f"additional routes, and a milder one (suppression) is not explained by this model. {NOT_INFORMATIVE}")
+    if top == "Protein family":
+        return (f"{compare} A double knockout more severe than expected from adding the two single-knockout effects is "
+                f"consistent with a shared role; a roughly additive change suggests separate contributions. "
+                f"{NOT_INFORMATIVE}")
+    if top in ("Shared receptor", "Shared ligand"):
+        partner = "receptors" if top == "Shared receptor" else "ligands"
+        return (f"{compare} A double knockout more severe than either single knockout is consistent with both genes "
+                f"acting in parallel through the shared {partner}; a phenotype like one single knockout suggests that "
+                f"only that gene acts through them in this trait. {NOT_INFORMATIVE}")
+    if top == "Physical interaction":
+        return (f"Compare a mutation that selectively disrupts the {u}–{k} interaction with the {u} single knockout for "
+                f"{p}. A similar phenotype is consistent with the interaction mediating the finding; a weaker one "
+                f"suggests that {u} also acts through other functions.")
+    return None
+
+
 def with_directed_hypothesis(card):
-    """The card with its hypothesis written to explain the finding in the underexplored gene, when a rule applies:
-    through the signed relation for directed cards, through the shared element otherwise."""
+    """The card with its hypothesis written to explain the finding in the underexplored gene, when a rule applies
+    (through the signed relation for directed cards, through the shared element otherwise), and with the
+    double-knockout reading of its relation type."""
     text = directed_hypothesis(card) or undirected_hypothesis(card)
-    return dict(card, hypothesis=text) if text else card
+    reading = double_knockout_reading(card)
+    updates = {key: value for key, value in (("hypothesis", text), ("prediction", reading)) if value}
+    return dict(card, **updates) if updates else card
 
 
 def evidence(text, default_type=None):

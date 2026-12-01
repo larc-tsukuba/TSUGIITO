@@ -85,7 +85,7 @@ def test_hypotheses_cli_and_assets(tmp_path, monkeypatch, capsys):
     )
     assert card["linking_evidence"][0] == {"type": "Direct relation", "text": "SIGNOR"}
     assert card["hypothesis"] == "osteopetrosis in Ctsk may be mediated by regulation from Ctsl."
-    assert "additive effects" in card["prediction"]
+    assert "consistent with a simple model in which the two genes act in one pathway" in card["prediction"]
     assert card["hypothesis_context"]["unknown"] == "osteopetrosis was recorded in Ctsl knockout mice."
 
     jsonl = tmp_path / "cards.jsonl"
