@@ -1,0 +1,9 @@
+interpro_max: 100
+gomf_max: 100
+gobp_max: 100
+pathway_max: 200
+list_members_max: 10
+max_terms_per_row: 3
+direction_words_ja: [増加, 減少, 上昇, 低下, 亢進, 短縮, 改善, 悪化, 延長, 拡大, 縮小]
+direction_words_en: [increased, decreased, enhanced, reduced, elevated, lowered, short, long, small, large, thin, thick, high, low, impaired, improved, premature, delayed, accelerated]
+direction_prefixes_en: [hyper, hypo]

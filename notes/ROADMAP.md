@@ -1,6 +1,6 @@
-# Upstream card generation
+# Card generation in this repository
 
-TSUGIITO 0.1.0 starts with precomputed hypothesis cards. The pipeline that builds those cards from public phenotype and molecular evidence still lives under `/mnt/e/TSUMUGI-experiments/experiments/`. The paths below are relative to that directory.
+Run [`pipeline/run_all.sh`](../pipeline/run_all.sh) to build the cards from the pinned input snapshots. The [pipeline guide](../pipeline/README.md) covers the input manifest, stable card IDs and output verification. The table below records the experiment scripts that supplied the original processing rules.
 
 | Entry script | Inputs and role |
 | --- | --- |
@@ -13,4 +13,4 @@ TSUGIITO 0.1.0 starts with precomputed hypothesis cards. The pipeline that build
 | `20261130-12-evidence-strength/02_cards.py` | Uses the original TSV, v2 release membership, MP ontology and the strength table to convert and rerank the v3 release cards. |
 | `20261130-12-evidence-strength/verify.py` | Uses the v2 and v3 release artifacts, source TSV and demo input to verify release membership, rank and data consistency. |
 
-Porting the upstream pipeline will require a reproducible input manifest, public-data ingestion, the rules for candidate selection and evidence strength, and a check against the v3 release.
+The [verification report](../pipeline/VERIFY.md) lists the differences between the rebuilt cards and the current Web release.

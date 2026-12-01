@@ -130,15 +130,17 @@ The release has 2,106 cards over 153 phenotype terms. They come from:
 
 The history of each change to the cards is in [`notes/PROVENANCE.md`](notes/PROVENANCE.md). The results of the direction check are in [`notes/directed_audit.json`](notes/directed_audit.json).
 
-## For developers
+## Rebuild the cards locally
 
-The page is static. `docs/` holds the page, and `docs/data/cards.json` holds the cards, which the page loads once.
+Install the [pipeline dependencies](pipeline/requirements.txt) in Python 3.12. Use the [data manifest](pipeline/data_manifest.tsv) to get the pinned public snapshots and prepare the listed manual inputs. Then run these commands from the repository root with your data directory.
 
-To run a local copy, serve `docs/` with any static web server.
+```bash
+pipeline/fetch_data.sh /path/to/data --check
+pipeline/run_all.sh --data-root /path/to/data --out ./card-build
+python pipeline/verify.py ./card-build/web/cards.json
+```
 
-The Python package (`src/tsugiito`, Python 3.10 or later) rebuilds `docs/data` from precomputed cards. It adds the relation statements and applies the direction check (`tsugiito build-web --help`). Run the tests with `python -m pytest`.
-
-The pipeline that computes the cards from the public data is being added to this repository for release 1.0.0 (see the [roadmap](notes/ROADMAP.md)).
+The build writes to `card-build/` and preserves the published card IDs used in the paper. The [pipeline guide](pipeline/README.md) explains data acquisition, fixed inputs, and output files. See the [release comparison](pipeline/VERIFY.md) and [historical benchmark](pipeline/benchmark/README.md) for verification results. To browse the published cards locally, serve `docs/` with a static web server.
 
 ## Licence and citation
 

@@ -1,0 +1,22 @@
+{
+  "all": {
+    "pairs": 107,
+    "proposed": 51,
+    "complete_pairs": 106,
+    "comparable_proposed": 50,
+    "expected_random_pairs": 7.1,
+    "ratio": 7.042253521126761
+  },
+  "non_family": {
+    "pairs": 84,
+    "proposed": 28,
+    "complete_pairs": 84,
+    "comparable_proposed": 28,
+    "expected_random_pairs": 5.45,
+    "ratio": 5.137614678899082
+  },
+  "literature_gene_scope_top1": {
+    "successes": 21,
+    "proposed_pairs": 28
+  }
+}

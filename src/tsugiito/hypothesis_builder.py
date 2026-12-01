@@ -302,10 +302,10 @@ def with_directed_hypothesis(card):
     """The card with its hypothesis written to explain the finding in the underexplored gene, when a rule applies
     (through the signed relation for directed cards, through the shared element otherwise), and with the
     double-knockout reading of its relation type."""
-    text = directed_hypothesis(card) or undirected_hypothesis(card)
-    reading = double_knockout_reading(card)
-    updates = {key: value for key, value in (("hypothesis", text), ("prediction", reading)) if value}
-    return dict(card, **updates) if updates else card
+    # both fields are recomputed from the structured fields for every card, so any pipeline gives the same text
+    text = directed_hypothesis(card) or structured_hypothesis(card)
+    reading = double_knockout_reading(card) or GENERIC_PREDICTION
+    return dict(card, hypothesis=text, prediction=reading)
 
 
 DIRECTED_MIDDLE_STRENGTH = 0.5  # directed relations carry the middle within-type strength (S1 Text, section 9)
@@ -319,6 +319,54 @@ def _first_item(card, kind):
         if item["type"] == kind:
             return item["text"].split(";")[0].strip()
     return ""
+
+
+# relation types that name an element a hypothesis can reason from, in the order used to choose the basis
+HYPOTHESIS_BASIS = ("Direct relation", "Ligand–receptor", "Shared ligand", "Shared receptor", "Protein family",
+                    "Shared GO-MF", "Shared pathway", "Physical interaction")
+
+
+def structured_hypothesis(card):
+    """Hypothesis of a card without a single directed, signed relation, computed from the card's structured fields
+    only (relation types present, their first named element, the literature gene's known phenotypes), so that the
+    same card always receives the same text whatever pipeline produced it. The basis is the first relation type of
+    HYPOTHESIS_BASIS present on the card; a card linked only by the functional network gets no hypothesis ("")."""
+    u, k, phenotype = card["unknown_gene"], card["known_gene"], card["mp_term_name"]
+    present = {item["type"] for item in card.get("linking_evidence", [])}
+    # the top relation is the basis when it names an element, so the hypothesis and the experimental reading rest
+    # on the same relation; otherwise the first type of HYPOTHESIS_BASIS present on the card
+    top = card.get("top_relation")
+    basis = top if top in HYPOTHESIS_BASIS and top in present else next(
+        (kind for kind in HYPOTHESIS_BASIS if kind in present), None)
+    if basis is None:
+        return ""
+    known = f"{k} knockout mice show {known_terms(card) or phenotype}"
+    end = f"this could explain {phenotype} in {u} knockout mice."
+    element = _first_item(card, basis)
+    if basis in DIRECTED:
+        return (f"A regulation between {u} and {k} is recorded, but its direction or sign is not resolved, and "
+                f"{known}. If loss of {u} disturbs this regulation, {end}")
+    if basis in ("Shared ligand", "Shared receptor"):
+        partners = _shared_partners(card, basis) or element
+        if basis == "Shared receptor":
+            return (f"{u} and {k} are ligands of the same receptors ({partners}), and {known}. If loss of {u} "
+                    f"reduces signalling through these receptors, {end}")
+        return (f"{u} and {k} are receptors for the same ligands ({partners}), and {known}. If loss of {u} reduces "
+                f"the response to these ligands, {end}")
+    if basis == "Protein family":
+        relation = ("are paralogs" if not element or element.startswith("Ensembl paralogs")
+                    else f"belong to the same family ({element})")
+        if card.get("structure_type") == "Parallel":
+            return (f"{u} and {k} {relation}, and {known}. {u} knockout mice show {phenotype} although {k} is still "
+                    f"present, so {k} does not fully take over this role. If the two genes share the role, the double "
+                    f"knockout should be more severe than either single knockout.")
+        return f"{u} and {k} {relation}, and {known}. If {u} has a role like that of {k} in this trait, {end}"
+    if basis == "Shared GO-MF":
+        return f"{u} and {k} share {element}, and {known}. If loss of {u} removes the same activity, {end}"
+    if basis == "Shared pathway":
+        return (f"{u} and {k} both take part in {element}, and {known}. If loss of {u} also disturbs this pathway, "
+                f"{end}")
+    return f"The {u} and {k} proteins interact, and {known}. If loss of {u} disrupts this interaction, {end}"
 
 
 def shared_element_hypothesis(card):
@@ -381,7 +429,7 @@ def apply_directed_audit(cards, audit_path):
                                       "cited papers (directed-card audit)."),
                 prediction=GENERIC_PREDICTION,
             )
-            card["hypothesis"] = shared_element_hypothesis(card)
+            card["hypothesis"] = structured_hypothesis(card)
         audited.append(card)
     return audited
 

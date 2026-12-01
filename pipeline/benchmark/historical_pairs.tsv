@@ -1,0 +1,153 @@
+gene_a	gene_b	X	Y	paper_year	pmid	family	web_terms	web_random_rate	web_eligible	web_proposed	web_relations	web_partner_eligible_candidates	web_partner_ranked_candidates	web_partner_best_E4	web_phenotype_eligible_candidates	web_phenotype_ranked_candidates	web_phenotype_best_E4	web_relations_not_rewound	web_data_driven_layers	web_no_functional_network	prior_cocitations	annotated	literature_gene_pairs	frequent	all_terms_proposed	all_terms_relations	all_terms_random_rate	all_terms_relations_not_rewound	all_terms_data_driven_layers	all_terms_no_functional_network
+Abcb4	Pemt	Abcb4	Pemt	2011	21292027	False	MP:0000184|MP:0000186	0.0	True	False		43.0	0.0		43.0	0.0		False	False	False	3	True	1	False	False		0.0	False	False	False
+Abcc6	Nt5e	Nt5e	Abcc6	2017	28592560	False	MP:0002135	0.0	True	False		57.0	1.0		462.0	15.0		False	False	False	0	True	1	False	False		0.0	False	False	False
+Acvr2a	Acvr2b	Acvr2a	Acvr2b	1999	10452853	True			False	False								False	False	False	5	True	1	False	True	Shared GO-MF|Physical interaction|Shared ligand|Functional network|Protein family|Shared pathway	0.0	True	True	True
+Adam22	Lgi4	Lgi4	Adam22	2010	21068328	False			False	False								False	False	False	1	True	1	False	True	Ligand–receptor|Functional network|Shared pathway	0.05	True	True	True
+Ahr	Nfe2l2	Nfe2l2	Ahr	2003	12646173	False	MP:0001262|MP:0003402	0.0	True	False		10.0	1.0		18.0	1.0		False	False	False	0	True	1	False	False		0.0	False	False	False
+Aldoc	Ldlr	Aldoc	Ldlr	2024	38417553	False	MP:0001399	0.0	True	False		524.0	22.0		5239.0	118.0		False	False	False	0	False	5	True	False		0.0	False	False	False
+Angptl3	Angptl4	Angptl4	Angptl3	2005	16081640	True	MP:0002644|MP:0011969	0.0	True	True	Functional network|Shared GO-MF|Protein family|Shared pathway	33.0	2.0	1.0	63.0	3.0	1.0	True	True	True	0	True	1	False	True	Functional network|Shared GO-MF|Protein family|Shared pathway	0.0	True	True	True
+Ankmy2	Gli2	Ankmy2	Gli2	2020	32702291	False			False	False								False	False	False	0	False	2	False	False		0.0	False	False	False
+Ankmy2	Smo	Ankmy2	Smo	2020	32702291	False			False	False								False	False	False	0	False	3	True	False		0.0	False	False	False
+Apoe	Cav1	Cav1	Apoe	2004	14563650	False	MP:0001556|MP:0005178	0.35	True	False		133.0	6.0		463.0	14.0		False	False	False	1	True	10	True	False		0.35	False	False	False
+Apoe	Cx3cl1	Cx3cl1	Apoe	2004	15596719	False	MP:0001417|MP:0002757	0.25	True	False		58.0	4.0		58.0	4.0		False	False	False	2	True	10	True	False		0.25	False	False	False
+Apoe	Cx3cr1	Cx3cr1	Apoe	2003	12569158	False	MP:0002135	0.1	True	False		60.0	4.0		237.0	13.0		False	False	False	0	True	10	True	False		0.1	False	False	False
+Apoe	Cyp19a1	Cyp19a1	Apoe	2012	22185842	False	MP:0001417|MP:0013189	0.2	True	False		124.0	2.0		236.0	7.0		False	False	False	0	True	10	True	False		0.2	False	False	False
+Apoe	Egr1	Apoe	Egr1	2004	14670837	False	MP:0003795	0.0	True	False		282.0	1.0		3868.0	117.0		False	False	False	0	True	1	False	False		0.0	False	False	False
+Apoe	Esr1	Apoe	Esr1	2001	11160157	False	MP:0003795	0.2	True	True	Shared pathway	285.0	29.0	5.0	3383.0	97.0	28.0	True	True	True	1	True	2	False	True	Shared pathway	0.2	True	True	True
+Apoe	Il10	Apoe	Il10	2003	12765335	False	MP:0003795	0.0	True	False		284.0	3.0		3625.0	107.0		False	False	False	0	True	3	True	False		0.0	False	False	False
+Apoe	Itgb3	Apoe	Itgb3	2003	12746502	False	MP:0003795	0.1	True	False		284.0	16.0		3625.0	107.0		False	False	False	0	True	1	False	False		0.1	False	False	False
+Apoe	Ldlr	Ldlr	Apoe	1997	9326295	False	MP:0001556	0.05	True	True	Functional network|Shared pathway	134.0	5.0	1.0	466.0	14.0	1.0	True	True	True	12	True	10	True	True	Functional network|Shared pathway	0.05	True	True	True
+Apoe	Mmp9	Apoe	Mmp9	2005	15746435	False	MP:0003795	0.05	True	True	Shared receptor	282.0	7.0	5.0	3868.0	117.0	65.0	True	True	True	1	True	3	True	True	Shared receptor	0.05	True	True	True
+Apoe	Nfe2l2	Nfe2l2	Apoe	2008	19023427	False	MP:0000188|MP:0005560	0.1	True	False		60.0	2.0		120.0	3.0		False	False	False	0	True	10	True	False		0.1	False	False	False
+Apoe	Ptgdr	Ptgdr	Apoe	2013	23103473	False	MP:0003795	0.05	True	False		273.0	6.0		5372.0	135.0		False	False	False	0	True	10	True	False		0.05	False	False	False
+Apoe	Scarb1	Scarb1	Apoe	2002	11861300	False	MP:0002757|MP:0002833|MP:0004952	0.3	True	True	Functional network|Shared GO-MF	58.0	3.0	1.0	58.0	4.0	1.0	True	True	True	7	True	10	True	True	Functional network|Shared GO-MF	0.3	True	True	True
+Apoe	Spp1	Apoe	Spp1	2003	12730087	False	MP:0003795	0.05	True	True	Shared pathway	284.0	8.0	7.0	3625.0	107.0	100.5	True	True	True	0	True	1	False	True	Shared pathway	0.05	True	True	True
+Apoe	Sprr3	Sprr3	Apoe	2014	25278290	False	MP:0002833	0.0	True	False		187.0	8.0		657.0	18.0		False	False	False	0	False	10	True	False		0.0	False	False	False
+Apoe	Tnfrsf11b	Tnfrsf11b	Apoe	2006	16840715	False	MP:0000691|MP:0002060|MP:0002092|MP:0004738	0.3	True	False		27.0	0.0		114.0	5.0		False	False	False	1	True	10	True	False		0.3	False	False	False
+App	Lrp4	App	Lrp4	2013	23986861	False			False	False								False	False	False	0	True	1	False	True	Shared GO-MF|Shared pathway	0.05	True	True	True
+Bcl2l11	Bnip3l	Bcl2l11	Bnip3l	2008	18454133	False	MP:0001586	0.0	True	False		45.0	0.0		45.0	0.0		False	False	False	1	True	1	False	False		0.0	False	False	False
+Bdkrb2	Serping1	Serping1	Bdkrb2	2002	11956243	False	MP:0002135	0.1	True	False		61.0	3.0		139.0	8.0		False	False	False	0	False	1	False	False		0.1	False	False	False
+Bdnf	Ntf5	Ntf5	Bdnf	1995	7746324	True	MP:0001392	0.0	True	True	Protein family|Shared receptor|Shared GO-MF|Functional network|Shared pathway	168.0	3.0	1.0	504.0	12.0	1.0	True	True	True	6	False	1	False	True	Protein family|Shared receptor|Shared GO-MF|Functional network|Shared pathway	0.0	True	True	True
+Blnk	Btk	Blnk	Btk	2001	11449370	False	MP:0000692	0.0	True	True	Physical interaction|Functional network|Shared GO-MF|Shared pathway	24.0	3.0	1.0	37.0	4.0	1.0	True	True	True	0	True	1	False	True	Physical interaction|Functional network|Shared GO-MF|Shared pathway	0.0	True	True	True
+Bmp7	Bmpr1b	Bmpr1b	Bmp7	2000	10631182	False	MP:0000572|MP:0003795	0.1	True	True	Ligand–receptor|Functional network	12.0	2.0	1.0	28.0	2.0	1.0	True	True	True	5	False	1	False	True	Ligand–receptor|Functional network	0.1	True	True	True
+Brca1	Trp53bp1	Trp53bp1	Brca1	2021	33857404	True	MP:0002060	0.0	True	True	Functional network|Protein family|Shared GO-MF|Shared pathway	79.0	1.0	1.0	687.0	18.0	3.0	True	True	True	30	True	1	False	True	Functional network|Protein family|Shared GO-MF|Shared pathway	0.0	True	True	True
+Brca2	Swsap1	Swsap1	Brca2	2018	30305635	False	MP:0001146|MP:0001147|MP:0001925	0.15	True	False		78.0	0.0		850.0	2.0		False	False	False	0	False	1	False	False		0.15	False	False	False
+Cacna1g	Gabra1	Cacna1g	Gabra1	2011	21621520	False	MP:0001415	0.1	True	False		71.0	2.0		71.0	2.0		False	False	False	1	True	1	False	False		0.1	False	False	False
+Cacng2	Gsg1l	Gsg1l	Cacng2	2020	32697982	False	MP:0001392|MP:0001399	0.15	True	False		151.0	5.0		1709.0	36.0		False	False	False	1	False	1	False	False		0.15	False	False	False
+Casp2	Casp9	Casp2	Casp9	2004	15210727	True	MP:0005238		True	True	Functional network|Protein family|Shared GO-MF|Shared pathway	2.0	1.0	1.0	2.0	1.0	1.0	True	True	True	11	True	1	False	True	Functional network|Protein family|Shared GO-MF|Shared pathway		True	True	True
+Ccnd1	Ccnd2	Ccnd2	Ccnd1	2002	12502747	True	MP:0000438	0.0	True	True	Functional network|Protein family|Shared GO-MF|Shared pathway	58.0	1.0	1.0	139.0	10.0	1.0	True	True	True	20	True	1	False	True	Functional network|Protein family|Shared GO-MF|Shared pathway	0.0	True	True	True
+Cd1d1	Cx3cr1	Cx3cr1	Cd1d1	2006	16675847	False	MP:0002135|MP:0002989	0.0	True	False		40.0	0.0		121.0	2.0		False	False	False	0	True	1	False	False		0.0	False	False	False
+Cdk2	Cdk4	Cdk4	Cdk2	2006	16678773	True	MP:0001925	0.15	True	True	Functional network|Protein family|Shared GO-MF|Shared pathway	322.0	18.0	1.0	5568.0	91.0	1.0	True	True	True	59	True	1	False	True	Functional network|Protein family|Shared GO-MF|Shared pathway	0.15	True	True	True
+Cdk20	Gli2	Cdk20	Gli2	2017	28817564	False			False	False								False	False	False	1	False	2	False	False		0.05	False	False	False
+Cdk20	Smo	Cdk20	Smo	2017	28817564	False			False	False								False	False	False	1	False	3	True	False		0.1	False	False	False
+Cdkn1a	Cdkn2d	Cdkn1a	Cdkn2d	2007	17287518	False	MP:0001147	0.0	True	True	Functional network|Shared GO-MF|Shared pathway	88.0	2.0	1.0	759.0	9.0	1.0	True	True	True	8	True	1	False	True	Functional network|Shared GO-MF|Shared pathway	0.0	True	True	True
+Cdkn1a	Hdac2	Cdkn1a	Hdac2	2010	20571512	False	MP:0001147	0.15	True	False		84.0	6.0		975.0	14.0		False	False	False	2	True	1	False	False		0.15	False	False	False
+Cdkn1b	Trp53	Cdkn1b	Trp53	2004	14647411	False	MP:0002792	0.15	True	True	Shared pathway	123.0	17.0	3.0	296.0	21.0	4.0	True	True	True	11	True	11	True	True	Shared pathway	0.15	True	True	True
+Cep135	Trp53	Cep135	Trp53	2021	34237032	False			False	False								False	False	False	0	False	11	True	False		0.2	False	False	False
+Chst2	Chst4	Chst2	Chst4	2013	23254996	True	MP:0002339	0.0	True	True	Protein family|Shared GO-MF|Functional network	21.0	1.0	1.0	47.0	2.0	1.0	True	True	True	10	True	1	False	True	Protein family|Shared GO-MF|Functional network	0.0	True	True	True
+Cib2	Cib3	Cib3	Cib2	2023	37001993	True	MP:0002102	0.0	True	True	Protein family	9.0	1.0	1.0	37.0	2.0	1.0	True	True	True	2	False	1	False	True	Protein family	0.0	True	True	True
+Cidec	Lep	Cidec	Lep	2008	18682832	False	MP:0005178|MP:0005452	0.0	True	False		120.0	1.0		417.0	14.0		False	False	False	0	False	7	True	False		0.0	False	False	False
+Crtac1	Rtn4r	Crtac1	Rtn4r	2011	21817055	False	MP:0001392|MP:0002757	0.0	True	False		56.0	0.0		172.0	5.0		False	False	False	0	False	1	False	False		0.0	False	False	False
+Dmc1	Hormad2	Hormad2	Dmc1	2012	22549958	False	MP:0001146|MP:0001147|MP:0001925|MP:0004852	0.0	True	False		48.0	0.0		294.0	2.0		False	False	False	1	False	1	False	False		0.0	False	False	False
+Ednra	Ednrb	Ednra	Ednrb	1998	9449665	True			False	False								False	False	False	4	False	1	False	True	Protein family|Shared GO-MF|Shared ligand|Functional network	0.05	True	True	True
+Esr1	Esr2	Esr2	Esr1	1999	10600740	True	MP:0000217|MP:0000221|MP:0000717|MP:0005016	0.35	True	True	Direct relation|Shared GO-MF|Protein family|Functional network|Shared pathway	54.0	4.0	1.0	112.0	6.0	1.0	True	True	True	8	True	2	False	True	Direct relation|Shared GO-MF|Protein family|Functional network|Shared pathway	0.35	True	True	True
+Evc	Evc2	Evc2	Evc	2013	23026747	True	MP:0001256|MP:0001258	0.05	True	True	Protein family|Physical interaction|Functional network|Shared pathway	111.0	2.0	1.0	111.0	2.0	1.0	True	True	True	2	False	1	False	True	Protein family|Physical interaction|Functional network|Shared pathway	0.05	True	True	True
+Eya1	Six1	Six1	Eya1	2003	14628042	False			False	False								False	False	False	5	False	1	False	True	Physical interaction|Functional network|Shared pathway	0.0	True	True	True
+Fbn1	Fbn2	Fbn2	Fbn1	2006	16407178	True	MP:0000150|MP:0000266	0.0	True	True	Protein family|Functional network|Shared pathway	13.0	1.0	1.0	13.0	1.0	1.0	True	True	True	8	True	1	False	True	Protein family|Functional network|Shared pathway	0.0	True	True	True
+Fgf10	Fgf3	Fgf3	Fgf10	2003	12810586	True			False	False								False	False	False	15	True	1	False	True	Shared receptor|Functional network|Shared GO-MF|Protein family|Shared pathway	0.05	True	True	True
+Fgf23	Vdr	Fgf23	Vdr	2007	17123805	False	MP:0001402|MP:0001486	0.1	True	False		141.0	1.0		406.0	12.0		False	False	False	5	True	1	False	False		0.1	False	False	False
+Fgfr3	Glg1	Glg1	Fgfr3	2010	20530870	False			False	False								False	False	False	1	False	1	False	True	Shared GO-MF	0.0	True	True	True
+Fkbp4	Fkbp5	Fkbp5	Fkbp4	2007	17142810	True			False	False								False	False	False	2	False	1	False	True	Protein family|Functional network|Shared GO-MF|Shared pathway	0.05	True	True	True
+Fmo3	Ldlr	Fmo3	Ldlr	2017	28636934	False	MP:0001399	0.05	True	False		529.0	22.0		4289.0	104.0		False	False	False	0	False	5	True	False		0.05	False	False	False
+Fos	Trp53	Trp53	Fos	2003	14706339	False	MP:0001486	0.1	True	True	Shared GO-MF|Shared pathway	142.0	6.0	2.0	266.0	12.0	2.0	True	True	True	3	True	1	False	True	Shared GO-MF|Shared pathway	0.1	True	True	True
+Fto	Lep	Lep	Fto	2014	25144618	False	MP:0000063	0.0	True	False		229.0	2.0		1133.0	21.0		False	False	False	1	True	1	False	False		0.0	False	False	False
+Fyn	Src	Fyn	Src	1994	7958873	True	MP:0000438	0.4	True	True	Functional network|Shared GO-MF|Protein family|Shared pathway	59.0	9.0	1.0	59.0	9.0	1.0	True	True	True	1	True	1	False	True	Functional network|Shared GO-MF|Protein family|Shared pathway	0.4	True	True	True
+Gcgr	Lepr	Gcgr	Lepr	2014	25157166	False	MP:0001925|MP:0001926|MP:0002981|MP:0003795|MP:0003959	0.05	True	True	Shared GO-MF	8.0	1.0	1.0	20.0	1.0	1.0	True	True	True	2	True	1	False	True	Shared GO-MF	0.05	True	True	True
+Grhl2	Grhl3	Grhl2	Grhl3	2010	20654612	True			False	False								False	False	False	1	False	1	False	True	Protein family|Functional network|Shared GO-MF	0.0	True	True	True
+Hcst	Tyrobp	Hcst	Tyrobp	2009	19332875	False	MP:0000062|MP:0010123	0.0	True	True	Physical interaction|Functional network|Shared pathway	80.0	2.0	1.0	176.0	4.0	1.0	True	True	True	14	True	1	False	True	Physical interaction|Functional network|Shared pathway	0.0	True	True	True
+Hif1a	Hif1an	Hif1an	Hif1a	2010	20399150	False			False	False								False	False	False	0	False	1	False	True	Functional network	0.05	True	False	False
+Hmga2	Lep	Lep	Hmga2	2000	10742101	False	MP:0001510	0.0	True	False		65.0	0.0		134.0	1.0		False	False	False	2	True	1	False	False		0.0	False	False	False
+Hmx2	Hmx3	Hmx2	Hmx3	2004	15363417	True			False	False								False	False	False	10	True	1	False	True	Protein family|Functional network	0.05	True	True	True
+Hormad2	Spo11	Hormad2	Spo11	2012	22549958	False	MP:0001146|MP:0001147|MP:0001925|MP:0004852	0.0	True	False		48.0	0.0		294.0	2.0		False	False	False	1	False	1	False	False		0.0	False	False	False
+Hoxa11	Hoxc11	Hoxc11	Hoxa11	2002	12050119	True	MP:0001925	0.0	True	True	Protein family|Functional network|Shared pathway	337.0	1.0	1.0	3782.0	50.0	1.0	True	True	True	5	False	1	False	True	Protein family|Functional network|Shared pathway	0.0	True	True	True
+Hoxc11	Hoxd11	Hoxc11	Hoxd11	2002	12050119	True	MP:0001925	0.0	True	True	Protein family|Functional network|Shared pathway	337.0	1.0	1.0	3782.0	50.0	2.0	True	True	True	3	False	1	False	True	Protein family|Functional network|Shared pathway	0.0	True	True	True
+Htr1b	Slc6a4	Slc6a4	Htr1b	2006	16380550	False	MP:0003313	0.05	True	False		533.0	9.0		1241.0	27.0		True	False	False	5	True	1	False	False		0.05	True	False	False
+Ifnar1	Ythdf3	Ythdf3	Ifnar1	2019	30591559	False	MP:0001573|MP:0002941	0.0	True	False		87.0	2.0		177.0	4.0		False	False	False	0	False	1	False	False		0.0	False	False	False
+Ifng	Pld4	Pld4	Ifng	2018	30111894	False	MP:0000217|MP:0000218|MP:0000220|MP:0000689|MP:0000691|MP:0000717|MP:0005013|MP:0012441	0.0	True	False		23.0	0.0		55.0	0.0		False	False	False	0	False	1	False	False		0.0	False	False	False
+Ifng	Socs1	Ifng	Socs1	1999	10490099	False			False	False								False	False	False	0	True	3	True	True	Functional network|Shared pathway	0.0	True	True	True
+Ighm	Trex1	Trex1	Ighm	2012	22284419	False	MP:0005016	0.0	True	False		129.0	0.0		1135.0	27.0		False	False	False	0	True	1	False	False		0.0	False	False	False
+Il10	Nfil3	Nfil3	Il10	2011	21460847	False	MP:0002896|MP:0010124	0.0	True	False		225.0	1.0		304.0	5.0		False	False	False	0	True	3	True	False		0.0	False	False	False
+Il10	Vdr	Vdr	Il10	2006	16476050	False	MP:0010124	0.0	True	False		304.0	5.0		304.0	5.0		False	False	False	2	True	3	True	False		0.0	False	False	False
+Il4	Lyn	Lyn	Il4	2010	20512127	False	MP:0002602	0.1	True	False		44.0	2.0		132.0	8.0		False	False	False	2	True	1	False	False		0.1	False	False	False
+Il5ra	Lyn	Lyn	Il5ra	2004	15219462	False	MP:0002602	0.0	True	True	Direct relation|Functional network	44.0	3.0	1.0	132.0	8.0	2.0	True	True	True	0	True	1	False	True	Direct relation|Functional network	0.0	True	True	True
+Il6	Il6ra	Il6ra	Il6	2010	20483735	False	MP:0003795	0.0	True	True	Direct relation|Ligand–receptor|Functional network|Shared GO-MF|Shared pathway	276.0	5.0	1.0	5015.0	127.0	1.0	True	True	True	13	False	1	False	True	Direct relation|Ligand–receptor|Functional network|Shared GO-MF|Shared pathway	0.0	True	True	True
+Ing2	Trp53	Ing2	Trp53	2010	21124965	False			False	False								False	False	False	1	False	11	True	True	Functional network|Shared pathway	0.0	True	True	True
+Ino80	Trp53	Ino80	Trp53	2013	23979016	False			False	False								False	False	False	0	False	11	True	False		0.45	False	False	False
+Irf4	Irf8	Irf4	Irf8	2003	12832394	True	MP:0004952	0.1	True	True	Physical interaction|Functional network|Protein family	93.0	6.0	1.0	246.0	10.0	1.0	True	True	True	2	True	1	False	True	Physical interaction|Functional network|Protein family	0.1	True	True	True
+Kdm5a	Rb1	Kdm5a	Rb1	2011	21788502	False			False	False								False	False	False	0	True	1	False	True	Functional network	0.05	True	False	False
+Kifbp	Ret	Kifbp	Ret	2017	29192291	False			False	False								False	False	False	0	False	1	False	False		0.0	False	False	False
+Ldlr	Lep	Ldlr	Lep	2001	11445560	False	MP:0001556	0.0	True	False		134.0	4.0		466.0	15.0		False	False	False	0	True	7	True	False		0.0	False	False	False
+Ldlr	Lipe	Lipe	Ldlr	2009	19723498	False	MP:0001399	0.0	True	False		537.0	21.0		3927.0	95.0		False	False	False	1	True	5	True	False		0.0	False	False	False
+Ldlr	Mapkapk2	Mapkapk2	Ldlr	2007	17885219	False	MP:0000188|MP:0005559	0.0	True	False		51.0	0.0		51.0	0.0		False	False	False	0	True	5	True	False		0.0	False	False	False
+Ldlr	Pcsk9	Pcsk9	Ldlr	2008	18666258	False	MP:0001552|MP:0011969	0.2	True	True	Functional network|Shared pathway	32.0	2.0	1.0	90.0	6.0	1.0	True	True	True	7	True	5	True	True	Functional network|Shared pathway	0.2	True	True	True
+Ldlr	Soat1	Ldlr	Soat1	2000	10727439	False	MP:0001556	0.0	True	True	Functional network|Shared pathway	134.0	4.0	1.0	466.0	14.0	2.0	True	True	True	0	True	1	False	True	Functional network|Shared pathway	0.0	True	True	True
+Lep	Nfe2l2	Lep	Nfe2l2	2013	23238296	False	MP:0005563	0.0	True	False		53.0	1.0		82.0	2.0		False	False	False	1	True	1	False	False		0.0	False	False	False
+Lep	Npbwr1	Npbwr1	Lep	2003	12925742	False	MP:0004852	0.0	True	False		51.0	1.0		228.0	4.0		False	False	False	0	False	7	True	False		0.0	False	False	False
+Lep	Npy2r	Lep	Npy2r	2002	12000791	False	MP:0001402	0.0	True	False		349.0	7.0		1046.0	34.0		False	False	False	0	True	1	False	False		0.0	False	False	False
+Lep	Npy5r	Npy5r	Lep	1998	9623983	False	MP:0001556	0.0	True	False		134.0	4.0		466.0	14.0		False	False	False	0	False	7	True	False		0.0	False	False	False
+Lep	Plin4	Plin4	Lep	2013	23423172	False	MP:0001258|MP:0004924	0.05	True	False		140.0	1.0		802.0	10.0		False	False	False	0	False	7	True	False		0.05	False	False	False
+Lep	Pparg	Lep	Pparg	2006	17003330	False	MP:0000280	0.0	True	True	Functional network|Shared pathway	24.0	3.0	2.0	24.0	3.0	2.0	True	True	True	6	True	1	False	True	Functional network|Shared pathway	0.0	True	True	True
+Lep	Slc25a47	Slc25a47	Lep	2023	36804859	False			False	False								False	False	False	0	False	7	True	False		0.0	False	False	False
+Lep	Ucp1	Ucp1	Lep	2006	16469807	False	MP:0010578	0.0	True	False		29.0	0.0		29.0	0.0		False	False	False	11	True	7	True	False		0.0	False	False	False
+Lpin1	Lpin2	Lpin2	Lpin1	2012	22908270	True			False	False								False	False	False	7	False	1	False	True	Protein family|Functional network|Shared GO-MF|Shared pathway	0.05	True	True	True
+Lrp1b	Lrpap1	Lrp1b	Lrpap1	2004	15082773	False			False	False								False	False	False	0	False	1	False	True	Functional network	0.0	True	False	False
+Map3k12	Mycbp2	Mycbp2	Map3k12	2007	17901218	False			False	False								False	False	False	0	False	1	False	False		0.0	False	False	False
+Mavs	Trex1	Trex1	Mavs	2012	22284419	False	MP:0005016	0.1	True	False		129.0	7.0		1135.0	27.0		False	False	False	0	True	1	False	False		0.1	False	False	False
+Mc4r	Mrap2	Mrap2	Mc4r	2013	23869016	False	MP:0002079|MP:0003795|MP:0005452|MP:0010024	0.0	True	True	Functional network	47.0	1.0	1.0	47.0	1.0	1.0	True	False	False	0	False	1	False	True	Functional network	0.0	True	False	False
+Mir146	Tifab	Tifab	Mir146	2015	26458771	False	MP:0000218	0.0	True	False		139.0	0.0		1031.0	24.0		False	False	False	0	False	1	False	False		0.0	False	False	False
+Mmp13	Mmp9	Mmp13	Mmp9	2004	15539485	True	MP:0000558|MP:0002764	0.3	True	True	Shared receptor|Protein family|Shared GO-MF|Shared pathway	75.0	5.0	1.0	75.0	5.0	1.0	True	True	True	15	False	3	True	True	Shared receptor|Protein family|Shared GO-MF|Shared pathway	0.3	True	True	True
+Mmp14	Mmp2	Mmp2	Mmp14	2004	15064723	True	MP:0002060|MP:0003795	0.1	True	True	Functional network|Protein family|Shared pathway	86.0	4.0	1.0	393.0	12.0	2.0	True	True	True	13	True	1	False	True	Functional network|Protein family|Shared pathway	0.1	True	True	True
+Mmp2	Mmp9	Mmp2	Mmp9	2003	14563686	True	MP:0003795	0.1	True	True	Functional network|Protein family|Shared GO-MF|Shared pathway	284.0	7.0	1.0	3625.0	107.0	3.0	True	True	True	35	True	3	True	True	Functional network|Protein family|Shared GO-MF|Shared pathway	0.1	True	True	True
+Mtmr2	Sbf2	Sbf2	Mtmr2	2007	17855448	True			False	False								False	False	False	2	False	1	False	True	Physical interaction|Functional network|Protein family|Shared pathway	0.0	True	True	True
+Myf5	Pax7	Pax7	Myf5	2009	19531352	False			False	False								False	False	False	21	True	1	False	True	Direct relation	0.0	True	True	True
+Nabp2	Trp53	Nabp2	Trp53	2012	22940690	False			False	False								False	False	False	0	False	11	True	True	Functional network	0.05	True	False	False
+Ncoa1	Thra	Ncoa1	Thra	2003	12576486	False	MP:0005452	0.05	True	True	Functional network	121.0	3.0	1.0	360.0	9.0	3.0	True	False	False	1	True	1	False	True	Functional network	0.05	True	False	False
+Nf1	Rasa1	Rasa1	Nf1	1995	7477259	True			False	False								False	False	False	0	False	1	False	True	Protein family|Shared pathway	0.0	True	True	True
+Ngfr	Ntf3	Ngfr	Ntf3	1999	10188952	False	MP:0001402	0.15	True	True	Functional network|Shared GO-MF	349.0	15.0	1.0	697.0	27.0	2.0	True	True	True	9	True	2	False	True	Functional network|Shared GO-MF	0.2	True	True	True
+Ngfr	Sema3a	Sema3a	Ngfr	2007	18032673	False	MP:0002092	0.0	True	False		27.0	2.0		206.0	7.0		False	False	False	3	True	1	False	False		0.0	False	False	False
+Nhej1	Xrcc5	Xrcc5	Nhej1	2016	27798842	False	MP:0008040	0.0	True	True	Shared GO-MF|Functional network|Shared pathway	15.0	2.0	1.0	15.0	2.0	1.0	True	True	True	0	True	1	False	True	Shared GO-MF|Functional network|Shared pathway	0.0	True	True	True
+Nkx2-5	Tbx20	Tbx20	Nkx2-5	2005	15843414	False			False	False								False	False	False	5	False	1	False	True	Shared pathway	0.0	True	True	True
+Nog	Smad3	Smad3	Nog	2010	20508035	False			False	False								False	False	False	2	True	1	False	False		0.05	False	False	False
+Nos2	Nos3	Nos2	Nos3	2003	12704728	True	MP:0001362	0.05	True	True	Protein family|Shared GO-MF|Physical interaction|Functional network	93.0	5.0	1.0	163.0	5.0	1.0	True	True	True	48	True	1	False	True	Protein family|Shared GO-MF|Physical interaction|Functional network	0.05	True	True	True
+Ntf3	Ntf5	Ntf5	Ntf3	2000	10681461	True	MP:0001392|MP:0001926	0.05	True	True	Protein family|Shared receptor|Shared GO-MF|Functional network|Shared pathway	145.0	1.0	1.0	660.0	13.0	1.0	True	True	True	11	True	2	False	True	Protein family|Shared receptor|Shared GO-MF|Functional network|Shared pathway	0.05	True	True	True
+Ntn1	Slit2	Slit2	Ntn1	2006	16439476	False			False	False								False	False	False	3	True	1	False	True	Functional network	0.0	True	False	False
+Ntrk1	Ntrk3	Ntrk1	Ntrk3	2004	15247919	True			False	False								False	False	False	41	True	1	False	True	Protein family|Shared GO-MF|Functional network	0.05	True	True	True
+Pax3	Pax7	Pax7	Pax3	2004	15520281	True			False	False								False	False	False	28	True	1	False	True	Protein family|Functional network|Shared pathway	0.05	True	True	True
+Pdgfa	Pdgfc	Pdgfc	Pdgfa	2004	15361870	True			False	False								False	False	False	4	False	1	False	True	Shared receptor|Functional network|Protein family|Shared GO-MF	0.05	True	True	True
+Pld4	Rag1	Pld4	Rag1	2018	30111894	False	MP:0000217|MP:0000218|MP:0000689|MP:0000717|MP:0005013	0.2	True	False		32.0	0.0		255.0	5.0		False	False	False	0	False	3	True	False		0.2	False	False	False
+Ppp1r35	Trp53	Ppp1r35	Trp53	2020	32628936	False			False	False								False	False	False	0	False	11	True	False		0.1	False	False	False
+Ptprd	Ptprs	Ptprd	Ptprs	2006	16738228	True			False	False								False	False	False	8	True	1	False	True	Functional network|Protein family|Shared GO-MF|Shared pathway	0.05	True	True	True
+Pum1	Trp53	Pum1	Trp53	2012	22342750	False	MP:0001325	0.05	True	False		277.0	34.0		3097.0	78.0		False	False	False	0	False	11	True	False		0.05	False	False	False
+Rad21l	Stag3	Stag3	Rad21l	2019	30853435	False	MP:0001925|MP:0001926	0.0	True	False		120.0	1.0		2700.0	31.0		False	False	False	11	False	1	False	False		0.0	False	False	False
+Rag1	Tnfrsf1a	Tnfrsf1a	Rag1	2004	15289505	False	MP:0000218|MP:0005013|MP:0008044	0.0	True	False		11.0	0.0		11.0	0.0		False	False	False	5	True	3	True	False		0.0	False	False	False
+Rag1	Xrcc5	Xrcc5	Rag1	2006	16751807	False	MP:0008075|MP:0008079	0.0	True	False		10.0	0.0		10.0	0.0		False	False	False	0	True	3	True	False		0.0	False	False	False
+Rag2	Stat1	Stat1	Rag2	2012	22264274	False	MP:0005016	0.05	True	False		129.0	3.0		1135.0	27.0		False	False	False	10	True	1	False	False		0.05	False	False	False
+Rasal2	Trp53	Rasal2	Trp53	2013	24029233	False	MP:0001510	0.0	True	False		60.0	5.0		304.0	7.0		False	False	False	0	False	11	True	False		0.0	False	False	False
+Rasgrp1	Rasgrp3	Rasgrp3	Rasgrp1	2005	16301621	True	MP:0005387	0.0	True	True	Functional network|Protein family|Shared pathway	34.0	2.0	1.0	104.0	3.0	1.0	True	True	True	0	False	1	False	True	Functional network|Protein family|Shared pathway	0.0	True	True	True
+Rec8	Stag3	Stag3	Rec8	2019	30853435	False	MP:0001925|MP:0001926	0.0	True	True	Functional network|Shared pathway	120.0	2.0	1.0	2700.0	31.0	4.0	True	True	True	16	False	1	False	True	Functional network|Shared pathway	0.0	True	True	True
+Rnf168	Trp53	Rnf168	Trp53	2011	21552324	False	MP:0001262|MP:0002075|MP:0002092	0.2	True	True	Shared pathway	27.0	4.0	1.0	206.0	7.0	4.0	True	True	True	0	False	11	True	True	Shared pathway	0.3	True	True	True
+Ror1	Ror2	Ror1	Ror2	2001	11713269	True			False	False								False	False	False	1	False	1	False	True	Protein family|Functional network|Shared GO-MF	0.1	True	True	True
+Rps27	Trp53	Rps27	Trp53	2023	37306301	False			False	False								False	False	False	1	False	11	True	False		0.15	False	False	False
+Sema3a	Vegfa	Sema3a	Vegfa	2011	21828096	False	MP:0000458|MP:0001515|MP:0002092|MP:0002792|MP:0004174	0.3	True	True	Shared receptor|Shared GO-MF	9.0	1.0	1.0	15.0	1.0	1.0	True	True	True	4	True	1	False	True	Shared receptor|Shared GO-MF	0.3	True	True	True
+Shh	Tctn1	Tctn1	Shh	2006	16357211	False			False	False								False	False	False	0	False	1	False	False		0.0	False	False	False
+Slc35c1	Slc35h1	Slc35h1	Slc35c1	2023	38270391	True	MP:0000367|MP:0004924	0.0	True	True	Functional network|Protein family|Shared GO-MF	50.0	1.0	1.0	302.0	3.0	1.0	True	True	True	1	False	1	False	True	Functional network|Protein family|Shared GO-MF	0.0	True	True	True
+Slc6a3	Slc6a4	Slc6a4	Slc6a3	2001	11320258	True	MP:0001399	0.0	True	True	Functional network|Shared GO-MF|Protein family|Shared pathway	546.0	5.0	1.0	1318.0	29.0	1.0	True	True	True	2	True	1	False	True	Functional network|Shared GO-MF|Protein family|Shared pathway	0.0	True	True	True
+Smad2	Smad3	Smad3	Smad2	2001	11438667	True			False	False								False	False	False	14	True	1	False	True	Functional network|Protein family|Shared GO-MF|Shared pathway	0.1	True	True	True
+Smo	Tctn1	Tctn1	Smo	2006	16357211	False			False	False								False	False	False	0	False	3	True	False		0.0	False	False	False
+Socs1	Stat1	Stat1	Socs1	2001	11371356	False	MP:0002602|MP:0005016	0.25	True	True	Shared pathway	44.0	3.0	1.0	132.0	8.0	3.0	True	True	True	2	True	3	True	True	Shared pathway	0.25	True	True	True
+Socs1	Stat6	Stat6	Socs1	2001	11371356	False			False	False								False	False	False	0	True	3	True	True	Direct relation|Shared pathway	0.05	True	True	True
+Tctn1	Tmem67	Tmem67	Tctn1	2011	21725307	False			False	False								False	False	False	0	False	1	False	True	Shared pathway	0.05	True	True	True
+Tnf	Tnfrsf1a	Tnfrsf1a	Tnf	1999	10204494	False	MP:0000218	0.15	True	True	Direct relation|Ligand–receptor|Physical interaction|Functional network|Shared pathway	146.0	10.0	1.0	348.0	13.0	1.0	True	True	True	31	True	1	False	True	Direct relation|Ligand–receptor|Physical interaction|Functional network|Shared pathway	0.15	True	True	True
+Tnfaip3	Tnfrsf1a	Tnfrsf1a	Tnfaip3	2004	15334086	False	MP:0000218|MP:0005013	0.25	True	True	Physical interaction|Functional network|Shared pathway	67.0	3.0	1.0	231.0	6.0	2.0	True	True	True	0	True	1	False	True	Physical interaction|Functional network|Shared pathway	0.25	True	True	True
+Tnfrsf1a	Tnip1	Tnip1	Tnfrsf1a	2011	22011580	False	MP:0000062	0.0	True	True	Physical interaction|Functional network	80.0	1.0	1.0	186.0	4.0	3.0	True	True	True	0	True	1	False	True	Physical interaction|Functional network	0.0	True	True	True
+Trp53	Xrcc3	Xrcc3	Trp53	2021	34601382	False			False	False								False	False	False	1	False	11	True	False		0.05	False	False	False

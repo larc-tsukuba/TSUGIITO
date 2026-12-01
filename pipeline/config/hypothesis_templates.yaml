@@ -1,0 +1,39 @@
+direct:
+  relation: UはDを直接制御する（符号）
+ligand_receptor:
+  relation: U（リガンド）はD（受容体）に作用する（符号）
+directed:
+  hypothesis_x_upstream: DのKは、Uによる制御を介しているのではないか
+  hypothesis_y_upstream: DのTは、Uによる制御の下流で生じ、UのKの一部を担っているのではないか
+  prediction: 二重KOが下流側（D）の単独KOと同じなら同じ経路を支持し、両方の単独KOから離れれば別の経路でTに関わる
+  unresolved:
+    relation: XとYの間に向きまたは符号が異なる関係が記録されている
+    hypothesis: XとYの関係が、YのKとXのTに関わる可能性がある
+    prediction: 単独KOの結果と二重KOの結果を比較すると、両遺伝子がTに及ぼす影響を検討できる
+path:
+  relation: XはYから始まる経路の下流にある
+  hypothesis: Yの欠失によるKの一部を、Xの枝が担っているのではないか
+  prediction: 二重KOでY単独KOの表現型が弱まればこの枝の寄与を支持し、同等ならXは必須ではなく、別の枝が代わる
+lr:
+  relation: XとYは同じリガンドと受容体の系にある
+  hypothesis: Yの効果の一部をXが仲介し、仲介していなければ別の受容体が代わるのではないか
+  prediction: 二重KOでY単独KOの表現型が変わらなければXは必須ではなく別の受容体が代わり、弱まればXが仲介している
+family:
+  relation: XはYと同じ族に属する（族の名前）
+  hypothesis: Yが担うKの働きをXも分担し、Yを欠いたときにXが代わりを務めているのではないか
+  prediction: 二重KOがY単独KOより重ければ分担を支持し、同等ならXは代わりを務めておらず、XのTは別の仕組みによる。その場合、同じ族の残りの遺伝子が次の候補になる
+process:
+  relation: XはYと同じ特異的な過程に関わる（過程の名前）
+  hypothesis: YのKと、XのTは、同じ仕組みで生じているのではないか
+  prediction: 二重KOでY単独KOより強まれば同じ仕組みへの寄与を支持し、同等なら2つは独立にTに関わる
+none:
+  relation: ''
+  hypothesis: 現時点では組にする根拠がない
+functional:
+  relation: XとYにはヒトのオルソログを介した機能的な関連が記録されている
+  hypothesis: YのKとXのTに共通する機構があり、XとYの両方がその機構に関わる可能性がある
+  prediction: 二重KOを両方の単独KOと比較し、同じ表現型について各単独KOの効果の和からのずれを調べる
+physical:
+  relation: XとYのタンパク質の物理的相互作用がマウスで記録されている
+  hypothesis: XとYのタンパク質の相互作用が、YのKとXのTに関わる可能性がある
+  prediction: 相互作用を選択的に損なう変異と単独KOを比較し、Tへの影響を調べる

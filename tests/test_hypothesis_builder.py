@@ -84,7 +84,7 @@ def test_hypotheses_cli_and_assets(tmp_path, monkeypatch, capsys):
         "osteopetrosis. [PMID 9811821](https://pubmed.ncbi.nlm.nih.gov/9811821/)"
     )
     assert card["linking_evidence"][0] == {"type": "Direct relation", "text": "SIGNOR"}
-    assert card["hypothesis"] == "osteopetrosis in Ctsk may be mediated by regulation from Ctsl."
+    assert card["hypothesis"].startswith("A regulation between Ctsl and Ctsk is recorded, but its direction or sign")
     assert "consistent with a simple model in which the two genes act in one pathway" in card["prediction"]
     assert card["hypothesis_context"]["unknown"] == "osteopetrosis was recorded in Ctsl knockout mice."
 
@@ -226,27 +226,28 @@ def test_attach_relations_checks_class_type(tmp_path):
         attach_relations([{"card_id": "A1", "unknown_gene": "U", "known_gene": "K"}], path)
 
 
-@pytest.mark.parametrize("old, top, expected", [
-    ("Dlgap1 and Shank2 both take part in Neurexins and neuroligins (R-HSA-6794361), so they may act together in "
-     "hyperactivity.", "Shared pathway",
+@pytest.mark.parametrize("evidence, structure_type, expected", [
+    ([{"type": "Shared pathway", "text": "Neurexins and neuroligins (R-HSA-6794361); other member genes: Nlgn1"}],
+     "Unknown",
      "Dlgap1 and Shank2 both take part in Neurexins and neuroligins (R-HSA-6794361), and Shank2 knockout mice show "
      "increased locomotor activity. If loss of Dlgap1 also disturbs this pathway, this could explain hyperactivity in "
      "Dlgap1 knockout mice."),
-    ("The interaction between the Dlgap1 and Shank2 proteins may contribute to hyperactivity.", "Physical interaction",
-     "The Dlgap1 and Shank2 proteins interact"),
-    ("Dlgap1 may share the role of Shank2 in hyperactivity and compensate for the loss of Shank2.", "Protein family",
+    ([{"type": "Physical interaction", "text": "BioGRID"}, {"type": "Functional network", "text": "HumanNet-FN"}],
+     "Unknown", "The Dlgap1 and Shank2 proteins interact"),
+    ([{"type": "Protein family", "text": "Ensembl paralogs (sequence identity 52.00%)"}], "Parallel",
      "Dlgap1 and Shank2 are paralogs, and Shank2 knockout mice show increased locomotor activity. Dlgap1 knockout "
      "mice show hyperactivity although Shank2 is still present"),
+    ([{"type": "Functional network", "text": "HumanNet-FN"}], "Unknown", ""),
 ])
-def test_undirected_hypothesis_explains_the_underexplored_gene(old, top, expected):
-    from tsugiito.hypothesis_builder import undirected_hypothesis, with_directed_hypothesis
+def test_structured_hypothesis_explains_the_underexplored_gene(evidence, structure_type, expected):
+    from tsugiito.hypothesis_builder import structured_hypothesis, with_directed_hypothesis
 
-    card = dict(_directed_card("Unknown", "Unknown"), hypothesis=old, top_relation=top)
-    text = undirected_hypothesis(card)
+    card = dict(_directed_card("Unknown", structure_type), linking_evidence=evidence, hypothesis="old")
+    text = structured_hypothesis(card)
     assert text.startswith(expected)
-    assert text.endswith("in Dlgap1 knockout mice.") or text.endswith("than either single knockout.")
-    assert undirected_hypothesis(dict(card, hypothesis=text)) is None
     assert with_directed_hypothesis(card)["hypothesis"] == text
+    if expected:
+        assert text.endswith("in Dlgap1 knockout mice.") or text.endswith("than either single knockout.")
 
 
 def test_directed_audit_drops_unsupported_direction_and_rewords(tmp_path):
