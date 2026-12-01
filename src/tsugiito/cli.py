@@ -17,6 +17,7 @@ def main(argv=None):
     build.add_argument("--out", type=Path, required=True, help="Site data directory")
     build.add_argument("--relations", help="Relation statements per card (.jsonl or .jsonl.gz)")
     build.add_argument("--uniprot-accessions", help="TSV of gene, mgi, accession, source_species for source links")
+    build.add_argument("--directed-audit", help="Audit of the directed cards (notes/directed_audit.json)")
 
     convert = commands.add_parser("hypotheses", help="Convert and rank precomputed TSV cards to JSONL")
     convert.add_argument("--cards", required=True, help="Gzipped TSV of precomputed cards")
@@ -24,7 +25,8 @@ def main(argv=None):
 
     args = parser.parse_args(argv)
     if args.command == "build-web":
-        write_hypothesis_assets(args.cards, args.out, args.ontology, args.relations, args.uniprot_accessions)
+        write_hypothesis_assets(args.cards, args.out, args.ontology, args.relations, args.uniprot_accessions,
+                                args.directed_audit)
     elif args.mp_obo is not None:
         write_hypotheses_to_stdout(args.cards, args.mp_obo)
     else:

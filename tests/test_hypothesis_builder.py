@@ -247,3 +247,29 @@ def test_undirected_hypothesis_explains_the_underexplored_gene(old, top, expecte
     assert text.endswith("in Dlgap1 knockout mice.") or text.endswith("than either single knockout.")
     assert undirected_hypothesis(dict(card, hypothesis=text)) is None
     assert with_directed_hypothesis(card)["hypothesis"] == text
+
+
+def test_directed_audit_drops_unsupported_direction_and_rewords(tmp_path):
+    from tsugiito.hypothesis_builder import apply_directed_audit, with_directed_hypothesis
+
+    base = dict(_directed_card("Dlgap1→ (+) Shank2", "Activation"), card_id="A1", relation_count=2,
+                evidence_strength=1.2, top_relation="Direct relation", hypothesis="old", prediction="old",
+                regulatory_structure="old",
+                linking_evidence=[{"type": "Direct relation", "text": "Dlgap1 ->  (+) Shank2 [SIGNOR]"},
+                                  {"type": "Physical interaction", "text": "BioGRID"}])
+    audit = tmp_path / "audit.json"
+    audit.write_text(json.dumps([{"pair": ["DLGAP1", "SHANK2"], "cards": ["A1"], "verdict": "drop_direction",
+                                  "directed_reading": False, "mechanism": "", "label": "", "note": "review only",
+                                  "pmids": ["1"]}]))
+    card = with_directed_hypothesis(apply_directed_audit([base], audit)[0])
+    assert [e["type"] for e in card["linking_evidence"]] == ["Physical interaction"]
+    assert (card["relation_count"], card["evidence_strength"], card["top_relation"]) == (1, 0.7, "Physical interaction")
+    assert card["structure_type"] == "Unknown" and card["audit"]["directed_reading"] is False
+    assert card["hypothesis"].startswith("The Dlgap1 and Shank2 proteins interact")
+
+    audit.write_text(json.dumps([{"pair": ["DLGAP1", "SHANK2"], "cards": ["A1"], "verdict": "reword",
+                                  "directed_reading": True, "mechanism": "Dlgap1 recruits Shank2 to the synapse",
+                                  "label": "", "note": "recruitment", "pmids": ["1"]}]))
+    card = with_directed_hypothesis(apply_directed_audit([base], audit)[0])
+    assert card["hypothesis"].startswith("Dlgap1 recruits Shank2 to the synapse. Loss of Dlgap1 may weaken this effect")
+    assert card["relation_count"] == 2

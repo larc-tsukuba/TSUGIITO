@@ -177,14 +177,23 @@ def directed_hypothesis(card):
         return None
     seen = known_terms(card) or phenotype
     finding = "the same finding" if seen == phenotype else phenotype
+    # the audited mechanism (directed-card audit) replaces "activates"/"inhibits" where the papers show something
+    # more specific, such as transcription, stabilisation, relocalisation or degradation
+    mechanism = card.get("mechanism")
     if arrow == "→" and source == u:
-        return (f"Loss of {u} may reduce its activation of {k}. Because {k} knockout mice show {seen}, "
-                f"this could explain {finding} in {u} knockout mice.")
+        opening = (f"{mechanism}. Loss of {u} may weaken this effect on {k}." if mechanism
+                   else f"Loss of {u} may reduce its activation of {k}.")
+        return f"{opening} Because {k} knockout mice show {seen}, this could explain {finding} in {u} knockout mice."
     if arrow == "→":
-        return (f"{k} activates {u}, and {k} knockout mice show {seen}. Loss of {u} may remove the part of the "
+        opening = mechanism or f"{k} activates {u}"
+        return (f"{opening}, and {k} knockout mice show {seen}. Loss of {u} may remove the part of the "
                 f"action of {k} that passes through {u}, which could explain {finding} in {u} knockout mice.")
-    lead = (f"Loss of {u} may release its inhibition of {k} and so increase the activity of {k}" if source == u
-            else f"{k} inhibits {u}, so loss of {k} would increase the activity of {u}, whereas loss of {u} removes it")
+    if mechanism:
+        lead = (f"{mechanism}. Loss of {u} may lift this effect and so increase {k}" if source == u
+                else f"{mechanism}, so loss of {k} would increase {u}, whereas loss of {u} removes it")
+    else:
+        lead = (f"Loss of {u} may release its inhibition of {k} and so increase the activity of {k}" if source == u
+                else f"{k} inhibits {u}, so loss of {k} would increase the activity of {u}, whereas loss of {u} removes it")
     if card.get("consistency") == "Inconsistent":
         return (f"{lead}, which would be expected to give the opposite of the {k} knockout phenotype ({seen}). "
                 f"Because {u} knockout mice show {phenotype} as well, the finding may arise through another pathway.")
@@ -291,6 +300,84 @@ def with_directed_hypothesis(card):
     reading = double_knockout_reading(card)
     updates = {key: value for key, value in (("hypothesis", text), ("prediction", reading)) if value}
     return dict(card, **updates) if updates else card
+
+
+DIRECTED_MIDDLE_STRENGTH = 0.5  # directed relations carry the middle within-type strength (S1 Text, section 9)
+GENERIC_PREDICTION = ("Compare the double knockout with both single knockouts for departures from additive effects "
+                      "on the same phenotype.")
+
+
+def _first_item(card, kind):
+    """The first named element of one relation type in the linking evidence (text before ';')."""
+    for item in card.get("linking_evidence", []):
+        if item["type"] == kind:
+            return item["text"].split(";")[0].strip()
+    return ""
+
+
+def shared_element_hypothesis(card):
+    """Hypothesis from the top relation of a card without a directed relation, in the same form as
+    undirected_hypothesis; empty for a card whose top relation is the functional network."""
+    u, k, phenotype = card["unknown_gene"], card["known_gene"], card["mp_term_name"]
+    known = f"{k} knockout mice show {known_terms(card) or phenotype}"
+    end = f"this could explain {phenotype} in {u} knockout mice."
+    top = card.get("top_relation")
+    if top == "Shared GO-MF":
+        return f"{u} and {k} share {_first_item(card, top)}, and {known}. If loss of {u} removes the same activity, {end}"
+    if top == "Shared pathway":
+        return (f"{u} and {k} both take part in {_first_item(card, top)}, and {known}. If loss of {u} also disturbs "
+                f"this pathway, {end}")
+    if top == "Protein family":
+        return (f"{u} and {k} belong to the same family ({_first_item(card, top)}), and {known}. If {u} has a role "
+                f"like that of {k} in this trait, {end}")
+    if top == "Physical interaction":
+        return f"The {u} and {k} proteins interact, and {known}. If loss of {u} disrupts this interaction, {end}"
+    return ""
+
+
+def apply_directed_audit(cards, audit_path):
+    """Apply the directed-card audit (notes/directed_audit.json): each audited card gets an `audit` record shown on
+    the page; a corrected relation label replaces the database label; an audited mechanism sentence is used in the
+    hypothesis; and where the cited papers do not support a directed reading, the directed relation is removed, so
+    the card is ranked, worded and read as an undirected card."""
+    records = json.loads(Path(audit_path).read_text(encoding="utf-8"))
+    by_card = {card_id: record for record in records for card_id in record["cards"]}
+    known_ids = {card["card_id"] for card in cards}
+    if missing := sorted(set(by_card) - known_ids):
+        raise ValueError(f"Audited cards not in the release: {', '.join(missing[:5])}")
+    audited = []
+    for card in cards:
+        record = by_card.get(card["card_id"])
+        if record is None:
+            audited.append(card)
+            continue
+        card = dict(card, audit={key: record[key] for key in ("verdict", "directed_reading", "note", "pmids")},
+                    linking_evidence=[dict(item) for item in card["linking_evidence"]])
+        if record["label"]:
+            for item in card["linking_evidence"]:
+                if item["type"] in DIRECTED:
+                    item["text"] = record["label"]
+        if record["directed_reading"]:
+            if record["mechanism"]:
+                card["mechanism"] = record["mechanism"]
+        else:
+            removed = [item for item in card["linking_evidence"] if item["type"] in DIRECTED]
+            linking = [item for item in card["linking_evidence"] if item["type"] not in DIRECTED]
+            present = {item["type"] for item in linking}
+            card.update(
+                linking_evidence=linking,
+                relation_count=card["relation_count"] - len({item["type"] for item in removed}),
+                evidence_strength=round(card.get("evidence_strength", 0.0)
+                                        - DIRECTED_MIDDLE_STRENGTH * len({item["type"] for item in removed}), 4),
+                top_relation=next((kind for kind in RELATION_ORDER if kind in present), card["top_relation"]),
+                structure="Unknown", structure_type="Unknown", consistency="Not assessed",
+                regulatory_structure=("Unknown. The direction recorded in the database is not supported by the "
+                                      "cited papers (directed-card audit)."),
+                prediction=GENERIC_PREDICTION,
+            )
+            card["hypothesis"] = shared_element_hypothesis(card)
+        audited.append(card)
+    return audited
 
 
 def evidence(text, default_type=None):
@@ -476,9 +563,13 @@ def attach_relations(cards, relations_path, accessions=None):
     return cards
 
 
-def write_hypothesis_assets(cards_path, output_dir, mp_obo, relations_path=None, accessions_path=None):
+def write_hypothesis_assets(cards_path, output_dir, mp_obo, relations_path=None, accessions_path=None,
+                            audit_path=None):
     groups = defaultdict(list)
-    cards = [with_directed_hypothesis(card) for card in io_handler.read_jsonl(cards_path)]
+    cards = list(io_handler.read_jsonl(cards_path))
+    if audit_path is not None:
+        cards = apply_directed_audit(cards, audit_path)
+    cards = [with_directed_hypothesis(card) for card in cards]
     if relations_path is not None:
         accessions = read_accessions(accessions_path) if accessions_path is not None else None
         attach_relations(cards, relations_path, accessions)

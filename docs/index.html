@@ -564,6 +564,16 @@ function renderCard(article, card, geneUrl) {
         group.append(body);
         link.append(group);
     }
+    // the directed relation was checked against the cited papers (directed-card audit, notes/directed_audit.json)
+    if (card.audit) {
+        const note = el(doc, "p", "muted small", card.audit.directed_reading
+            ? "Direction checked against the cited papers"
+            : "Direction not used: the cited papers do not support it");
+        note.append(card.audit.note ? ` (${card.audit.note}` : " (");
+        card.audit.pmids.forEach((pmid, i) => { note.append(i || card.audit.note ? (i ? ", " : "; ") : ""); appendLink(note, `PMID ${pmid}`, `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`); });
+        note.append(").");
+        link.append(note);
+    }
 
     // regulatory structure
     const reg = sec("Regulatory structure");

@@ -1,0 +1,452 @@
+[
+ {
+  "pair": [
+   "NFE2L2",
+   "SLC7A11"
+  ],
+  "cards": [
+   "A000029"
+  ],
+  "verdict": "reword",
+  "directed_reading": true,
+  "mechanism": "Nfe2l2 raises Slc7a11 transcription",
+  "label": "",
+  "note": "",
+  "pmids": [
+   "39534872"
+  ]
+ },
+ {
+  "pair": [
+   "LYN",
+   "PRKDC"
+  ],
+  "cards": [
+   "A000079",
+   "A001131"
+  ],
+  "verdict": "keep",
+  "directed_reading": true,
+  "mechanism": "",
+  "label": "",
+  "note": "",
+  "pmids": [
+   "9748231"
+  ]
+ },
+ {
+  "pair": [
+   "CTDSP1",
+   "PRKDC"
+  ],
+  "cards": [
+   "A001407"
+  ],
+  "verdict": "keep",
+  "directed_reading": true,
+  "mechanism": "",
+  "label": "",
+  "note": "",
+  "pmids": [
+   "32764831"
+  ]
+ },
+ {
+  "pair": [
+   "GHRH",
+   "GHRHR"
+  ],
+  "cards": [
+   "A000142",
+   "A000976",
+   "A001062",
+   "A001294"
+  ],
+  "verdict": "keep",
+  "directed_reading": true,
+  "mechanism": "",
+  "label": "",
+  "note": "",
+  "pmids": [
+   "1333056"
+  ]
+ },
+ {
+  "pair": [
+   "RNF168",
+   "TP53BP1"
+  ],
+  "cards": [
+   "A000151"
+  ],
+  "verdict": "reword",
+  "directed_reading": true,
+  "mechanism": "Rnf168 ubiquitinates Trp53bp1 and stabilises the protein",
+  "label": "",
+  "note": "",
+  "pmids": [
+   "30953555"
+  ]
+ },
+ {
+  "pair": [
+   "CDKN1B",
+   "YWHAQ"
+  ],
+  "cards": [
+   "A000177"
+  ],
+  "verdict": "reword",
+  "directed_reading": true,
+  "mechanism": "Ywhaq binds Cdkn1b and holds it in the cytoplasm, away from nuclear cyclin-dependent kinases",
+  "label": "",
+  "note": "",
+  "pmids": [
+   "12042314"
+  ]
+ },
+ {
+  "pair": [
+   "DAPK1",
+   "TP53"
+  ],
+  "cards": [
+   "A000176"
+  ],
+  "verdict": "keep",
+  "directed_reading": true,
+  "mechanism": "",
+  "label": "",
+  "note": "",
+  "pmids": [
+   "17339337"
+  ]
+ },
+ {
+  "pair": [
+   "TP53",
+   "ZDHHC5"
+  ],
+  "cards": [
+   "A000178"
+  ],
+  "verdict": "drop_direction",
+  "directed_reading": false,
+  "mechanism": "",
+  "label": "",
+  "note": "the cited regulation is a gain of function of mutant p53",
+  "pmids": [
+   "28775165"
+  ]
+ },
+ {
+  "pair": [
+   "CNIH2",
+   "GRIA1"
+  ],
+  "cards": [
+   "A001521",
+   "A001551",
+   "A002192"
+  ],
+  "verdict": "retype",
+  "directed_reading": true,
+  "mechanism": "Cnih2, an auxiliary subunit of AMPA receptors, delivers Gria1 to the cell surface and slows its deactivation",
+  "label": "Cnih2 (AMPA receptor auxiliary subunit) -> (+) Gria1 (AMPA receptor subunit) [ConnectomeDB; type corrected]",
+  "note": "ConnectomeDB lists Cnih2 as a ligand; it is an AMPA receptor auxiliary subunit",
+  "pmids": [
+   "23522044"
+  ]
+ },
+ {
+  "pair": [
+   "DLGAP1",
+   "SHANK2"
+  ],
+  "cards": [
+   "A000281"
+  ],
+  "verdict": "drop_direction",
+  "directed_reading": false,
+  "mechanism": "",
+  "label": "",
+  "note": "a review places both in one scaffold complex; no experiment tests a regulation",
+  "pmids": [
+   "28179641"
+  ]
+ },
+ {
+  "pair": [
+   "MYLIP",
+   "VLDLR"
+  ],
+  "cards": [
+   "A001581"
+  ],
+  "verdict": "reword",
+  "directed_reading": true,
+  "mechanism": "Mylip ubiquitinates Vldlr and lowers the amount of the receptor",
+  "label": "",
+  "note": "",
+  "pmids": [
+   "20427281"
+  ]
+ },
+ {
+  "pair": [
+   "LRRTM1",
+   "NRXN2"
+  ],
+  "cards": [
+   "A000386"
+  ],
+  "verdict": "retype",
+  "directed_reading": false,
+  "mechanism": "",
+  "label": "Lrrtm1 and Nrxn2 are trans-synaptic adhesion partners [ConnectomeDB lists them as ligand and receptor]",
+  "note": "the two are trans-synaptic adhesion partners, each needed by the other",
+  "pmids": [
+   "20519524"
+  ]
+ },
+ {
+  "pair": [
+   "DLGAP2",
+   "SHANK1"
+  ],
+  "cards": [
+   "A000377"
+  ],
+  "verdict": "drop_direction",
+  "directed_reading": false,
+  "mechanism": "",
+  "label": "",
+  "note": "a review places both in one scaffold complex; no experiment tests a regulation",
+  "pmids": [
+   "28179641"
+  ]
+ },
+ {
+  "pair": [
+   "CEP250",
+   "PCM1"
+  ],
+  "cards": [
+   "A001711"
+  ],
+  "verdict": "reword",
+  "directed_reading": true,
+  "mechanism": "Pcm1 is needed to recruit Cep250 to the centrosome",
+  "label": "",
+  "note": "",
+  "pmids": [
+   "15659651"
+  ]
+ },
+ {
+  "pair": [
+   "CEP250",
+   "SCYL1"
+  ],
+  "cards": [
+   "A000574"
+  ],
+  "verdict": "reword",
+  "directed_reading": true,
+  "mechanism": "Scyl1 displaces Cep250 from the proximal end of the centriole",
+  "label": "",
+  "note": "",
+  "pmids": [
+   "24769208"
+  ]
+ },
+ {
+  "pair": [
+   "CDC34",
+   "CSNK2A2"
+  ],
+  "cards": [
+   "A001697"
+  ],
+  "verdict": "drop_direction",
+  "directed_reading": false,
+  "mechanism": "",
+  "label": "",
+  "note": "the cited paper shows a change in localisation, not an inhibition of Cdc34",
+  "pmids": [
+   "11546811"
+  ]
+ },
+ {
+  "pair": [
+   "GNA15",
+   "MC1R"
+  ],
+  "cards": [
+   "A001846"
+  ],
+  "verdict": "keep",
+  "directed_reading": true,
+  "mechanism": "",
+  "label": "",
+  "note": "",
+  "pmids": [
+   "37742189"
+  ]
+ },
+ {
+  "pair": [
+   "MC1R",
+   "ZDHHC13"
+  ],
+  "cards": [
+   "A000775"
+  ],
+  "verdict": "keep",
+  "directed_reading": true,
+  "mechanism": "",
+  "label": "",
+  "note": "",
+  "pmids": [
+   "28869973"
+  ]
+ },
+ {
+  "pair": [
+   "NOS3",
+   "PRKAB1"
+  ],
+  "cards": [
+   "A000846"
+  ],
+  "verdict": "reword",
+  "directed_reading": true,
+  "mechanism": "The AMPK complex that contains Prkab1 phosphorylates Nos3 at Ser1177 and raises NO output",
+  "label": "",
+  "note": "",
+  "pmids": [
+   "11729179"
+  ]
+ },
+ {
+  "pair": [
+   "CSNK2A2",
+   "VDR"
+  ],
+  "cards": [
+   "A000888",
+   "A000975"
+  ],
+  "verdict": "keep",
+  "directed_reading": true,
+  "mechanism": "",
+  "label": "",
+  "note": "",
+  "pmids": [
+   "17368182"
+  ]
+ },
+ {
+  "pair": [
+   "LEP",
+   "LEPR"
+  ],
+  "cards": [
+   "A000946"
+  ],
+  "verdict": "keep",
+  "directed_reading": true,
+  "mechanism": "",
+  "label": "",
+  "note": "",
+  "pmids": [
+   "9463481"
+  ]
+ },
+ {
+  "pair": [
+   "GSK3A",
+   "PRKCH"
+  ],
+  "cards": [
+   "A001055"
+  ],
+  "verdict": "keep",
+  "directed_reading": true,
+  "mechanism": "",
+  "label": "",
+  "note": "",
+  "pmids": [
+   "11884598"
+  ]
+ },
+ {
+  "pair": [
+   "GCG",
+   "GCGR"
+  ],
+  "cards": [
+   "A001158"
+  ],
+  "verdict": "keep",
+  "directed_reading": true,
+  "mechanism": "",
+  "label": "",
+  "note": "",
+  "pmids": [
+   "12529935",
+   "23863937"
+  ]
+ },
+ {
+  "pair": [
+   "CDK6",
+   "FOXO3"
+  ],
+  "cards": [
+   "A001258"
+  ],
+  "verdict": "reword",
+  "directed_reading": true,
+  "mechanism": "Cdk6 phosphorylates Foxo3 at Ser325 and stabilises the protein",
+  "label": "",
+  "note": "",
+  "pmids": [
+   "28778953"
+  ]
+ },
+ {
+  "pair": [
+   "BMP6",
+   "HJV"
+  ],
+  "cards": [
+   "A001290"
+  ],
+  "verdict": "retype",
+  "directed_reading": true,
+  "mechanism": "Bmp6 binds Hjv, a co-receptor that raises BMP–SMAD signalling for hepcidin",
+  "label": "Bmp6 (ligand) -> (+) Hjv (co-receptor) [ConnectomeDB; type corrected]",
+  "note": "Hjv is a co-receptor of Bmp6",
+  "pmids": [
+   "23029472"
+  ]
+ },
+ {
+  "pair": [
+   "CAV1",
+   "FYN"
+  ],
+  "cards": [
+   "A001323"
+  ],
+  "verdict": "drop_direction",
+  "directed_reading": false,
+  "mechanism": "",
+  "label": "",
+  "note": "the cited paper shows the phosphorylation, not its effect on Cav1",
+  "pmids": [
+   "12921535"
+  ]
+ }
+]
