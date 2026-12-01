@@ -67,7 +67,7 @@ Relation statements from the UniProt function descriptions grade the link betwee
 
 ## Citation
 
-Please cite the archived release: [Zenodo DOI to be added]. Manuscript citation to be added on publication.
+Please cite the archived release: Kuno A. TSUGIITO v1.0.0. Zenodo. https://doi.org/10.5281/zenodo.24732718. Manuscript citation to be added on publication.
 
 ## Licence
 

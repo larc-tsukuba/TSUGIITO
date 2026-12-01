@@ -6,6 +6,8 @@
 
 **Open TSUGIITO: <https://larc-tsukuba.github.io/TSUGIITO/>** (no installation or registration)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24732718.svg)](https://doi.org/10.5281/zenodo.24732718)
+
 ## What TSUGIITO is for
 
 The International Mouse Phenotyping Consortium (IMPC) has found tens of thousands of gene–phenotype associations in single-gene knockout mice. Most of them have no matching annotation in the literature curated by Mouse Genome Informatics (MGI). If your knockout shows such a phenotype, you may have no account of how the gene produces it.
@@ -144,6 +146,6 @@ The build writes to `card-build/` and preserves the published card IDs used in t
 
 ## Licence and citation
 
-[MIT](LICENSE). Citation: to be added with release 1.0.0 (Zenodo DOI).
+[MIT](LICENSE). Please cite the archived release: Kuno A. TSUGIITO v1.0.0. Zenodo. [doi:10.5281/zenodo.24732718](https://doi.org/10.5281/zenodo.24732718). See also [`CITATION.cff`](CITATION.cff).
 
 Related: [TSUMUGI](https://larc-tsukuba.github.io/tsumugi/).
