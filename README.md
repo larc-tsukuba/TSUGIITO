@@ -4,32 +4,143 @@
 
 **Trait Screens Used to Generate hypotheses by Integrating Inter-gene evidence Through Ontologies**
 
-TSUGIITO starts with a Mammalian Phenotype (MP) term. It pairs a gene with an underexplored IMPC finding with a gene established for that phenotype in the MGI-curated literature when molecular evidence links the two. Each card presents the evidence, a candidate explanation and, when the relation type implies a specific one (protein family, direct relation, ligand–receptor, shared ligand or receptor, physical interaction), a double-knockout design. Cards rank by the number of qualifying relation types; with the same number, cards with a directed relation (signed direct relation or ligand–receptor) come first, then cards rank by evidence strength.
+**Open TSUGIITO: <https://larc-tsukuba.github.io/TSUGIITO/>** (no installation or registration)
 
-## Browse the cards
+## What TSUGIITO is for
 
-The cards are online at <https://larc-tsukuba.github.io/TSUGIITO/>. To browse a local copy, run `python -m http.server --directory docs 8000` and open <http://localhost:8000/>. Select a phenotype at the desired resolution, optionally filter by literature gene, and select a gene in the results to open its card. For static hosting, serve the contents of `docs/` at the site root (GitHub Pages: branch `main`, folder `/docs`).
+The International Mouse Phenotyping Consortium (IMPC) has found tens of thousands of gene–phenotype associations in single-gene knockout mice. Most of them have no matching annotation in the literature curated by Mouse Genome Informatics (MGI). If your knockout shows such a phenotype, you may have no account of how the gene produces it.
 
-## Install and build the site data
+TSUGIITO helps you find one. For a phenotype you choose, it pairs each **underexplored gene** (an IMPC finding for the phenotype, but no MGI literature annotation for it) with a **literature gene** (MGI-annotated for the phenotype), when a recorded molecular relation links the two. Each pair is shown as a **hypothesis card**:
 
-Use Python 3.10 or later.
+- the evidence for the pair,
+- a candidate explanation of the underexplored finding,
+- for some relation types, how a double knockout would test the explanation.
 
-```sh
-pip install -e .
-tsugiito build-web --cards cards.jsonl.gz --ontology mp.obo --out docs/data   # writes cards.json and hypothesis_levels.json
-tsugiito build-web --cards cards.jsonl.gz --ontology mp.obo --out docs/data \
-  --relations relations.jsonl --uniprot-accessions function_text.tsv.gz \
-  --directed-audit notes/directed_audit.json   # adds the relation statements and applies the directed-card audit
-```
+A card is a starting point for an experiment. It is not a finding.
 
-Plain JSONL also works. The build recomputes the ranks with the release rule. To convert and rank precomputed TSV cards, run `tsugiito hypotheses --cards cards.tsv.gz --mp-obo mp.obo > cards.jsonl`. This conversion uses the bundled ontology when `--mp-obo` is omitted. See the [roadmap](notes/ROADMAP.md) for the upstream card-generation pipeline. The relation text on the cards follows the [relation-writing protocol](notes/relation_protocol.md). Directed relations were checked against their cited papers; the results are in [`notes/directed_audit.json`](notes/directed_audit.json).
+## Find the cards for your phenotype
 
-## Tests
+1. **Choose a resolution.** *Top level (organ system)* lists every card of an organ system, for example all behavioural cards. *Intermediate* narrows this to a group of related terms. *Term* gives one Mammalian Phenotype term, such as *hyperactivity*.
+2. **Choose the phenotype.** Click a term. The number next to each term is its number of cards. Type in *filter by name* to shorten the list.
+3. **Optionally, enter a gene in *Known gene* and press *Apply*.** Only the cards whose literature gene is that gene remain.
+4. **Read the ranked list.** Each row shows the underexplored gene, the literature gene, the number of relation types that link them, and a small picture of each relation type.
+5. **Click a gene in the list to open its card.**
 
-With pytest installed, run `python -m pytest`.
+### How the list is ranked
+
+- **More relation types rank higher.** A pair linked in several independent ways is a better first candidate than a pair linked in one way.
+- **Among pairs with the same number of types, a directed relation ranks first.** This is a signed regulation, or a ligand acting on its receptor, because it gives the most specific explanation.
+- **Remaining ties are broken by evidence strength.** A pair's evidence strength is how high it stands among all cards carrying the same relation type.
+
+At the organ-system and intermediate resolutions, the cards of all terms below the chosen term are ranked together.
+
+## Read a card
+
+The header shows the underexplored gene (orange, IMPC) and the literature gene (blue, MGI), with links to their MGI pages, and the phenotype with the card's rank. The sections below appear in this order.
+
+### Known evidence for the literature gene
+
+The MGI annotations of the literature gene for this phenotype or a more specific one, with links to the papers on PubMed. This is why the literature gene counts as established for the phenotype.
+
+### Linking evidence
+
+The molecular relations that link the two genes. The pictogram puts the underexplored gene on the left and the literature gene on the right.
+
+| Relation type | What it means |
+|---|---|
+| Direct relation | A signed regulation recorded in SIGNOR. The arrow points from the regulating gene; an arrowhead means activation and a bar means inhibition. |
+| Ligand–receptor | A ligand and its receptor (ConnectomeDB). |
+| Shared ligand or receptor | Two receptors for the same ligand, or two ligands of the same receptor. |
+| Protein family | A shared InterPro family of at most 100 mouse genes, or Ensembl paralogs. |
+| Shared GO-MF | A shared, specific Gene Ontology molecular function. |
+| Shared pathway | A shared leaf-level Reactome pathway of 2 to 200 genes. |
+| Functional network | An edge in HumanNet-FN, a functional gene network that excludes literature co-citation. |
+| Physical interaction | A physical interaction recorded in BioGRID or IntAct. |
+
+**Directed relations were checked by hand.** The directed relations behind the signed cards were checked against the papers they cite. A note below the evidence says whether the direction was confirmed, with the PubMed IDs. Where the papers did not support a direction, it was removed, and the card is treated as undirected.
+
+### Regulatory structure
+
+This section appears only when a relation has a single direction and sign. It asks whether that direction fits the shared phenotype:
+
+- **Consistent:** both knockouts would be expected to change the phenotype in the same direction, and they do.
+- **Inconsistent:** the relation predicts opposite changes, yet both knockouts show the same change. The card's explanation then points to another pathway.
+- **Not testable:** the phenotype term has no direction, for example *abnormal behavior*.
+
+### How the two genes may relate
+
+This section has three short statements. The first two say what UniProt reports about the function of each protein. The third says what the two descriptions have in common. A label grades the overlap:
+
+| Label | Meaning |
+|---|---|
+| Shared molecule or pathway | Both descriptions name the same molecule, complex or defined pathway. |
+| Same kind of molecule | Both are the same kind of protein, for example two ion channels. |
+| Same broad process | Both act in the same broad process, for example lipid metabolism. |
+| No link in the descriptions | The descriptions name nothing in common. This does not mean the genes are unrelated. |
+
+The statements were written once by a language model under a fixed protocol that requires verbatim quotes ([protocol](notes/relation_protocol.md)). They are stored with the release, so every visit shows the same text.
+
+### Hypothesis
+
+This is a candidate explanation of the underexplored finding. The explanation is always about the underexplored gene. It starts from the knockout phenotype of the literature gene and runs through the relation that links the two genes:
+
+- **Directed relation:** losing the underexplored gene changes the literature gene, whose knockout phenotype is known.
+- **Shared element** (pathway, function, family, interaction): the finding follows if losing the underexplored gene disturbs the same element.
+- **Paralogs:** the literature gene is still present but does not fully take over the role.
+
+Cards linked only by the functional network have no hypothesis, because the network names no shared element to reason from.
+
+### Double-knockout design
+
+This section appears for relation types that imply a specific reading: direct relation, ligand–receptor, shared ligand or receptor, protein family and physical interaction. It says:
+
+- which mice to compare: wild type, both single knockouts and the double knockout, at the same age and sex;
+- which outcomes would be consistent with one simple model;
+- when the comparison cannot decide.
+
+These readings are not proof of a pathway. For example, a single knockout already at the limit of the measurement leaves the comparison undecided.
+
+## Example: hyperactivity
+
+Choose *Term*, then *hyperactivity*: TSUGIITO returns 163 ranked cards.
+
+1. **Mylip and Vldlr.** Mylip has no literature annotation of any kind. Mylip ubiquitinates Vldlr and lowers its amount, so losing Mylip should *raise* Vldlr. That is the opposite of the hyperactive Vldlr knockout. The card marks the direction as **inconsistent** and suggests that the Mylip finding arises through another pathway.
+2. **Pde1a and Pde1b.** These are paralogs, and both knockouts are hyperactive. The card asks whether the two share a role; a double knockout more severe than the two single effects added together would say yes.
+3. **Dlgap1 and Shank2.** Both are parts of the postsynaptic scaffold. Their direction was removed after the check, so they are linked through the shared scaffold only.
+
+Comparing the three cards shows what each pair offers before you choose a partner for a double knockout.
+
+## What TSUGIITO does not tell you
+
+- **"No literature annotation" means "not annotated by MGI".** A phenotype may be reported in a paper that MGI has not curated.
+- **A relation shows that two genes are connected, not that the connection produces the phenotype.** The hypothesis and the double-knockout design say how to test it.
+- **Coverage is limited.** Cards cover the gene–phenotype associations that a recorded relation links to an established gene: 1,641 of about 27,000 underexplored associations. Phenotype terms for lethality and viability are not included.
+
+## Data in this release
+
+The release has 2,106 cards over 153 phenotype terms. They come from:
+
+| Source | Version |
+|---|---|
+| IMPC knockout phenotypes | release 25.0 |
+| MGI literature annotations, Mammalian Phenotype ontology | downloaded in 2026; exact versions will be listed with release 1.0.0 |
+| Molecular relations: SIGNOR, ConnectomeDB2025, InterPro, Ensembl Compara, Gene Ontology, Reactome, HumanNet-FN, BioGRID, IntAct | downloaded in 2026; exact versions will be listed with release 1.0.0 |
+| UniProt function descriptions | release 2026_04 |
+
+The history of each change to the cards is in [`notes/PROVENANCE.md`](notes/PROVENANCE.md). The results of the direction check are in [`notes/directed_audit.json`](notes/directed_audit.json).
+
+## For developers
+
+The page is static. `docs/` holds the page, and `docs/data/cards.json` holds the cards, which the page loads once.
+
+To run a local copy, serve `docs/` with any static web server.
+
+The Python package (`src/tsugiito`, Python 3.10 or later) rebuilds `docs/data` from precomputed cards. It adds the relation statements and applies the direction check (`tsugiito build-web --help`). Run the tests with `python -m pytest`.
+
+The pipeline that computes the cards from the public data is being added to this repository for release 1.0.0 (see the [roadmap](notes/ROADMAP.md)).
 
 ## Licence and citation
 
-[MIT](LICENSE). Citation to be added.
+[MIT](LICENSE). Citation: to be added with release 1.0.0 (Zenodo DOI).
 
 Related: [TSUMUGI](https://larc-tsukuba.github.io/tsumugi/).
