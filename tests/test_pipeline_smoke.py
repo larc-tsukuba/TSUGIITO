@@ -67,3 +67,6 @@ def test_pipeline_smoke(tmp_path):
     assert read_json(out / "web/hypothesis_levels.json") == read_json(
         FIXTURES / "expected_levels.json"
     )
+    assert read_json(out / "web/findings.json") == read_json(
+        FIXTURES / "expected_findings.json"
+    )

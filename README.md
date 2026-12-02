@@ -36,6 +36,12 @@ A card is a starting point for an experiment. It is not a finding.
 
 At the organ-system and intermediate resolutions, the cards of all terms below the chosen term are ranked together.
 
+## Start from a gene
+
+1. **Choose *Gene* and enter a mouse gene symbol.** Pick a suggestion or press *Show findings*. Capitalization does not matter.
+2. **Browse the IMPC findings by organ system.** The status shows how each finding matches eligible MGI annotations. *Underexplored* means there is no matching eligible MGI annotation for that finding.
+3. **Click a gene in the *Cards* column to open a card.** The gene you searched for is the underexplored gene on that card. The list below the findings shows cards where your gene is the literature gene.
+
 ## Read a card
 
 The header shows the underexplored gene (orange, IMPC) and the literature gene (blue, MGI), with links to their MGI pages, and the phenotype with the card's rank. The sections below appear in this order.

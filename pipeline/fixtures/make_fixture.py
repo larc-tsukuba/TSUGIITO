@@ -165,6 +165,8 @@ def materialize(root):
                 (2, GENES[1], markers[1], TERMS[0], 101),
                 (3, GENES[2], markers[2], TERMS[0], 101),
                 (4, GENES[3], markers[3], TERMS[1], 102),
+                (4, GENES[3], markers[3], TERMS[0], 102),
+                (4, GENES[3], markers[3], TERMS[2], 102),
                 (6, GENES[5], markers[5], TERMS[2], 103),
             )
         ),
@@ -190,6 +192,10 @@ def materialize(root):
         writer.writerows(
             (m, TERMS[i // 2], g, "IMPC", "homozygote", "IMPC_ABC_001", "Adult", "Test")
             for i, (m, g) in enumerate(zip(markers, GENES))
+        )
+        writer.writerows(
+            (markers[i], term, GENES[i], "IMPC", "homozygote", "IMPC_ABC_001", "Adult", "Test")
+            for i, term in ((1, TERMS[2]), (0, TERMS[1]), (3, TERMS[0]))
         )
     ontology = write(
         root,

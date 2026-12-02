@@ -259,6 +259,52 @@ def align_frozen(cards, frozen, audit_path, out, frozen_ids):
     return aligned, aligned_audit
 
 
+FINDING_STATUS = {
+    "G1": "recorded",
+    "G2": "underexplored_annotated_gene",
+    "G3": "underexplored_unannotated_gene",
+    "G1x": "opposite_direction_only",
+    "both": "both_directions",
+}
+
+
+def write_findings(units, names, web):
+    """Export classified gene–term findings and link published cards by MGI ID."""
+    published = json.loads((web / "cards.json").read_text(encoding="utf-8"))
+    card_ids = defaultdict(list)
+    for card in published:
+        card_ids[card["unknown_mgi"], card["mp_term_id"]].append(card["card_id"])
+
+    genes, terms, findings, organ_names = [], [], [], {}
+    gene_indexes, term_indexes = {}, {}
+    for unit in units.sort_values([GENE, TERM]).itertuples(index=False):
+        gene, term = unit.marker_accession_id, unit.mp_term_id
+        if gene not in gene_indexes:
+            gene_indexes[gene] = len(genes)
+            genes.append([unit.marker_symbol, gene])
+        if term not in term_indexes:
+            term_indexes[term] = len(terms)
+            organs = unit.organ_ids.split("|") if unit.organ_ids else []
+            terms.append([term, unit.mp_term_name, organs])
+            organ_names.update((organ, names[organ]) for organ in organs)
+        ids = (
+            sorted(card_ids.pop((gene, term), ()))
+            if unit.group in {"G2", "G3"}
+            else []
+        )
+        findings.append(
+            [gene_indexes[gene], term_indexes[term], FINDING_STATUS[unit.group], ids]
+        )
+
+    if card_ids:
+        raise ValueError(
+            f"Published cards without an underexplored finding: {sorted(card_ids)}"
+        )
+    payload = {"genes": genes, "terms": terms, "organ_names": organ_names, "rows": findings}
+    encoded = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    (web / "findings.json").write_bytes((encoded + "\n").encode("utf-8"))
+
+
 def build(
     data_root,
     profiles_path,
@@ -455,6 +501,7 @@ def build(
     statements, audit = align_frozen(cards, frozen, audit_path, out, frozen_ids)
     # Join only verified statements. New cards remain publishable without invented text.
     publish(intermediate, statements, audit, out, frozen, ontology_path)
+    write_findings(units, names, out / "web")
     print(f"{len(cards):,} cards after literature-evidence filtering", flush=True)
 
 
@@ -499,14 +546,15 @@ def main():
     parser.add_argument("--audit", type=Path)
     args = parser.parse_args()
     protected = (HERE.parent / "docs/data").resolve()
-    protected_cards = protected / "cards.json"
-    destination = args.out / "web/cards.json"
-    if (
-        args.out.resolve() == protected
-        or destination.resolve() == protected_cards
-        or (destination.exists() and destination.samefile(protected_cards))
-    ):
-        parser.error("The output must be separate from docs/data")
+    for name in ("cards.json", "findings.json"):
+        release = protected / name
+        destination = args.out / "web" / name
+        if (
+            args.out.resolve() == protected
+            or destination.resolve() == release
+            or (destination.exists() and release.exists() and destination.samefile(release))
+        ):
+            parser.error("The output must be separate from docs/data")
     build(
         args.data_root,
         args.cell_profiles,

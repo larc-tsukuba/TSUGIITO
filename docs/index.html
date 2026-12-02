@@ -203,12 +203,25 @@ body { background-color: #FFEBD8; }
 .form-label { min-width: 0; }
 .gene-label { margin-left: 0; }
 .picker-group { text-align: center; }
+#entry-modes { margin: 0 0 18px; }
+#gene-mode { font-size: 16pt; }
+#gene-results h3 { margin-bottom: 0.4rem; }
+#gene-results .hypothesis-table { margin-bottom: 1rem; }
+#gene-results { min-width: 0; }
+#gene-mode .hypothesis-layout:has(> article[hidden]) { grid-template-columns: minmax(0, 1fr); }
+#gene-results .gene-card-link { display: inline-block; margin: 2px 8px 2px 0; }
+#gene-card .card-close { display: block; }
 </style>
 </head>
 <body>
 <div class="wrap">
 <main class="main-container hypothesis-page">
     <a class="brand" href="./"><img src="img/tsugiito-logo.svg" alt="TSUGIITO" width="200" height="92"></a>
+    <div id="entry-modes" class="level-tabs" role="group" aria-label="Search by">
+        <button type="button" class="level-tab selected" aria-pressed="true" aria-controls="phenotype-mode" id="phenotype-tab">Phenotype</button>
+        <button type="button" class="level-tab" aria-pressed="false" aria-controls="gene-mode" id="gene-tab">Gene</button>
+    </div>
+    <section id="phenotype-mode">
     <p class="lead">Choose a phenotype. Each card pairs a gene with an IMPC finding but no literature annotation with a gene known for that phenotype.</p>
         <form id="hypothesis-search" class="hypothesis-form">
             <div class="form-row">
@@ -244,6 +257,23 @@ body { background-color: #FFEBD8; }
         </div>
         <article id="card" tabindex="-1" hidden></article>
         </div>
+    </section>
+    <section id="gene-mode" hidden>
+        <p class="lead">Browse IMPC findings by gene. <strong>Underexplored</strong> means the finding has no matching eligible MGI annotation.</p>
+        <form id="gene-search" class="hypothesis-form">
+            <div class="form-row">
+                <label class="form-label" for="gene-symbol">Gene symbol</label>
+                <input id="gene-symbol" type="search" list="gene-suggestions" autocomplete="off" required />
+                <datalist id="gene-suggestions"></datalist>
+                <button type="submit">Show findings</button>
+            </div>
+        </form>
+        <p id="gene-status" class="lead" role="status"></p>
+        <div class="hypothesis-layout">
+            <div id="gene-results"></div>
+            <article id="gene-card" tabindex="-1" hidden></article>
+        </div>
+    </section>
     </main>
 <p class="note">2,106 cards · IMPC release 25.0 · MGI · UniProt 2026_04 · relation statements: protocol 0.2</p>
 </div>
@@ -830,6 +860,167 @@ function present() {
     }
     try { localStorage.setItem("tsumugi-level", level); localStorage.setItem("tsumugi-id", id); } catch (err) {}
 }
+const phenotypeTab = document.getElementById("phenotype-tab");
+const geneTab = document.getElementById("gene-tab");
+const geneForm = document.getElementById("gene-search");
+const symbolInput = document.getElementById("gene-symbol");
+const suggestions = document.getElementById("gene-suggestions");
+const geneStatus = document.getElementById("gene-status");
+const geneResults = document.getElementById("gene-results");
+const geneCard = document.getElementById("gene-card");
+const findingStatus = {
+    recorded: "Recorded",
+    underexplored_annotated_gene: "Underexplored (gene has eligible MGI annotations)",
+    underexplored_unannotated_gene: "Underexplored (gene has no eligible MGI annotations)",
+    opposite_direction_only: "Opposite direction only",
+    both_directions: "Both directions recorded",
+};
+const cardsById = new Map(CARDS.map((card) => [card.card_id, card]));
+const symbolKey = (symbol) => symbol.toLowerCase();
+let findingsRequest;
+let findings;
+let symbols;
+
+function entryMode(useGene) {
+    document.getElementById("phenotype-mode").hidden = useGene;
+    document.getElementById("gene-mode").hidden = !useGene;
+    for (const [button, selected] of [[phenotypeTab, !useGene], [geneTab, useGene]]) {
+        button.classList.toggle("selected", selected);
+        button.setAttribute("aria-pressed", String(selected));
+    }
+    if (useGene) {
+        symbolInput.focus();
+        loadFindings();
+    }
+}
+
+async function loadFindings() {
+    if (findingsRequest) return;
+    geneStatus.textContent = "Loading IMPC findings…";
+    findingsRequest = fetch("data/findings.json").then((response) => {
+        if (!response.ok) throw new Error(response.status);
+        return response.json();
+    });
+    try {
+        findings = await findingsRequest;
+        symbols = [...new Set([
+            ...findings.genes.map(([symbol]) => symbol),
+            ...CARDS.map((card) => card.known_gene),
+        ].filter(Boolean))].sort((a, b) => a.localeCompare(b));
+        updateSuggestions();
+        if (symbolInput.value.trim()) presentGene();
+        else geneStatus.textContent = "";
+    } catch {
+        findingsRequest = undefined;
+        geneStatus.textContent = "Could not load IMPC findings. Select Gene again to retry.";
+    }
+}
+
+function updateSuggestions() {
+    if (!symbols) return;
+    const query = symbolKey(symbolInput.value.trim());
+    suggestions.replaceChildren(...symbols.filter((symbol) => symbolKey(symbol).startsWith(query)).slice(0, 30)
+        .map((symbol) => {
+            const option = document.createElement("option");
+            option.value = symbol;
+            return option;
+        }));
+}
+
+function geneCardLink(card, label) {
+    const link = el(document, "a", "gene-card-link", label);
+    link.href = "#gene-card";
+    link.addEventListener("click", (event) => {
+        event.preventDefault();
+        renderCard(geneCard, card, geneUrl);
+        geneCard.scrollIntoView({ block: "nearest" });
+    });
+    return link;
+}
+
+function geneTable(parent, headings) {
+    const wrapper = el(document, "div", "hypothesis-table");
+    const table = document.createElement("table");
+    const header = table.createTHead().insertRow();
+    for (const label of headings) {
+        const cell = el(document, "th", "", label);
+        cell.scope = "col";
+        header.append(cell);
+    }
+    wrapper.append(table);
+    parent.append(wrapper);
+    return table.createTBody();
+}
+
+function presentGene() {
+    if (!findings) return;
+    geneResults.replaceChildren();
+    geneCard.hidden = true;
+    const query = symbolKey(symbolInput.value.trim());
+    const geneIndexes = new Set(findings.genes.flatMap(([symbol], i) =>
+        symbol && symbolKey(symbol) === query ? [i] : []));
+    const rows = findings.rows.filter(([gene]) => geneIndexes.has(gene));
+    const literatureCards = CARDS.filter((card) => symbolKey(card.known_gene) === query);
+    if (!rows.length && !literatureCards.length) {
+        geneStatus.textContent = "No gene matches that symbol.";
+        return;
+    }
+    const symbol = rows.length ? findings.genes[rows[0][0]][0] : literatureCards[0].known_gene;
+    geneStatus.textContent = `${symbol} · ${rows.length} IMPC finding${rows.length === 1 ? "" : "s"}`;
+    const groups = new Map();
+    for (const row of rows) {
+        const organs = findings.terms[row[1]][2];
+        for (const organ of organs.length ? organs : [""]) {
+            if (!groups.has(organ)) groups.set(organ, []);
+            groups.get(organ).push(row);
+        }
+    }
+    const organName = (id) => findings.organ_names[id] || "Unclassified";
+    for (const [organ, group] of [...groups].sort(([a], [b]) => organName(a).localeCompare(organName(b)))) {
+        const section = el(document, "section", "");
+        section.append(el(document, "h3", "", organName(organ)));
+        const body = geneTable(section, ["Phenotype", "Status", "Cards"]);
+        for (const [, term, state, ids] of group.sort((a, b) => findings.terms[a[1]][1].localeCompare(findings.terms[b[1]][1]))) {
+            const [mpId, name] = findings.terms[term];
+            const row = body.insertRow();
+            row.insertCell().textContent = `${name} (${mpId})`;
+            row.insertCell().textContent = findingStatus[state];
+            const cell = row.insertCell();
+            for (const id of ids) {
+                const card = cardsById.get(id);
+                cell.append(geneCardLink(card, card.known_gene));
+            }
+            if (!ids.length) cell.textContent = "—";
+        }
+        geneResults.append(section);
+    }
+    geneResults.append(el(document, "h3", "", `Cards with ${symbol} as the literature gene`));
+    if (!literatureCards.length) {
+        geneResults.append(el(document, "p", "", "No cards in this role."));
+        return;
+    }
+    const body = geneTable(geneResults, ["Phenotype", "Underexplored gene"]);
+    for (const card of literatureCards) {
+        const row = body.insertRow();
+        row.insertCell().textContent = card.mp_term_name;
+        row.insertCell().append(geneCardLink(card, card.unknown_gene));
+    }
+}
+
+phenotypeTab.addEventListener("click", () => entryMode(false));
+geneTab.addEventListener("click", () => entryMode(true));
+symbolInput.addEventListener("input", () => {
+    updateSuggestions();
+    if (symbols?.some((symbol) => symbolKey(symbol) === symbolKey(symbolInput.value.trim()))) {
+        presentGene();
+    }
+});
+geneForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (findings) presentGene();
+    else loadFindings();
+});
+
 drawTabs();
 drawPicker();
 present();
