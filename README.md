@@ -12,7 +12,7 @@
 
 The International Mouse Phenotyping Consortium (IMPC) has found tens of thousands of gene–phenotype associations in single-gene knockout mice. Most of them have no matching annotation in the literature curated by Mouse Genome Informatics (MGI). If your knockout shows such a phenotype, you may have no account of how the gene produces it.
 
-TSUGIITO helps you find one. For a phenotype you choose, it pairs each **underexplored gene** (an IMPC finding for the phenotype, but no MGI literature annotation for it) with a **literature gene** (MGI-annotated for the phenotype), when a recorded molecular relation links the two. Each pair is shown as a **hypothesis card**:
+TSUGIITO helps you find one. Start from the gene you study: TSUGIITO lists its IMPC findings, marks which ones have no matching MGI annotation, and for those it offers candidate partner genes. For each phenotype, it pairs each **underexplored gene** (an IMPC finding for the phenotype, but no MGI literature annotation for it) with a **literature gene** (MGI-annotated for the phenotype), when a recorded molecular relation links the two. Each pair is shown as a **hypothesis card**:
 
 - the evidence for the pair,
 - a candidate explanation of the underexplored finding,
@@ -20,7 +20,13 @@ TSUGIITO helps you find one. For a phenotype you choose, it pairs each **underex
 
 A card is a starting point for an experiment. It is not a finding.
 
-## Find the cards for your phenotype
+## Start from a gene
+
+1. **Choose *Gene* and enter a mouse gene symbol.** Pick a suggestion or press *Show findings*. Capitalization does not matter.
+2. **Browse the IMPC findings by organ system.** The status shows how each finding matches eligible MGI annotations. *Underexplored* means there is no matching eligible MGI annotation for that finding.
+3. **Click a gene in the *Cards* column to open a card.** The gene you searched for is the underexplored gene on that card. The list below the findings shows cards where your gene is the literature gene.
+
+## Or start from a phenotype
 
 1. **Choose a resolution.** *Top level (organ system)* lists every card of an organ system, for example all behavioural cards. *Intermediate* narrows this to a group of related terms. *Term* gives one Mammalian Phenotype term, such as *hyperactivity*.
 2. **Choose the phenotype.** Click a term. The number next to each term is its number of cards. Type in *filter by name* to shorten the list.
@@ -35,12 +41,6 @@ A card is a starting point for an experiment. It is not a finding.
 - **Remaining ties are broken by evidence strength.** A pair's evidence strength is how high it stands among all cards carrying the same relation type.
 
 At the organ-system and intermediate resolutions, the cards of all terms below the chosen term are ranked together.
-
-## Start from a gene
-
-1. **Choose *Gene* and enter a mouse gene symbol.** Pick a suggestion or press *Show findings*. Capitalization does not matter.
-2. **Browse the IMPC findings by organ system.** The status shows how each finding matches eligible MGI annotations. *Underexplored* means there is no matching eligible MGI annotation for that finding.
-3. **Click a gene in the *Cards* column to open a card.** The gene you searched for is the underexplored gene on that card. The list below the findings shows cards where your gene is the literature gene.
 
 ## Read a card
 
@@ -109,15 +109,14 @@ This section appears for relation types that imply a specific reading: direct re
 
 These readings are not proof of a pathway. For example, a single knockout already at the limit of the measurement leaves the comparison undecided.
 
-## Example: hyperactivity
+## Example: a gene with no literature annotation
 
-Choose *Term*, then *hyperactivity*: TSUGIITO returns 163 ranked cards.
+Choose *Gene* and enter *Mylip*. Mylip has no eligible MGI annotation of any kind, and its knockout has seven IMPC findings, all underexplored: four behavioural, one haematological and two in circulating alkaline phosphatase. One of them, hyperactivity, has two cards.
 
-1. **Mylip and Vldlr.** Mylip has no literature annotation of any kind. Mylip ubiquitinates Vldlr and lowers its amount, so losing Mylip should *raise* Vldlr. That is the opposite of the hyperactive Vldlr knockout. The card marks the direction as **inconsistent** and suggests that the Mylip finding arises through another pathway.
-2. **Pde1a and Pde1b.** These are paralogs, and both knockouts are hyperactive. The card asks whether the two share a role; a double knockout more severe than the two single effects added together would say yes.
-3. **Dlgap1 and Shank2.** Both are parts of the postsynaptic scaffold. Their direction was removed after the check, so they are linked through the shared scaffold only.
+1. **Mylip and Vldlr (hyperactivity, rank 1 of 163 for this phenotype).** Mylip ubiquitinates Vldlr and lowers its amount, so losing Mylip should *raise* Vldlr. That is the opposite of the hyperactive Vldlr knockout, so the card marks the direction as **inconsistent** and suggests that the Mylip finding arises through another pathway.
+2. **Mylip and Frmd5 (hyperactivity).** Both belong to the ezrin/radixin/moesin-like family, and the Frmd5 knockout shows increased vertical activity. The card asks whether the two share a role; a double knockout more severe than either single knockout would say yes.
 
-Comparing the three cards shows what each pair offers before you choose a partner for a double knockout.
+The other six findings have no card: no recorded molecular relation links Mylip to a gene established for those phenotypes. Comparing the two cards shows what each candidate offers before you choose an experiment.
 
 ## What TSUGIITO does not tell you
 

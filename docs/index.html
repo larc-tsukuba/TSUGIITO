@@ -218,10 +218,10 @@ body { background-color: #FFEBD8; }
 <main class="main-container hypothesis-page">
     <a class="brand" href="./"><img src="img/tsugiito-logo.svg" alt="TSUGIITO" width="200" height="92"></a>
     <div id="entry-modes" class="level-tabs" role="group" aria-label="Search by">
-        <button type="button" class="level-tab selected" aria-pressed="true" aria-controls="phenotype-mode" id="phenotype-tab">Phenotype</button>
-        <button type="button" class="level-tab" aria-pressed="false" aria-controls="gene-mode" id="gene-tab">Gene</button>
+        <button type="button" class="level-tab selected" aria-pressed="true" aria-controls="gene-mode" id="gene-tab">Gene</button>
+        <button type="button" class="level-tab" aria-pressed="false" aria-controls="phenotype-mode" id="phenotype-tab">Phenotype</button>
     </div>
-    <section id="phenotype-mode">
+    <section id="phenotype-mode" hidden>
     <p class="lead">Choose a phenotype. Each card pairs a gene with an IMPC finding but no literature annotation with a gene known for that phenotype.</p>
         <form id="hypothesis-search" class="hypothesis-form">
             <div class="form-row">
@@ -258,12 +258,12 @@ body { background-color: #FFEBD8; }
         <article id="card" tabindex="-1" hidden></article>
         </div>
     </section>
-    <section id="gene-mode" hidden>
+    <section id="gene-mode">
         <p class="lead">Browse IMPC findings by gene. <strong>Underexplored</strong> means the finding has no matching eligible MGI annotation.</p>
         <form id="gene-search" class="hypothesis-form">
             <div class="form-row">
                 <label class="form-label" for="gene-symbol">Gene symbol</label>
-                <input id="gene-symbol" type="search" list="gene-suggestions" autocomplete="off" required />
+                <input id="gene-symbol" type="search" list="gene-suggestions" autocomplete="off" placeholder="e.g. Mylip" required />
                 <datalist id="gene-suggestions"></datalist>
                 <button type="submit">Show findings</button>
             </div>
@@ -1009,6 +1009,8 @@ function presentGene() {
 
 phenotypeTab.addEventListener("click", () => entryMode(false));
 geneTab.addEventListener("click", () => entryMode(true));
+// the page opens in the Gene mode: most users start from a gene they study
+entryMode(true);
 symbolInput.addEventListener("input", () => {
     updateSuggestions();
     if (symbols?.some((symbol) => symbolKey(symbol) === symbolKey(symbolInput.value.trim()))) {
