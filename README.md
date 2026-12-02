@@ -12,10 +12,10 @@
 
 The International Mouse Phenotyping Consortium (IMPC) has found tens of thousands of gene–phenotype associations in single-gene knockout mice. Most of them have no matching annotation in the literature curated by Mouse Genome Informatics (MGI). If your knockout shows such a phenotype, you may have no account of how the gene produces it.
 
-TSUGIITO helps you find one. Start from the gene you study: TSUGIITO lists its IMPC findings, marks which ones have no matching MGI annotation, and for those it offers candidate partner genes. For each phenotype, it pairs each **underexplored gene** (an IMPC finding for the phenotype, but no MGI literature annotation for it) with a **literature gene** (MGI-annotated for the phenotype), when a recorded molecular relation links the two. Each pair is shown as a **hypothesis card**:
+TSUGIITO helps you find one. Start from the gene you study: TSUGIITO lists its IMPC findings, marks which ones are **not yet reported in MGI**, and for those it offers candidate partner genes. For each phenotype, it pairs each **IMPC gene** (an IMPC finding for the phenotype that is not yet reported in MGI) with a **linked known gene** (reported in MGI for the phenotype and linked to the IMPC gene by a recorded molecular relation). Each pair is shown as a **hypothesis card**:
 
 - the evidence for the pair,
-- a candidate explanation of the underexplored finding,
+- a candidate explanation of the IMPC finding,
 - for some relation types, how a double knockout would test the explanation.
 
 A card is a starting point for an experiment. It is not a finding.
@@ -23,15 +23,15 @@ A card is a starting point for an experiment. It is not a finding.
 ## Start from a gene
 
 1. **Choose *Gene* and enter a mouse gene symbol.** Pick a suggestion or press *Show findings*. Capitalization does not matter.
-2. **Browse the IMPC findings by organ system.** The status shows how each finding matches eligible MGI annotations. *Underexplored* means there is no matching eligible MGI annotation for that finding.
-3. **Click a gene in the *Cards* column to open a card.** The gene you searched for is the underexplored gene on that card. The list below the findings shows cards where your gene is the literature gene.
+2. **Browse the IMPC findings by organ system.** The page lists IMPC findings only; the link next to the gene name opens all phenotypes reported in MGI, including those from the literature that IMPC did not find. The status shows whether each finding is already reported in MGI. *Not yet reported in MGI* means that no knockout study curated by MGI reports the phenotype for this gene; the note in brackets says whether other phenotypes of the gene are reported.
+3. **Click a gene in the *Linked known gene* column to open its card below the row.** The *Linking evidence* column shows the relation types that link the pair. The gene you searched for is the IMPC gene on that card. The list below the findings shows pairs where your gene is the linked known gene.
 
 ## Or start from a phenotype
 
 1. **Choose a resolution.** *Top level (organ system)* lists every card of an organ system, for example all behavioural cards. *Intermediate* narrows this to a group of related terms. *Term* gives one Mammalian Phenotype term, such as *hyperactivity*.
 2. **Choose the phenotype.** Click a term. The number next to each term is its number of cards. Type in *filter by name* to shorten the list.
-3. **Optionally, enter a gene in *Known gene* and press *Apply*.** Only the cards whose literature gene is that gene remain.
-4. **Read the ranked list.** Each row shows the underexplored gene, the literature gene, the number of relation types that link them, and a small picture of each relation type.
+3. **Optionally, enter a gene in *Linked known gene* and press *Apply*.** Only the cards whose linked known gene is that gene remain.
+4. **Read the ranked list.** Each row shows the IMPC gene, the linked known gene, the number of relation types that link them, and a small picture of each relation type.
 5. **Click a gene in the list to open its card.**
 
 ### How the list is ranked
@@ -44,15 +44,15 @@ At the organ-system and intermediate resolutions, the cards of all terms below t
 
 ## Read a card
 
-The header shows the underexplored gene (orange, IMPC) and the literature gene (blue, MGI), with links to their MGI pages, and the phenotype with the card's rank. The sections below appear in this order.
+The header shows the IMPC gene (orange) and the linked known gene (blue, MGI), with links to their MGI pages, and the phenotype with the card's rank. The sections below appear in this order.
 
-### Known evidence for the literature gene
+### Known evidence for the linked known gene
 
-The MGI annotations of the literature gene for this phenotype or a more specific one, with links to the papers on PubMed. This is why the literature gene counts as established for the phenotype.
+The MGI annotations of the linked known gene for this phenotype or a more specific one, with links to the papers on PubMed. This is why the linked known gene counts as established for the phenotype.
 
 ### Linking evidence
 
-The molecular relations that link the two genes. The pictogram puts the underexplored gene on the left and the literature gene on the right.
+The molecular relations that link the two genes. The pictogram puts the IMPC gene on the left and the linked known gene on the right.
 
 | Relation type | What it means |
 |---|---|
@@ -91,11 +91,11 @@ The statements were written once by a language model under a fixed protocol that
 
 ### Hypothesis
 
-This is a candidate explanation of the underexplored finding. The explanation is always about the underexplored gene. It starts from the knockout phenotype of the literature gene and runs through the relation that links the two genes:
+This is a candidate explanation of the IMPC finding. The explanation is always about the IMPC gene. It starts from the knockout phenotype of the linked known gene and runs through the relation that links the two genes:
 
-- **Directed relation:** losing the underexplored gene changes the literature gene, whose knockout phenotype is known.
-- **Shared element** (pathway, function, family, interaction): the finding follows if losing the underexplored gene disturbs the same element.
-- **Paralogs:** the literature gene is still present but does not fully take over the role.
+- **Directed relation:** losing the IMPC gene changes the linked known gene, whose knockout phenotype is known.
+- **Shared element** (pathway, function, family, interaction): the finding follows if losing the IMPC gene disturbs the same element.
+- **Paralogs:** the linked known gene is still present but does not fully take over the role.
 
 Cards linked only by the functional network have no hypothesis, because the network names no shared element to reason from.
 
@@ -109,9 +109,9 @@ This section appears for relation types that imply a specific reading: direct re
 
 These readings are not proof of a pathway. For example, a single knockout already at the limit of the measurement leaves the comparison undecided.
 
-## Example: a gene with no literature annotation
+## Example: a gene with no phenotype reported in MGI
 
-Choose *Gene* and enter *Mylip*. Mylip has no eligible MGI annotation of any kind, and its knockout has seven IMPC findings, all underexplored: four behavioural, one haematological and two in circulating alkaline phosphatase. One of them, hyperactivity, has two cards.
+Choose *Gene* and enter *Mylip*. No knockout phenotype of Mylip is reported in MGI, and its knockout has seven IMPC findings, all not yet reported in MGI: four behavioural, one haematological and two in circulating alkaline phosphatase. One of them, hyperactivity, has two cards.
 
 1. **Mylip and Vldlr (hyperactivity, rank 1 of 163 for this phenotype).** Mylip ubiquitinates Vldlr and lowers its amount, so losing Mylip should *raise* Vldlr. That is the opposite of the hyperactive Vldlr knockout, so the card marks the direction as **inconsistent** and suggests that the Mylip finding arises through another pathway.
 2. **Mylip and Frmd5 (hyperactivity).** Both belong to the ezrin/radixin/moesin-like family, and the Frmd5 knockout shows increased vertical activity. The card asks whether the two share a role; a double knockout more severe than either single knockout would say yes.
@@ -120,9 +120,9 @@ The other six findings have no card: no recorded molecular relation links Mylip 
 
 ## What TSUGIITO does not tell you
 
-- **"No literature annotation" means "not annotated by MGI".** A phenotype may be reported in a paper that MGI has not curated.
+- **"Not yet reported in MGI" means "not annotated by MGI".** A phenotype may be reported in a paper that MGI has not curated.
 - **A relation shows that two genes are connected, not that the connection produces the phenotype.** The hypothesis and the double-knockout design say how to test it.
-- **Coverage is limited.** Cards cover the gene–phenotype associations that a recorded relation links to an established gene: 1,641 of about 27,000 underexplored associations. Phenotype terms for lethality and viability are not included.
+- **Coverage is limited.** Cards cover the gene–phenotype associations that a recorded relation links to an established gene: 1,641 of about 27,000 associations not yet reported in MGI. Phenotype terms for lethality and viability are not included.
 
 ## Data in this release
 
