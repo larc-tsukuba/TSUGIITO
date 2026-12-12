@@ -152,7 +152,7 @@
   "verdict": "retype",
   "directed_reading": true,
   "mechanism": "Cnih2, an auxiliary subunit of AMPA receptors, delivers Gria1 to the cell surface and slows its deactivation",
-  "label": "Cnih2 (AMPA receptor auxiliary subunit) -> (+) Gria1 (AMPA receptor subunit) [ConnectomeDB; type corrected]",
+  "label": "Cnih2 (AMPA receptor auxiliary subunit) → (+) Gria1 (AMPA receptor subunit) [ConnectomeDB; type corrected]",
   "note": "ConnectomeDB lists Cnih2 as a ligand; it is an AMPA receptor auxiliary subunit",
   "pmids": [
    "23522044"
@@ -426,7 +426,7 @@
   "verdict": "retype",
   "directed_reading": true,
   "mechanism": "Bmp6 binds Hjv, a co-receptor that raises BMP–SMAD signalling for hepcidin",
-  "label": "Bmp6 (ligand) -> (+) Hjv (co-receptor) [ConnectomeDB; type corrected]",
+  "label": "Bmp6 (ligand) → (+) Hjv (co-receptor) [ConnectomeDB; type corrected]",
   "note": "Hjv is a co-receptor of Bmp6",
   "pmids": [
    "23029472"

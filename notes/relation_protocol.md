@@ -1,3 +1,41 @@
+# Protocol for writing "How the two genes may relate"
+
+**Current version: 0.3 (2026-12-07), described in the next section.** It changes one output field of version 0.2
+and leaves every other rule of version 0.2 in force, so version 0.2 is set out in full below. Version 0.1 is kept
+at the end of the file.
+
+## Version 0.3 (2026-12-07): the statement gives the common ground only
+
+Version 0.2 required `shared_sentence` to state what the two descriptions have in common **and, with "may", what
+follows for the phenotype**. The second half is removed. The card reports what is recorded and the experiment that
+would test it; the reader forms the hypothesis, so the card states no mechanism of its own
+(`notes/PROVENANCE.md`, "No written hypothesis").
+
+- `shared_sentence` (0.3): one sentence stating what the two descriptions have in common. At most 35 words.
+  It must not say what follows for the phenotype, and must not say what the loss or the gain of a gene may do.
+  A "may" that reports what the UniProt description itself states (for example "Fancc may recruit STAT1 to
+  IFNGR1") is part of the common ground and stays. For grade `none`, state that the descriptions name no shared
+  molecule or process, without naming the phenotype.
+
+Every other field of version 0.2 is unchanged: `k_sentence`, `u_sentence`, `grade`, `shared_element`, `k_quote`
+and `u_quote` keep their 0.2 rules and their 0.2 values. The grades were not judged again, so the tests of
+version 0.2 and the sub-grade judgement of 0.2.1 still hold for the data.
+
+### How the 0.3 statements were produced
+
+The 2,106 version 0.2 statements were not written again. Each `shared_sentence` was trimmed to its common-ground
+clause, which the 0.2 sentence already contained, so that the 0.3 text is a word-for-word prefix of the 0.2 text
+with its final punctuation closed. Writing the sentences again would have put the grades, which passed the tests
+of 0.2 and the two-judge agreement of 0.2.1, back in play for no gain on the field being changed.
+
+The cut point was chosen by eight independent writers, one per batch of 264 statements, each given the rules above
+and the 0.2 statement with its `grade`, `shared_element`, `k_sentence` and `u_sentence`, and none given the
+phenotype. Every result was then checked by script
+(`experiments/20261207-03-relation-protocol-03` in TSUGIITO-experiments): it must be a word-for-word prefix of the
+0.2 sentence, at most 35 words, and for `specific` and `class` it must still name the `shared_element`.
+
+---
+
 # Protocol for writing "How the two genes may relate" (version 0.2, 2026-12-01)
 
 Version 0.2 adds the protein names to the material and states how lists, abbreviations and families are read. The rules below were fixed before any card outside the 20 pilot cards of version 0.1 was read. Version 0.1 is kept at the end of this file.
@@ -120,8 +158,17 @@ Without rewriting any statement, each `class` card receives the field `class_typ
 The rule was fixed before judging (`experiments/20261201-07-class-grade-split/rule.md` in TSUGIITO-experiments).
 Two independent judges agreed on 445 of 454 distinct elements (98.0%; required at least 90%) and on 746 of 758 cards;
 a third judge decided the nine disagreements by majority. Release: `molecule` 425 cards, `process` 333 cards.
-Display labels: `specific` "Shared molecule or pathway", `class`/`molecule` "Same kind of molecule",
+Display labels until 2026-12-07: `specific` "Shared molecule or pathway", `class`/`molecule` "Same kind of molecule",
 `class`/`process` "Same broad process", `none` "No link in the descriptions".
+
+### Grade names from 2026-12-07
+
+The built cards use four grades: `specific`, `molecule`, `process` and `none`. The web page shows them as
+"Specific link", "Same molecule type", "Shared process" and "No clear link in the descriptions". The statements
+themselves are not rewritten: version 0.2 statements keep `grade` `class` with `class_type`, and the builder
+(`relation_grade` in `src/tsugiito/hypothesis_builder.py`) turns `class` into its `class_type` when it attaches them
+to the cards. The criteria of each grade are unchanged. A card whose relation names no shared element still does
+not mean the genes are unrelated; "No clear link in the descriptions" refers only to the two UniProt descriptions.
 
 ## Version 0.1 (2026-11-30), kept for reference
 

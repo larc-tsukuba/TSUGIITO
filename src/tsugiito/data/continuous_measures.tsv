@@ -1,0 +1,142 @@
+# The continuous IMPC measurement to compare instead of scoring a phenotype as present or absent. Taken from the parameters that produced IMPC's own significant calls of the term (data_type unidimensional, IMPC release 25.0, statistical-results-ALL.csv.gz). `route` is self when the term itself is called from that parameter and descendant when a finer term below it is; a sibling or an ancestor is not used. Built by TSUGIITO-experiments/experiments/20261206-01-mouse-resource-integration (01_continuous_parameters.py, 03_map_terms.py), 2026-12-06.
+mp_term_id	mp_term_name	parameter_stable_id	parameter_name	procedure_name	route	matched_term_id	matched_term_name
+MP:0000062	increased bone mineral density	IMPC_DXA_004_001	Bone Mineral Density (excluding skull)	Body Composition (DEXA lean/fat)	self	MP:0000062	increased bone mineral density
+MP:0000063	decreased bone mineral density	IMPC_DXA_004_001	Bone Mineral Density (excluding skull)	Body Composition (DEXA lean/fat)	self	MP:0000063	decreased bone mineral density
+MP:0000180	abnormal circulating cholesterol level	IMPC_CBC_015_001	Total cholesterol	Clinical Chemistry	self	MP:0000180	abnormal circulating cholesterol level
+MP:0000182	increased circulating LDL cholesterol level	IMPC_CBC_025_001	LDL-cholesterol	Clinical Chemistry	self	MP:0000182	increased circulating LDL cholesterol level
+MP:0000186	decreased circulating HDL cholesterol level	IMPC_CBC_016_001	HDL-cholesterol	Clinical Chemistry	self	MP:0000186	decreased circulating HDL cholesterol level
+MP:0000188	abnormal circulating glucose level	RBRCLA_CBC_018_001	Glucose	Clinical Chemistry	self	MP:0000188	abnormal circulating glucose level
+MP:0000195	decreased circulating calcium level	IMPC_CBC_009_001	Calcium	Clinical Chemistry	self	MP:0000195	decreased circulating calcium level
+MP:0000198	decreased circulating phosphate level	IMPC_CBC_010_001	Phosphorus	Clinical Chemistry	self	MP:0000198	decreased circulating phosphate level
+MP:0000202	abnormal circulating alkaline phosphatase level	RBRCLA_CBC_014_001	Alkaline phosphatase	Clinical Chemistry	self	MP:0000202	abnormal circulating alkaline phosphatase level
+MP:0000203	abnormal circulating aspartate transaminase level	IMPC_CBC_012_001	Aspartate aminotransferase	Clinical Chemistry	descendant	MP:0005343	increased circulating aspartate transaminase level
+MP:0000208	decreased hematocrit	IMPC_HEM_004_001	Hematocrit	Hematology	self	MP:0000208	decreased hematocrit
+MP:0000217	abnormal leukocyte cell number	IMPC_HEM_001_001	White blood cell count	Hematology	descendant	MP:0000218	increased leukocyte cell number
+MP:0000218	increased leukocyte cell number	IMPC_HEM_001_001	White blood cell count	Hematology	self	MP:0000218	increased leukocyte cell number
+MP:0000219	increased neutrophil cell number	IMPC_HEM_029_001	Neutrophil differential count	Hematology	self	MP:0000219	increased neutrophil cell number
+MP:0000220	increased monocyte cell number	IMPC_HEM_033_001	Monocyte differential count	Hematology	self	MP:0000220	increased monocyte cell number
+MP:0000221	decreased leukocyte cell number	IMPC_HEM_001_001	White blood cell count	Hematology	self	MP:0000221	decreased leukocyte cell number
+MP:0000226	abnormal mean corpuscular volume	IMPC_HEM_005_001	Mean cell volume	Hematology	descendant	MP:0002590	increased mean corpuscular volume
+MP:0000556	abnormal hindlimb morphology	KMPCLA_HWT_002_001	Tibia length	Heart Weight	descendant	MP:0000558	abnormal tibia morphology
+MP:0000558	abnormal tibia morphology	KMPCLA_HWT_002_001	Tibia length	Heart Weight	self	MP:0000558	abnormal tibia morphology
+MP:0000598	abnormal liver morphology	IMPC_OWT_023_001	Whole liver weight	Organ Weight	descendant	MP:0003402	decreased liver weight
+MP:0000689	abnormal spleen morphology	IMPC_OWT_002_001	Spleen weight	Organ Weight	descendant	MP:0004952	increased spleen weight
+MP:0000691	enlarged spleen	IMPC_OWT_002_001	Spleen weight	Organ Weight	descendant	MP:0004952	increased spleen weight
+MP:0000692	small spleen	IMPC_OWT_002_001	Spleen weight	Organ Weight	descendant	MP:0004953	decreased spleen weight
+MP:0000717	abnormal lymphocyte cell number	IMPC_HEM_031_001	Lymphocyte differential count	Hematology	self	MP:0000717	abnormal lymphocyte cell number
+MP:0000745	tremors	GMC_923_001_004	Tremor	Shirpa (GMC)	self	MP:0000745	tremors
+MP:0001146	abnormal testis morphology	IMPC_OWT_021_001	Left testis weight	Organ Weight	descendant	MP:0004852	decreased testis weight
+MP:0001147	small testis	IMPC_OWT_021_001	Left testis weight	Organ Weight	descendant	MP:0004852	decreased testis weight
+MP:0001256	abnormal body length	IMPC_DXA_006_001	Body length	Body Composition (DEXA lean/fat)	descendant	MP:0001258	decreased body length
+MP:0001258	decreased body length	IMPC_DXA_006_001	Body length	Body Composition (DEXA lean/fat)	self	MP:0001258	decreased body length
+MP:0001262	decreased body weight	CCP_LFO_001_001	Weight	Lung mechanics by forced oscillations	self	MP:0001262	decreased body weight
+MP:0001303	abnormal lens morphology	IMPC_EYE_056_001	Mean left eye lens density	Eye Morphology	self	MP:0001303	abnormal lens morphology
+MP:0001312	abnormal cornea morphology	IMPC_EYE_066_001	Left corneal thickness	Eye Morphology	descendant	MP:0011962	increased cornea thickness
+MP:0001325	abnormal retina morphology	IMPC_EYE_068_001	Left total retinal thickness	Eye Morphology	descendant	MP:0011965	decreased total retina thickness
+MP:0001362	abnormal anxiety-related response	GMC_916_001_020	Stretched attends	Holeboard (GMC)	self	MP:0001362	abnormal anxiety-related response
+MP:0001363	increased anxiety-related response	IMPC_OFD_050_001	Percentage center movement time	Open Field	self	MP:0001363	increased anxiety-related response
+MP:0001364	decreased anxiety-related response	IMPC_OFD_050_001	Percentage center movement time	Open Field	self	MP:0001364	decreased anxiety-related response
+MP:0001392	abnormal locomotor behavior	ICS_FEA_016_001	% Freezing duration habituation-1	Fear Conditioning	self	MP:0001392	abnormal locomotor behavior
+MP:0001399	hyperactivity	JAX_OFD_020_001	Distance travelled - total	Open Field - centre start	self	MP:0001399	hyperactivity
+MP:0001402	decreased locomotor activity	IMPC_OFD_009_001	Whole arena average speed	Open Field	self	MP:0001402	decreased locomotor activity
+MP:0001406	abnormal gait	GMC_923_001_011	Gait	Shirpa (GMC)	self	MP:0001406	abnormal gait
+MP:0001413	abnormal response to new environment	RBRCLA_YMZ_001_001	Latency to leave start arm	Y-maze	descendant	MP:0013189	abnormal exploration in a new environment
+MP:0001417	decreased exploration in new environment	IMPC_CSD_032_001	Locomotor activity	Combined SHIRPA and Dysmorphology	self	MP:0001417	decreased exploration in new environment
+MP:0001486	abnormal startle reflex	IMPC_ACS_006_001	Response amplitude - S	Acoustic Startle and Pre-pulse Inhibition (PPI)	descendant	MP:0001488	increased startle reflex
+MP:0001488	increased startle reflex	IMPC_ACS_006_001	Response amplitude - S	Acoustic Startle and Pre-pulse Inhibition (PPI)	self	MP:0001488	increased startle reflex
+MP:0001489	decreased startle reflex	IMPC_ACS_006_001	Response amplitude - S	Acoustic Startle and Pre-pulse Inhibition (PPI)	self	MP:0001489	decreased startle reflex
+MP:0001515	abnormal grip strength	IMPC_GRS_009_001	Forelimb and hindlimb grip strength measurement mean	Grip Strength	descendant	MP:0010053	decreased grip strength
+MP:0001552	increased circulating triglyceride level	IMPC_CBC_017_001	Triglycerides	Clinical Chemistry	self	MP:0001552	increased circulating triglyceride level
+MP:0001556	increased circulating HDL cholesterol level	IMPC_CBC_016_001	HDL-cholesterol	Clinical Chemistry	self	MP:0001556	increased circulating HDL cholesterol level
+MP:0001565	abnormal circulating phosphate level	RBRCLA_CBC_010_001	Phosphorus	Clinical Chemistry	self	MP:0001565	abnormal circulating phosphate level
+MP:0001569	abnormal circulating bilirubin level	IMPC_CBC_008_001	Total bilirubin	Clinical Chemistry	descendant	MP:0005344	increased circulating bilirubin level
+MP:0001573	abnormal circulating alanine transaminase level	RBRCLA_CBC_013_001	Alanine aminotransferase	Clinical Chemistry	self	MP:0001573	abnormal circulating alanine transaminase level
+MP:0001629	abnormal heart rate	IMPC_ECG_002_001	HR	Electrocardiogram (ECG)	descendant	MP:0005333	decreased heart rate
+MP:0002060	abnormal skin morphology	MGP_EEI_002_001	DETC coverage	Ear epidermis immunophenotyping	descendant	MP:0013406	abnormal epidermal immune compartment
+MP:0002092	abnormal eye morphology	IMPC_EYE_056_001	Mean left eye lens density	Eye Morphology	descendant	MP:0001303	abnormal lens morphology
+MP:0002098	abnormal vibrissa morphology	GMC_923_001_007	Whiskers	Shirpa (GMC)	self	MP:0002098	abnormal vibrissa morphology
+MP:0002110	abnormal digit morphology	IMPC_XRY_028_001	Number of digits	X-ray	self	MP:0002110	abnormal digit morphology
+MP:0002135	abnormal kidney morphology	IMPC_OWT_004_001	Right kidney weight	Organ Weight	descendant	MP:0003917	increased kidney weight
+MP:0002152	abnormal brain morphology	UCD_OWT_010_001	Brain weight	Organ Weight	descendant	MP:0002175	decreased brain weight
+MP:0002574	increased vertical activity	JAX_OFD_021_001	Number of rears - total	Open Field - centre start	self	MP:0002574	increased vertical activity
+MP:0002590	increased mean corpuscular volume	IMPC_HEM_005_001	Mean cell volume	Hematology	self	MP:0002590	increased mean corpuscular volume
+MP:0002591	decreased mean corpuscular volume	IMPC_HEM_005_001	Mean cell volume	Hematology	self	MP:0002591	decreased mean corpuscular volume
+MP:0002599	increased mean platelet volume	IMPC_HEM_019_001	Mean platelet volume	Hematology	self	MP:0002599	increased mean platelet volume
+MP:0002644	decreased circulating triglyceride level	IMPC_CBC_017_001	Triglycerides	Clinical Chemistry	self	MP:0002644	decreased circulating triglyceride level
+MP:0002699	abnormal vitreous body morphology	IMPC_EYE_087_001	Right vitreous humor thickness	Eye Morphology	self	MP:0002699	abnormal vitreous body morphology
+MP:0002757	decreased vertical activity	IMPC_OFD_021_001	Number of rears - total	Open Field	self	MP:0002757	decreased vertical activity
+MP:0002764	short tibia	IMPC_XRY_033_001	Tibia length	X-ray	self	MP:0002764	short tibia
+MP:0002797	increased thigmotaxis	IMPC_OFD_016_001	Center permanence time	Open Field	self	MP:0002797	increased thigmotaxis
+MP:0002833	increased heart weight	IMPC_HWT_008_001	Heart weight	Heart Weight	self	MP:0002833	increased heart weight
+MP:0002874	decreased hemoglobin content	IMPC_HEM_003_001	Hemoglobin	Hematology	self	MP:0002874	decreased hemoglobin content
+MP:0002896	abnormal bone mineralization	ESLIM_005_001_701	BMC/Body weight	DEXA	self	MP:0002896	abnormal bone mineralization
+MP:0002941	increased circulating alanine transaminase level	IMPC_CBC_013_001	Alanine aminotransferase	Clinical Chemistry	self	MP:0002941	increased circulating alanine transaminase level
+MP:0002966	decreased circulating alkaline phosphatase level	IMPC_CBC_014_001	Alkaline phosphatase	Clinical Chemistry	self	MP:0002966	decreased circulating alkaline phosphatase level
+MP:0002968	increased circulating alkaline phosphatase level	IMPC_CBC_014_001	Alkaline phosphatase	Clinical Chemistry	self	MP:0002968	increased circulating alkaline phosphatase level
+MP:0002989	small kidney	IMPC_OWT_004_001	Right kidney weight	Organ Weight	descendant	MP:0003918	decreased kidney weight
+MP:0003020	decreased circulating chloride level	IMPC_CBC_003_001	Chloride	Clinical Chemistry	self	MP:0003020	decreased circulating chloride level
+MP:0003088	abnormal prepulse inhibition	IMPC_ACS_035_001	% Pre-pulse inhibition - PPI3	Acoustic Startle and Pre-pulse Inhibition (PPI)	descendant	MP:0009142	decreased prepulse inhibition
+MP:0003131	increased erythrocyte cell number	IMPC_HEM_002_001	Red blood cell count	Hematology	self	MP:0003131	increased erythrocyte cell number
+MP:0003179	thrombocytopenia	IMPC_HEM_008_001	Platelet count	Hematology	self	MP:0003179	thrombocytopenia
+MP:0003313	abnormal locomotor activation	RBRCLA_YMZ_002_001	Total arm entries	Y-maze	self	MP:0003313	abnormal locomotor activation
+MP:0003731	abnormal retina outer nuclear layer morphology	IMPC_EYE_070_001	Left outer nuclear layer	Eye Morphology	self	MP:0003731	abnormal retina outer nuclear layer morphology
+MP:0003795	abnormal bone structure	IMPC_DXA_010_001	Bone Area	Body Composition (DEXA lean/fat)	self	MP:0003795	abnormal bone structure
+MP:0003921	abnormal heart left ventricle morphology	IMPC_ECH_008_001	LVIDd	Echo	self	MP:0003921	abnormal heart left ventricle morphology
+MP:0003959	abnormal lean body mass	HMGULA_MIN_004_001	Lean mass NMR	Minispec	self	MP:0003959	abnormal lean body mass
+MP:0003960	increased lean body mass	IMPC_DXA_003_001	Lean mass	Body Composition (DEXA lean/fat)	self	MP:0003960	increased lean body mass
+MP:0003961	decreased lean body mass	IMPC_DXA_003_001	Lean mass	Body Composition (DEXA lean/fat)	self	MP:0003961	decreased lean body mass
+MP:0004151	decreased circulating iron level	IMPC_CBC_011_001	Iron	Clinical Chemistry	self	MP:0004151	decreased circulating iron level
+MP:0004738	abnormal auditory brainstem response	IMPC_ABR_012_001	30kHz-evoked ABR Threshold	Auditory Brain Stem Response	self	MP:0004738	abnormal auditory brainstem response
+MP:0004852	decreased testis weight	IMPC_OWT_021_001	Left testis weight	Organ Weight	self	MP:0004852	decreased testis weight
+MP:0004857	abnormal heart weight	RBRCLA_HWT_008_001	Heart weight	Heart Weight	self	MP:0004857	abnormal heart weight
+MP:0004924	abnormal behavior	IMPC_OFD_022_001	Percentage center time	Open Field	self	MP:0004924	abnormal behavior
+MP:0004951	abnormal spleen weight	IMPC_OWT_002_001	Spleen weight	Organ Weight	descendant	MP:0004952	increased spleen weight
+MP:0004952	increased spleen weight	IMPC_OWT_002_001	Spleen weight	Organ Weight	self	MP:0004952	increased spleen weight
+MP:0004955	increased thymus weight	UCD_OWT_009_001	Thymus weight	Organ Weight	self	MP:0004955	increased thymus weight
+MP:0005011	increased eosinophil cell number	IMPC_HEM_035_001	Eosinophil differential count	Hematology	self	MP:0005011	increased eosinophil cell number
+MP:0005013	increased lymphocyte cell number	IMPC_HEM_032_001	Lymphocyte cell count	Hematology	self	MP:0005013	increased lymphocyte cell number
+MP:0005016	decreased lymphocyte cell number	IMPC_HEM_031_001	Lymphocyte differential count	Hematology	self	MP:0005016	decreased lymphocyte cell number
+MP:0005178	increased circulating cholesterol level	IMPC_CBC_015_001	Total cholesterol	Clinical Chemistry	self	MP:0005178	increased circulating cholesterol level
+MP:0005179	decreased circulating cholesterol level	IMPC_CBC_015_001	Total cholesterol	Clinical Chemistry	self	MP:0005179	decreased circulating cholesterol level
+MP:0005265	abnormal blood urea nitrogen level	RBRCLA_CBC_004_001	Urea (Blood Urea Nitrogen - BUN)	Clinical Chemistry	self	MP:0005265	abnormal blood urea nitrogen level
+MP:0005278	abnormal cholesterol homeostasis	IMPC_CBC_058_001	Cholesterol ratio	Clinical Chemistry	self	MP:0005278	abnormal cholesterol homeostasis
+MP:0005291	abnormal glucose tolerance	IMPC_IPG_012_001	Area under glucose response curve	Intraperitoneal glucose tolerance test (IPGTT)	descendant	MP:0005293	impaired glucose tolerance
+MP:0005292	improved glucose tolerance	IMPC_IPG_012_001	Area under glucose response curve	Intraperitoneal glucose tolerance test (IPGTT)	self	MP:0005292	improved glucose tolerance
+MP:0005293	impaired glucose tolerance	IMPC_IPG_012_001	Area under glucose response curve	Intraperitoneal glucose tolerance test (IPGTT)	self	MP:0005293	impaired glucose tolerance
+MP:0005328	abnormal circulating creatinine level	IMPC_CBC_005_001	Creatinine	Clinical Chemistry	descendant	MP:0005553	increased circulating creatinine level
+MP:0005333	decreased heart rate	IMPC_ECG_002_001	HR	Electrocardiogram (ECG)	self	MP:0005333	decreased heart rate
+MP:0005343	increased circulating aspartate transaminase level	IMPC_CBC_012_001	Aspartate aminotransferase	Clinical Chemistry	self	MP:0005343	increased circulating aspartate transaminase level
+MP:0005344	increased circulating bilirubin level	IMPC_CBC_008_001	Total bilirubin	Clinical Chemistry	self	MP:0005344	increased circulating bilirubin level
+MP:0005387	immune system phenotype	IMPC_IMM_003_002	T cells (Panel A) - % of live leukocytes (Panel A)	Immunophenotyping	self	MP:0005387	immune system phenotype
+MP:0005452	abnormal adipose tissue amount	KMPCLA_DXA_002_001	Fat mass	Body Composition (DEXA lean/fat)	self	MP:0005452	abnormal adipose tissue amount
+MP:0005505	thrombocytosis	IMPC_HEM_008_001	Platelet count	Hematology	self	MP:0005505	thrombocytosis
+MP:0005553	increased circulating creatinine level	IMPC_CBC_005_001	Creatinine	Clinical Chemistry	self	MP:0005553	increased circulating creatinine level
+MP:0005554	decreased circulating creatinine level	IMPC_CBC_005_001	Creatinine	Clinical Chemistry	self	MP:0005554	decreased circulating creatinine level
+MP:0005560	decreased circulating glucose level	IMPC_CBC_018_001	Glucose	Clinical Chemistry	self	MP:0005560	decreased circulating glucose level
+MP:0005561	increased mean corpuscular hemoglobin	IMPC_HEM_006_001	Mean corpuscular hemoglobin	Hematology	self	MP:0005561	increased mean corpuscular hemoglobin
+MP:0005562	decreased mean corpuscular hemoglobin	IMPC_HEM_006_001	Mean corpuscular hemoglobin	Hematology	self	MP:0005562	decreased mean corpuscular hemoglobin
+MP:0005563	abnormal hemoglobin content	IMPC_HEM_003_001	Hemoglobin	Hematology	self	MP:0005563	abnormal hemoglobin content
+MP:0005565	increased blood urea nitrogen level	IMPC_CBC_004_001	Urea (Blood Urea Nitrogen - BUN)	Clinical Chemistry	self	MP:0005565	increased blood urea nitrogen level
+MP:0005627	increased circulating potassium level	IMPC_CBC_002_001	Potassium	Clinical Chemistry	self	MP:0005627	increased circulating potassium level
+MP:0005641	increased mean corpuscular hemoglobin concentration	IMPC_HEM_007_001	Mean cell hemoglobin concentration	Hematology	self	MP:0005641	increased mean corpuscular hemoglobin concentration
+MP:0005642	decreased mean corpuscular hemoglobin concentration	IMPC_HEM_007_001	Mean cell hemoglobin concentration	Hematology	self	MP:0005642	decreased mean corpuscular hemoglobin concentration
+MP:0008045	decreased NK cell number	IMPC_IMM_005_002	NK cells (Panel A) - % of live leukocytes (Panel A)	Immunophenotyping	self	MP:0008045	decreased NK cell number
+MP:0008074	increased CD4-positive, alpha-beta T cell number	IMPC_IMM_007_002	CD4 T cells - % of live leukocytes (Panel A)	Immunophenotyping	self	MP:0008074	increased CD4-positive, alpha-beta T cell number
+MP:0008078	increased CD8-positive, alpha-beta T cell number	CCP_IMM_008_002	CD8+ T cells - % of live leukocytes	Immunophenotyping - one panel	self	MP:0008078	increased CD8-positive, alpha-beta T cell number
+MP:0008810	increased circulating iron level	IMPC_CBC_011_001	Iron	Clinical Chemistry	self	MP:0008810	increased circulating iron level
+MP:0009142	decreased prepulse inhibition	IMPC_ACS_035_001	% Pre-pulse inhibition - PPI3	Acoustic Startle and Pre-pulse Inhibition (PPI)	self	MP:0009142	decreased prepulse inhibition
+MP:0010024	increased total body fat amount	IMPC_DXA_002_001	Fat mass	Body Composition (DEXA lean/fat)	self	MP:0010024	increased total body fat amount
+MP:0010025	decreased total body fat amount	IMPC_DXA_009_001	Fat/Body weight	Body Composition (DEXA lean/fat)	self	MP:0010025	decreased total body fat amount
+MP:0010053	decreased grip strength	IMPC_GRS_009_001	Forelimb and hindlimb grip strength measurement mean	Grip Strength	self	MP:0010053	decreased grip strength
+MP:0010066	abnormal red blood cell distribution width	IMPC_HEM_027_001	Red blood cell distribution width	Hematology	descendant	MP:0010067	increased red blood cell distribution width
+MP:0010067	increased red blood cell distribution width	IMPC_HEM_027_001	Red blood cell distribution width	Hematology	self	MP:0010067	increased red blood cell distribution width
+MP:0010090	increased circulating creatine kinase level	IMPC_CBC_028_001	Creatine kinase	Clinical Chemistry	self	MP:0010090	increased circulating creatine kinase level
+MP:0010119	abnormal bone mineral density	ESLIM_005_001_004	Bone Mineral Density (excluding skull)	DEXA	self	MP:0010119	abnormal bone mineral density
+MP:0010124	decreased bone mineral content	IMPC_DXA_005_001	Bone Mineral Content (excluding skull)	Body Composition (DEXA lean/fat)	self	MP:0010124	decreased bone mineral content
+MP:0010578	abnormal heart left ventricle size	IMPC_ECH_007_001	LVAWd	Echo	descendant	MP:0010579	increased heart left ventricle size
+MP:0011969	abnormal circulating triglyceride level	IMPC_CBC_017_001	Triglycerides	Clinical Chemistry	descendant	MP:0001552	increased circulating triglyceride level
+MP:0012441	abnormal monocyte cell number	IMPC_HEM_033_001	Monocyte differential count	Hematology	descendant	MP:0000220	increased monocyte cell number
+MP:0013189	abnormal exploration in a new environment	RBRCLA_YMZ_001_001	Latency to leave start arm	Y-maze	self	MP:0013189	abnormal exploration in a new environment
+MP:0013278	decreased fasting circulating glucose level	IMPC_IPG_010_001	Fasted blood glucose concentration	Intraperitoneal glucose tolerance test (IPGTT)	self	MP:0013278	decreased fasting circulating glucose level
+MP:0013279	increased fasting circulating glucose level	IMPC_IPG_010_001	Fasted blood glucose concentration	Intraperitoneal glucose tolerance test (IPGTT)	self	MP:0013279	increased fasting circulating glucose level
+MP:0020421	increased freezing behavior	IMPC_FEA_015_001	Cue Baseline % Freezing Time	Fear Conditioning	self	MP:0020421	increased freezing behavior

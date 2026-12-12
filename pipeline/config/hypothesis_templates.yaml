@@ -2,6 +2,13 @@ direct:
   relation: UはDを直接制御する（符号）
 ligand_receptor:
   relation: U（リガンド）はD（受容体）に作用する（符号）
+regulation:
+  relation: UはDの転写を制御する（符号）
+regulation_unresolved:
+  unresolved:
+    relation: XとYの間に転写制御が記録されているが、向きと符号が一つに定まらない
+    hypothesis: XとYの関係が、YのKとXのTに関わる可能性がある
+    prediction: 単独KOの結果と二重KOの結果を比較すると、両遺伝子がTに及ぼす影響を検討できる
 directed:
   hypothesis_x_upstream: DのKは、Uによる制御を介しているのではないか
   hypothesis_y_upstream: DのTは、Uによる制御の下流で生じ、UのKの一部を担っているのではないか
@@ -29,11 +36,23 @@ process:
 none:
   relation: ''
   hypothesis: 現時点では組にする根拠がない
-functional:
-  relation: XとYにはヒトのオルソログを介した機能的な関連が記録されている
-  hypothesis: YのKとXのTに共通する機構があり、XとYの両方がその機構に関わる可能性がある
-  prediction: 二重KOを両方の単独KOと比較し、同じ表現型について各単独KOの効果の和からのずれを調べる
-physical:
-  relation: XとYのタンパク質の物理的相互作用がマウスで記録されている
+location:
+  relation: XはYと同じ特異的な細胞内の場所にある（過程の名前）
+  hypothesis: YのKと、XのTは、同じ仕組みで生じているのではないか
+  prediction: 二重KOでY単独KOより強まれば同じ仕組みへの寄与を支持し、同等なら2つは独立にTに関わる
+string:
+  relation: XとYのタンパク質の結合が実験で記録されている
   hypothesis: XとYのタンパク質の相互作用が、YのKとXのTに関わる可能性がある
   prediction: 相互作用を選択的に損なう変異と単独KOを比較し、Tへの影響を調べる
+coexpression:
+  relation: XとYは多くの試料で共発現する
+  hypothesis: ''
+  prediction: ''
+physical:
+  relation: XとYのタンパク質の物理的相互作用が関係の記述で記録されている
+  hypothesis: XとYのタンパク質の相互作用が、YのKとXのTに関わる可能性がある
+  prediction: 相互作用を選択的に損なう変異と単独KOを比較し、Tへの影響を調べる
+complex:
+  relation: XとYのタンパク質は同じ複合体に含まれる（過程の名前）
+  hypothesis: YのKと、XのTは、同じ仕組みで生じているのではないか
+  prediction: 二重KOを両方の単独KOと比較し、同じ表現型について各単独KOの効果の和からのずれを調べる

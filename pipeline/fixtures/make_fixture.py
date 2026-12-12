@@ -3,6 +3,7 @@
 import csv
 import gzip
 import json
+import sys
 import zlib
 from pathlib import Path
 from zipfile import ZipFile
@@ -10,13 +11,16 @@ from zipfile import ZipFile
 import numpy as np
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from inputs import input_path  # noqa: E402
+
 TERMS = ("MP:0000002", "MP:0000003", "MP:0000004")
 GENES = ("GapA", "KnownA", "GapB", "KnownB", "GapC", "KnownC")
 NAMES = ("increased test trait", "abnormal test trait", "decreased test trait")
 
 
 def archive(path):
-    """Write the three COPY blocks used by the PostgreSQL snapshot reader."""
+    """Write the COPY blocks used by the PostgreSQL snapshot reader."""
     blocks = {
         "acc_logicaldb": b"1\tPubMed\n",
         "acc_accession": b"\n".join(
@@ -27,6 +31,17 @@ def archive(path):
             str(i).encode() + b"\t0" * 8 + b"\t2000" for i in range(101, 104)
         )
         + b"\n",
+        "mrk_marker": b"".join(
+            f"{i}\t1\t1\t1\t{g}\n".encode() for i, g in enumerate(GENES, 1)
+        ),
+        "gxd_theilerstage": b"9\t21\tTest stage\t12.5\t14.0\n",
+        "gxd_expression": b"".join(
+            ("\t".join(
+                {5: str(i), 6: "70", 8: "9", 12: "1", 18: "1"}.get(c, "0") for c in range(22)
+            ) + "\n").encode()
+            for i in (1, 2)
+        ),
+        "voc_term": b"70\t90\ttest structure\n",
     }
     result = bytearray(b"PGDMP\x01\x10\x00")
     for name, block in blocks.items():
@@ -66,19 +81,27 @@ def materialize(root):
         "mapping/mgi/raw/MRK_List2.rpt.gz",
         "mapping/mgi/raw/MRK_ENSEMBL.rpt.txt",
         "mapping/mgi/raw/MRK_SwissProt_TrEMBL.rpt.txt",
-        "gene-function/ensembl-paralog/raw/Compara.116.protein_default.homologies.tsv.gz",
+        input_path("", "ensembl_paralog"),
         "gene-function/go/raw/mgi.gaf.gz",
         "ontology/go/raw/go-basic.obo",
         "gene-function/reactome/raw/ReactomePathwaysRelation.txt",
         "gene-function/reactome/raw/ReactomePathways.txt",
         "gene-function/reactome/raw/NCBI2Reactome_All_Levels.txt",
-        "interaction/ppi/biogrid/raw/BIOGRID-ORGANISM-Mus_musculus-5.0.261.tab3.txt",
+        input_path("", "biogrid_mouse"),
+        input_path("", "biogrid_human"),
+        input_path("", "string_aliases"),
+        "interaction/regulation/trrust/raw/trrust_rawdata.mouse.tsv",
         "disease/gencc/raw/gencc-submissions.csv",
         "disease/hpo/raw/genes_to_disease.txt",
         "disease/hpo/raw/phenotype.hpoa",
     ):
         write(data, path)
     write(data, "disease/orphanet/raw/en_product6.xml", "<root/>")
+    write(
+        data,
+        input_path("", "string_links"),
+        "protein1 protein2 experiments experiments_transferred\n",
+    )
     hom = [
         (i, "mouse", "10090", g, i, m, "", "")
         for i, (m, g) in enumerate(zip(markers, GENES), 1)
@@ -117,18 +140,23 @@ def materialize(root):
         "gene-function/corum/raw/corum_allComplexes.txt",
         "organism\tsubunits_gene_name\n",
     )
-    write(data, "interaction/ppi/humannet/raw/HumanNet-FN.tsv.gz", "1005\t1006\t2.5\n")
-    write(data, "interaction/ppi/humannet/raw/HS-CC.tsv.gz", "1005\t1006\t1.5\n")
+    write(
+        data,
+        "interaction/regulation/collectri/raw/collectri_mouse.tsv",
+        "source\ttarget\tsource_genesymbol\ttarget_genesymbol\tis_directed\tis_stimulation\tis_inhibition\t"
+        "consensus_direction\tconsensus_stimulation\tconsensus_inhibition\tsources\treferences\n",
+    )
     intact = data / "interaction/ppi/intact/raw/mouse.zip"
     intact.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(intact, "w") as zipped:
         zipped.writestr("mouse.txt", "")
     coexpress = write(
         data,
-        "expression/coexpressdb/raw/CoExpressDB-Mmu-u.v22-05.G17008-S239840.combat_pca.subagging.z.d.zip",
+        input_path("", "coxpresdb"),
     )
     with ZipFile(coexpress, "w") as zipped:
-        zipped.writestr("5", "6 2.0\n")
+        # GapC and KnownC (Entrez 5 and 6) are co-expressed above the COXPRESdb threshold
+        zipped.writestr("5", "6 4.0\n")
     mgi = data / "phenotype/mgi/raw"
     for name in (
         "ALL_IMPC_EM",
@@ -173,7 +201,7 @@ def materialize(root):
     )
     archive(mgi / "mgd.postgres.dump")
     path = write(
-        data, "phenotype/impc/raw/release-25.0/genotype-phenotype-assertions-ALL.csv.gz"
+        data, input_path("", "impc_assertions")
     )
     with gzip.open(path, "wt", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream)
@@ -184,18 +212,25 @@ def materialize(root):
                 "marker_symbol",
                 "resource_name",
                 "zygosity",
+                "sex",
+                "pipeline_stable_id",
                 "procedure_stable_id",
                 "pipeline_name",
                 "procedure_name",
             )
         )
         writer.writerows(
-            (m, TERMS[i // 2], g, "IMPC", "homozygote", "IMPC_ABC_001", "Adult", "Test")
+            (m, TERMS[i // 2], g, "IMPC", "homozygote", "male", "IMPC_001", "IMPC_HEM_001", "Adult", "Test")
             for i, (m, g) in enumerate(zip(markers, GENES))
         )
         writer.writerows(
-            (markers[i], term, GENES[i], "IMPC", "homozygote", "IMPC_ABC_001", "Adult", "Test")
+            (markers[i], term, GENES[i], "IMPC", "homozygote", "male", "IMPC_001", "IMPC_HEM_001", "Adult", "Test")
             for i, term in ((1, TERMS[2]), (0, TERMS[1]), (3, TERMS[0]))
+        )
+        # heterozygous findings: one seen in homozygotes as well, one seen only in heterozygotes
+        writer.writerows(
+            (markers[i], term, GENES[i], "IMPC", "heterozygote", "male", "IMPC_001", "IMPC_HEM_001", "Adult", "Test")
+            for i, term in ((0, TERMS[0]), (0, TERMS[2]))
         )
     ontology = write(
         root,
@@ -207,7 +242,20 @@ def materialize(root):
         ),
     )
     write(frozen, "double_mutant_references.tsv", "gene_a\tgene_b\tpmid\n")
-    write(frozen, "fn_negative_cdf.tsv", "score\tpercentile\n0\t98\n2\t99\n")
+    # two findings of this fixture rest on a gross-pathology call supplied without a statistical test: one the
+    # re-test rejected, which leaves the findings, and one it could not judge, which its card says so of. The
+    # released table is pipeline/frozen/pathology_calls.tsv, written by the experiment that re-tested the calls.
+    write(
+        frozen,
+        "pathology_calls.tsv",
+        "# Fixture verdicts, not measured: one rejected finding and one the re-test could not judge.\n"
+        "zygosity\tmgi_id\tsymbol\tmp_term_id\tmp_term_name\tstatus\tsex\tparameter_name\tp_one_sided"
+        "\tmutants\taffected\tcontrols\tcontrols_affected\n"
+        f"homozygote\tMGI:1\tGapA\t{TERMS[1]}\t{NAMES[1]}\tnot_significant\tmale\tSpleen\t0.4"
+        "\t7\t1\t900\t90\n"
+        f"homozygote\tMGI:5\tGapC\t{TERMS[2]}\t{NAMES[2]}\tundecided\tmale\tSpleen\t"
+        "\t3\t2\t900\t9\n",
+    )
     pd.DataFrame({"increased_id": [TERMS[0]], "decreased_id": [TERMS[2]]}).to_parquet(
         frozen / "opposite_terms.parquet"
     )
@@ -239,7 +287,7 @@ def materialize(root):
     )
     write(
         frozen,
-        "relations_v02_1.jsonl",
+        "relations_v03.jsonl",
         "".join(
             json.dumps(
                 {

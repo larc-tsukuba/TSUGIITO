@@ -1,11 +1,24 @@
-"""Compare every JSON field and the bytes of rebuilt and published cards."""
+"""Compare every JSON field and the bytes of rebuilt and published cards.
+
+What is published is the data the page fetches: an index of each card set, one file per card and the text they
+share (tsugiito.web_data). Given those directories, this script compares the digest the manifest carries over
+all of them and then every field of every card of every set. Given two card files instead, it compares those
+two files, as it did when the whole of each set was one file.
+
+The digest leaves out the files written after the build (pipeline/README.md), so with two directories the bytes
+of every file the page fetches are compared as well, whatever wrote it. --strict exits with status 1 unless all
+of them are identical.
+"""
 
 import argparse
 import csv
+import filecmp
 import hashlib
 import json
 from collections import Counter
 from pathlib import Path
+
+from tsugiito.web_data import read_web_data
 
 HERE = Path(__file__).resolve().parent
 MISSING = object()
@@ -18,6 +31,16 @@ def load_cards(path):
     if len(cards) != len(rows):
         raise ValueError(f"Duplicate card ID in {path}")
     return hashlib.sha256(data).hexdigest(), cards
+
+
+def load_split(directory):
+    """Every card of every set of a build of the web data, and the digest the manifest carries over its files."""
+    manifest = json.loads((Path(directory) / "manifest.json").read_text(encoding="utf-8"))
+    cards = {}
+    for entry in manifest["sets"]:
+        for card in read_web_data(directory, entry["name"])[1]:
+            cards[card["card_id"]] = card
+    return manifest["digest"], cards
 
 
 def differences(old, new, path, key_orders):
@@ -72,16 +95,42 @@ def write_differences(reference, rebuilt, path):
     return fields, changed_cards, order_changes
 
 
+def page_files(directory):
+    """Relative path of every file the page fetches. The whole card sets of a build (cards.json, cards_het.json, ...)
+    are the complete data a release deposits; the page reads their indexes and details instead."""
+    whole = {f"{entry['name']}.json" for entry in
+             json.loads((directory / "manifest.json").read_text(encoding="utf-8"))["sets"]}
+    return {path.relative_to(directory).as_posix() for path in directory.rglob("*") if path.is_file()} - whole
+
+
+def compare_files(published, rebuilt):
+    """{status: [relative path, ...]} over every file the page fetches, in either directory."""
+    left, right = page_files(published), page_files(rebuilt)
+    result = {"identical": [], "different": [], "published only": sorted(left - right),
+              "rebuilt only": sorted(right - left)}
+    for name in sorted(left & right):
+        if name == "manifest.json":  # it also carries the day of the build, which says nothing about the data
+            old, new = (json.loads((folder / name).read_text(encoding="utf-8")) for folder in (published, rebuilt))
+            same = dict(old, built="") == dict(new, built="")
+        else:
+            same = filecmp.cmp(published / name, rebuilt / name, shallow=False)
+        result["identical" if same else "different"].append(name)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("rebuilt", type=Path)
+    parser.add_argument("rebuilt", type=Path, help="the web directory of a rebuild, or one cards file")
     parser.add_argument(
-        "--reference", type=Path, default=HERE.parent / "docs/data/cards.json"
+        "--reference", type=Path, default=HERE.parent / "docs/data"
     )
     parser.add_argument("--out", type=Path, default=HERE / "VERIFY.md")
+    parser.add_argument("--strict", action="store_true",
+                        help="Exit with status 1 unless every file the page fetches is byte-for-byte identical")
     args = parser.parse_args()
-    reference_hash, reference = load_cards(args.reference)
-    rebuilt_hash, rebuilt = load_cards(args.rebuilt)
+    load = (lambda path: load_split(path)) if args.reference.is_dir() else load_cards
+    reference_hash, reference = load(args.reference)
+    rebuilt_hash, rebuilt = load(args.rebuilt)
     detail = args.out.with_suffix(".diff.tsv")
     fields, changed, orders = write_differences(reference, rebuilt, detail)
     common = reference.keys() & rebuilt.keys()
@@ -92,12 +141,12 @@ def main():
     lines = [
         "# Release verification",
         "",
-        f"The two files are **{'byte-for-byte identical' if identical else 'different'}**.",
+        f"The published data and the rebuild are **{'byte-for-byte identical' if identical else 'different'}**.",
         "",
-        "| File | Cards | SHA-256 |",
+        "| Data | Cards | SHA-256 |",
         "|---|---:|---|",
-        f"| Published `docs/data/cards.json` | {len(reference):,} | `{reference_hash}` |",
-        f"| Rebuilt `web/cards.json` | {len(rebuilt):,} | `{rebuilt_hash}` |",
+        f"| Published `{args.reference}` | {len(reference):,} | `{reference_hash}` |",
+        f"| Rebuilt `{args.rebuilt}` | {len(rebuilt):,} | `{rebuilt_hash}` |",
     ]
     if not identical:
         lines.extend(
@@ -122,6 +171,18 @@ def main():
             lines.extend(
                 f"| `{path}` | {count:,} |" for path, count in sorted(orders.items())
             )
+    unequal = []
+    if args.reference.is_dir():
+        files = compare_files(args.reference, args.rebuilt)
+        unequal = [(name, status) for status, names in files.items() if status != "identical" for name in names]
+        lines.extend(["", "## All files the page fetches", "",
+                      f"{len(files['identical']):,} of {len(files['identical']) + len(unequal):,} files are "
+                      "byte-for-byte identical, the files written after the build included."])
+        if unequal:
+            lines.extend(("", "| File | Status |", "|---|---|"))
+            lines.extend(f"| `{name}` | {status} |" for name, status in unequal[:50])
+            if len(unequal) > 50:
+                lines.extend(("", f"{len(unequal) - 50:,} more files are not listed."))
     lines.extend(
         [
             "",
@@ -133,12 +194,19 @@ def main():
             "```bash",
             "pipeline/fetch_data.sh /path/to/data --check",
             "pipeline/run_all.sh --data-root /path/to/data --out ./card-build",
-            '"${PYTHON:-python}" pipeline/verify.py ./card-build/web/cards.json',
+            '"${PYTHON:-python}" pipeline/verify.py ./card-build/web',
             "```",
         ]
     )
     args.out.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"{len(changed):,} cards with field differences; {detail}")
+    if not changed:
+        # a table of no differences holds nothing to read, and the note links to it only when there are some
+        detail.unlink(missing_ok=True)
+    print(f"{len(changed):,} cards with field differences" + (f"; {detail}" if changed else ""))
+    if args.reference.is_dir():
+        print(f"{len(unequal):,} files not identical: {unequal[:10]}")
+    if args.strict and (unequal or not identical):
+        parser.exit(1, "The rebuild differs from the published data\n")
 
 
 if __name__ == "__main__":

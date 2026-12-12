@@ -1,0 +1,1558 @@
+# The verdict of each IMPC gross-pathology call of release 25.0 that was supplied without a statistical test, for the findings that rest on such calls alone. One-sided Fisher exact test at the sex IMPC registered the call for, against the wild-type animals of the same centre, pipeline, parameter and sex, over all test dates; P < 0.0001; at least 4 mutants and more than 60 controls (more than 30 for a sex-specific organ). `significant` where any registered sex passes, `not_significant` where every registered sex was judged and none passes, `undecided` otherwise, which includes a finding whose other registered sex has too few animals, so an undecided row can carry a P of its own. The columns after the status are the group that decided it: the smallest P where one was computed, otherwise the largest group of animals. Per-animal records read from the IMPC API on 2026-12-07 by TSUGIITO-experiments/experiments/20261207-01-untested-impc-calls (01, 02, 08).
+zygosity	mgi_id	symbol	mp_term_id	mp_term_name	status	sex	parameter_name	p_one_sided	mutants	affected	controls	controls_affected
+hemizygote	MGI:103569	Xk	MP:0002631	abnormal epididymis morphology	not_significant	male	Epididymis	0.00185	6	2	1369	14
+hemizygote	MGI:103569	Xk	MP:0004931	enlarged epididymis	not_significant	male	Epididymis	0.00163	6	2	1369	13
+hemizygote	MGI:1332240	Heph	MP:0000702	enlarged lymph nodes	not_significant	male	Lymph node	0.000315	7	3	2207	45
+hemizygote	MGI:1332240	Heph	MP:0002339	abnormal lymph node morphology	not_significant	male	Lymph node	0.000356	7	3	2207	47
+hemizygote	MGI:1859639	Cacna1f	MP:0002092	abnormal eye morphology	significant	male	Eye with optic nerve	7.33e-06	7	3	1496	7
+hemizygote	MGI:1891214	Lhfpl1	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+hemizygote	MGI:1914325	Magt1	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+hemizygote	MGI:1915255	Naa10	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+hemizygote	MGI:1915255	Naa10	MP:0001147	small testis	undecided	male	Testes		3	1	1374	17
+hemizygote	MGI:1915255	Naa10	MP:0002060	abnormal skin morphology	significant	male	Skin	2.68e-12	7	7	1523	30
+hemizygote	MGI:1915255	Naa10	MP:0002135	abnormal kidney morphology	significant	male	Kidney	6.81e-05	7	3	1497	17
+hemizygote	MGI:1915255	Naa10	MP:0002989	small kidney	not_significant	male	Kidney	0.00929	7	1	1497	1
+hemizygote	MGI:1915255	Naa10	MP:0003068	enlarged kidney	not_significant	male	Kidney	0.001	7	2	1497	9
+hemizygote	MGI:1922996	Morc4	MP:0000702	enlarged lymph nodes	not_significant	male	Lymph node	0.0012	7	2	1497	10
+hemizygote	MGI:1922996	Morc4	MP:0002339	abnormal lymph node morphology	not_significant	male	Lymph node	0.0019	7	2	1497	13
+hemizygote	MGI:1926005	Pabir2	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.000149	8	3	2195	29
+hemizygote	MGI:1926005	Pabir2	MP:0001147	small testis	not_significant	male	Testes	0.00281	8	2	2195	21
+hemizygote	MGI:1926005	Pabir2	MP:0001148	enlarged testis	not_significant	male	Testes	0.0145	8	1	2195	3
+hemizygote	MGI:2136401	Pabpc5	MP:0002060	abnormal skin morphology	not_significant	male	Skin	0.00249	4	2	1523	30
+hemizygote	MGI:3045345	Awat2	MP:0002092	abnormal eye morphology	significant	male	Eye with optic nerve	1.01e-17	8	8	1496	7
+hemizygote	MGI:88005	Amelx	MP:0000689	abnormal spleen morphology	not_significant	male	Spleen	0.0029	8	4	2207	188
+hemizygote	MGI:88005	Amelx	MP:0000692	small spleen	significant	male	Spleen	6.71e-06	8	3	2207	9
+hemizygote	MGI:88005	Amelx	MP:0001157	small seminal vesicle	significant	male	Seminal vesicle	6.89e-05	8	2	2197	2
+hemizygote	MGI:88005	Amelx	MP:0002059	abnormal seminal vesicle morphology	not_significant	male	Seminal vesicle	0.000134	8	3	2197	28
+hemizygote	MGI:88005	Amelx	MP:0013129	abnormal tooth color	significant	male	Tooth	9.44e-20	8	8	2196	5
+heterozygote	MGI:101766	Ryk	MP:0002135	abnormal kidney morphology	not_significant	male	Kidney	0.000898	4	2	1497	17
+heterozygote	MGI:101766	Ryk	MP:0003068	enlarged kidney	not_significant	male	Kidney	0.000291	4	2	1497	9
+heterozygote	MGI:101769	Mcl1	MP:0000692	small spleen	undecided	male	Spleen		3	1	1587	9
+heterozygote	MGI:101769	Mcl1	MP:0001293	anophthalmia	undecided	female	Eye with optic nerve		3	1	1505	8
+heterozygote	MGI:101769	Mcl1	MP:0001297	microphthalmia	undecided	female	Eye with optic nerve		3	1	1505	8
+heterozygote	MGI:101769	Mcl1	MP:0002092	abnormal eye morphology	undecided	female	Eye with optic nerve		3	3	1505	35
+heterozygote	MGI:102462	Slc9a1	MP:0002989	small kidney	not_significant	female	Kidney	0.00801	4	1	1491	2
+heterozygote	MGI:102462	Slc9a1	MP:0008528	polycystic kidney	not_significant	female	Kidney	0.00268	4	1	1491	0
+heterozygote	MGI:102722	Pcnt	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+heterozygote	MGI:102722	Pcnt	MP:0001147	small testis	undecided	male	Testes		3	1	1374	17
+heterozygote	MGI:102780	Six1	MP:0000692	small spleen	significant	female	Spleen	4.75e-06	6	3	1598	8
+heterozygote	MGI:102889	Vcan	MP:0002092	abnormal eye morphology	undecided	female	Eye with optic nerve		2	2	1505	35
+heterozygote	MGI:102944	Ube2b	MP:0000274	enlarged heart	undecided	male	Heart		2	1	401	1
+heterozygote	MGI:104685	Twist2	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+heterozygote	MGI:104685	Twist2	MP:0001147	small testis	undecided	male	Testes		3	1	1374	17
+heterozygote	MGI:104854	Zfp91	MP:0000702	enlarged lymph nodes	undecided	female	Lymph node		2	2	157	6
+heterozygote	MGI:104898	Gpcpd1	MP:0002060	abnormal skin morphology	undecided	male	Skin		2	1	151	10
+heterozygote	MGI:105082	Ssr1	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+heterozygote	MGI:105917	Fer	MP:0000689	abnormal spleen morphology	undecided	female	Spleen		2	2	157	5
+heterozygote	MGI:105917	Fer	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	2	151	2
+heterozygote	MGI:106920	Tmpo	MP:0000266	abnormal heart morphology	not_significant	male	Heart	0.0101	7	4	2207	313
+heterozygote	MGI:106920	Tmpo	MP:0000274	enlarged heart	not_significant	male	Heart	0.00954	7	4	2207	308
+heterozygote	MGI:107185	Cct5	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+heterozygote	MGI:107476	Stim1	MP:0000702	enlarged lymph nodes	undecided	female	Lymph node		3	2	1495	18
+heterozygote	MGI:107476	Stim1	MP:0002339	abnormal lymph node morphology	undecided	female	Lymph node		3	2	1495	19
+heterozygote	MGI:107484	Rgl1	MP:0000598	abnormal liver morphology	not_significant	female	Liver	0.000248	8	2	1490	3
+heterozygote	MGI:107484	Rgl1	MP:0000601	small liver	significant	male	Liver	1.87e-05	7	2	1493	0
+heterozygote	MGI:107484	Rgl1	MP:0000689	abnormal spleen morphology	significant	female	Spleen	5.73e-06	8	4	1598	25
+heterozygote	MGI:107484	Rgl1	MP:0000691	enlarged spleen	significant	female	Spleen	7.54e-07	8	4	1598	14
+heterozygote	MGI:107484	Rgl1	MP:0000702	enlarged lymph nodes	significant	female	Lymph node	2.33e-06	8	4	1495	18
+heterozygote	MGI:107484	Rgl1	MP:0002339	abnormal lymph node morphology	significant	female	Lymph node	2.81e-06	8	4	1495	19
+heterozygote	MGI:107558	Sema3a	MP:0000266	abnormal heart morphology	not_significant	male	Heart	0.000185	8	6	2207	313
+heterozygote	MGI:107558	Sema3a	MP:0000274	enlarged heart	not_significant	male	Heart	0.000169	8	6	2207	308
+heterozygote	MGI:107558	Sema3a	MP:0002188	small heart	not_significant	female	Heart	0.0377	8	1	2294	10
+heterozygote	MGI:107624	Mvk	MP:0001147	small testis	undecided	male	Testes		2	1	151	0
+heterozygote	MGI:107624	Mvk	MP:0001157	small seminal vesicle	undecided	male	Seminal vesicle		2	1	151	1
+heterozygote	MGI:107624	Mvk	MP:0004930	small epididymis	undecided	male	Epididymis		2	1	151	0
+heterozygote	MGI:107624	Mvk	MP:0009709	hydrometra	undecided	female	Uterus		2	1	157	0
+heterozygote	MGI:107701	Bckdha	MP:0001157	small seminal vesicle	undecided	male	Seminal vesicle		2	1	151	1
+heterozygote	MGI:107792	Lhx5	MP:0000703	abnormal thymus morphology	not_significant	female	Thymus	0.000124	8	5	2294	174
+heterozygote	MGI:107792	Lhx5	MP:0000709	enlarged thymus	not_significant	female	Thymus	0.000118	8	5	2294	172
+heterozygote	MGI:108028	Atr	MP:0000955	abnormal spinal cord morphology	undecided	female	Spinal cord		2	1	132	0
+heterozygote	MGI:108515	Cbx3	MP:0003068	enlarged kidney	undecided	female	Kidney		2	1	680	0
+heterozygote	MGI:109249	Adamts1	MP:0002135	abnormal kidney morphology	undecided	female	Kidney		3	2	1491	9
+heterozygote	MGI:109249	Adamts1	MP:0002989	small kidney	undecided	female	Kidney		3	2	1491	2
+heterozygote	MGI:109324	Fadd	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+heterozygote	MGI:109336	Etv6	MP:0000266	abnormal heart morphology	undecided	male	Heart		3	2	155	6
+heterozygote	MGI:109336	Etv6	MP:0000274	enlarged heart	undecided	female	Heart		3	2	156	1
+heterozygote	MGI:109336	Etv6	MP:0000598	abnormal liver morphology	undecided	male	Liver		3	2	155	0
+heterozygote	MGI:109336	Etv6	MP:0000601	small liver	undecided	female	Liver		3	3	156	0
+heterozygote	MGI:109529	Dpf2	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+heterozygote	MGI:109563	Cxcr4	MP:0001146	abnormal testis morphology	undecided	male	Testes		2	1	1374	23
+heterozygote	MGI:109563	Cxcr4	MP:0001148	enlarged testis	undecided	male	Testes		2	1	1374	5
+heterozygote	MGI:109563	Cxcr4	MP:0002060	abnormal skin morphology	significant	female	Skin	1.07e-06	5	4	1548	31
+heterozygote	MGI:109563	Cxcr4	MP:0002135	abnormal kidney morphology	undecided	male	Kidney		3	2	1497	17
+heterozygote	MGI:109563	Cxcr4	MP:0003068	enlarged kidney	undecided	male	Kidney		3	2	1497	9
+heterozygote	MGI:109618	Atp6v1b2	MP:0002768	small adrenal glands	undecided	male	Adrenal gland		2	1	151	8
+heterozygote	MGI:109620	Arvcf	MP:0006415	absent testes	undecided	male	Testes		2	1	820	0
+heterozygote	MGI:1098641	Wasf2	MP:0000470	abnormal stomach morphology	undecided	male	Stomach		2	2	154	0
+heterozygote	MGI:1098658	Stag1	MP:0002997	enlarged seminal vesicle	undecided	male	Seminal vesicle		3	1	1376	0
+heterozygote	MGI:1098658	Stag1	MP:0003068	enlarged kidney	not_significant	male	Kidney	0.000291	4	2	1497	9
+heterozygote	MGI:1100846	Med1	MP:0001102	small superior vagus ganglion	not_significant	female	Uterus	0.00013	7	2	1382	2
+heterozygote	MGI:1100846	Med1	MP:0004906	enlarged uterus	not_significant	female	Uterus	0.0101	7	1	1382	1
+heterozygote	MGI:1100846	Med1	MP:0009709	hydrometra	not_significant	female	Uterus	0.000216	7	2	1382	3
+heterozygote	MGI:1100883	Celsr1	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+heterozygote	MGI:1100883	Celsr1	MP:0001148	enlarged testis	undecided	male	Testes		3	1	1374	5
+heterozygote	MGI:1194493	Hdgfl1	MP:0001147	small testis	undecided	male	Testes		2	1	151	0
+heterozygote	MGI:1194508	Ddost	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		2	1	151	16
+heterozygote	MGI:1195458	Abce1	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+heterozygote	MGI:1196398	Champ1	MP:0000689	abnormal spleen morphology	not_significant	female	Spleen	0.00161	4	2	1598	25
+heterozygote	MGI:1196398	Champ1	MP:0000691	enlarged spleen	not_significant	female	Spleen	0.000555	4	2	1598	14
+heterozygote	MGI:1196398	Champ1	MP:0000692	small spleen	not_significant	male	Spleen	0.0249	4	1	1587	9
+heterozygote	MGI:1201679	Cxadr	MP:0000689	abnormal spleen morphology	not_significant	male	Spleen	0.059	4	1	1587	23
+heterozygote	MGI:1201679	Cxadr	MP:0000692	small spleen	undecided	female	Spleen		3	1	1598	8
+heterozygote	MGI:1201778	Atp6v0d1	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+heterozygote	MGI:1202384	Ddb1	MP:0002060	abnormal skin morphology	not_significant	male	Skin	0.00251	7	3	2207	94
+heterozygote	MGI:1202715	Tcf21	MP:0000689	abnormal spleen morphology	significant	male	Spleen	3.79e-05	5	3	1587	23
+heterozygote	MGI:1202715	Tcf21	MP:0000692	small spleen	significant	male	Spleen	3.25e-06	5	3	1587	9
+heterozygote	MGI:1202715	Tcf21	MP:0001126	abnormal ovary morphology	undecided	female	Ovary		3	1	1375	2
+heterozygote	MGI:1203729	Pik3c2a	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		2	2	151	16
+heterozygote	MGI:1276533	Ncoa2	MP:0002060	abnormal skin morphology	not_significant	male	Skin	0.00249	4	2	1523	30
+heterozygote	MGI:1277113	Pacs1	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	820	8
+heterozygote	MGI:1289155	Trmt1	MP:0000598	abnormal liver morphology	undecided	female	Liver		2	1	42	0
+heterozygote	MGI:1289155	Trmt1	MP:0002135	abnormal kidney morphology	undecided	female	Kidney		2	1	42	0
+heterozygote	MGI:1289288	Slc52a2	MP:0000702	enlarged lymph nodes	undecided	female	Lymph node		2	2	157	6
+heterozygote	MGI:1298218	Lrp6	MP:0000266	abnormal heart morphology	not_significant	male	Heart	0.0101	7	4	2207	313
+heterozygote	MGI:1298218	Lrp6	MP:0000274	enlarged heart	not_significant	male	Heart	0.00954	7	4	2207	308
+heterozygote	MGI:1298378	Dhcr7	MP:0000689	abnormal spleen morphology	not_significant	male	Spleen	0.0014	4	2	1587	23
+heterozygote	MGI:1298378	Dhcr7	MP:0000691	enlarged spleen	not_significant	male	Spleen	0.0323	4	1	1587	12
+heterozygote	MGI:1306823	Dhx8	MP:0000709	enlarged thymus	undecided	female	Thymus		2	1	1489	0
+heterozygote	MGI:1306823	Dhx8	MP:0001126	abnormal ovary morphology	undecided	female	Ovary		2	1	1375	2
+heterozygote	MGI:1306823	Dhx8	MP:0001297	microphthalmia	not_significant	female	Eye with optic nerve	0.000236	4	2	1505	8
+heterozygote	MGI:1306823	Dhx8	MP:0002060	abnormal skin morphology	undecided	male	Skin		3	1	1523	30
+heterozygote	MGI:1306823	Dhx8	MP:0002092	abnormal eye morphology	not_significant	female	Eye with optic nerve	0.0034	4	2	1505	35
+heterozygote	MGI:1306823	Dhx8	MP:0002135	abnormal kidney morphology	undecided	female	Kidney	0.000293	4	2	1491	9
+heterozygote	MGI:1306823	Dhx8	MP:0002989	small kidney	significant	female	Kidney	3.22e-05	4	2	1491	2
+heterozygote	MGI:1306823	Dhx8	MP:0003068	enlarged kidney	undecided	male	Kidney		2	1	1497	9
+heterozygote	MGI:1315205	Slit2	MP:0002135	abnormal kidney morphology	undecided	female	Kidney		3	1	1491	9
+heterozygote	MGI:1315205	Slit2	MP:0003068	enlarged kidney	undecided	male	Kidney		1	1	1497	9
+heterozygote	MGI:1315205	Slit2	MP:0009709	hydrometra	undecided	female	Uterus		2	1	1382	3
+heterozygote	MGI:1329040	Dkk1	MP:0000266	abnormal heart morphology	not_significant	male	Heart	0.000185	8	6	2207	313
+heterozygote	MGI:1329040	Dkk1	MP:0000274	enlarged heart	not_significant	male	Heart	0.000169	8	6	2207	308
+heterozygote	MGI:1329040	Dkk1	MP:0001293	anophthalmia	significant	female	Eye with optic nerve	2.09e-09	8	4	2294	3
+heterozygote	MGI:1329040	Dkk1	MP:0002092	abnormal eye morphology	significant	female	Eye with optic nerve	3.96e-13	8	7	2294	25
+heterozygote	MGI:1338944	Acvr1b	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+heterozygote	MGI:1338944	Acvr1b	MP:0001147	small testis	undecided	male	Testes		2	1	151	0
+heterozygote	MGI:1342274	Slc25a15	MP:0002135	abnormal kidney morphology	undecided	female	Kidney		2	1	829	9
+heterozygote	MGI:1344412	Ldb3	MP:0001157	small seminal vesicle	undecided	male	Seminal vesicle		2	1	401	0
+heterozygote	MGI:1344412	Ldb3	MP:0003068	enlarged kidney	undecided	male	Kidney		2	1	401	0
+heterozygote	MGI:1347054	Gnpda1	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+heterozygote	MGI:1347464	Foxg1	MP:0000266	abnormal heart morphology	undecided	male	Heart	0.151	5	2	2207	313
+heterozygote	MGI:1347464	Foxg1	MP:0000274	enlarged heart	not_significant	male	Heart	0.147	5	2	2207	308
+heterozygote	MGI:1347464	Foxg1	MP:0000689	abnormal spleen morphology	not_significant	male	Spleen	0.00556	5	3	2207	188
+heterozygote	MGI:1347464	Foxg1	MP:0002188	small heart	undecided	female	Heart		2	1	2294	10
+heterozygote	MGI:1351315	Eloa	MP:0001293	anophthalmia	undecided	female	Eye with optic nerve		3	2	1505	8
+heterozygote	MGI:1351315	Eloa	MP:0002092	abnormal eye morphology	undecided	female	Eye with optic nerve		3	2	1505	35
+heterozygote	MGI:1351619	Abcb11	MP:0001175	abnormal lung morphology	undecided	male	Lung		2	1	820	0
+heterozygote	MGI:1351629	Pign	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+heterozygote	MGI:1351629	Pign	MP:0001148	enlarged testis	undecided	male	Testes		3	1	1374	5
+heterozygote	MGI:1351629	Pign	MP:0002060	abnormal skin morphology	undecided	female	Skin		3	3	1548	31
+heterozygote	MGI:1353432	Timm13	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+heterozygote	MGI:1353432	Timm13	MP:0002637	small uterus	undecided	female	Uterus		2	1	157	0
+heterozygote	MGI:1353592	Hacd1	MP:0002060	abnormal skin morphology	significant	female	Skin	9.32e-05	5	3	1548	31
+heterozygote	MGI:1858303	Srrm1	MP:0000494	abnormal cecum morphology	undecided	male	Large intestine		3	1	1494	2
+heterozygote	MGI:1858303	Srrm1	MP:0005084	abnormal gallbladder morphology	undecided	male	Gall bladder		3	1	1494	1
+heterozygote	MGI:1858303	Srrm1	MP:0009342	enlarged gallbladder	undecided	male	Gall bladder		3	1	1494	1
+heterozygote	MGI:1858303	Srrm1	MP:0009476	enlarged cecum	undecided	male	Large intestine		3	1	1494	2
+heterozygote	MGI:1858304	Ctps1	MP:0002060	abnormal skin morphology	undecided	male	Skin		2	2	151	10
+heterozygote	MGI:1859170	Pdcd7	MP:0001148	enlarged testis	undecided	male	Testes		3	1	1374	5
+heterozygote	MGI:1859170	Pdcd7	MP:0001157	small seminal vesicle	undecided	male	Seminal vesicle		3	1	1376	1
+heterozygote	MGI:1860138	Gtpbp2	MP:0000702	enlarged lymph nodes	undecided	female	Lymph node		2	1	157	6
+heterozygote	MGI:1862037	Slc12a5	MP:0002060	abnormal skin morphology	undecided	female	Skin		3	1	1548	31
+heterozygote	MGI:1891421	Mesd	MP:0000266	abnormal heart morphology	not_significant	male	Heart	0.00228	8	5	2207	313
+heterozygote	MGI:1891421	Mesd	MP:0000274	enlarged heart	not_significant	male	Heart	0.00212	8	5	2207	308
+heterozygote	MGI:1913468	Ndufb9	MP:0002135	abnormal kidney morphology	undecided	male	Kidney		2	2	820	7
+heterozygote	MGI:1913758	Lamtor1	MP:0001126	abnormal ovary morphology	significant	female	Ovary	9.41e-05	6	2	1375	2
+heterozygote	MGI:1913758	Lamtor1	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+heterozygote	MGI:1913758	Lamtor1	MP:0001148	enlarged testis	undecided	male	Testes		3	1	1374	5
+heterozygote	MGI:1913758	Lamtor1	MP:0002631	abnormal epididymis morphology	undecided	male	Epididymis		3	1	1369	14
+heterozygote	MGI:1913758	Lamtor1	MP:0004832	enlarged ovary	significant	female	Ovary	4.71e-05	6	2	1375	1
+heterozygote	MGI:1913758	Lamtor1	MP:0004931	enlarged epididymis	undecided	male	Epididymis		3	1	1369	13
+heterozygote	MGI:1913878	Thg1l	MP:0009476	enlarged cecum	undecided	female	Large intestine		2	1	829	4
+heterozygote	MGI:1913879	Golph3	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		2	2	151	16
+heterozygote	MGI:1913906	Eef1d	MP:0002060	abnormal skin morphology	significant	female	Skin	2.17e-07	4	4	1548	31
+heterozygote	MGI:1913906	Eef1d	MP:0002135	abnormal kidney morphology	undecided	male	Kidney		3	1	1497	17
+heterozygote	MGI:1913906	Eef1d	MP:0002989	small kidney	undecided	female	Kidney		3	1	1491	2
+heterozygote	MGI:1914060	Rbm22	MP:0002631	abnormal epididymis morphology	undecided	male	Epididymis		2	1	1369	14
+heterozygote	MGI:1914060	Rbm22	MP:0004931	enlarged epididymis	undecided	male	Epididymis		2	1	1369	13
+heterozygote	MGI:1914124	Ncbp3	MP:0000274	enlarged heart	undecided	male	Heart		2	2	401	1
+heterozygote	MGI:1914152	Mtap	MP:0002060	abnormal skin morphology	significant	female	Skin	3.79e-05	4	3	1548	31
+heterozygote	MGI:1914167	Chordc1	MP:0002060	abnormal skin morphology	significant	female	Skin	5.04e-09	5	5	1548	31
+heterozygote	MGI:1914167	Chordc1	MP:0002135	abnormal kidney morphology	undecided	male	Kidney		3	1	1497	17
+heterozygote	MGI:1914167	Chordc1	MP:0002989	small kidney	undecided	male	Kidney		3	1	1497	1
+heterozygote	MGI:1914296	Tbc1d7	MP:0003068	enlarged kidney	undecided	male	Kidney		2	1	606	0
+heterozygote	MGI:1914346	Mmachc	MP:0001175	abnormal lung morphology	undecided	female	Lung		2	1	157	0
+heterozygote	MGI:1914346	Mmachc	MP:0002631	abnormal epididymis morphology	undecided	male	Epididymis		2	1	151	1
+heterozygote	MGI:1914391	Fbxo5	MP:0002092	abnormal eye morphology	undecided	female	Eye with optic nerve		3	2	1505	35
+heterozygote	MGI:1914429	Ccdc25	MP:0000692	small spleen	significant	female	Spleen	2.39e-06	5	3	1598	8
+heterozygote	MGI:1914486	Cinp	MP:0000266	abnormal heart morphology	undecided	male	Heart		2	1	122	0
+heterozygote	MGI:1914688	Rfk	MP:0000689	abnormal spleen morphology	not_significant	male	Spleen	0.0023	5	2	1587	23
+heterozygote	MGI:1914688	Rfk	MP:0000692	small spleen	not_significant	male	Spleen	0.0311	5	1	1587	9
+heterozygote	MGI:1914688	Rfk	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+heterozygote	MGI:1914688	Rfk	MP:0001148	enlarged testis	undecided	male	Testes		3	1	1374	5
+heterozygote	MGI:1914688	Rfk	MP:0002135	abnormal kidney morphology	undecided	male	Kidney	0.000898	4	2	1497	17
+heterozygote	MGI:1914688	Rfk	MP:0002989	small kidney	undecided	male	Kidney	0.00532	4	1	1497	1
+heterozygote	MGI:1914688	Rfk	MP:0003604	single kidney	not_significant	male	Kidney	0.00532	4	1	1497	1
+heterozygote	MGI:1914706	Ergic2	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	820	8
+heterozygote	MGI:1914779	Fgfr1op2	MP:0002060	abnormal skin morphology	significant	female	Skin	1.07e-06	5	4	1548	31
+heterozygote	MGI:1914829	Cpeb4	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	820	8
+heterozygote	MGI:1915023	Kat8	MP:0002135	abnormal kidney morphology	undecided	male	Kidney		3	1	1497	17
+heterozygote	MGI:1915023	Kat8	MP:0002989	small kidney	significant	female	Kidney	3.22e-05	4	2	1491	2
+heterozygote	MGI:1915851	Qars1	MP:0001293	anophthalmia	undecided	female	Eye with optic nerve		3	1	1505	8
+heterozygote	MGI:1915851	Qars1	MP:0002060	abnormal skin morphology	not_significant	female	Skin	0.00256	4	2	1548	31
+heterozygote	MGI:1915851	Qars1	MP:0002092	abnormal eye morphology	undecided	female	Eye with optic nerve		3	2	1505	35
+heterozygote	MGI:1915956	Rgp1	MP:0000955	abnormal spinal cord morphology	undecided	female	Spinal cord		2	1	132	0
+heterozygote	MGI:1916066	Ppil1	MP:0002060	abnormal skin morphology	not_significant	male	Skin	0.00249	4	2	1523	30
+heterozygote	MGI:1916066	Ppil1	MP:0002135	abnormal kidney morphology	undecided	male	Kidney		3	1	1497	17
+heterozygote	MGI:1916066	Ppil1	MP:0002989	small kidney	undecided	male	Kidney		3	1	1497	1
+heterozygote	MGI:1916066	Ppil1	MP:0008528	polycystic kidney	undecided	female	Kidney		3	1	1491	0
+heterozygote	MGI:1916125	Tmcc2	MP:0000494	abnormal cecum morphology	undecided	female	Large intestine		3	3	1489	2
+heterozygote	MGI:1916125	Tmcc2	MP:0009476	enlarged cecum	undecided	female	Large intestine		3	3	1489	1
+heterozygote	MGI:1916216	Ngdn	MP:0009709	hydrometra	undecided	female	Uterus		2	1	829	1
+heterozygote	MGI:1916218	Cdan1	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.00625	7	2	1374	23
+heterozygote	MGI:1916218	Cdan1	MP:0001147	small testis	not_significant	male	Testes	0.00362	7	2	1374	17
+heterozygote	MGI:1916322	Ebna1bp2	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+heterozygote	MGI:1916338	Snapc3	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+heterozygote	MGI:1916858	Sec24d	MP:0000470	abnormal stomach morphology	undecided	male	Stomach		2	1	154	0
+heterozygote	MGI:1916858	Sec24d	MP:0000598	abnormal liver morphology	undecided	male	Liver		2	1	155	0
+heterozygote	MGI:1916863	Pofut2	MP:0000266	abnormal heart morphology	not_significant	male	Heart	0.00228	8	5	2207	313
+heterozygote	MGI:1916863	Pofut2	MP:0000274	enlarged heart	not_significant	male	Heart	0.00212	8	5	2207	308
+heterozygote	MGI:1916974	Rnaseh2a	MP:0001126	abnormal ovary morphology	undecided	female	Ovary		2	1	157	1
+heterozygote	MGI:1916996	Znhit6	MP:0000702	enlarged lymph nodes	not_significant	female	Lymph node	0.000126	8	3	1495	18
+heterozygote	MGI:1916996	Znhit6	MP:0002339	abnormal lymph node morphology	not_significant	female	Lymph node	0.000146	8	3	1495	19
+heterozygote	MGI:1917498	Dazap1	MP:0000266	abnormal heart morphology	not_significant	male	Heart	0.00228	8	5	2207	313
+heterozygote	MGI:1917498	Dazap1	MP:0000274	enlarged heart	not_significant	male	Heart	0.00212	8	5	2207	308
+heterozygote	MGI:1917649	Wwtr1	MP:0000266	abnormal heart morphology	not_significant	male	Heart	0.000972	7	5	2207	313
+heterozygote	MGI:1917649	Wwtr1	MP:0000274	enlarged heart	not_significant	male	Heart	0.000902	7	5	2207	308
+heterozygote	MGI:1917649	Wwtr1	MP:0002060	abnormal skin morphology	not_significant	female	Skin	0.0168	8	3	2294	167
+heterozygote	MGI:1917673	Tspan15	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	820	8
+heterozygote	MGI:1917728	Mipep	MP:0009709	hydrometra	undecided	female	Uterus		2	1	1382	3
+heterozygote	MGI:1917810	Wars2	MP:0000955	abnormal spinal cord morphology	undecided	male	Spinal cord		2	1	122	0
+heterozygote	MGI:1918573	Rassf8	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.000311	8	3	1374	23
+heterozygote	MGI:1918573	Rassf8	MP:0001147	small testis	not_significant	male	Testes	0.000139	8	3	1374	17
+heterozygote	MGI:1919257	Fndc3b	MP:0002631	abnormal epididymis morphology	undecided	male	Epididymis		2	2	1369	14
+heterozygote	MGI:1919257	Fndc3b	MP:0004931	enlarged epididymis	undecided	male	Epididymis		2	2	1369	13
+heterozygote	MGI:1919837	Pan3	MP:0009476	enlarged cecum	undecided	male	Large intestine		2	1	150	0
+heterozygote	MGI:1919899	Tmem209	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		2	2	151	16
+heterozygote	MGI:1919899	Tmem209	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+heterozygote	MGI:1919918	Skida1	MP:0000702	enlarged lymph nodes	undecided	female	Lymph node		2	1	157	6
+heterozygote	MGI:1920179	Dip2c	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+heterozygote	MGI:1920524	Gpbp1	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	820	8
+heterozygote	MGI:1921444	Rnd3	MP:0008528	polycystic kidney	undecided	female	Kidney		2	1	424	0
+heterozygote	MGI:1921453	Eif4enif1	MP:0001147	small testis	undecided	male	Testes		2	1	151	0
+heterozygote	MGI:1921462	Dnal1	MP:0002581	abnormal ileum morphology	undecided	female	Small intestine		2	1	157	0
+heterozygote	MGI:1921527	Chic2	MP:0004832	enlarged ovary	undecided	female	Ovary		2	1	424	0
+heterozygote	MGI:1922374	Nxnl2	MP:0000703	abnormal thymus morphology	not_significant	male	Thymus	0.0013	5	2	2207	24
+heterozygote	MGI:1922374	Nxnl2	MP:0000709	enlarged thymus	not_significant	male	Thymus	0.00111	5	2	2207	22
+heterozygote	MGI:1923428	Coa5	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+heterozygote	MGI:1923605	Tgds	MP:0001146	abnormal testis morphology	significant	male	Testes	5.81e-05	5	3	1374	23
+heterozygote	MGI:1923605	Tgds	MP:0001148	enlarged testis	significant	male	Testes	1.28e-06	5	3	1374	5
+heterozygote	MGI:1923605	Tgds	MP:0002092	abnormal eye morphology	undecided	female	Eye with optic nerve		2	2	1505	35
+heterozygote	MGI:1924203	Emsy	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.00386	7	2	2195	29
+heterozygote	MGI:1924203	Emsy	MP:0001148	enlarged testis	significant	male	Testes	8.63e-05	7	2	2195	3
+heterozygote	MGI:1924832	Mboat7	MP:0001157	small seminal vesicle	undecided	male	Seminal vesicle		2	1	401	0
+heterozygote	MGI:1924833	Notum	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+heterozygote	MGI:1926273	Mrpl12	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		2	2	151	16
+heterozygote	MGI:1928750	Rab2a	MP:0002060	abnormal skin morphology	undecided	female	Skin		2	1	157	10
+heterozygote	MGI:1929813	Cacna2d2	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+heterozygote	MGI:1929813	Cacna2d2	MP:0002060	abnormal skin morphology	not_significant	male	Skin	0.00249	4	2	1523	30
+heterozygote	MGI:1929813	Cacna2d2	MP:0002135	abnormal kidney morphology	significant	female	Kidney	3.91e-06	5	3	1491	9
+heterozygote	MGI:1929813	Cacna2d2	MP:0002989	small kidney	significant	female	Kidney	1.79e-07	5	3	1491	2
+heterozygote	MGI:1929813	Cacna2d2	MP:0003068	enlarged kidney	undecided	male	Kidney		3	1	1497	9
+heterozygote	MGI:1929872	Mogs	MP:0000681	abnormal thyroid gland morphology	not_significant	male	Thyroid	0.000112	7	2	606	0
+heterozygote	MGI:1929872	Mogs	MP:0002282	abnormal trachea morphology	significant	female	Trachea	8.91e-05	7	2	680	0
+heterozygote	MGI:1930128	Zc3h8	MP:0002060	abnormal skin morphology	not_significant	female	Skin	0.000102	8	5	2294	167
+heterozygote	MGI:1930842	Ankrd49	MP:0000709	enlarged thymus	undecided	female	Thymus		2	2	157	1
+heterozygote	MGI:1931144	Parva	MP:0000702	enlarged lymph nodes	significant	female	Lymph node	8.7e-07	8	4	2294	22
+heterozygote	MGI:1931144	Parva	MP:0002339	abnormal lymph node morphology	significant	female	Lymph node	8.7e-07	8	4	2294	22
+heterozygote	MGI:1931881	Dnajb12	MP:0000955	abnormal spinal cord morphology	undecided	male	Spinal cord		2	1	122	0
+heterozygote	MGI:1932404	Phip	MP:0001891	hydrocephaly	undecided	male	Brain		2	1	151	0
+heterozygote	MGI:1932404	Phip	MP:0002637	small uterus	undecided	female	Uterus		2	1	157	0
+heterozygote	MGI:1932404	Phip	MP:0011874	enlarged urinary bladder	undecided	male	Urinary bladder		2	2	151	2
+heterozygote	MGI:1932557	Letm1	MP:0002135	abnormal kidney morphology	undecided	female	Kidney		2	1	829	9
+heterozygote	MGI:1933825	Jam3	MP:0000759	abnormal skeletal muscle morphology	undecided	female	Skeletal muscle		3	1	132	0
+heterozygote	MGI:2139764	Sec24b	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		2	2	151	16
+heterozygote	MGI:2140103	Nmd3	MP:0000702	enlarged lymph nodes	undecided	female	Lymph node		2	1	157	6
+heterozygote	MGI:2140103	Nmd3	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	2	157	5
+heterozygote	MGI:2140872	N4bp2l1	MP:0003271	abnormal duodenum morphology	undecided	male	Small intestine		2	1	606	0
+heterozygote	MGI:2142166	C2cd3	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+heterozygote	MGI:2142186	Spred3	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		2	2	151	16
+heterozygote	MGI:2142186	Spred3	MP:0004832	enlarged ovary	undecided	female	Ovary		2	1	157	0
+heterozygote	MGI:2142951	Edc3	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		2	1	151	16
+heterozygote	MGI:2142951	Edc3	MP:0001146	abnormal testis morphology	undecided	male	Testes		2	1	151	0
+heterozygote	MGI:2142951	Edc3	MP:0002060	abnormal skin morphology	undecided	male	Skin		2	1	151	10
+heterozygote	MGI:2142951	Edc3	MP:0002135	abnormal kidney morphology	undecided	female	Kidney		2	1	157	0
+heterozygote	MGI:2142951	Edc3	MP:0003068	enlarged kidney	undecided	male	Kidney		2	1	151	0
+heterozygote	MGI:2143205	Nkapd1	MP:0002060	abnormal skin morphology	undecided	female	Skin	0.00256	4	2	1548	31
+heterozygote	MGI:2144738	Tedc1	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		2	2	151	16
+heterozygote	MGI:2144738	Tedc1	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+heterozygote	MGI:2144738	Tedc1	MP:0002060	abnormal skin morphology	undecided	male	Skin		2	1	151	10
+heterozygote	MGI:2145534	Ccno	MP:0002135	abnormal kidney morphology	undecided	female	Kidney	0.000293	4	2	1491	9
+heterozygote	MGI:2145534	Ccno	MP:0002989	small kidney	significant	female	Kidney	3.22e-05	4	2	1491	2
+heterozygote	MGI:2145900	Sack1h	MP:0000689	abnormal spleen morphology	not_significant	female	Spleen	0.00468	8	4	2294	223
+heterozygote	MGI:2147616	Otub1	MP:0006065	abnormal heart position or orientation	significant	female	Heart	6.25e-06	9	3	424	0
+heterozygote	MGI:2149820	Nans	MP:0002060	abnormal skin morphology	undecided	male	Skin		2	2	151	10
+heterozygote	MGI:2149946	Gopc	MP:0000494	abnormal cecum morphology	significant	female	Large intestine	1.82e-15	6	6	1489	2
+heterozygote	MGI:2149946	Gopc	MP:0009476	enlarged cecum	significant	female	Large intestine	4.56e-16	6	6	1489	1
+heterozygote	MGI:2385175	Msto1	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+heterozygote	MGI:2385261	Cnot3	MP:0000598	abnormal liver morphology	undecided	male	Liver		3	1	155	0
+heterozygote	MGI:2385261	Cnot3	MP:0002135	abnormal kidney morphology	undecided	male	Kidney		3	2	155	1
+heterozygote	MGI:2441680	Tmem8b	MP:0000157	abnormal sternum morphology	undecided	male	Sternum		2	2	52	5
+heterozygote	MGI:2441680	Tmem8b	MP:0001126	abnormal ovary morphology	undecided	female	Ovary		2	1	157	1
+heterozygote	MGI:2442252	Lrp4	MP:0000266	abnormal heart morphology	not_significant	male	Heart	0.000185	8	6	2207	313
+heterozygote	MGI:2442252	Lrp4	MP:0000274	enlarged heart	not_significant	male	Heart	0.000169	8	6	2207	308
+heterozygote	MGI:2442252	Lrp4	MP:0000689	abnormal spleen morphology	not_significant	male	Spleen	0.0029	8	4	2207	188
+heterozygote	MGI:2442252	Lrp4	MP:0000691	enlarged spleen	not_significant	male	Spleen	0.206	8	1	2207	62
+heterozygote	MGI:2442926	Mettl14	MP:0000689	abnormal spleen morphology	undecided	female	Spleen		2	1	157	5
+heterozygote	MGI:2442926	Mettl14	MP:0000692	small spleen	undecided	male	Spleen		2	1	151	1
+heterozygote	MGI:2442926	Mettl14	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+heterozygote	MGI:2442926	Mettl14	MP:0002060	abnormal skin morphology	undecided	female	Skin		2	1	157	10
+heterozygote	MGI:2443008	Trappc8	MP:0001944	abnormal pancreas morphology	undecided	male	Pancreas		2	1	151	0
+heterozygote	MGI:2443324	Fbxw16	MP:0000703	abnormal thymus morphology	significant	female	Thymus	5.18e-06	8	6	2294	174
+heterozygote	MGI:2443324	Fbxw16	MP:0000706	small thymus	not_significant	male	Thymus	0.00946	7	1	2207	2
+heterozygote	MGI:2443324	Fbxw16	MP:0000709	enlarged thymus	significant	female	Thymus	4.84e-06	8	6	2294	172
+heterozygote	MGI:2443369	Fgd5	MP:0000598	abnormal liver morphology	significant	female	Liver	1.69e-10	4	4	1490	3
+heterozygote	MGI:2443369	Fgd5	MP:0000601	small liver	significant	female	Liver	2.42e-11	4	4	1490	1
+heterozygote	MGI:2443369	Fgd5	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.00186	4	2	1374	23
+heterozygote	MGI:2443369	Fgd5	MP:0001147	small testis	not_significant	male	Testes	0.00106	4	2	1374	17
+heterozygote	MGI:2443369	Fgd5	MP:0002135	abnormal kidney morphology	undecided	male	Kidney		2	2	1497	17
+heterozygote	MGI:2443369	Fgd5	MP:0003068	enlarged kidney	undecided	male	Kidney		2	2	1497	9
+heterozygote	MGI:2444031	Alg6	MP:0011874	enlarged urinary bladder	undecided	male	Urinary bladder		2	2	151	2
+heterozygote	MGI:2444748	Chd7	MP:0000492	abnormal rectum morphology	significant	female	Large intestine	1.26e-09	5	5	154	0
+heterozygote	MGI:2444748	Chd7	MP:0000598	abnormal liver morphology	significant	male	Liver	1.22e-09	5	5	155	0
+heterozygote	MGI:2444748	Chd7	MP:0000689	abnormal spleen morphology	significant	female	Spleen	7.09e-09	5	5	156	1
+heterozygote	MGI:2444748	Chd7	MP:0000703	abnormal thymus morphology	significant	male	Thymus	1.9e-07	5	4	155	0
+heterozygote	MGI:2444748	Chd7	MP:0000706	small thymus	significant	male	Thymus	1.9e-07	5	4	155	0
+heterozygote	MGI:2444748	Chd7	MP:0002092	abnormal eye morphology	significant	female	Eye with optic nerve	1.52e-05	5	3	154	0
+heterozygote	MGI:2444748	Chd7	MP:0002152	abnormal brain morphology	significant	female	Brain	1.26e-09	5	5	154	0
+heterozygote	MGI:2444993	Rsbn1	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	401	0
+heterozygote	MGI:2445053	Ccbe1	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		3	1	1382	4
+heterozygote	MGI:2445053	Ccbe1	MP:0004906	enlarged uterus	undecided	female	Uterus		3	1	1382	1
+heterozygote	MGI:2445087	Hid1	MP:0004931	enlarged epididymis	undecided	male	Epididymis		2	1	820	0
+heterozygote	MGI:2447362	Slc24a4	MP:0000709	enlarged thymus	undecided	female	Thymus		2	1	424	0
+heterozygote	MGI:2447670	Mgrn1	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+heterozygote	MGI:2449057	Gars1	MP:0000692	small spleen	undecided	male	Spleen		2	2	151	1
+heterozygote	MGI:2651811	Tph2	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+heterozygote	MGI:2651811	Tph2	MP:0001148	enlarged testis	undecided	male	Testes		3	1	1374	5
+heterozygote	MGI:2651811	Tph2	MP:0002060	abnormal skin morphology	significant	female	Skin	9.32e-05	5	3	1548	31
+heterozygote	MGI:2670969	Nrde2	MP:0000689	abnormal spleen morphology	not_significant	female	Spleen	0.00468	8	4	2294	223
+heterozygote	MGI:2672118	Col27a1	MP:0000691	enlarged spleen	not_significant	male	Spleen	0.0323	4	1	1587	12
+heterozygote	MGI:2672118	Col27a1	MP:0000692	small spleen	not_significant	male	Spleen	0.0249	4	1	1587	9
+heterozygote	MGI:2677480	Thoc6	MP:0004832	enlarged ovary	undecided	female	Ovary		2	1	157	0
+heterozygote	MGI:2679336	Satb2	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		2	1	151	16
+heterozygote	MGI:2679336	Satb2	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+heterozygote	MGI:2681865	Zfat	MP:0000703	abnormal thymus morphology	not_significant	female	Thymus	0.00189	8	4	2294	174
+heterozygote	MGI:2681865	Zfat	MP:0000709	enlarged thymus	not_significant	female	Thymus	0.00181	8	4	2294	172
+heterozygote	MGI:2685307	H1f10	MP:0000955	abnormal spinal cord morphology	undecided	female	Spinal cord		2	1	132	0
+heterozygote	MGI:2685574	Dnai2	MP:0011874	enlarged urinary bladder	undecided	male	Urinary bladder		2	2	151	2
+heterozygote	MGI:3029290	Zfp281	MP:0000689	abnormal spleen morphology	undecided	male	Spleen		2	2	1587	23
+heterozygote	MGI:3029290	Zfp281	MP:0000692	small spleen	undecided	male	Spleen		2	2	1587	9
+heterozygote	MGI:3039628	Rsad1	MP:0000702	enlarged lymph nodes	undecided	female	Lymph node		2	1	157	6
+heterozygote	MGI:3039628	Rsad1	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+heterozygote	MGI:3643902	Gnptab	MP:0002135	abnormal kidney morphology	not_significant	male	Kidney	0.000898	4	2	1497	17
+heterozygote	MGI:3643902	Gnptab	MP:0003068	enlarged kidney	not_significant	male	Kidney	0.000291	4	2	1497	9
+heterozygote	MGI:88105	Atp1a1	MP:0000689	abnormal spleen morphology	not_significant	male	Spleen	0.00156	7	4	2207	188
+heterozygote	MGI:88105	Atp1a1	MP:0002060	abnormal skin morphology	not_significant	female	Skin	0.0168	8	3	2294	167
+heterozygote	MGI:88108	Atp1b1	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.00186	4	2	1374	23
+heterozygote	MGI:88108	Atp1b1	MP:0001148	enlarged testis	not_significant	male	Testes	0.000132	4	2	1374	5
+heterozygote	MGI:88302	Ccnb1	MP:0009552	urinary bladder obstruction	undecided	male	Urinary bladder		2	1	401	0
+heterozygote	MGI:88591	Cyp21a1	MP:0002060	abnormal skin morphology	undecided	male	Skin		2	1	151	10
+heterozygote	MGI:894332	Ebf2	MP:0000689	abnormal spleen morphology	significant	male	Spleen	9.62e-07	6	4	1587	23
+heterozygote	MGI:894332	Ebf2	MP:0000692	small spleen	significant	male	Spleen	6.46e-06	6	3	1587	9
+heterozygote	MGI:894332	Ebf2	MP:0002135	abnormal kidney morphology	undecided	male	Kidney		3	1	1497	17
+heterozygote	MGI:894332	Ebf2	MP:0002637	small uterus	undecided	female	Uterus		2	1	1382	0
+heterozygote	MGI:894332	Ebf2	MP:0002989	small kidney	undecided	female	Kidney		2	2	1491	2
+heterozygote	MGI:894332	Ebf2	MP:0002997	enlarged seminal vesicle	undecided	male	Seminal vesicle		3	1	1376	0
+heterozygote	MGI:894332	Ebf2	MP:0003068	enlarged kidney	undecided	male	Kidney		3	1	1497	9
+heterozygote	MGI:95299	Eif2s1	MP:0002060	abnormal skin morphology	undecided	female	Skin		2	1	1548	31
+heterozygote	MGI:95482	Fah	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+heterozygote	MGI:95482	Fah	MP:0001148	enlarged testis	undecided	male	Testes		3	1	1374	5
+heterozygote	MGI:95482	Fah	MP:0002060	abnormal skin morphology	not_significant	male	Skin	0.00249	4	2	1523	30
+heterozygote	MGI:95482	Fah	MP:0002135	abnormal kidney morphology	undecided	female	Kidney		3	1	1491	9
+heterozygote	MGI:95482	Fah	MP:0002989	small kidney	undecided	female	Kidney		3	1	1491	2
+heterozygote	MGI:95482	Fah	MP:0003068	enlarged kidney	undecided	male	Kidney		2	1	1497	9
+heterozygote	MGI:95623	Gabrg2	MP:0001126	abnormal ovary morphology	undecided	female	Ovary		2	1	1375	2
+heterozygote	MGI:95623	Gabrg2	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.00186	4	2	1374	23
+heterozygote	MGI:95623	Gabrg2	MP:0001148	enlarged testis	not_significant	male	Testes	0.000132	4	2	1374	5
+heterozygote	MGI:95623	Gabrg2	MP:0002060	abnormal skin morphology	undecided	female	Skin		3	2	1548	31
+heterozygote	MGI:95662	Gata2	MP:0002631	abnormal epididymis morphology	significant	male	Epididymis	8.44e-05	8	3	1369	14
+heterozygote	MGI:95662	Gata2	MP:0004727	absent epididymis	not_significant	male	Epididymis	0.00581	8	1	1369	0
+heterozygote	MGI:95662	Gata2	MP:0004931	enlarged epididymis	not_significant	male	Epididymis	0.00299	8	2	1369	13
+heterozygote	MGI:95792	Got2	MP:0000691	enlarged spleen	not_significant	female	Spleen	0.037	4	1	1598	14
+heterozygote	MGI:95792	Got2	MP:0000692	small spleen	undecided	female	Spleen	0.0223	4	1	1598	8
+heterozygote	MGI:95792	Got2	MP:0002989	small kidney	significant	female	Kidney	3.22e-05	4	2	1491	2
+heterozygote	MGI:96623	Itpr1	MP:0004930	small epididymis	undecided	male	Epididymis		2	1	151	0
+heterozygote	MGI:96816	Loricrin	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.00452	6	2	1374	23
+heterozygote	MGI:96816	Loricrin	MP:0001147	small testis	not_significant	male	Testes	0.00261	6	2	1374	17
+heterozygote	MGI:96909	Maf	MP:0000689	abnormal spleen morphology	significant	female	Spleen	9.21e-05	6	3	1598	25
+heterozygote	MGI:96909	Maf	MP:0000691	enlarged spleen	not_significant	female	Spleen	0.00137	6	2	1598	14
+heterozygote	MGI:96909	Maf	MP:0000692	small spleen	not_significant	female	Spleen	0.0332	6	1	1598	8
+heterozygote	MGI:97473	Pah	MP:0000157	abnormal sternum morphology	undecided	male	Sternum		2	2	52	5
+heterozygote	MGI:97490	Pax6	MP:0001293	anophthalmia	significant	female	Eye with optic nerve	4.09e-10	7	5	1505	8
+heterozygote	MGI:97490	Pax6	MP:0001297	microphthalmia	significant	male	Eye with optic nerve	1.06e-17	7	7	1496	2
+heterozygote	MGI:97490	Pax6	MP:0002092	abnormal eye morphology	significant	male	Eye with optic nerve	1.01e-15	7	7	1496	7
+heterozygote	MGI:97496	Pbx3	MP:0003578	absent ovary	undecided	female	Ovary		2	2	424	0
+heterozygote	MGI:97531	Pdgfrb	MP:0000274	enlarged heart	undecided	male	Heart		2	2	401	1
+heterozygote	MGI:97531	Pdgfrb	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	401	0
+heterozygote	MGI:97548	Pfkm	MP:0000598	abnormal liver morphology	significant	female	Liver	5.37e-05	4	2	1490	3
+heterozygote	MGI:97548	Pfkm	MP:0000601	small liver	significant	female	Liver	1.61e-05	4	2	1490	1
+heterozygote	MGI:97548	Pfkm	MP:0001146	abnormal testis morphology	undecided	male	Testes		2	2	1374	23
+heterozygote	MGI:97548	Pfkm	MP:0001148	enlarged testis	undecided	male	Testes		2	2	1374	5
+heterozygote	MGI:97548	Pfkm	MP:0002060	abnormal skin morphology	undecided	female	Skin		3	2	1548	31
+heterozygote	MGI:97613	Plcb1	MP:0002135	abnormal kidney morphology	not_significant	male	Kidney	0.000898	4	2	1497	17
+heterozygote	MGI:97613	Plcb1	MP:0003068	enlarged kidney	not_significant	male	Kidney	0.000291	4	2	1497	9
+heterozygote	MGI:97809	Ptprb	MP:0000689	abnormal spleen morphology	not_significant	male	Spleen	0.00156	7	4	2207	188
+heterozygote	MGI:97809	Ptprb	MP:0000692	small spleen	not_significant	male	Spleen	0.000465	7	2	2207	9
+heterozygote	MGI:97845	Rac1	MP:0000689	abnormal spleen morphology	undecided	female	Spleen	0.00544	7	2	1598	25
+heterozygote	MGI:97845	Rac1	MP:0000691	enlarged spleen	undecided	female	Spleen	0.0637	7	1	1598	14
+heterozygote	MGI:97845	Rac1	MP:0000702	enlarged lymph nodes	undecided	female	Lymph node	0.0737	6	1	1495	18
+heterozygote	MGI:97845	Rac1	MP:0001146	abnormal testis morphology	undecided	male	Testes		2	1	1374	23
+heterozygote	MGI:97845	Rac1	MP:0001147	small testis	undecided	male	Testes		2	1	1374	17
+heterozygote	MGI:97845	Rac1	MP:0001293	anophthalmia	undecided	female	Eye with optic nerve	0.041	7	1	1505	8
+heterozygote	MGI:97845	Rac1	MP:0001297	microphthalmia	not_significant	female	Eye with optic nerve	0.000813	7	2	1505	8
+heterozygote	MGI:97845	Rac1	MP:0002092	abnormal eye morphology	not_significant	female	Eye with optic nerve	0.000479	7	3	1505	35
+heterozygote	MGI:97845	Rac1	MP:0002339	abnormal lymph node morphology	undecided	female	Lymph node	0.0775	6	1	1495	19
+heterozygote	MGI:98366	Sox4	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		3	1	1382	4
+heterozygote	MGI:98366	Sox4	MP:0004906	enlarged uterus	undecided	female	Uterus		3	1	1382	1
+heterozygote	MGI:98386	Sptan1	MP:0001297	microphthalmia	not_significant	female	Eye with optic nerve	0.000236	4	2	1505	8
+heterozygote	MGI:98386	Sptan1	MP:0002092	abnormal eye morphology	not_significant	female	Eye with optic nerve	0.0034	4	2	1505	35
+heterozygote	MGI:98493	Tbx1	MP:0002060	abnormal skin morphology	not_significant	female	Skin	0.00256	4	2	1548	31
+heterozygote	MGI:98535	Tcp1	MP:0001293	anophthalmia	undecided	female	Eye with optic nerve		2	2	680	3
+heterozygote	MGI:98727	Tgfb3	MP:0001146	abnormal testis morphology	undecided	male	Testes		2	1	151	0
+heterozygote	MGI:98729	Tgfbr2	MP:0000266	abnormal heart morphology	undecided	female	Heart		3	2	156	1
+heterozygote	MGI:98729	Tgfbr2	MP:0000274	enlarged heart	undecided	female	Heart		3	2	156	1
+heterozygote	MGI:98729	Tgfbr2	MP:0000598	abnormal liver morphology	undecided	female	Liver		3	2	156	1
+heterozygote	MGI:98729	Tgfbr2	MP:0000601	small liver	undecided	female	Liver		3	2	156	0
+heterozygote	MGI:98729	Tgfbr2	MP:0002135	abnormal kidney morphology	undecided	female	Kidney		3	2	156	0
+heterozygote	MGI:98729	Tgfbr2	MP:0003068	enlarged kidney	undecided	female	Kidney		3	2	156	0
+heterozygote	MGI:98791	Top2b	MP:0000689	abnormal spleen morphology	significant	male	Spleen	3.79e-05	5	3	1587	23
+heterozygote	MGI:98791	Top2b	MP:0000692	small spleen	significant	male	Spleen	3.25e-06	5	3	1587	9
+heterozygote	MGI:98872	Twist1	MP:0002152	abnormal brain morphology	undecided	male	Brain		3	3	154	0
+heterozygote	MGI:98973	Xdh	MP:0002060	abnormal skin morphology	undecided	male	Skin		3	1	1523	30
+heterozygote	MGI:99161	Pcgf2	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.000311	8	3	1374	23
+heterozygote	MGI:99161	Pcgf2	MP:0001147	small testis	not_significant	male	Testes	0.000139	8	3	1374	17
+homozygote	MGI:101770	Bfsp1	MP:0002092	abnormal eye morphology	significant	male	Eye with optic nerve	6.88e-10	8	5	1496	7
+homozygote	MGI:101938	Mlh1	MP:0001147	small testis	undecided	male	Testes		2	2	401	0
+homozygote	MGI:102467	Ptpn14	MP:0001120	abnormal uterus morphology	significant	female	Uterus	2.97e-12	5	5	1382	4
+homozygote	MGI:102467	Ptpn14	MP:0004906	enlarged uterus	significant	female	Uterus	1.63e-10	5	4	1382	1
+homozygote	MGI:102467	Ptpn14	MP:0009709	hydrometra	significant	female	Uterus	4.49e-07	5	3	1382	3
+homozygote	MGI:102563	Dct	MP:0002060	abnormal skin morphology	significant	male	Skin	1.11e-10	6	6	1523	30
+homozygote	MGI:102774	Aimp1	MP:0003642	absent seminal vesicle	undecided	male	Seminal vesicle		2	1	151	0
+homozygote	MGI:103007	Epb41l4a	MP:0002135	abnormal kidney morphology	undecided	female	Kidney		2	1	132	0
+homozygote	MGI:103063	Stat1	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		2	2	46	0
+homozygote	MGI:103177	Mpz	MP:0001175	abnormal lung morphology	undecided	male	Lung		2	2	150	3
+homozygote	MGI:103222	Zbtb16	MP:0000598	abnormal liver morphology	undecided	female	Liver	0.0107	4	1	1490	3
+homozygote	MGI:103222	Zbtb16	MP:0000601	small liver	undecided	female	Liver	0.00535	4	1	1490	1
+homozygote	MGI:103222	Zbtb16	MP:0000774	decreased brain size	significant	male	Brain	5.37e-06	4	2	1492	0
+homozygote	MGI:103222	Zbtb16	MP:0001146	abnormal testis morphology	significant	male	Testes	2.38e-09	5	5	1374	23
+homozygote	MGI:103222	Zbtb16	MP:0001147	small testis	significant	male	Testes	6.38e-10	5	5	1374	17
+homozygote	MGI:103222	Zbtb16	MP:0002152	abnormal brain morphology	significant	male	Brain	3.21e-05	4	2	1492	2
+homozygote	MGI:103305	Alk	MP:0002092	abnormal eye morphology	undecided	female	Eye with optic nerve		2	2	680	3
+homozygote	MGI:104517	Xrcc5	MP:0000689	abnormal spleen morphology	not_significant	male	Spleen	0.000215	8	5	2207	188
+homozygote	MGI:104517	Xrcc5	MP:0000692	small spleen	significant	female	Spleen	5.83e-12	8	5	2294	3
+homozygote	MGI:104517	Xrcc5	MP:0000703	abnormal thymus morphology	significant	male	Thymus	1e-10	8	6	2207	24
+homozygote	MGI:104517	Xrcc5	MP:0000706	small thymus	significant	female	Thymus	9.5e-19	8	7	2294	1
+homozygote	MGI:104556	Cdkn1a	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.00625	7	2	1374	23
+homozygote	MGI:104556	Cdkn1a	MP:0001147	small testis	not_significant	male	Testes	0.00362	7	2	1374	17
+homozygote	MGI:104634	Tle3	MP:0000774	decreased brain size	undecided	female	Brain		3	1	1487	1
+homozygote	MGI:104634	Tle3	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+homozygote	MGI:104634	Tle3	MP:0001147	small testis	undecided	male	Testes		3	1	1374	17
+homozygote	MGI:104634	Tle3	MP:0002152	abnormal brain morphology	undecided	female	Brain		3	1	1487	2
+homozygote	MGI:104650	Cnr2	MP:0002060	abnormal skin morphology	significant	female	Skin	3.14e-06	6	4	1548	31
+homozygote	MGI:104655	Ambn	MP:0002060	abnormal skin morphology	undecided	male	Skin		2	2	1523	30
+homozygote	MGI:104655	Ambn	MP:0002135	abnormal kidney morphology	undecided	female	Kidney		3	1	1491	9
+homozygote	MGI:104655	Ambn	MP:0002989	small kidney	undecided	female	Kidney		3	1	1491	2
+homozygote	MGI:104655	Ambn	MP:0003068	enlarged kidney	undecided	male	Kidney		3	1	1497	9
+homozygote	MGI:104669	Man2a1	MP:0000494	abnormal cecum morphology	undecided	female	Large intestine		2	1	829	7
+homozygote	MGI:104725	Atn1	MP:0002060	abnormal skin morphology	significant	male	Skin	2.73e-06	6	4	401	6
+homozygote	MGI:104785	Myo6	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+homozygote	MGI:104785	Myo6	MP:0011874	enlarged urinary bladder	undecided	male	Urinary bladder		2	2	151	2
+homozygote	MGI:105089	Hsd17b4	MP:0002637	small uterus	undecided	female	Uterus		2	2	157	0
+homozygote	MGI:105098	Ube3a	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	820	8
+homozygote	MGI:105917	Fer	MP:0002092	abnormal eye morphology	undecided	female	Eye with optic nerve		2	2	157	3
+homozygote	MGI:105968	Txlna	MP:0001147	small testis	undecided	male	Testes		2	2	401	0
+homozygote	MGI:106227	Capza1	MP:0002060	abnormal skin morphology	undecided	female	Skin		2	1	157	10
+homozygote	MGI:106281	Ilrun	MP:0001157	small seminal vesicle	significant	male	Seminal vesicle	6.58e-05	7	2	1376	1
+homozygote	MGI:106281	Ilrun	MP:0002060	abnormal skin morphology	undecided	male	Skin		2	1	151	10
+homozygote	MGI:106403	Spg21	MP:0000266	abnormal heart morphology	undecided	male	Heart		2	1	820	0
+homozygote	MGI:106562	Dbndd2	MP:0001147	small testis	undecided	male	Testes		2	1	151	0
+homozygote	MGI:106562	Dbndd2	MP:0004930	small epididymis	undecided	male	Epididymis		2	1	151	0
+homozygote	MGI:106604	Gpld1	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.00625	7	2	1374	23
+homozygote	MGI:106604	Gpld1	MP:0001147	small testis	not_significant	male	Testes	0.00362	7	2	1374	17
+homozygote	MGI:106626	Dusp8	MP:0000774	decreased brain size	significant	female	Brain	3.81e-14	9	6	1487	1
+homozygote	MGI:106626	Dusp8	MP:0002060	abnormal skin morphology	undecided	male	Skin		3	2	1523	30
+homozygote	MGI:106626	Dusp8	MP:0002135	abnormal kidney morphology	undecided	female	Kidney		3	1	1491	9
+homozygote	MGI:106626	Dusp8	MP:0002152	abnormal brain morphology	significant	female	Brain	1.52e-13	9	6	1487	2
+homozygote	MGI:106626	Dusp8	MP:0002989	small kidney	undecided	female	Kidney		3	1	1491	2
+homozygote	MGI:106913	Abi2	MP:0001147	small testis	undecided	male	Testes		2	1	151	0
+homozygote	MGI:106913	Abi2	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+homozygote	MGI:107159	Hmx2	MP:0002135	abnormal kidney morphology	significant	male	Kidney	8.52e-09	7	5	1497	17
+homozygote	MGI:107159	Hmx2	MP:0003068	enlarged kidney	not_significant	female	Kidney	0.0297	9	1	1491	4
+homozygote	MGI:107159	Hmx2	MP:0008528	polycystic kidney	significant	female	Kidney	1.5e-07	9	3	1491	0
+homozygote	MGI:107191	Bmpr1b	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.00305	5	2	1374	23
+homozygote	MGI:107191	Bmpr1b	MP:0001147	small testis	not_significant	male	Testes	0.00176	5	2	1374	17
+homozygote	MGI:107191	Bmpr1b	MP:0001157	small seminal vesicle	undecided	male	Seminal vesicle		3	1	1376	1
+homozygote	MGI:107191	Bmpr1b	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		3	1	1376	1
+homozygote	MGI:107399	Il17ra	MP:0000598	abnormal liver morphology	significant	female	Liver	5.37e-05	4	2	1490	3
+homozygote	MGI:107399	Il17ra	MP:0000601	small liver	significant	female	Liver	1.61e-05	4	2	1490	1
+homozygote	MGI:107399	Il17ra	MP:0001120	abnormal uterus morphology	significant	female	Uterus	9.34e-05	4	2	1382	4
+homozygote	MGI:107399	Il17ra	MP:0001126	abnormal ovary morphology	undecided	female	Ovary		3	1	1375	2
+homozygote	MGI:107399	Il17ra	MP:0002060	abnormal skin morphology	undecided	female	Skin		3	1	1548	31
+homozygote	MGI:107444	Efna5	MP:0000642	enlarged adrenal glands	undecided	female	Adrenal gland		2	1	829	0
+homozygote	MGI:107444	Efna5	MP:0003068	enlarged kidney	undecided	female	Kidney		2	1	829	1
+homozygote	MGI:107444	Efna5	MP:0004906	enlarged uterus	undecided	female	Uterus		2	1	829	2
+homozygote	MGI:107444	Efna5	MP:0008528	polycystic kidney	undecided	male	Kidney		2	1	820	2
+homozygote	MGI:107444	Efna5	MP:0009709	hydrometra	undecided	female	Uterus		2	1	829	1
+homozygote	MGI:107558	Sema3a	MP:0001157	small seminal vesicle	undecided	male	Seminal vesicle		2	1	2197	2
+homozygote	MGI:107558	Sema3a	MP:0001293	anophthalmia	undecided	female	Eye with optic nerve		2	2	2294	3
+homozygote	MGI:107558	Sema3a	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	2197	28
+homozygote	MGI:107558	Sema3a	MP:0002092	abnormal eye morphology	undecided	male	Eye with optic nerve		2	1	2207	6
+homozygote	MGI:107558	Sema3a	MP:0002631	abnormal epididymis morphology	undecided	male	Epididymis		2	1	2186	12
+homozygote	MGI:107731	Dnah2	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+homozygote	MGI:107823	Ctsk	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+homozygote	MGI:108011	Nobox	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+homozygote	MGI:108061	Wnt10b	MP:0000494	abnormal cecum morphology	significant	male	Large intestine	6.2e-07	7	3	1494	2
+homozygote	MGI:109125	Timp4	MP:0002060	abnormal skin morphology	not_significant	female	Skin	0.00256	4	2	1548	31
+homozygote	MGI:109178	Fgf13	MP:0000689	abnormal spleen morphology	not_significant	male	Spleen	0.0255	8	3	2207	188
+homozygote	MGI:109178	Fgf13	MP:0000692	small spleen	not_significant	female	Spleen	0.0138	8	1	2294	3
+homozygote	MGI:109185	Ccn3	MP:0000692	small spleen	undecided	male	Spleen		3	1	1587	9
+homozygote	MGI:109232	Npas2	MP:0000702	enlarged lymph nodes	not_significant	female	Lymph node	0.000999	4	2	1495	18
+homozygote	MGI:109232	Npas2	MP:0002060	abnormal skin morphology	undecided	female	Skin		3	1	1548	31
+homozygote	MGI:109232	Npas2	MP:0002339	abnormal lymph node morphology	not_significant	female	Lymph node	0.0011	4	2	1495	19
+homozygote	MGI:109272	Vipr1	MP:0000494	abnormal cecum morphology	significant	female	Large intestine	1.29e-11	4	4	2294	2
+homozygote	MGI:109272	Vipr1	MP:0009477	small cecum	significant	female	Large intestine	4.31e-12	4	4	2294	1
+homozygote	MGI:109375	Fut1	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	820	8
+homozygote	MGI:109519	Msh3	MP:0002135	abnormal kidney morphology	not_significant	male	Kidney	0.000898	4	2	1497	17
+homozygote	MGI:109519	Msh3	MP:0003068	enlarged kidney	not_significant	male	Kidney	0.000291	4	2	1497	9
+homozygote	MGI:1095405	Ptch2	MP:0011874	enlarged urinary bladder	undecided	male	Urinary bladder		2	1	401	0
+homozygote	MGI:109587	Tnfrsf11b	MP:0000691	enlarged spleen	not_significant	male	Spleen	0.0323	4	1	1587	12
+homozygote	MGI:109587	Tnfrsf11b	MP:0000692	small spleen	not_significant	male	Spleen	0.0249	4	1	1587	9
+homozygote	MGI:109587	Tnfrsf11b	MP:0001293	anophthalmia	not_significant	female	Eye with optic nerve	0.0295	5	1	1505	8
+homozygote	MGI:109587	Tnfrsf11b	MP:0002060	abnormal skin morphology	undecided	female	Skin		3	1	1548	31
+homozygote	MGI:109587	Tnfrsf11b	MP:0002092	abnormal eye morphology	not_significant	female	Eye with optic nerve	0.000142	5	3	1505	35
+homozygote	MGI:109587	Tnfrsf11b	MP:0009084	blind uterus	undecided	female	Uterus		2	1	1382	0
+homozygote	MGI:1096324	Lst1	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.00625	7	2	1374	23
+homozygote	MGI:1096324	Lst1	MP:0001147	small testis	not_significant	male	Testes	0.00362	7	2	1374	17
+homozygote	MGI:1096337	Ephb1	MP:0000689	abnormal spleen morphology	not_significant	female	Spleen	0.0786	5	1	1598	25
+homozygote	MGI:1096337	Ephb1	MP:0000691	enlarged spleen	not_significant	female	Spleen	0.046	5	1	1598	14
+homozygote	MGI:1096337	Ephb1	MP:0000692	small spleen	not_significant	male	Spleen	0.000259	4	2	1587	9
+homozygote	MGI:1096337	Ephb1	MP:0002135	abnormal kidney morphology	undecided	male	Kidney		3	1	1497	17
+homozygote	MGI:1096337	Ephb1	MP:0003068	enlarged kidney	undecided	female	Kidney		3	1	1491	4
+homozygote	MGI:1096873	Irf4	MP:0000689	abnormal spleen morphology	significant	male	Spleen	3.13e-12	8	7	1587	23
+homozygote	MGI:1096873	Irf4	MP:0000691	enlarged spleen	significant	male	Spleen	7.79e-14	8	7	1587	12
+homozygote	MGI:1096873	Irf4	MP:0000702	enlarged lymph nodes	significant	male	Lymph node	2.02e-06	4	3	1497	10
+homozygote	MGI:1096873	Irf4	MP:0002339	abnormal lymph node morphology	significant	male	Lymph node	3.96e-06	4	3	1497	13
+homozygote	MGI:1097156	Ptgis	MP:0000702	enlarged lymph nodes	significant	male	Lymph node	2.75e-05	8	3	1497	10
+homozygote	MGI:1097156	Ptgis	MP:0002135	abnormal kidney morphology	significant	female	Kidney	3.92e-17	8	8	1491	9
+homozygote	MGI:1097156	Ptgis	MP:0002339	abnormal lymph node morphology	significant	male	Lymph node	5.35e-05	8	3	1497	13
+homozygote	MGI:1097156	Ptgis	MP:0002989	small kidney	significant	female	Kidney	8.65e-17	8	7	1491	2
+homozygote	MGI:1097156	Ptgis	MP:0008528	polycystic kidney	significant	male	Kidney	3.94e-07	8	3	1497	1
+homozygote	MGI:1098233	Impact	MP:0009709	hydrometra	undecided	female	Uterus		2	1	1382	3
+homozygote	MGI:1098264	Kif13a	MP:0001146	abnormal testis morphology	significant	male	Testes	5.81e-05	5	3	1374	23
+homozygote	MGI:1098264	Kif13a	MP:0001148	enlarged testis	not_significant	male	Testes	0.000219	5	2	1374	5
+homozygote	MGI:1098264	Kif13a	MP:0009709	hydrometra	undecided	female	Uterus		2	1	1382	3
+homozygote	MGI:1098783	Rhpn1	MP:0002135	abnormal kidney morphology	significant	female	Kidney	1.18e-07	7	4	1491	9
+homozygote	MGI:1194495	Fpr3	MP:0000495	abnormal colon morphology	undecided	male	Large intestine		2	1	46	0
+homozygote	MGI:1194495	Fpr3	MP:0002581	abnormal ileum morphology	undecided	male	Small intestine		2	1	46	0
+homozygote	MGI:1194891	Gpc1	MP:0000774	decreased brain size	significant	male	Brain	7.18e-11	6	4	1492	0
+homozygote	MGI:1194891	Gpc1	MP:0002152	abnormal brain morphology	significant	male	Brain	1.07e-09	6	4	1492	2
+homozygote	MGI:1195262	Man2b2	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		2	2	151	16
+homozygote	MGI:1195262	Man2b2	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+homozygote	MGI:1195264	Slc3a1	MP:0000538	abnormal urinary bladder morphology	significant	male	Urinary bladder	9.94e-18	8	8	1499	7
+homozygote	MGI:1195264	Slc3a1	MP:0002135	abnormal kidney morphology	significant	male	Kidney	1.69e-15	8	8	1497	17
+homozygote	MGI:1195264	Slc3a1	MP:0002989	small kidney	significant	male	Kidney	7.4e-05	8	2	1497	1
+homozygote	MGI:1195264	Slc3a1	MP:0003068	enlarged kidney	not_significant	male	Kidney	0.00133	8	2	1497	9
+homozygote	MGI:1195264	Slc3a1	MP:0008528	polycystic kidney	not_significant	female	Kidney	0.00268	4	1	1491	0
+homozygote	MGI:1195264	Slc3a1	MP:0009552	urinary bladder obstruction	not_significant	male	Urinary bladder	0.0211	8	1	1499	3
+homozygote	MGI:1195264	Slc3a1	MP:0011625	cystolithiasis	significant	male	Urinary bladder	8.7e-13	8	5	1499	0
+homozygote	MGI:1195264	Slc3a1	MP:0011874	enlarged urinary bladder	significant	male	Urinary bladder	3.93e-07	8	3	1499	1
+homozygote	MGI:1196250	Klrk1	MP:0002060	abnormal skin morphology	undecided	male	Skin		3	1	1523	30
+homozygote	MGI:1196297	Hgsnat	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		2	2	151	16
+homozygote	MGI:1196419	Ccpg1	MP:0001944	abnormal pancreas morphology	undecided	male	Pancreas		2	2	820	1
+homozygote	MGI:1201678	Cacna1g	MP:0000689	abnormal spleen morphology	undecided	male	Spleen	0.059	4	1	1587	23
+homozygote	MGI:1201678	Cacna1g	MP:0001148	enlarged testis	undecided	male	Testes		2	2	1374	5
+homozygote	MGI:1201678	Cacna1g	MP:0002135	abnormal kidney morphology	not_significant	male	Kidney	0.000898	4	2	1497	17
+homozygote	MGI:1201678	Cacna1g	MP:0003068	enlarged kidney	not_significant	male	Kidney	0.000291	4	2	1497	9
+homozygote	MGI:1202301	Itch	MP:0000691	enlarged spleen	undecided	female	Spleen		3	2	424	0
+homozygote	MGI:1202301	Itch	MP:0003068	enlarged kidney	undecided	female	Kidney		3	2	424	0
+homozygote	MGI:1202713	Rhag	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.00386	7	2	2195	29
+homozygote	MGI:1202713	Rhag	MP:0001147	small testis	not_significant	male	Testes	0.00212	7	2	2195	21
+homozygote	MGI:1261428	Chchd2	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+homozygote	MGI:1261428	Chchd2	MP:0001148	enlarged testis	undecided	male	Testes		3	1	1374	5
+homozygote	MGI:1261428	Chchd2	MP:0002060	abnormal skin morphology	significant	female	Skin	9.32e-05	5	3	1548	31
+homozygote	MGI:1261433	Endog	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.00625	7	2	1374	23
+homozygote	MGI:1261433	Endog	MP:0001147	small testis	not_significant	male	Testes	0.00362	7	2	1374	17
+homozygote	MGI:1261864	Wipi1	MP:0000598	abnormal liver morphology	significant	female	Liver	5.37e-05	4	2	1490	3
+homozygote	MGI:1261864	Wipi1	MP:0000601	small liver	significant	female	Liver	1.61e-05	4	2	1490	1
+homozygote	MGI:1270850	Slc6a2	MP:0002188	small heart	undecided	female	Heart		2	2	424	0
+homozygote	MGI:1277098	Ptp4a3	MP:0000689	abnormal spleen morphology	undecided	male	Spleen	0.059	4	1	1587	23
+homozygote	MGI:1277098	Ptp4a3	MP:0000692	small spleen	not_significant	male	Spleen	0.0249	4	1	1587	9
+homozygote	MGI:1277117	Ptp4a2	MP:0001147	small testis	undecided	male	Testes		2	1	151	0
+homozygote	MGI:1277117	Ptp4a2	MP:0001200	thick skin	undecided	male	Skin		2	2	151	1
+homozygote	MGI:1277117	Ptp4a2	MP:0002060	abnormal skin morphology	undecided	female	Skin		2	1	157	10
+homozygote	MGI:1277120	Arfip1	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.00186	4	2	1374	23
+homozygote	MGI:1277120	Arfip1	MP:0001147	small testis	not_significant	male	Testes	0.00106	4	2	1374	17
+homozygote	MGI:1277958	Pcm1	MP:0001891	hydrocephaly	undecided	male	Brain		2	2	151	0
+homozygote	MGI:1289184	Setd3	MP:0001147	small testis	undecided	male	Testes		2	1	151	0
+homozygote	MGI:1289184	Setd3	MP:0001944	abnormal pancreas morphology	undecided	female	Pancreas		2	1	157	0
+homozygote	MGI:1289184	Setd3	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+homozygote	MGI:1289184	Setd3	MP:0009709	hydrometra	undecided	female	Uterus		2	1	157	0
+homozygote	MGI:1289294	Dop1a	MP:0002637	small uterus	undecided	female	Uterus		2	1	157	0
+homozygote	MGI:1310004	Fmo5	MP:0002060	abnormal skin morphology	not_significant	female	Skin	0.00256	4	2	1548	31
+homozygote	MGI:1314633	Dnase1l3	MP:0000689	abnormal spleen morphology	significant	female	Spleen	5.73e-06	8	4	1598	25
+homozygote	MGI:1314633	Dnase1l3	MP:0000691	enlarged spleen	significant	female	Spleen	5.35e-05	8	3	1598	14
+homozygote	MGI:1314633	Dnase1l3	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+homozygote	MGI:1314633	Dnase1l3	MP:0002060	abnormal skin morphology	significant	female	Skin	2.17e-07	4	4	1548	31
+homozygote	MGI:1316649	Sphk1	MP:0002060	abnormal skin morphology	significant	female	Skin	1.07e-06	5	4	1548	31
+homozygote	MGI:1316649	Sphk1	MP:0002135	abnormal kidney morphology	not_significant	female	Kidney	0.000293	4	2	1491	9
+homozygote	MGI:1316649	Sphk1	MP:0002989	small kidney	significant	female	Kidney	3.22e-05	4	2	1491	2
+homozygote	MGI:1328317	Trex1	MP:0000689	abnormal spleen morphology	not_significant	female	Spleen	0.000163	7	5	2294	223
+homozygote	MGI:1328317	Trex1	MP:0000691	enlarged spleen	significant	female	Spleen	3.2e-06	7	5	2294	98
+homozygote	MGI:1328323	Syngr1	MP:0000702	enlarged lymph nodes	significant	female	Lymph node	8.7e-07	8	4	2294	22
+homozygote	MGI:1328323	Syngr1	MP:0002339	abnormal lymph node morphology	significant	female	Lymph node	8.7e-07	8	4	2294	22
+homozygote	MGI:1328328	Map7	MP:0001147	small testis	undecided	male	Testes		2	2	151	0
+homozygote	MGI:1328328	Map7	MP:0002092	abnormal eye morphology	undecided	male	Eye with optic nerve		2	1	151	3
+homozygote	MGI:1329035	Ggh	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		2	2	151	16
+homozygote	MGI:1329035	Ggh	MP:0002637	small uterus	undecided	female	Uterus		2	1	157	0
+homozygote	MGI:1330809	Atp10a	MP:0001126	abnormal ovary morphology	undecided	female	Ovary		2	1	157	1
+homozygote	MGI:1330810	Trp63	MP:0000266	abnormal heart morphology	not_significant	male	Heart	0.00228	8	5	2207	313
+homozygote	MGI:1330810	Trp63	MP:0000274	enlarged heart	not_significant	male	Heart	0.00212	8	5	2207	308
+homozygote	MGI:1330810	Trp63	MP:0002188	small heart	not_significant	female	Heart	0.0377	8	1	2294	10
+homozygote	MGI:1330812	Acox1	MP:0000598	abnormal liver morphology	undecided	female	Liver		3	2	680	0
+homozygote	MGI:1333753	Pdcd6ip	MP:0000774	decreased brain size	significant	female	Brain	1.68e-09	8	4	1487	1
+homozygote	MGI:1333753	Pdcd6ip	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.000115	6	3	1374	23
+homozygote	MGI:1333753	Pdcd6ip	MP:0001147	small testis	significant	male	Testes	5.07e-05	6	3	1374	17
+homozygote	MGI:1333753	Pdcd6ip	MP:0002152	abnormal brain morphology	significant	female	Brain	5.04e-09	8	4	1487	2
+homozygote	MGI:1333815	Cx3cr1	MP:0002135	abnormal kidney morphology	undecided	female	Kidney		3	1	1491	9
+homozygote	MGI:1333815	Cx3cr1	MP:0002989	small kidney	undecided	female	Kidney		3	1	1491	2
+homozygote	MGI:1333815	Cx3cr1	MP:0003068	enlarged kidney	undecided	male	Kidney		2	1	1497	9
+homozygote	MGI:1335088	Pstpip2	MP:0000702	enlarged lymph nodes	undecided	female	Lymph node		2	1	157	6
+homozygote	MGI:1335088	Pstpip2	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+homozygote	MGI:1336167	Prkab1	MP:0000689	abnormal spleen morphology	significant	female	Spleen	8.5e-10	8	6	1598	25
+homozygote	MGI:1336167	Prkab1	MP:0000691	enlarged spleen	significant	female	Spleen	4.53e-11	8	6	1598	14
+homozygote	MGI:1336167	Prkab1	MP:0001293	anophthalmia	undecided	female	Eye with optic nerve		2	1	42	0
+homozygote	MGI:1336993	Ap4e1	MP:0001146	abnormal testis morphology	significant	male	Testes	1.42e-06	7	4	2195	29
+homozygote	MGI:1336993	Ap4e1	MP:0001147	small testis	significant	male	Testes	4.43e-07	7	4	2195	21
+homozygote	MGI:1338016	Bex3	MP:0001297	microphthalmia	not_significant	female	Eye with optic nerve	0.000236	4	2	1505	8
+homozygote	MGI:1338016	Bex3	MP:0002092	abnormal eye morphology	not_significant	female	Eye with optic nerve	0.0034	4	2	1505	35
+homozygote	MGI:1338023	Irag1	MP:0000494	abnormal cecum morphology	significant	male	Large intestine	2.44e-09	7	4	2207	4
+homozygote	MGI:1338023	Irag1	MP:0000689	abnormal spleen morphology	significant	female	Spleen	2.15e-05	8	6	2294	223
+homozygote	MGI:1338023	Irag1	MP:0000691	enlarged spleen	significant	female	Spleen	1.92e-07	8	6	2294	98
+homozygote	MGI:1338023	Irag1	MP:0001157	small seminal vesicle	significant	male	Seminal vesicle	5.17e-05	7	2	2197	2
+homozygote	MGI:1338023	Irag1	MP:0002059	abnormal seminal vesicle morphology	not_significant	male	Seminal vesicle	0.00361	7	2	2197	28
+homozygote	MGI:1338023	Irag1	MP:0009476	enlarged cecum	significant	male	Large intestine	5.25e-10	7	4	2207	2
+homozygote	MGI:1338803	Aire	MP:0002092	abnormal eye morphology	undecided	female	Eye with optic nerve		2	1	157	3
+homozygote	MGI:1338849	S100a3	MP:0002135	abnormal kidney morphology	undecided	female	Kidney		3	1	1491	9
+homozygote	MGI:1338849	S100a3	MP:0002989	small kidney	undecided	male	Kidney		3	1	1497	1
+homozygote	MGI:1338917	S100a1	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.00186	4	2	1374	23
+homozygote	MGI:1338917	S100a1	MP:0001147	small testis	not_significant	male	Testes	0.0513	4	1	1374	17
+homozygote	MGI:1338917	S100a1	MP:0001148	enlarged testis	not_significant	male	Testes	0.0173	4	1	1374	5
+homozygote	MGI:1340051	Adgrg1	MP:0001147	small testis	significant	male	Testes	1.89e-19	8	8	820	0
+homozygote	MGI:1341087	Tnks	MP:0001891	hydrocephaly	undecided	male	Brain		2	1	820	0
+homozygote	MGI:1344401	Rnf144a	MP:0000470	abnormal stomach morphology	undecided	male	Stomach		2	1	151	1
+homozygote	MGI:1344408	Pebp1	MP:0002631	abnormal epididymis morphology	undecided	male	Epididymis		2	1	151	1
+homozygote	MGI:1344414	Sra1	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+homozygote	MGI:1345151	Clec5a	MP:0000703	abnormal thymus morphology	undecided	female	Thymus		2	1	1489	0
+homozygote	MGI:1345151	Clec5a	MP:0000709	enlarged thymus	undecided	female	Thymus		2	1	1489	0
+homozygote	MGI:1345275	Slc11a1	MP:0002060	abnormal skin morphology	undecided	male	Skin	0.00249	4	2	1523	30
+homozygote	MGI:1346065	Dlgap1	MP:0001297	microphthalmia	undecided	female	Eye with optic nerve		2	1	157	1
+homozygote	MGI:1346065	Dlgap1	MP:0002092	abnormal eye morphology	undecided	female	Eye with optic nerve		2	2	157	3
+homozygote	MGI:1346086	Aplnr	MP:0002631	abnormal epididymis morphology	undecided	male	Epididymis		2	1	1369	14
+homozygote	MGI:1347356	Adamts2	MP:0002631	abnormal epididymis morphology	undecided	male	Epididymis		2	1	2186	12
+homozygote	MGI:1347356	Adamts2	MP:0004931	enlarged epididymis	undecided	male	Epididymis		2	1	2186	10
+homozygote	MGI:1349400	Cops7a	MP:0002092	abnormal eye morphology	not_significant	female	Eye with optic nerve	0.000479	7	3	1505	35
+homozygote	MGI:1349645	Islr	MP:0009709	hydrometra	undecided	female	Uterus		2	1	829	1
+homozygote	MGI:1350360	Tspan32	MP:0002135	abnormal kidney morphology	undecided	female	Kidney	0.0265	4	1	1491	9
+homozygote	MGI:1350360	Tspan32	MP:0002989	small kidney	undecided	female	Kidney	0.00801	4	1	1491	2
+homozygote	MGI:1351320	Trp53bp1	MP:0000689	abnormal spleen morphology	not_significant	male	Spleen	0.000215	8	5	2207	188
+homozygote	MGI:1351320	Trp53bp1	MP:0000692	small spleen	significant	male	Spleen	2.51e-10	8	5	2207	9
+homozygote	MGI:1351320	Trp53bp1	MP:0002060	abnormal skin morphology	not_significant	female	Skin	0.00162	8	4	2294	167
+homozygote	MGI:1351330	Cartpt	MP:0002135	abnormal kidney morphology	significant	female	Kidney	3.91e-06	5	3	1491	9
+homozygote	MGI:1351330	Cartpt	MP:0002989	small kidney	significant	female	Kidney	5.35e-05	5	2	1491	2
+homozygote	MGI:1351468	Clnk	MP:0000689	abnormal spleen morphology	not_significant	male	Spleen	0.00156	7	4	2207	188
+homozygote	MGI:1351468	Clnk	MP:0000691	enlarged spleen	not_significant	male	Spleen	0.183	7	1	2207	62
+homozygote	MGI:1351636	Srr	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+homozygote	MGI:1351636	Srr	MP:0001147	small testis	undecided	male	Testes		3	1	1374	17
+homozygote	MGI:1351659	Abcg5	MP:0000689	abnormal spleen morphology	not_significant	female	Spleen	0.000398	8	5	2294	223
+homozygote	MGI:1351659	Abcg5	MP:0000691	enlarged spleen	significant	female	Spleen	8.2e-06	8	5	2294	98
+homozygote	MGI:1352762	Scmh1	MP:0009476	enlarged cecum	undecided	male	Large intestine		2	2	820	3
+homozygote	MGI:1353466	Mmp20	MP:0013129	abnormal tooth color	significant	male	Tooth	2.05e-14	7	6	2196	5
+homozygote	MGI:1353470	Pdlim4	MP:0001944	abnormal pancreas morphology	undecided	female	Pancreas		2	1	42	0
+homozygote	MGI:1353569	Foxe3	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+homozygote	MGI:1353569	Foxe3	MP:0001147	small testis	undecided	male	Testes		3	1	1374	17
+homozygote	MGI:1353569	Foxe3	MP:0001293	anophthalmia	not_significant	male	Eye with optic nerve	0.0119	6	1	1496	2
+homozygote	MGI:1353569	Foxe3	MP:0001297	microphthalmia	significant	female	Eye with optic nerve	1.83e-13	6	6	1505	8
+homozygote	MGI:1353569	Foxe3	MP:0002092	abnormal eye morphology	significant	male	Eye with optic nerve	7.48e-11	6	5	1496	7
+homozygote	MGI:1353578	Pttg1	MP:0001147	small testis	undecided	male	Testes		2	1	151	0
+homozygote	MGI:1353578	Pttg1	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+homozygote	MGI:1353627	Angptl3	MP:0000702	enlarged lymph nodes	undecided	female	Lymph node		2	1	829	1
+homozygote	MGI:1353627	Angptl3	MP:0004906	enlarged uterus	undecided	female	Uterus		2	1	829	2
+homozygote	MGI:1353627	Angptl3	MP:0009709	hydrometra	undecided	female	Uterus		2	1	829	1
+homozygote	MGI:1354724	Sacs	MP:0002637	small uterus	undecided	female	Uterus		2	1	157	0
+homozygote	MGI:1355329	Mink1	MP:0002637	small uterus	undecided	female	Uterus		2	1	157	0
+homozygote	MGI:1855672	Tsnax	MP:0002060	abnormal skin morphology	undecided	male	Skin	0.00409	5	2	1523	30
+homozygote	MGI:1855699	Vti1a	MP:0002631	abnormal epididymis morphology	not_significant	male	Epididymis	0.00257	7	2	1369	14
+homozygote	MGI:1855699	Vti1a	MP:0004931	enlarged epididymis	not_significant	male	Epididymis	0.00226	7	2	1369	13
+homozygote	MGI:1858210	Stx7	MP:0000703	abnormal thymus morphology	undecided	male	Thymus		3	2	155	0
+homozygote	MGI:1858210	Stx7	MP:0000706	small thymus	undecided	male	Thymus		3	2	155	0
+homozygote	MGI:1858277	Gal3st1	MP:0000598	abnormal liver morphology	significant	male	Liver	1.22e-09	5	5	155	0
+homozygote	MGI:1858277	Gal3st1	MP:0000601	small liver	significant	male	Liver	1.22e-09	5	5	155	0
+homozygote	MGI:1858277	Gal3st1	MP:0002152	abnormal brain morphology	undecided	male	Brain	0.0314	5	1	154	0
+homozygote	MGI:1859287	Dnmt3l	MP:0001147	small testis	undecided	male	Testes		2	2	820	0
+homozygote	MGI:1859559	Slc22a7	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		2	2	151	16
+homozygote	MGI:1859639	Cacna1f	MP:0001333	absent optic nerve	not_significant	female	Eye with optic nerve	0.00463	7	1	1505	0
+homozygote	MGI:1859639	Cacna1f	MP:0002092	abnormal eye morphology	not_significant	female	Eye with optic nerve	0.000479	7	3	1505	35
+homozygote	MGI:1859665	Atp8b1	MP:0001157	small seminal vesicle	undecided	male	Seminal vesicle		2	2	151	1
+homozygote	MGI:1860456	Pck2	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		2	2	151	16
+homozygote	MGI:1860456	Pck2	MP:0004930	small epididymis	undecided	male	Epididymis		2	1	151	0
+homozygote	MGI:1861606	Tacstd2	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+homozygote	MGI:1861606	Tacstd2	MP:0001147	small testis	undecided	male	Testes		3	1	1374	17
+homozygote	MGI:1861729	Abcb9	MP:0002768	small adrenal glands	undecided	male	Adrenal gland		2	2	151	8
+homozygote	MGI:1888921	P3h1	MP:0001199	thin skin	significant	male	Skin	2.08e-18	7	7	1523	1
+homozygote	MGI:1888921	P3h1	MP:0002060	abnormal skin morphology	significant	male	Skin	2.68e-12	7	7	1523	30
+homozygote	MGI:1889276	Dgke	MP:0001146	abnormal testis morphology	undecided	male	Testes		2	1	151	0
+homozygote	MGI:1890127	Plxnc1	MP:0000689	abnormal spleen morphology	not_significant	male	Spleen	0.0014	4	2	1587	23
+homozygote	MGI:1890127	Plxnc1	MP:0000692	small spleen	not_significant	male	Spleen	0.0249	4	1	1587	9
+homozygote	MGI:1890127	Plxnc1	MP:0002135	abnormal kidney morphology	not_significant	female	Kidney	0.000293	4	2	1491	9
+homozygote	MGI:1890127	Plxnc1	MP:0002989	small kidney	significant	female	Kidney	3.22e-05	4	2	1491	2
+homozygote	MGI:1890127	Plxnc1	MP:0003068	enlarged kidney	not_significant	male	Kidney	0.000291	4	2	1497	9
+homozygote	MGI:1890391	Fstl3	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.00625	7	2	1374	23
+homozygote	MGI:1890391	Fstl3	MP:0001148	enlarged testis	not_significant	male	Testes	0.000457	7	2	1374	5
+homozygote	MGI:1890475	Il21r	MP:0002135	abnormal kidney morphology	undecided	male	Kidney		3	2	1497	17
+homozygote	MGI:1890475	Il21r	MP:0003068	enlarged kidney	undecided	male	Kidney		3	1	1497	9
+homozygote	MGI:1890541	Pramel1	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		2	2	151	16
+homozygote	MGI:1890541	Pramel1	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+homozygote	MGI:1890616	Scube1	MP:0001891	hydrocephaly	undecided	male	Brain		2	2	154	0
+homozygote	MGI:1890616	Scube1	MP:0002152	abnormal brain morphology	undecided	female	Brain		2	1	154	0
+homozygote	MGI:1890651	Brwd1	MP:0000689	abnormal spleen morphology	undecided	female	Spleen		2	2	157	5
+homozygote	MGI:1890651	Brwd1	MP:0001147	small testis	undecided	male	Testes		2	1	151	0
+homozygote	MGI:1890651	Brwd1	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+homozygote	MGI:1890651	Brwd1	MP:0002060	abnormal skin morphology	undecided	male	Skin		2	2	151	10
+homozygote	MGI:1891160	Chst2	MP:0000689	abnormal spleen morphology	significant	male	Spleen	7.48e-05	6	3	1587	23
+homozygote	MGI:1891160	Chst2	MP:0000691	enlarged spleen	not_significant	male	Spleen	0.00105	6	2	1587	12
+homozygote	MGI:1891160	Chst2	MP:0000702	enlarged lymph nodes	significant	male	Lymph node	9.98e-06	6	3	1497	10
+homozygote	MGI:1891160	Chst2	MP:0002339	abnormal lymph node morphology	significant	male	Lymph node	1.94e-05	6	3	1497	13
+homozygote	MGI:1891341	Lpin2	MP:0009709	hydrometra	undecided	female	Uterus		2	1	157	0
+homozygote	MGI:1891346	Fgf20	MP:0002135	abnormal kidney morphology	significant	female	Kidney	5.17e-07	8	4	2294	19
+homozygote	MGI:1891346	Fgf20	MP:0002989	small kidney	significant	female	Kidney	8.97e-10	8	4	2294	2
+homozygote	MGI:1891346	Fgf20	MP:0003795	abnormal bone structure	not_significant	female	Bone	0.000159	8	2	2286	4
+homozygote	MGI:1891703	Gpa33	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+homozygote	MGI:1913107	Il1rl2	MP:0002092	abnormal eye morphology	undecided	female	Eye with optic nerve		3	1	1505	35
+homozygote	MGI:1913122	Tmem45a	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.00186	4	2	1374	23
+homozygote	MGI:1913122	Tmem45a	MP:0001147	small testis	not_significant	male	Testes	0.00106	4	2	1374	17
+homozygote	MGI:1913519	Tmed6	MP:0001944	abnormal pancreas morphology	undecided	male	Pancreas		2	1	155	0
+homozygote	MGI:1913519	Tmed6	MP:0004247	small pancreas	undecided	male	Pancreas		2	1	155	0
+homozygote	MGI:1913558	Mplkip	MP:0001146	abnormal testis morphology	significant	male	Testes	1.7e-06	6	4	1374	23
+homozygote	MGI:1913558	Mplkip	MP:0001147	small testis	significant	male	Testes	5.85e-07	6	4	1374	17
+homozygote	MGI:1913683	Chchd7	MP:0002060	abnormal skin morphology	undecided	female	Skin		2	1	157	10
+homozygote	MGI:1913693	Tnfaip8l1	MP:0000598	abnormal liver morphology	undecided	male	Liver		3	1	1493	9
+homozygote	MGI:1913693	Tnfaip8l1	MP:0000601	small liver	undecided	female	Liver		3	1	1490	1
+homozygote	MGI:1913879	Golph3	MP:0001157	small seminal vesicle	undecided	male	Seminal vesicle		2	1	151	1
+homozygote	MGI:1914008	Zfp474	MP:0002060	abnormal skin morphology	not_significant	female	Skin	0.00162	8	4	2294	167
+homozygote	MGI:1914012	Dnajb7	MP:0002060	abnormal skin morphology	undecided	female	Skin		2	1	132	0
+homozygote	MGI:1914040	Grtp1	MP:0001157	small seminal vesicle	undecided	male	Seminal vesicle		2	1	151	1
+homozygote	MGI:1914080	Nacc1	MP:0009709	hydrometra	undecided	female	Uterus		2	1	829	1
+homozygote	MGI:1914110	Tanc1	MP:0011874	enlarged urinary bladder	undecided	male	Urinary bladder		2	2	151	2
+homozygote	MGI:1914118	Mfsd1	MP:0000691	enlarged spleen	undecided	male	Spleen		2	2	151	0
+homozygote	MGI:1914118	Mfsd1	MP:0001147	small testis	undecided	male	Testes		2	1	151	0
+homozygote	MGI:1914118	Mfsd1	MP:0002092	abnormal eye morphology	undecided	female	Eye with optic nerve		2	1	157	3
+homozygote	MGI:1914170	Rnpepl1	MP:0000702	enlarged lymph nodes	significant	female	Lymph node	2.33e-06	8	4	1495	18
+homozygote	MGI:1914170	Rnpepl1	MP:0002339	abnormal lymph node morphology	significant	female	Lymph node	2.81e-06	8	4	1495	19
+homozygote	MGI:1914212	Swsap1	MP:0001146	abnormal testis morphology	significant	male	Testes	1.09e-12	7	7	1374	23
+homozygote	MGI:1914212	Swsap1	MP:0001147	small testis	significant	male	Testes	1.85e-13	7	7	1374	17
+homozygote	MGI:1914228	Luc7l	MP:0002060	abnormal skin morphology	significant	female	Skin	4.08e-05	10	4	1548	31
+homozygote	MGI:1914281	Upf3a	MP:0001146	abnormal testis morphology	significant	male	Testes	1.09e-12	7	7	1374	23
+homozygote	MGI:1914281	Upf3a	MP:0001147	small testis	significant	male	Testes	1.85e-13	7	7	1374	17
+homozygote	MGI:1914487	Cul4a	MP:0001146	abnormal testis morphology	significant	male	Testes	4.9e-17	9	9	2195	29
+homozygote	MGI:1914487	Cul4a	MP:0001147	small testis	significant	male	Testes	9.14e-05	9	3	2195	21
+homozygote	MGI:1914713	Poc5	MP:0001126	abnormal ovary morphology	undecided	female	Ovary		2	1	157	1
+homozygote	MGI:1914713	Poc5	MP:0001147	small testis	undecided	male	Testes		2	1	151	0
+homozygote	MGI:1914720	Abcg8	MP:0000598	abnormal liver morphology	significant	female	Liver	9.97e-11	5	5	2294	20
+homozygote	MGI:1914720	Abcg8	MP:0000599	enlarged liver	significant	female	Liver	3.94e-14	5	5	2294	2
+homozygote	MGI:1914720	Abcg8	MP:0000689	abnormal spleen morphology	significant	female	Spleen	9.22e-06	5	5	2294	223
+homozygote	MGI:1914720	Abcg8	MP:0000691	enlarged spleen	significant	female	Spleen	1.64e-07	5	5	2294	98
+homozygote	MGI:1914807	Larp6	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+homozygote	MGI:1915051	Pllp	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.00186	4	2	1374	23
+homozygote	MGI:1915051	Pllp	MP:0001148	enlarged testis	not_significant	male	Testes	0.000132	4	2	1374	5
+homozygote	MGI:1915051	Pllp	MP:0002135	abnormal kidney morphology	undecided	male	Kidney		3	1	1497	17
+homozygote	MGI:1915051	Pllp	MP:0002989	small kidney	undecided	male	Kidney		3	1	1497	1
+homozygote	MGI:1915183	Hcfc2	MP:0001944	abnormal pancreas morphology	significant	female	Pancreas	4.66e-22	8	8	2294	1
+homozygote	MGI:1915255	Naa10	MP:0002060	abnormal skin morphology	significant	female	Skin	7.35e-14	8	8	1548	31
+homozygote	MGI:1915260	Bambi	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.00625	7	2	1374	23
+homozygote	MGI:1915260	Bambi	MP:0001147	small testis	not_significant	male	Testes	0.00362	7	2	1374	17
+homozygote	MGI:1915265	Trap1	MP:0002339	abnormal lymph node morphology	significant	male	Lymph node	5.35e-05	8	3	1497	13
+homozygote	MGI:1915589	Ccdc88c	MP:0001146	abnormal testis morphology	significant	male	Testes	1.17e-07	4	4	1374	23
+homozygote	MGI:1915589	Ccdc88c	MP:0001147	small testis	significant	male	Testes	4e-08	4	4	1374	17
+homozygote	MGI:1915594	Tmem174	MP:0002135	abnormal kidney morphology	not_significant	female	Kidney	0.00101	7	2	1491	9
+homozygote	MGI:1915594	Tmem174	MP:0002631	abnormal epididymis morphology	not_significant	male	Epididymis	0.000754	4	2	1369	14
+homozygote	MGI:1915594	Tmem174	MP:0004931	enlarged epididymis	not_significant	male	Epididymis	0.00066	4	2	1369	13
+homozygote	MGI:1915775	Evc2	MP:0000689	abnormal spleen morphology	not_significant	male	Spleen	0.0014	4	2	1587	23
+homozygote	MGI:1915775	Evc2	MP:0000692	small spleen	not_significant	male	Spleen	0.000259	4	2	1587	9
+homozygote	MGI:1915775	Evc2	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		3	1	1382	4
+homozygote	MGI:1915775	Evc2	MP:0009709	hydrometra	undecided	female	Uterus		3	1	1382	3
+homozygote	MGI:1915838	Cthrc1	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.00186	4	2	1374	23
+homozygote	MGI:1915838	Cthrc1	MP:0001147	small testis	not_significant	male	Testes	0.00106	4	2	1374	17
+homozygote	MGI:1915871	Mthfd2l	MP:0000274	enlarged heart	undecided	male	Heart		2	2	401	1
+homozygote	MGI:1915871	Mthfd2l	MP:0002060	abnormal skin morphology	undecided	male	Skin		2	2	401	6
+homozygote	MGI:1915941	Kansl1l	MP:0001147	small testis	undecided	male	Testes		2	1	820	0
+homozygote	MGI:1915941	Kansl1l	MP:0001148	enlarged testis	undecided	male	Testes		2	1	820	0
+homozygote	MGI:1915978	Trp53inp2	MP:0001146	abnormal testis morphology	undecided	male	Testes		2	1	1374	23
+homozygote	MGI:1915978	Trp53inp2	MP:0001148	enlarged testis	undecided	male	Testes		2	1	1374	5
+homozygote	MGI:1915978	Trp53inp2	MP:0002060	abnormal skin morphology	significant	female	Skin	3.79e-05	4	3	1548	31
+homozygote	MGI:1915978	Trp53inp2	MP:0002135	abnormal kidney morphology	undecided	female	Kidney	0.000293	4	2	1491	9
+homozygote	MGI:1915978	Trp53inp2	MP:0002989	small kidney	significant	female	Kidney	3.22e-05	4	2	1491	2
+homozygote	MGI:1916008	Abhd11	MP:0001297	microphthalmia	significant	male	Eye with optic nerve	1.06e-17	7	7	1496	2
+homozygote	MGI:1916008	Abhd11	MP:0002092	abnormal eye morphology	significant	male	Eye with optic nerve	1.01e-15	7	7	1496	7
+homozygote	MGI:1916096	Rnf208	MP:0000703	abnormal thymus morphology	not_significant	female	Thymus	0.000124	8	5	2294	174
+homozygote	MGI:1916096	Rnf208	MP:0000709	enlarged thymus	not_significant	female	Thymus	0.000118	8	5	2294	172
+homozygote	MGI:1916188	Aspscr1	MP:0000494	abnormal cecum morphology	undecided	male	Large intestine		2	1	150	0
+homozygote	MGI:1916295	Trappc2l	MP:0001146	abnormal testis morphology	significant	male	Testes	1.35e-09	8	6	1374	23
+homozygote	MGI:1916295	Trappc2l	MP:0001147	small testis	significant	male	Testes	2.89e-10	8	6	1374	17
+homozygote	MGI:1916297	Atp2c2	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+homozygote	MGI:1916308	Oscp1	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	820	8
+homozygote	MGI:1916344	Tmem160	MP:0001120	abnormal uterus morphology	not_significant	female	Uterus	0.000324	7	2	1382	4
+homozygote	MGI:1916344	Tmem160	MP:0009709	hydrometra	not_significant	female	Uterus	0.000216	7	2	1382	3
+homozygote	MGI:1916356	Stoml1	MP:0001944	abnormal pancreas morphology	undecided	female	Pancreas		2	1	157	0
+homozygote	MGI:1916356	Stoml1	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+homozygote	MGI:1916380	Vps13b	MP:0002060	abnormal skin morphology	undecided	female	Skin		2	1	157	10
+homozygote	MGI:1916477	Selenot	MP:0000774	decreased brain size	significant	male	Brain	5.37e-06	4	2	1492	0
+homozygote	MGI:1916477	Selenot	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+homozygote	MGI:1916477	Selenot	MP:0001147	small testis	undecided	male	Testes		3	1	1374	17
+homozygote	MGI:1916477	Selenot	MP:0002152	abnormal brain morphology	significant	male	Brain	3.21e-05	4	2	1492	2
+homozygote	MGI:1916601	Smim23	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		2	2	1497	10
+homozygote	MGI:1916601	Smim23	MP:0002339	abnormal lymph node morphology	undecided	male	Lymph node		2	2	1497	13
+homozygote	MGI:1916709	Ubl7	MP:0001944	abnormal pancreas morphology	undecided	female	Pancreas		2	1	157	0
+homozygote	MGI:1916800	Bst2	MP:0002060	abnormal skin morphology	not_significant	female	Skin	0.00256	4	2	1548	31
+homozygote	MGI:1916943	Pof1b	MP:0002135	abnormal kidney morphology	not_significant	female	Kidney	0.000293	4	2	1491	9
+homozygote	MGI:1916943	Pof1b	MP:0002989	small kidney	significant	female	Kidney	3.22e-05	4	2	1491	2
+homozygote	MGI:1917047	1600029I14Rik	MP:0004930	small epididymis	undecided	male	Epididymis		2	1	820	0
+homozygote	MGI:1917258	Ace2	MP:0000703	abnormal thymus morphology	not_significant	female	Thymus	0.00101	7	4	2294	174
+homozygote	MGI:1917258	Ace2	MP:0000709	enlarged thymus	not_significant	female	Thymus	0.000965	7	4	2294	172
+homozygote	MGI:1917258	Ace2	MP:0001120	abnormal uterus morphology	not_significant	female	Uterus	0.00598	7	2	2269	38
+homozygote	MGI:1917258	Ace2	MP:0009709	hydrometra	not_significant	female	Uterus	0.00254	7	2	2269	24
+homozygote	MGI:1917488	Rnf168	MP:0001293	anophthalmia	significant	female	Eye with optic nerve	7.9e-05	7	2	2294	3
+homozygote	MGI:1917488	Rnf168	MP:0001297	microphthalmia	significant	male	Eye with optic nerve	8.57e-06	7	2	2207	0
+homozygote	MGI:1917488	Rnf168	MP:0002092	abnormal eye morphology	significant	male	Eye with optic nerve	1.61e-06	7	3	2207	6
+homozygote	MGI:1917619	Bag5	MP:0001146	abnormal testis morphology	significant	male	Testes	1.17e-07	4	4	1374	23
+homozygote	MGI:1917619	Bag5	MP:0001148	enlarged testis	significant	male	Testes	8.42e-10	4	4	1374	5
+homozygote	MGI:1917619	Bag5	MP:0001293	anophthalmia	undecided	female	Eye with optic nerve		3	1	1505	8
+homozygote	MGI:1917619	Bag5	MP:0002092	abnormal eye morphology	undecided	female	Eye with optic nerve		3	2	1505	35
+homozygote	MGI:1917625	Ica1l	MP:0000274	enlarged heart	undecided	male	Heart		2	1	820	0
+homozygote	MGI:1917625	Ica1l	MP:0009476	enlarged cecum	undecided	female	Large intestine		2	1	829	4
+homozygote	MGI:1917802	Lrrc56	MP:0002060	abnormal skin morphology	undecided	male	Skin		2	2	151	10
+homozygote	MGI:1917802	Lrrc56	MP:0006065	abnormal heart position or orientation	undecided	male	Heart		2	1	151	0
+homozygote	MGI:1917858	Btbd7	MP:0001293	anophthalmia	not_significant	female	Eye with optic nerve	0.0138	8	1	2294	3
+homozygote	MGI:1917858	Btbd7	MP:0001297	microphthalmia	not_significant	male	Eye with optic nerve	0.00361	8	1	2207	0
+homozygote	MGI:1917858	Btbd7	MP:0002092	abnormal eye morphology	significant	female	Eye with optic nerve	8.67e-05	8	3	2294	25
+homozygote	MGI:1917936	Dusp16	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+homozygote	MGI:1918006	Dock4	MP:0004906	enlarged uterus	undecided	female	Uterus		3	1	829	2
+homozygote	MGI:1918029	Prdm5	MP:0001147	small testis	undecided	male	Testes		2	1	151	0
+homozygote	MGI:1918053	Arhgef26	MP:0000702	enlarged lymph nodes	not_significant	female	Lymph node	0.000999	4	2	1495	18
+homozygote	MGI:1918053	Arhgef26	MP:0002339	abnormal lymph node morphology	not_significant	female	Lymph node	0.0011	4	2	1495	19
+homozygote	MGI:1918116	Slco6d1	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	2	157	5
+homozygote	MGI:1918480	Dym	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+homozygote	MGI:1918481	Kbtbd12	MP:0001297	microphthalmia	undecided	female	Eye with optic nerve		3	2	1505	8
+homozygote	MGI:1918481	Kbtbd12	MP:0002092	abnormal eye morphology	undecided	female	Eye with optic nerve		3	2	1505	35
+homozygote	MGI:1918529	Slc29a3	MP:0000598	abnormal liver morphology	undecided	female	Liver	0.0133	5	1	1490	3
+homozygote	MGI:1918529	Slc29a3	MP:0000599	enlarged liver	undecided	male	Liver		2	1	1493	0
+homozygote	MGI:1918529	Slc29a3	MP:0000689	abnormal spleen morphology	significant	female	Spleen	1.29e-14	8	8	1598	25
+homozygote	MGI:1918529	Slc29a3	MP:0000691	enlarged spleen	significant	female	Spleen	2.96e-16	8	8	1598	14
+homozygote	MGI:1918529	Slc29a3	MP:0000702	enlarged lymph nodes	significant	female	Lymph node	3.17e-09	6	5	1495	18
+homozygote	MGI:1918529	Slc29a3	MP:0001120	abnormal uterus morphology	not_significant	female	Uterus	0.000155	5	2	1382	4
+homozygote	MGI:1918529	Slc29a3	MP:0001157	small seminal vesicle	undecided	male	Seminal vesicle		3	1	1376	1
+homozygote	MGI:1918529	Slc29a3	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		3	1	1376	1
+homozygote	MGI:1918529	Slc29a3	MP:0002135	abnormal kidney morphology	significant	female	Kidney	1.71e-08	5	4	1491	9
+homozygote	MGI:1918529	Slc29a3	MP:0002339	abnormal lymph node morphology	significant	female	Lymph node	4e-09	6	5	1495	19
+homozygote	MGI:1918529	Slc29a3	MP:0002637	small uterus	not_significant	female	Uterus	0.0036	5	1	1382	0
+homozygote	MGI:1918529	Slc29a3	MP:0002989	small kidney	significant	female	Kidney	3.6e-10	5	4	1491	2
+homozygote	MGI:1918529	Slc29a3	MP:0009483	enlarged ileum	significant	female	Small intestine	3.6e-08	6	3	1489	0
+homozygote	MGI:1918529	Slc29a3	MP:0011503	distended jejunum	significant	female	Small intestine	3.6e-08	6	3	1489	0
+homozygote	MGI:1918529	Slc29a3	MP:0011882	enlarged duodenum	significant	female	Small intestine	1.34e-05	6	2	1489	0
+homozygote	MGI:1918537	Cpvl	MP:0001200	thick skin	undecided	male	Skin		2	1	151	1
+homozygote	MGI:1918537	Cpvl	MP:0002060	abnormal skin morphology	undecided	male	Skin		2	2	151	10
+homozygote	MGI:1918550	Rnf148	MP:0001146	abnormal testis morphology	significant	male	Testes	3.5e-08	8	5	2195	29
+homozygote	MGI:1918550	Rnf148	MP:0002286	cryptorchism	significant	male	Testes	1.3e-13	8	5	2195	0
+homozygote	MGI:1918671	Amtn	MP:0000689	abnormal spleen morphology	not_significant	male	Spleen	0.0014	4	2	1587	23
+homozygote	MGI:1918671	Amtn	MP:0000692	small spleen	not_significant	female	Spleen	0.0223	4	1	1598	8
+homozygote	MGI:1918788	Fbxo9	MP:0002768	small adrenal glands	undecided	male	Adrenal gland		2	2	151	8
+homozygote	MGI:1918850	Ythdf3	MP:0000703	abnormal thymus morphology	undecided	female	Thymus		2	1	1489	0
+homozygote	MGI:1918850	Ythdf3	MP:0000709	enlarged thymus	undecided	female	Thymus		2	1	1489	0
+homozygote	MGI:1918917	Tmem248	MP:0000494	abnormal cecum morphology	significant	female	Large intestine	1.82e-15	6	6	1489	2
+homozygote	MGI:1918917	Tmem248	MP:0000495	abnormal colon morphology	significant	female	Large intestine	7.24e-11	6	4	1489	0
+homozygote	MGI:1918917	Tmem248	MP:0000689	abnormal spleen morphology	significant	male	Spleen	3.25e-07	5	4	1587	23
+homozygote	MGI:1918917	Tmem248	MP:0000692	small spleen	significant	male	Spleen	1.33e-08	5	4	1587	9
+homozygote	MGI:1918917	Tmem248	MP:0000703	abnormal thymus morphology	significant	male	Thymus	2.39e-11	5	4	1493	0
+homozygote	MGI:1918917	Tmem248	MP:0000706	small thymus	significant	male	Thymus	2.39e-11	5	4	1493	0
+homozygote	MGI:1918917	Tmem248	MP:0001157	small seminal vesicle	significant	male	Seminal vesicle	1.44e-13	5	5	1376	1
+homozygote	MGI:1918917	Tmem248	MP:0001944	abnormal pancreas morphology	significant	female	Pancreas	3.06e-19	7	7	1488	0
+homozygote	MGI:1918917	Tmem248	MP:0002059	abnormal seminal vesicle morphology	significant	male	Seminal vesicle	1.44e-13	5	5	1376	1
+homozygote	MGI:1918917	Tmem248	MP:0002731	megacolon	significant	female	Large intestine	3.6e-08	6	3	1489	0
+homozygote	MGI:1918917	Tmem248	MP:0003271	abnormal duodenum morphology	significant	female	Small intestine	4.85e-12	4	4	1489	0
+homozygote	MGI:1918917	Tmem248	MP:0003655	absent pancreas	significant	female	Pancreas	3.06e-19	7	7	1488	0
+homozygote	MGI:1918917	Tmem248	MP:0004002	abnormal jejunum morphology	significant	female	Small intestine	4.85e-12	4	4	1489	0
+homozygote	MGI:1918917	Tmem248	MP:0009476	enlarged cecum	significant	female	Large intestine	5.82e-13	6	5	1489	1
+homozygote	MGI:1918917	Tmem248	MP:0009483	enlarged ileum	significant	female	Small intestine	7.23e-09	4	3	1489	0
+homozygote	MGI:1918917	Tmem248	MP:0011503	distended jejunum	significant	female	Small intestine	7.23e-09	4	3	1489	0
+homozygote	MGI:1918917	Tmem248	MP:0011882	enlarged duodenum	significant	female	Small intestine	7.23e-09	4	3	1489	0
+homozygote	MGI:1918992	Ulk3	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		2	2	151	16
+homozygote	MGI:1919003	Tmprss6	MP:0002060	abnormal skin morphology	undecided	male	Skin		2	2	46	0
+homozygote	MGI:1919029	Marchf8	MP:0000266	abnormal heart morphology	significant	female	Heart	8.05e-05	6	3	2294	35
+homozygote	MGI:1919029	Marchf8	MP:0000274	enlarged heart	not_significant	female	Heart	0.0635	6	1	2294	24
+homozygote	MGI:1919053	Slc25a18	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	208	3
+homozygote	MGI:1919053	Slc25a18	MP:0003642	absent seminal vesicle	undecided	male	Seminal vesicle		2	1	208	0
+homozygote	MGI:1919096	Syce2	MP:0001147	small testis	undecided	male	Testes		2	2	151	0
+homozygote	MGI:1919096	Syce2	MP:0004930	small epididymis	undecided	male	Epididymis		2	1	151	0
+homozygote	MGI:1919128	Sack1d	MP:0002060	abnormal skin morphology	not_significant	female	Skin	0.000102	8	5	2294	167
+homozygote	MGI:1919138	Krt33a	MP:0000703	abnormal thymus morphology	not_significant	female	Thymus	0.000124	8	5	2294	174
+homozygote	MGI:1919138	Krt33a	MP:0000709	enlarged thymus	not_significant	female	Thymus	0.000118	8	5	2294	172
+homozygote	MGI:1919265	Hhipl1	MP:0002989	small kidney	undecided	female	Kidney		2	1	424	0
+homozygote	MGI:1919378	2610008E11Rik	MP:0000598	abnormal liver morphology	significant	female	Liver	5.37e-05	4	2	1490	3
+homozygote	MGI:1919378	2610008E11Rik	MP:0000601	small liver	significant	female	Liver	1.61e-05	4	2	1490	1
+homozygote	MGI:1919378	2610008E11Rik	MP:0002135	abnormal kidney morphology	not_significant	male	Kidney	0.000898	4	2	1497	17
+homozygote	MGI:1919378	2610008E11Rik	MP:0003068	enlarged kidney	not_significant	male	Kidney	0.000291	4	2	1497	9
+homozygote	MGI:1919398	Tdrp	MP:0002631	abnormal epididymis morphology	significant	male	Epididymis	8.44e-05	8	3	1369	14
+homozygote	MGI:1919398	Tdrp	MP:0004931	enlarged epididymis	significant	male	Epididymis	6.97e-05	8	3	1369	13
+homozygote	MGI:1919410	Tmem163	MP:0002135	abnormal kidney morphology	undecided	female	Kidney	0.000293	4	2	1491	9
+homozygote	MGI:1919410	Tmem163	MP:0002989	small kidney	significant	female	Kidney	3.22e-05	4	2	1491	2
+homozygote	MGI:1919557	2510002D24Rik	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.000311	8	3	1374	23
+homozygote	MGI:1919557	2510002D24Rik	MP:0001147	small testis	not_significant	male	Testes	0.000139	8	3	1374	17
+homozygote	MGI:1919600	Zc2hc1c	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.00386	7	2	2195	29
+homozygote	MGI:1919600	Zc2hc1c	MP:0001147	small testis	not_significant	male	Testes	0.068	7	1	2195	21
+homozygote	MGI:1919600	Zc2hc1c	MP:0001148	enlarged testis	not_significant	male	Testes	0.0127	7	1	2195	3
+homozygote	MGI:1919908	Mettl28	MP:0002631	abnormal epididymis morphology	significant	male	Epididymis	5.33e-05	7	3	1369	14
+homozygote	MGI:1919908	Mettl28	MP:0004931	enlarged epididymis	significant	male	Epididymis	4.4e-05	7	3	1369	13
+homozygote	MGI:1920048	Lhfpl6	MP:0001293	anophthalmia	not_significant	female	Eye with optic nerve	0.000391	5	2	1505	8
+homozygote	MGI:1920048	Lhfpl6	MP:0001297	microphthalmia	not_significant	female	Eye with optic nerve	0.0295	5	1	1505	8
+homozygote	MGI:1920048	Lhfpl6	MP:0002092	abnormal eye morphology	not_significant	female	Eye with optic nerve	0.000142	5	3	1505	35
+homozygote	MGI:1920230	Wdr11	MP:0000598	abnormal liver morphology	undecided	male	Liver		2	2	1493	9
+homozygote	MGI:1920455	C9orf72	MP:0000689	abnormal spleen morphology	significant	male	Spleen	7.73e-15	8	8	1587	23
+homozygote	MGI:1920455	C9orf72	MP:0000691	enlarged spleen	significant	male	Spleen	1.23e-16	8	8	1587	12
+homozygote	MGI:1920907	Fbrsl1	MP:0001147	small testis	undecided	male	Testes		2	1	151	0
+homozygote	MGI:1920907	Fbrsl1	MP:0001157	small seminal vesicle	undecided	male	Seminal vesicle		2	1	151	1
+homozygote	MGI:1920907	Fbrsl1	MP:0004930	small epididymis	undecided	male	Epididymis		2	1	151	0
+homozygote	MGI:1920909	Pdxdc1	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+homozygote	MGI:1920909	Pdxdc1	MP:0001157	small seminal vesicle	undecided	male	Seminal vesicle		2	1	151	1
+homozygote	MGI:1920927	Psma8	MP:0001147	small testis	undecided	male	Testes		2	1	151	0
+homozygote	MGI:1920927	Psma8	MP:0001944	abnormal pancreas morphology	undecided	male	Pancreas		2	1	151	0
+homozygote	MGI:1920927	Psma8	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+homozygote	MGI:1920927	Psma8	MP:0004930	small epididymis	undecided	male	Epididymis		2	1	151	0
+homozygote	MGI:1921241	Atl1	MP:0000266	abnormal heart morphology	undecided	female	Heart		2	1	829	0
+homozygote	MGI:1921266	Phf19	MP:0002631	abnormal epididymis morphology	not_significant	male	Epididymis	0.00257	7	2	1369	14
+homozygote	MGI:1921266	Phf19	MP:0004931	enlarged epididymis	not_significant	male	Epididymis	0.00226	7	2	1369	13
+homozygote	MGI:1921272	Glyr1	MP:0002060	abnormal skin morphology	undecided	male	Skin		2	1	151	10
+homozygote	MGI:1921330	Nmnat3	MP:0000689	abnormal spleen morphology	significant	female	Spleen	8.69e-08	4	4	1598	25
+homozygote	MGI:1921330	Nmnat3	MP:0000691	enlarged spleen	significant	female	Spleen	1.12e-08	4	4	1598	14
+homozygote	MGI:1921366	Pi16	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.00186	4	2	1374	23
+homozygote	MGI:1921366	Pi16	MP:0001148	enlarged testis	not_significant	male	Testes	0.000132	4	2	1374	5
+homozygote	MGI:1921430	Muc5b	MP:0000598	abnormal liver morphology	significant	female	Liver	5.37e-05	4	2	1490	3
+homozygote	MGI:1921430	Muc5b	MP:0000601	small liver	significant	female	Liver	1.61e-05	4	2	1490	1
+homozygote	MGI:1921452	Fblim1	MP:0003450	enlarged pancreas	undecided	male	Pancreas		2	1	151	0
+homozygote	MGI:1921569	Mettl23	MP:0000598	abnormal liver morphology	undecided	male	Liver		3	2	155	0
+homozygote	MGI:1921597	Meak7	MP:0002631	abnormal epididymis morphology	undecided	male	Epididymis		2	1	151	1
+homozygote	MGI:1921599	Fhip1b	MP:0000157	abnormal sternum morphology	undecided	male	Sternum		2	2	52	5
+homozygote	MGI:1921599	Fhip1b	MP:0001944	abnormal pancreas morphology	undecided	male	Pancreas		2	1	151	0
+homozygote	MGI:1921627	Hsf2bp	MP:0001147	small testis	undecided	male	Testes		2	1	820	0
+homozygote	MGI:1921941	Tdrd9	MP:0009342	enlarged gallbladder	undecided	female	Gall bladder		2	1	680	0
+homozygote	MGI:1921982	Stx11	MP:0002135	abnormal kidney morphology	not_significant	female	Kidney	0.000293	4	2	1491	9
+homozygote	MGI:1921982	Stx11	MP:0002989	small kidney	significant	female	Kidney	3.22e-05	4	2	1491	2
+homozygote	MGI:1922184	Odad2	MP:0002989	small kidney	significant	female	Kidney	3.22e-05	4	2	1491	2
+homozygote	MGI:1922248	Rab11fip2	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+homozygote	MGI:1922248	Rab11fip2	MP:0001148	enlarged testis	undecided	male	Testes		3	1	1374	5
+homozygote	MGI:1922283	Mei4	MP:0001146	abnormal testis morphology	significant	male	Testes	1.09e-12	7	7	1374	23
+homozygote	MGI:1922283	Mei4	MP:0001147	small testis	significant	male	Testes	1.85e-13	7	7	1374	17
+homozygote	MGI:1922283	Mei4	MP:0002135	abnormal kidney morphology	not_significant	female	Kidney	0.000293	4	2	1491	9
+homozygote	MGI:1922283	Mei4	MP:0002989	small kidney	significant	female	Kidney	3.22e-05	4	2	1491	2
+homozygote	MGI:1922917	Tmem225	MP:0000692	small spleen	significant	male	Spleen	1.31e-06	4	3	1587	9
+homozygote	MGI:1922996	Morc4	MP:0000702	enlarged lymph nodes	significant	female	Lymph node	1.18e-06	7	4	1495	18
+homozygote	MGI:1922996	Morc4	MP:0002339	abnormal lymph node morphology	significant	female	Lymph node	1.42e-06	7	4	1495	19
+homozygote	MGI:1923078	Hormad2	MP:0001146	abnormal testis morphology	significant	male	Testes	2.84e-15	8	8	2195	29
+homozygote	MGI:1923078	Hormad2	MP:0001147	small testis	significant	male	Testes	3.16e-16	8	8	2195	21
+homozygote	MGI:1923409	Tmem125	MP:0000538	abnormal urinary bladder morphology	undecided	male	Urinary bladder		2	1	265	0
+homozygote	MGI:1923409	Tmem125	MP:0011874	enlarged urinary bladder	undecided	male	Urinary bladder		2	1	265	0
+homozygote	MGI:1923517	Fads1	MP:0001146	abnormal testis morphology	significant	male	Testes	5.01e-11	6	6	1374	23
+homozygote	MGI:1923517	Fads1	MP:0001147	small testis	significant	male	Testes	1.06e-11	6	6	1374	17
+homozygote	MGI:1923545	Atp11b	MP:0004832	enlarged ovary	undecided	female	Ovary		2	1	157	0
+homozygote	MGI:1923573	Zdhhc5	MP:0008528	polycystic kidney	undecided	male	Kidney		2	2	820	2
+homozygote	MGI:1923696	Wdr62	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		2	2	151	16
+homozygote	MGI:1923696	Wdr62	MP:0001147	small testis	undecided	male	Testes		2	1	151	0
+homozygote	MGI:1923696	Wdr62	MP:0001157	small seminal vesicle	undecided	male	Seminal vesicle		2	1	151	1
+homozygote	MGI:1923876	Msi2	MP:0000598	abnormal liver morphology	significant	female	Liver	1.44e-07	4	3	1490	3
+homozygote	MGI:1923876	Msi2	MP:0000601	small liver	significant	female	Liver	2.88e-08	4	3	1490	1
+homozygote	MGI:1923876	Msi2	MP:0000689	abnormal spleen morphology	significant	male	Spleen	2.11e-11	6	6	1587	23
+homozygote	MGI:1923876	Msi2	MP:0000692	small spleen	significant	female	Spleen	1.28e-13	6	6	1598	8
+homozygote	MGI:1923876	Msi2	MP:0000774	decreased brain size	significant	female	Brain	2.44e-11	4	4	1487	1
+homozygote	MGI:1923876	Msi2	MP:0002135	abnormal kidney morphology	not_significant	female	Kidney	0.000293	4	2	1491	9
+homozygote	MGI:1923876	Msi2	MP:0002152	abnormal brain morphology	significant	female	Brain	7.31e-11	4	4	1487	2
+homozygote	MGI:1923876	Msi2	MP:0002989	small kidney	significant	female	Kidney	3.22e-05	4	2	1491	2
+homozygote	MGI:1923965	Cntd1	MP:0001146	abnormal testis morphology	significant	male	Testes	2.38e-09	5	5	1374	23
+homozygote	MGI:1923965	Cntd1	MP:0001147	small testis	significant	male	Testes	6.38e-10	5	5	1374	17
+homozygote	MGI:1924104	Gper1	MP:0009476	enlarged cecum	undecided	female	Large intestine		2	2	829	4
+homozygote	MGI:1924151	Jade2	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+homozygote	MGI:1924175	Spata46	MP:0001120	abnormal uterus morphology	significant	female	Uterus	9.34e-05	4	2	1382	4
+homozygote	MGI:1924175	Spata46	MP:0001126	abnormal ovary morphology	significant	female	Ovary	3.78e-05	4	2	1375	2
+homozygote	MGI:1924175	Spata46	MP:0004832	enlarged ovary	significant	female	Ovary	1.89e-05	4	2	1375	1
+homozygote	MGI:1924175	Spata46	MP:0004906	enlarged uterus	significant	female	Uterus	1.87e-05	4	2	1382	1
+homozygote	MGI:1924303	Sun1	MP:0001102	small superior vagus ganglion	undecided	female	Uterus		2	2	42	0
+homozygote	MGI:1924303	Sun1	MP:0001147	small testis	undecided	male	Testes		2	2	46	0
+homozygote	MGI:1924827	Spns3	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+homozygote	MGI:1924869	Prelid2	MP:0000274	enlarged heart	undecided	male	Heart		2	2	401	1
+homozygote	MGI:1924882	Pramel13	MP:0001146	abnormal testis morphology	significant	male	Testes	1.17e-07	4	4	1374	23
+homozygote	MGI:1924882	Pramel13	MP:0001147	small testis	significant	male	Testes	4e-08	4	4	1374	17
+homozygote	MGI:1925164	Krtap17-1	MP:0001192	scaly skin	not_significant	male	Skin	0.0104	8	1	1523	1
+homozygote	MGI:1925164	Krtap17-1	MP:0001200	thick skin	not_significant	male	Skin	0.000237	8	2	1523	3
+homozygote	MGI:1925164	Krtap17-1	MP:0002060	abnormal skin morphology	significant	male	Skin	6.65e-14	8	8	1523	30
+homozygote	MGI:1925230	Sbf1	MP:0000598	abnormal liver morphology	undecided	female	Liver		3	2	1490	3
+homozygote	MGI:1925230	Sbf1	MP:0000601	small liver	undecided	female	Liver		3	1	1490	1
+homozygote	MGI:1925230	Sbf1	MP:0000774	decreased brain size	significant	male	Brain	4.49e-16	7	6	1492	0
+homozygote	MGI:1925230	Sbf1	MP:0001146	abnormal testis morphology	significant	male	Testes	1.09e-12	7	7	1374	23
+homozygote	MGI:1925230	Sbf1	MP:0001147	small testis	significant	male	Testes	1.85e-13	7	7	1374	17
+homozygote	MGI:1925230	Sbf1	MP:0002135	abnormal kidney morphology	undecided	male	Kidney		3	2	1497	17
+homozygote	MGI:1925230	Sbf1	MP:0002152	abnormal brain morphology	significant	male	Brain	1.25e-14	7	6	1492	2
+homozygote	MGI:1925230	Sbf1	MP:0003068	enlarged kidney	undecided	male	Kidney		3	2	1497	9
+homozygote	MGI:1925616	Gng13	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+homozygote	MGI:1925666	Rnase6	MP:0001126	abnormal ovary morphology	undecided	female	Ovary		2	1	157	1
+homozygote	MGI:1925764	Arhgap10	MP:0001126	abnormal ovary morphology	undecided	female	Ovary		2	1	157	1
+homozygote	MGI:1926005	Pabir2	MP:0000689	abnormal spleen morphology	not_significant	female	Spleen	0.00468	8	4	2294	223
+homozygote	MGI:1926005	Pabir2	MP:0000691	enlarged spleen	not_significant	female	Spleen	0.0441	8	2	2294	98
+homozygote	MGI:1926084	Zfp623	MP:0000266	abnormal heart morphology	undecided	male	Heart		3	2	2207	313
+homozygote	MGI:1926084	Zfp623	MP:0000274	enlarged heart	undecided	male	Heart		3	2	2207	308
+homozygote	MGI:1926153	Wrnip1	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	820	8
+homozygote	MGI:1926153	Wrnip1	MP:0009476	enlarged cecum	undecided	male	Large intestine		2	1	820	3
+homozygote	MGI:1926218	Cysltr1	MP:0002135	abnormal kidney morphology	not_significant	female	Kidney	0.000293	4	2	1491	9
+homozygote	MGI:1926218	Cysltr1	MP:0002989	small kidney	significant	female	Kidney	3.22e-05	4	2	1491	2
+homozygote	MGI:1926373	Syt9	MP:0001891	hydrocephaly	undecided	male	Brain		2	1	151	0
+homozygote	MGI:1926471	Fancg	MP:0000689	abnormal spleen morphology	not_significant	male	Spleen	0.0029	8	4	2207	188
+homozygote	MGI:1926471	Fancg	MP:0000692	small spleen	not_significant	male	Spleen	0.0356	8	1	2207	9
+homozygote	MGI:1926471	Fancg	MP:0001146	abnormal testis morphology	significant	male	Testes	2.81e-06	8	4	2195	29
+homozygote	MGI:1926471	Fancg	MP:0001147	small testis	significant	male	Testes	8.77e-07	8	4	2195	21
+homozygote	MGI:1926471	Fancg	MP:0001293	anophthalmia	not_significant	male	Eye with optic nerve	0.00721	8	1	2207	1
+homozygote	MGI:1926471	Fancg	MP:0002092	abnormal eye morphology	significant	male	Eye with optic nerve	1.46e-08	8	4	2207	6
+homozygote	MGI:1927186	Nt5c3	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		2	2	151	16
+homozygote	MGI:1927186	Nt5c3	MP:0002060	abnormal skin morphology	undecided	male	Skin		2	1	151	10
+homozygote	MGI:1927340	Pals2	MP:0000470	abnormal stomach morphology	undecided	male	Stomach		2	1	154	0
+homozygote	MGI:1927580	Bloc1s6	MP:0002060	abnormal skin morphology	significant	female	Skin	7.35e-14	8	8	1548	31
+homozygote	MGI:1927580	Bloc1s6	MP:0002092	abnormal eye morphology	significant	male	Eye with optic nerve	8.03e-15	8	7	1496	7
+homozygote	MGI:1928368	Nmi	MP:0000689	abnormal spleen morphology	undecided	female	Spleen		3	2	2294	223
+homozygote	MGI:1928380	B4galt6	MP:0002060	abnormal skin morphology	not_significant	female	Skin	0.00162	8	4	2294	167
+homozygote	MGI:1929209	Cldn18	MP:0001175	abnormal lung morphology	significant	male	Lung	2.99e-19	7	7	1493	0
+homozygote	MGI:1929209	Cldn18	MP:0004882	enlarged lung	not_significant	male	Lung	0.00467	7	1	1493	0
+homozygote	MGI:1929230	Bloc1s4	MP:0002060	abnormal skin morphology	significant	male	Skin	6.65e-14	8	8	1523	30
+homozygote	MGI:1929230	Bloc1s4	MP:0002092	abnormal eye morphology	significant	male	Eye with optic nerve	1.01e-17	8	8	1496	7
+homozygote	MGI:1929286	Amotl2	MP:0002092	abnormal eye morphology	undecided	male	Eye with optic nerve		3	2	1496	7
+homozygote	MGI:1929510	Zfand6	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+homozygote	MGI:1929510	Zfand6	MP:0001147	small testis	undecided	male	Testes		3	1	1374	17
+homozygote	MGI:1929693	Slc37a2	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+homozygote	MGI:1929693	Slc37a2	MP:0001148	enlarged testis	undecided	male	Testes		3	1	1374	5
+homozygote	MGI:1929706	Ranbp17	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+homozygote	MGI:1929706	Ranbp17	MP:0002060	abnormal skin morphology	undecided	female	Skin		2	2	157	10
+homozygote	MGI:1929751	Asb4	MP:0000689	abnormal spleen morphology	significant	female	Spleen	2.15e-05	8	6	2294	223
+homozygote	MGI:1929977	Klk11	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.00386	7	2	2195	29
+homozygote	MGI:1930643	Clcnkb	MP:0000266	abnormal heart morphology	significant	female	Heart	6.04e-18	8	7	1760	1
+homozygote	MGI:1930643	Clcnkb	MP:0000277	abnormal heart shape	significant	female	Heart	1.79e-05	8	2	1760	0
+homozygote	MGI:1930643	Clcnkb	MP:0002188	small heart	significant	female	Heart	7.56e-19	8	7	1760	0
+homozygote	MGI:1930801	Spz1	MP:0001126	abnormal ovary morphology	undecided	female	Ovary		2	1	1375	2
+homozygote	MGI:1930801	Spz1	MP:0002060	abnormal skin morphology	undecided	female	Skin		3	1	1548	31
+homozygote	MGI:1930801	Spz1	MP:0002135	abnormal kidney morphology	undecided	male	Kidney		3	2	1497	17
+homozygote	MGI:1930801	Spz1	MP:0002989	small kidney	undecided	female	Kidney		3	1	1491	2
+homozygote	MGI:1930801	Spz1	MP:0003068	enlarged kidney	undecided	male	Kidney		3	2	1497	9
+homozygote	MGI:1930801	Spz1	MP:0004832	enlarged ovary	undecided	female	Ovary		2	1	1375	1
+homozygote	MGI:1931787	Scyl1	MP:0000759	abnormal skeletal muscle morphology	significant	female	Skeletal muscle	5.36e-19	7	7	2294	2
+homozygote	MGI:1931787	Scyl1	MP:0004819	decreased skeletal muscle mass	significant	female	Skeletal muscle	1.49e-20	7	7	2294	0
+homozygote	MGI:1932036	Btnl4	MP:0000691	enlarged spleen	undecided	male	Spleen		2	2	151	0
+homozygote	MGI:1932036	Btnl4	MP:0002060	abnormal skin morphology	undecided	male	Skin		2	2	151	10
+homozygote	MGI:1932115	Papolb	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	1382	4
+homozygote	MGI:1932115	Papolb	MP:0004906	enlarged uterus	undecided	female	Uterus		2	1	1382	1
+homozygote	MGI:1933206	Grin3a	MP:0002631	abnormal epididymis morphology	undecided	male	Epididymis		2	1	401	0
+homozygote	MGI:1933281	Sycp2	MP:0001147	small testis	undecided	male	Testes		2	1	820	0
+homozygote	MGI:1933395	Lactb	MP:0000274	enlarged heart	undecided	male	Heart		2	1	820	0
+homozygote	MGI:1933831	Btbd2	MP:0000702	enlarged lymph nodes	significant	female	Lymph node	2.33e-06	8	4	1495	18
+homozygote	MGI:1933831	Btbd2	MP:0002339	abnormal lymph node morphology	significant	female	Lymph node	2.81e-06	8	4	1495	19
+homozygote	MGI:1935145	Mllt6	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+homozygote	MGI:2135610	Dync1li1	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+homozygote	MGI:2136388	Dqx1	MP:0011874	enlarged urinary bladder	undecided	male	Urinary bladder		2	2	151	2
+homozygote	MGI:2136446	Nat8f2	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		2	1	122	0
+homozygote	MGI:2136748	Pcdhb13	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		2	2	151	16
+homozygote	MGI:2137586	Dtnbp1	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+homozygote	MGI:2137896	Zfp451	MP:0001944	abnormal pancreas morphology	undecided	male	Pancreas		2	2	151	0
+homozygote	MGI:2138281	Lbr	MP:0001147	small testis	undecided	male	Testes		2	1	151	0
+homozygote	MGI:2138281	Lbr	MP:0001157	small seminal vesicle	undecided	male	Seminal vesicle		2	1	151	1
+homozygote	MGI:2138584	Gigyf2	MP:0001147	small testis	undecided	male	Testes		2	1	401	0
+homozygote	MGI:2138647	Fcrla	MP:0001120	abnormal uterus morphology	not_significant	female	Uterus	0.000324	7	2	1382	4
+homozygote	MGI:2138647	Fcrla	MP:0004906	enlarged uterus	not_significant	female	Uterus	0.0101	7	1	1382	1
+homozygote	MGI:2138647	Fcrla	MP:0009709	hydrometra	not_significant	female	Uterus	0.02	7	1	1382	3
+homozygote	MGI:2139667	Dpyd	MP:0002631	abnormal epididymis morphology	undecided	male	Epididymis		2	1	151	1
+homozygote	MGI:2139746	Ankrd13c	MP:0001944	abnormal pancreas morphology	undecided	female	Pancreas		2	1	157	0
+homozygote	MGI:2139746	Ankrd13c	MP:0002060	abnormal skin morphology	undecided	female	Skin		2	1	157	10
+homozygote	MGI:2139758	Clca2	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+homozygote	MGI:2139758	Clca2	MP:0001147	small testis	undecided	male	Testes		3	1	1374	17
+homozygote	MGI:2140473	Pramel12	MP:0002135	abnormal kidney morphology	not_significant	female	Kidney	0.000293	4	2	1491	9
+homozygote	MGI:2140473	Pramel12	MP:0002989	small kidney	significant	female	Kidney	3.22e-05	4	2	1491	2
+homozygote	MGI:2141439	Garin1a	MP:0000703	abnormal thymus morphology	significant	female	Thymus	5.18e-06	8	6	2294	174
+homozygote	MGI:2141439	Garin1a	MP:0000709	enlarged thymus	significant	female	Thymus	4.84e-06	8	6	2294	172
+homozygote	MGI:2141847	Phrf1	MP:0002637	small uterus	undecided	female	Uterus		2	1	157	0
+homozygote	MGI:2141917	Prkd2	MP:0002152	abnormal brain morphology	undecided	male	Brain		2	1	820	0
+homozygote	MGI:2142330	Ppm1n	MP:0004906	enlarged uterus	undecided	female	Uterus		3	1	1382	1
+homozygote	MGI:2143539	Gls2	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+homozygote	MGI:2143990	Parp12	MP:0001146	abnormal testis morphology	significant	male	Testes	3.91e-06	7	4	1374	23
+homozygote	MGI:2143990	Parp12	MP:0001147	small testis	significant	male	Testes	1.35e-06	7	4	1374	17
+homozygote	MGI:2144765	Pld4	MP:0000689	abnormal spleen morphology	undecided	female	Spleen	0.00393	6	2	1598	25
+homozygote	MGI:2144765	Pld4	MP:0000691	enlarged spleen	undecided	female	Spleen	0.00137	6	2	1598	14
+homozygote	MGI:2145316	Txndc5	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.00625	7	2	1374	23
+homozygote	MGI:2145316	Txndc5	MP:0001147	small testis	not_significant	male	Testes	0.00362	7	2	1374	17
+homozygote	MGI:2146046	Adamts12	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+homozygote	MGI:2146046	Adamts12	MP:0001148	enlarged testis	undecided	male	Testes		3	1	1374	5
+homozygote	MGI:2146607	Clic6	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	1382	4
+homozygote	MGI:2146995	Mpig6b	MP:0000689	abnormal spleen morphology	significant	female	Spleen	5.93e-18	10	10	1598	25
+homozygote	MGI:2146995	Mpig6b	MP:0000691	enlarged spleen	significant	female	Spleen	6.33e-20	10	10	1598	14
+homozygote	MGI:2147006	Gnptg	MP:0002135	abnormal kidney morphology	not_significant	female	Kidney	0.000293	4	2	1491	9
+homozygote	MGI:2147006	Gnptg	MP:0002989	small kidney	significant	female	Kidney	3.22e-05	4	2	1491	2
+homozygote	MGI:2147351	Me2	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	820	8
+homozygote	MGI:2148793	Kiss1r	MP:0001120	abnormal uterus morphology	significant	female	Uterus	1.34e-15	8	7	1382	4
+homozygote	MGI:2148793	Kiss1r	MP:0001126	abnormal ovary morphology	significant	female	Ovary	1.38e-19	8	8	1375	2
+homozygote	MGI:2148793	Kiss1r	MP:0001146	abnormal testis morphology	significant	male	Testes	5.64e-16	9	9	1374	23
+homozygote	MGI:2148793	Kiss1r	MP:0002059	abnormal seminal vesicle morphology	significant	male	Seminal vesicle	1.99e-22	9	9	1376	1
+homozygote	MGI:2148793	Kiss1r	MP:0002135	abnormal kidney morphology	significant	male	Kidney	2.91e-17	9	9	1497	17
+homozygote	MGI:2148793	Kiss1r	MP:0002631	abnormal epididymis morphology	significant	male	Epididymis	1.7e-17	9	9	1369	14
+homozygote	MGI:2148793	Kiss1r	MP:0002989	small kidney	significant	male	Kidney	9.33e-23	9	9	1497	1
+homozygote	MGI:2148793	Kiss1r	MP:0003558	absent uterus	significant	female	Uterus	4.08e-18	8	7	1382	0
+homozygote	MGI:2148793	Kiss1r	MP:0003578	absent ovary	significant	female	Ovary	3.07e-21	8	8	1375	0
+homozygote	MGI:2148793	Kiss1r	MP:0003642	absent seminal vesicle	significant	male	Seminal vesicle	1.99e-23	9	9	1376	0
+homozygote	MGI:2148793	Kiss1r	MP:0004727	absent epididymis	significant	male	Epididymis	2.08e-23	9	9	1369	0
+homozygote	MGI:2148793	Kiss1r	MP:0006415	absent testes	significant	male	Testes	2.01e-23	9	9	1374	0
+homozygote	MGI:2150016	Spred1	MP:0000703	abnormal thymus morphology	not_significant	female	Thymus	0.00189	8	4	2294	174
+homozygote	MGI:2150016	Spred1	MP:0000709	enlarged thymus	not_significant	female	Thymus	0.00181	8	4	2294	172
+homozygote	MGI:2150016	Spred1	MP:0001157	small seminal vesicle	significant	male	Seminal vesicle	3.7e-05	6	2	2197	2
+homozygote	MGI:2150016	Spred1	MP:0001891	hydrocephaly	significant	female	Brain	6e-11	8	4	2294	0
+homozygote	MGI:2150016	Spred1	MP:0002059	abnormal seminal vesicle morphology	not_significant	male	Seminal vesicle	0.0026	6	2	2197	28
+homozygote	MGI:2150016	Spred1	MP:0002152	abnormal brain morphology	significant	female	Brain	6e-11	8	4	2294	0
+homozygote	MGI:2150019	Spred2	MP:0002060	abnormal skin morphology	undecided	female	Skin		2	2	1548	31
+homozygote	MGI:2150019	Spred2	MP:0003883	enlarged stomach	undecided	female	Stomach		2	1	1490	0
+homozygote	MGI:2150019	Spred2	MP:0005238	increased brain size	undecided	female	Brain		3	1	1487	0
+homozygote	MGI:2150152	Ubqln4	MP:0000598	abnormal liver morphology	significant	female	Liver	1.44e-07	4	3	1490	3
+homozygote	MGI:2150152	Ubqln4	MP:0000601	small liver	significant	female	Liver	1.61e-05	4	2	1490	1
+homozygote	MGI:2150152	Ubqln4	MP:0000689	abnormal spleen morphology	undecided	female	Spleen		3	2	1598	25
+homozygote	MGI:2150152	Ubqln4	MP:0000691	enlarged spleen	undecided	female	Spleen		3	1	1598	14
+homozygote	MGI:2150152	Ubqln4	MP:0000692	small spleen	undecided	female	Spleen		3	1	1598	8
+homozygote	MGI:2150152	Ubqln4	MP:0000774	decreased brain size	significant	female	Brain	2.44e-11	4	4	1487	1
+homozygote	MGI:2150152	Ubqln4	MP:0001146	abnormal testis morphology	significant	male	Testes	1.7e-06	6	4	1374	23
+homozygote	MGI:2150152	Ubqln4	MP:0001147	small testis	significant	male	Testes	5.85e-07	6	4	1374	17
+homozygote	MGI:2150152	Ubqln4	MP:0002152	abnormal brain morphology	significant	female	Brain	7.31e-11	4	4	1487	2
+homozygote	MGI:2150380	Srd5a2	MP:0001146	abnormal testis morphology	undecided	male	Testes		2	2	1374	23
+homozygote	MGI:2150380	Srd5a2	MP:0001147	small testis	undecided	male	Testes		2	2	1374	17
+homozygote	MGI:2151118	Adarb2	MP:0001147	small testis	undecided	male	Testes		2	1	151	0
+homozygote	MGI:2151152	Baz2a	MP:0001147	small testis	undecided	male	Testes		2	1	151	0
+homozygote	MGI:2151152	Baz2a	MP:0004930	small epididymis	undecided	male	Epididymis		2	1	151	0
+homozygote	MGI:2151224	Alpk3	MP:0000274	enlarged heart	undecided	female	Heart		3	3	424	0
+homozygote	MGI:2151929	Cts3	MP:0002135	abnormal kidney morphology	not_significant	male	Kidney	0.00215	7	2	820	7
+homozygote	MGI:2153463	Rxfp2	MP:0001147	small testis	undecided	male	Testes		2	2	820	0
+homozygote	MGI:2153463	Rxfp2	MP:0009552	urinary bladder obstruction	undecided	male	Urinary bladder		2	1	820	0
+homozygote	MGI:2155888	Il25	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.00186	4	2	1374	23
+homozygote	MGI:2155888	Il25	MP:0001147	small testis	not_significant	male	Testes	0.0513	4	1	1374	17
+homozygote	MGI:2155888	Il25	MP:0001148	enlarged testis	not_significant	male	Testes	0.0173	4	1	1374	5
+homozygote	MGI:2158663	Inpp5j	MP:0001200	thick skin	undecided	male	Skin		3	1	1523	3
+homozygote	MGI:2158663	Inpp5j	MP:0002060	abnormal skin morphology	undecided	male	Skin		3	1	1523	30
+homozygote	MGI:2159336	Il17rc	MP:0001126	abnormal ovary morphology	undecided	female	Ovary		2	1	1375	2
+homozygote	MGI:2159336	Il17rc	MP:0002135	abnormal kidney morphology	undecided	female	Kidney		3	2	1491	9
+homozygote	MGI:2159336	Il17rc	MP:0002989	small kidney	undecided	female	Kidney		3	2	1491	2
+homozygote	MGI:2159339	Asic3	MP:0000598	abnormal liver morphology	significant	female	Liver	5.37e-05	4	2	1490	3
+homozygote	MGI:2159339	Asic3	MP:0000601	small liver	significant	female	Liver	1.61e-05	4	2	1490	1
+homozygote	MGI:2176740	Helq	MP:0001146	abnormal testis morphology	undecided	male	Testes		2	2	1374	23
+homozygote	MGI:2176740	Helq	MP:0001147	small testis	undecided	male	Testes		2	2	1374	17
+homozygote	MGI:2178598	Bloc1s5	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+homozygote	MGI:2179061	Plxna4	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+homozygote	MGI:2179061	Plxna4	MP:0001148	enlarged testis	undecided	male	Testes		3	1	1374	5
+homozygote	MGI:2181664	Hook2	MP:0001157	small seminal vesicle	undecided	male	Seminal vesicle		2	1	151	1
+homozygote	MGI:2181763	Hps6	MP:0002060	abnormal skin morphology	undecided	female	Skin		2	1	157	10
+homozygote	MGI:2183426	Rspo1	MP:0001146	abnormal testis morphology	significant	male	Testes	5.81e-05	5	3	1374	23
+homozygote	MGI:2183426	Rspo1	MP:0001147	small testis	significant	male	Testes	2.57e-05	5	3	1374	17
+homozygote	MGI:2384826	Vstm2a	MP:0002060	abnormal skin morphology	undecided	male	Skin		3	2	1523	30
+homozygote	MGI:2384826	Vstm2a	MP:0002135	abnormal kidney morphology	undecided	female	Kidney	0.000293	4	2	1491	9
+homozygote	MGI:2384826	Vstm2a	MP:0002989	small kidney	significant	female	Kidney	3.22e-05	4	2	1491	2
+homozygote	MGI:2384826	Vstm2a	MP:0003068	enlarged kidney	undecided	male	Kidney		3	1	1497	9
+homozygote	MGI:2384826	Vstm2a	MP:0003604	single kidney	undecided	male	Kidney		3	1	1497	1
+homozygote	MGI:2385139	Rabgap1	MP:0001891	hydrocephaly	undecided	female	Brain		2	1	829	1
+homozygote	MGI:2385228	Tmem119	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.000198	7	3	1374	23
+homozygote	MGI:2385228	Tmem119	MP:0001147	small testis	significant	male	Testes	8.78e-05	7	3	1374	17
+homozygote	MGI:2387006	Gipc3	MP:0000955	abnormal spinal cord morphology	undecided	female	Spinal cord		2	1	132	0
+homozygote	MGI:2387123	Lnpep	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+homozygote	MGI:2387188	Slc49a4	MP:0002060	abnormal skin morphology	undecided	male	Skin	0.00249	4	2	1523	30
+homozygote	MGI:2387432	Trim61	MP:0002135	abnormal kidney morphology	undecided	female	Kidney		3	1	1491	9
+homozygote	MGI:2387432	Trim61	MP:0002989	small kidney	undecided	female	Kidney		3	1	1491	2
+homozygote	MGI:2387613	Erlin1	MP:0002060	abnormal skin morphology	undecided	female	Skin		2	1	157	10
+homozygote	MGI:2389174	Lrrtm2	MP:0000702	enlarged lymph nodes	significant	male	Lymph node	2.02e-06	4	3	1497	10
+homozygote	MGI:2389174	Lrrtm2	MP:0002135	abnormal kidney morphology	significant	male	Kidney	1.99e-05	5	3	1497	17
+homozygote	MGI:2389174	Lrrtm2	MP:0002339	abnormal lymph node morphology	significant	male	Lymph node	3.96e-06	4	3	1497	13
+homozygote	MGI:2389174	Lrrtm2	MP:0003068	enlarged kidney	significant	male	Kidney	3.87e-06	5	3	1497	9
+homozygote	MGI:2429955	Pgbd5	MP:0000157	abnormal sternum morphology	undecided	male	Sternum		2	2	52	5
+homozygote	MGI:2441659	Lamp3	MP:0002631	abnormal epididymis morphology	undecided	male	Epididymis		2	1	151	1
+homozygote	MGI:2441680	Tmem8b	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+homozygote	MGI:2441769	Dclre1c	MP:0000689	abnormal spleen morphology	significant	male	Spleen	2.75e-07	8	7	2207	188
+homozygote	MGI:2441769	Dclre1c	MP:0000692	small spleen	significant	male	Spleen	1.77e-15	8	7	2207	9
+homozygote	MGI:2441769	Dclre1c	MP:0000703	abnormal thymus morphology	significant	male	Thymus	1.46e-08	8	5	2207	24
+homozygote	MGI:2441769	Dclre1c	MP:0000706	small thymus	significant	female	Thymus	6.26e-13	8	5	2294	1
+homozygote	MGI:2442133	Zc3h12b	MP:0001126	abnormal ovary morphology	undecided	female	Ovary		2	1	157	1
+homozygote	MGI:2442133	Zc3h12b	MP:0002637	small uterus	undecided	female	Uterus		2	1	157	0
+homozygote	MGI:2442213	Plekha1	MP:0001147	small testis	undecided	male	Testes		3	3	820	0
+homozygote	MGI:2442262	Spx	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+homozygote	MGI:2442345	Hif1an	MP:0002060	abnormal skin morphology	significant	female	Skin	5.04e-09	5	5	1548	31
+homozygote	MGI:2442345	Hif1an	MP:0002135	abnormal kidney morphology	undecided	female	Kidney		3	1	1491	9
+homozygote	MGI:2442345	Hif1an	MP:0003068	enlarged kidney	undecided	female	Kidney		3	1	1491	4
+homozygote	MGI:2442392	Sybu	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		3	1	1382	4
+homozygote	MGI:2442392	Sybu	MP:0009709	hydrometra	undecided	female	Uterus		3	1	1382	3
+homozygote	MGI:2442440	Efcab5	MP:0001126	abnormal ovary morphology	undecided	female	Ovary		2	1	1375	2
+homozygote	MGI:2442440	Efcab5	MP:0001146	abnormal testis morphology	undecided	male	Testes		2	1	1374	23
+homozygote	MGI:2442440	Efcab5	MP:0001148	enlarged testis	undecided	male	Testes		2	1	1374	5
+homozygote	MGI:2442440	Efcab5	MP:0004832	enlarged ovary	undecided	female	Ovary		2	1	1375	1
+homozygote	MGI:2442492	Gpatch3	MP:0000692	small spleen	significant	male	Spleen	1.31e-06	4	3	1587	9
+homozygote	MGI:2442492	Gpatch3	MP:0009709	hydrometra	significant	female	Uterus	6.23e-05	4	2	1382	3
+homozygote	MGI:2442517	Aasdh	MP:0000157	abnormal sternum morphology	undecided	male	Sternum		2	2	52	5
+homozygote	MGI:2442663	Hectd2	MP:0002631	abnormal epididymis morphology	undecided	male	Epididymis		2	1	401	0
+homozygote	MGI:2442773	Marchf6	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.00386	7	2	2195	29
+homozygote	MGI:2442773	Marchf6	MP:0001147	small testis	not_significant	male	Testes	0.00212	7	2	2195	21
+homozygote	MGI:2442786	Slc60a1	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		2	1	820	0
+homozygote	MGI:2442832	Osbpl2	MP:0000642	enlarged adrenal glands	undecided	female	Adrenal gland		2	1	680	0
+homozygote	MGI:2442845	Lrrc38	MP:0001126	abnormal ovary morphology	undecided	female	Ovary		2	1	157	1
+homozygote	MGI:2442894	Cobll1	MP:0000702	enlarged lymph nodes	not_significant	female	Lymph node	0.00281	8	2	2294	22
+homozygote	MGI:2442894	Cobll1	MP:0002339	abnormal lymph node morphology	not_significant	female	Lymph node	0.00281	8	2	2294	22
+homozygote	MGI:2442949	Zfp804a	MP:0009709	hydrometra	undecided	female	Uterus		2	1	157	0
+homozygote	MGI:2442963	Ism1	MP:0000702	enlarged lymph nodes	not_significant	male	Lymph node	0.000315	7	3	2207	45
+homozygote	MGI:2442963	Ism1	MP:0002135	abnormal kidney morphology	significant	male	Kidney	4.72e-11	7	6	2207	27
+homozygote	MGI:2442963	Ism1	MP:0002339	abnormal lymph node morphology	not_significant	male	Lymph node	0.000356	7	3	2207	47
+homozygote	MGI:2442963	Ism1	MP:0002989	small kidney	not_significant	female	Kidney	0.0091	7	1	2294	2
+homozygote	MGI:2442963	Ism1	MP:0003604	single kidney	significant	male	Kidney	1.21e-15	7	6	2207	2
+homozygote	MGI:2443327	Fa2h	MP:0002060	abnormal skin morphology	significant	male	Skin	6.65e-14	8	8	1523	30
+homozygote	MGI:2443327	Fa2h	MP:0002135	abnormal kidney morphology	significant	male	Kidney	1.99e-05	5	3	1497	17
+homozygote	MGI:2443327	Fa2h	MP:0003068	enlarged kidney	significant	male	Kidney	3.87e-06	5	3	1497	9
+homozygote	MGI:2443598	Cfap91	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+homozygote	MGI:2443598	Cfap91	MP:0001147	small testis	undecided	male	Testes		3	1	1374	17
+homozygote	MGI:2443733	Ssu2	MP:0000689	abnormal spleen morphology	not_significant	female	Spleen	0.00468	8	4	2294	223
+homozygote	MGI:2443733	Ssu2	MP:0000691	enlarged spleen	not_significant	female	Spleen	0.00391	8	3	2294	98
+homozygote	MGI:2443963	Cadps2	MP:0001944	abnormal pancreas morphology	undecided	female	Pancreas		3	3	156	0
+homozygote	MGI:2443967	Dpp9	MP:0000266	abnormal heart morphology	significant	female	Heart	4.7e-06	8	4	2294	35
+homozygote	MGI:2443967	Dpp9	MP:0002188	small heart	significant	female	Heart	5.92e-08	8	4	2294	10
+homozygote	MGI:2444169	Lmod3	MP:0000759	abnormal skeletal muscle morphology	significant	male	Skeletal muscle	1.34e-05	6	2	1493	0
+homozygote	MGI:2444273	Dennd5b	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+homozygote	MGI:2444298	G2e3	MP:0001944	abnormal pancreas morphology	undecided	female	Pancreas		2	1	157	0
+homozygote	MGI:2444298	G2e3	MP:0002637	small uterus	undecided	female	Uterus		2	1	157	0
+homozygote	MGI:2444329	Tmem278	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.00186	4	2	1374	23
+homozygote	MGI:2444329	Tmem278	MP:0001147	small testis	not_significant	male	Testes	0.00106	4	2	1374	17
+homozygote	MGI:2444365	Rapgef5	MP:0001147	small testis	undecided	male	Testes		2	1	401	0
+homozygote	MGI:2444412	Phf20l1	MP:0002152	abnormal brain morphology	undecided	male	Brain		2	1	151	0
+homozygote	MGI:2444668	Fnip1	MP:0000266	abnormal heart morphology	significant	female	Heart	2.2e-11	6	6	2294	35
+homozygote	MGI:2444668	Fnip1	MP:0000274	enlarged heart	significant	female	Heart	2.91e-12	6	6	2294	24
+homozygote	MGI:2444668	Fnip1	MP:0000689	abnormal spleen morphology	undecided	female	Spleen	0.015	6	3	2294	223
+homozygote	MGI:2444668	Fnip1	MP:0000692	small spleen	significant	female	Spleen	5.65e-05	6	2	2294	3
+homozygote	MGI:2444668	Fnip1	MP:0000703	abnormal thymus morphology	not_significant	female	Thymus	0.00753	6	3	2294	174
+homozygote	MGI:2444668	Fnip1	MP:0000709	enlarged thymus	not_significant	female	Thymus	0.00729	6	3	2294	172
+homozygote	MGI:2444668	Fnip1	MP:0000759	abnormal skeletal muscle morphology	significant	female	Skeletal muscle	9.86e-08	6	3	2294	2
+homozygote	MGI:2444913	Krt26	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		3	1	208	3
+homozygote	MGI:2444947	Mical2	MP:0004906	enlarged uterus	undecided	female	Uterus		2	1	157	2
+homozygote	MGI:2445066	Hmbox1	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		2	2	151	16
+homozygote	MGI:2446113	Nemp1	MP:0000689	abnormal spleen morphology	significant	female	Spleen	8.5e-10	8	6	1598	25
+homozygote	MGI:2446113	Nemp1	MP:0000691	enlarged spleen	significant	female	Spleen	4.53e-11	8	6	1598	14
+homozygote	MGI:2446181	Slc37a1	MP:0000266	abnormal heart morphology	undecided	male	Heart		2	1	46	0
+homozygote	MGI:2446181	Slc37a1	MP:0000598	abnormal liver morphology	undecided	male	Liver		2	1	46	0
+homozygote	MGI:2447658	Disc1	MP:0002135	abnormal kidney morphology	not_significant	female	Kidney	0.000293	4	2	1491	9
+homozygote	MGI:2447658	Disc1	MP:0002989	small kidney	significant	female	Kidney	3.22e-05	4	2	1491	2
+homozygote	MGI:2447813	Serac1	MP:0001126	abnormal ovary morphology	undecided	female	Ovary		2	1	157	1
+homozygote	MGI:2448443	H4c16	MP:0000709	enlarged thymus	undecided	female	Thymus		2	1	1489	0
+homozygote	MGI:2448481	Mgst2	MP:0000494	abnormal cecum morphology	significant	female	Large intestine	3.23e-05	4	2	1489	2
+homozygote	MGI:2448481	Mgst2	MP:0009476	enlarged cecum	significant	female	Large intestine	1.61e-05	4	2	1489	1
+homozygote	MGI:2448514	R3hdm1	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.00625	7	2	1374	23
+homozygote	MGI:2448514	R3hdm1	MP:0001147	small testis	not_significant	male	Testes	0.00362	7	2	1374	17
+homozygote	MGI:2448562	Adnp2	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+homozygote	MGI:2449167	Crygn	MP:0001146	abnormal testis morphology	undecided	male	Testes		2	1	820	0
+homozygote	MGI:2449952	Map3k9	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+homozygote	MGI:2449952	Map3k9	MP:0001148	enlarged testis	undecided	male	Testes		3	1	1374	5
+homozygote	MGI:2651811	Tph2	MP:0001126	abnormal ovary morphology	undecided	female	Ovary		2	1	1375	2
+homozygote	MGI:2651811	Tph2	MP:0004832	enlarged ovary	undecided	female	Ovary		2	1	1375	1
+homozygote	MGI:2652817	Mtmr11	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		2	2	151	16
+homozygote	MGI:2652817	Mtmr11	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+homozygote	MGI:2653229	Zdhhc14	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+homozygote	MGI:2653229	Zdhhc14	MP:0001147	small testis	undecided	male	Testes		3	1	1374	17
+homozygote	MGI:2653229	Zdhhc14	MP:0002092	abnormal eye morphology	not_significant	female	Eye with optic nerve	0.0034	4	2	1505	35
+homozygote	MGI:2654070	Sox21	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		3	1	1497	10
+homozygote	MGI:2654070	Sox21	MP:0001891	hydrocephaly	undecided	female	Brain		3	1	1487	1
+homozygote	MGI:2654070	Sox21	MP:0002060	abnormal skin morphology	significant	male	Skin	2.68e-12	7	7	1523	30
+homozygote	MGI:2654070	Sox21	MP:0002152	abnormal brain morphology	undecided	male	Brain		3	1	1492	2
+homozygote	MGI:2654070	Sox21	MP:0002339	abnormal lymph node morphology	undecided	male	Lymph node		3	1	1497	13
+homozygote	MGI:2655562	Adgrl4	MP:0002060	abnormal skin morphology	undecided	female	Skin		2	2	1548	31
+homozygote	MGI:2661234	Prss33	MP:0000689	abnormal spleen morphology	not_significant	male	Spleen	0.0255	8	3	2207	188
+homozygote	MGI:2661234	Prss33	MP:0000691	enlarged spleen	not_significant	female	Spleen	0.297	8	1	2294	98
+homozygote	MGI:2661234	Prss33	MP:0000692	small spleen	not_significant	male	Spleen	0.0356	8	1	2207	9
+homozygote	MGI:2661234	Prss33	MP:0000703	abnormal thymus morphology	not_significant	female	Thymus	0.00189	8	4	2294	174
+homozygote	MGI:2661234	Prss33	MP:0000709	enlarged thymus	not_significant	female	Thymus	0.00181	8	4	2294	172
+homozygote	MGI:2663253	Mogat2	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+homozygote	MGI:2663253	Mogat2	MP:0001147	small testis	undecided	male	Testes		3	1	1374	17
+homozygote	MGI:2663253	Mogat2	MP:0001157	small seminal vesicle	undecided	male	Seminal vesicle		3	1	1376	1
+homozygote	MGI:2663253	Mogat2	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		3	1	1376	1
+homozygote	MGI:2665170	P2rx2	MP:0001147	small testis	undecided	male	Testes		2	1	820	0
+homozygote	MGI:2668439	Teddm1a	MP:0001944	abnormal pancreas morphology	undecided	male	Pancreas		2	1	151	0
+homozygote	MGI:2668439	Teddm1a	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+homozygote	MGI:2669796	Rtn4rl2	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.00186	4	2	1374	23
+homozygote	MGI:2669796	Rtn4rl2	MP:0001147	small testis	not_significant	male	Testes	0.00106	4	2	1374	17
+homozygote	MGI:2670964	Tent5a	MP:0003795	abnormal bone structure	significant	male	Bone	1.02e-15	8	7	2201	8
+homozygote	MGI:2674311	Sspo	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+homozygote	MGI:2675256	Adm2	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.000198	7	3	1374	23
+homozygote	MGI:2675256	Adm2	MP:0001147	small testis	significant	male	Testes	8.78e-05	7	3	1374	17
+homozygote	MGI:2675377	Nlrp9b	MP:0001147	small testis	undecided	male	Testes		2	1	401	0
+homozygote	MGI:2676556	Akap13	MP:0000702	enlarged lymph nodes	undecided	female	Lymph node		3	2	1495	18
+homozygote	MGI:2676556	Akap13	MP:0002339	abnormal lymph node morphology	undecided	female	Lymph node		3	2	1495	19
+homozygote	MGI:2677849	Kyat3	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		2	2	151	16
+homozygote	MGI:2679005	Slc38a7	MP:0002060	abnormal skin morphology	not_significant	female	Skin	0.00162	8	4	2294	167
+homozygote	MGI:2679446	Slitrk1	MP:0001146	abnormal testis morphology	significant	male	Testes	3.91e-06	7	4	1374	23
+homozygote	MGI:2679446	Slitrk1	MP:0001147	small testis	significant	male	Testes	1.35e-06	7	4	1374	17
+homozygote	MGI:2679448	Slitrk5	MP:0000702	enlarged lymph nodes	undecided	female	Lymph node		3	1	1495	18
+homozygote	MGI:2679448	Slitrk5	MP:0002339	abnormal lymph node morphology	undecided	male	Lymph node		2	1	1497	13
+homozygote	MGI:2681120	Chsy1	MP:0000494	abnormal cecum morphology	significant	male	Large intestine	3.2e-05	4	2	1494	2
+homozygote	MGI:2681120	Chsy1	MP:0000598	abnormal liver morphology	not_significant	male	Liver	0.000292	4	2	1493	9
+homozygote	MGI:2681120	Chsy1	MP:0000601	small liver	significant	male	Liver	5.36e-06	4	2	1493	0
+homozygote	MGI:2681120	Chsy1	MP:0000774	decreased brain size	significant	male	Brain	5.37e-06	4	2	1492	0
+homozygote	MGI:2681120	Chsy1	MP:0001297	microphthalmia	undecided	female	Eye with optic nerve	0.000236	4	2	1505	8
+homozygote	MGI:2681120	Chsy1	MP:0001891	hydrocephaly	undecided	male	Brain	0.00801	4	1	1492	2
+homozygote	MGI:2681120	Chsy1	MP:0002092	abnormal eye morphology	undecided	female	Eye with optic nerve	0.0034	4	2	1505	35
+homozygote	MGI:2681120	Chsy1	MP:0002152	abnormal brain morphology	significant	male	Brain	7.22e-11	4	4	1492	2
+homozygote	MGI:2681120	Chsy1	MP:0009476	enlarged cecum	significant	male	Large intestine	3.2e-05	4	2	1494	2
+homozygote	MGI:2681861	Proser3	MP:0001891	hydrocephaly	undecided	male	Brain		2	1	820	0
+homozygote	MGI:2681880	Pcdha2	MP:0000157	abnormal sternum morphology	undecided	female	Sternum		2	2	55	2
+homozygote	MGI:2682295	Tent4a	MP:0001146	abnormal testis morphology	significant	male	Testes	7.14e-11	7	6	2195	29
+homozygote	MGI:2682295	Tent4a	MP:0001147	small testis	significant	male	Testes	1.31e-11	7	6	2195	21
+homozygote	MGI:2683295	Serpinb3d	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+homozygote	MGI:2684862	Trim58	MP:0000702	enlarged lymph nodes	significant	female	Lymph node	9.41e-06	4	3	1495	18
+homozygote	MGI:2684862	Trim58	MP:0002339	abnormal lymph node morphology	significant	female	Lymph node	1.09e-05	4	3	1495	19
+homozygote	MGI:2684868	Zfp469	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	1376	1
+homozygote	MGI:2685043	Ascl5	MP:0000266	abnormal heart morphology	not_significant	male	Heart	0.000972	7	5	2207	313
+homozygote	MGI:2685043	Ascl5	MP:0000274	enlarged heart	not_significant	male	Heart	0.000902	7	5	2207	308
+homozygote	MGI:2685120	Prss47	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	2195	29
+homozygote	MGI:2685120	Prss47	MP:0001147	small testis	undecided	male	Testes		3	1	2195	21
+homozygote	MGI:2685172	Lrrc30	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		3	2	155	0
+homozygote	MGI:2685172	Lrrc30	MP:0002339	abnormal lymph node morphology	undecided	female	Lymph node		3	3	156	3
+homozygote	MGI:2685251	Slc10a5	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		2	1	151	16
+homozygote	MGI:2685307	H1f10	MP:0002152	abnormal brain morphology	undecided	female	Brain		2	1	132	0
+homozygote	MGI:2685362	Sack1b	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+homozygote	MGI:2685362	Sack1b	MP:0001148	enlarged testis	undecided	male	Testes		3	1	1374	5
+homozygote	MGI:2685412	Bcl2l15	MP:0000274	enlarged heart	undecided	male	Heart		2	1	820	0
+homozygote	MGI:2685589	Parp4	MP:0002135	abnormal kidney morphology	not_significant	female	Kidney	0.000293	4	2	1491	9
+homozygote	MGI:2685589	Parp4	MP:0002989	small kidney	significant	female	Kidney	3.22e-05	4	2	1491	2
+homozygote	MGI:2685725	Shisa6	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+homozygote	MGI:2685728	Spata22	MP:0001146	abnormal testis morphology	significant	male	Testes	2.44e-14	8	8	1374	23
+homozygote	MGI:2685728	Spata22	MP:0001147	small testis	significant	male	Testes	3.34e-15	8	8	1374	17
+homozygote	MGI:2685790	Garem1	MP:0002060	abnormal skin morphology	undecided	female	Skin		3	2	1548	31
+homozygote	MGI:2685865	Prss48	MP:0001157	small seminal vesicle	not_significant	male	Seminal vesicle	0.0095	7	1	2197	2
+homozygote	MGI:2685865	Prss48	MP:0002059	abnormal seminal vesicle morphology	not_significant	male	Seminal vesicle	0.00361	7	2	2197	28
+homozygote	MGI:2685867	Naaladl2	MP:0002092	abnormal eye morphology	undecided	male	Eye with optic nerve		2	2	151	3
+homozygote	MGI:2685899	Zcwpw1	MP:0001147	small testis	undecided	male	Testes		2	1	151	0
+homozygote	MGI:2685899	Zcwpw1	MP:0001944	abnormal pancreas morphology	undecided	female	Pancreas		2	1	157	0
+homozygote	MGI:2685995	Taar8b	MP:0000759	abnormal skeletal muscle morphology	undecided	female	Skeletal muscle		2	1	1489	0
+homozygote	MGI:2685995	Taar8b	MP:0002060	abnormal skin morphology	undecided	male	Skin		3	1	1523	30
+homozygote	MGI:2686209	Cfap57	MP:0001891	hydrocephaly	significant	male	Brain	4.99e-14	8	6	1492	2
+homozygote	MGI:2686209	Cfap57	MP:0002152	abnormal brain morphology	significant	male	Brain	4.99e-14	8	6	1492	2
+homozygote	MGI:2686927	Ccdc102a	MP:0002135	abnormal kidney morphology	undecided	female	Kidney		2	2	829	9
+homozygote	MGI:3026959	Zc3h12c	MP:0000702	enlarged lymph nodes	undecided	female	Lymph node		2	2	157	6
+homozygote	MGI:3036247	Lmtk2	MP:0001146	abnormal testis morphology	undecided	male	Testes		2	1	1374	23
+homozygote	MGI:3036247	Lmtk2	MP:0001147	small testis	undecided	male	Testes		2	1	1374	17
+homozygote	MGI:3036258	Chd5	MP:0002060	abnormal skin morphology	significant	female	Skin	9.32e-05	5	3	1548	31
+homozygote	MGI:3036273	Kcnt2	MP:0000692	small spleen	undecided	male	Spleen	0.000429	5	2	1587	9
+homozygote	MGI:3036280	Duox2	MP:0000266	abnormal heart morphology	significant	female	Heart	1.52e-07	7	3	1760	1
+homozygote	MGI:3036280	Duox2	MP:0000689	abnormal spleen morphology	significant	female	Spleen	1.29e-14	8	8	1598	25
+homozygote	MGI:3036280	Duox2	MP:0000691	enlarged spleen	not_significant	female	Spleen	0.0725	8	1	1598	14
+homozygote	MGI:3036280	Duox2	MP:0000692	small spleen	significant	female	Spleen	9.5e-15	8	7	1598	8
+homozygote	MGI:3036280	Duox2	MP:0002188	small heart	significant	female	Heart	3.81e-08	7	3	1760	0
+homozygote	MGI:3037658	Macroh2a2	MP:0000613	abnormal salivary gland morphology	undecided	male	Salivary gland		2	1	466	0
+homozygote	MGI:3037658	Macroh2a2	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	820	8
+homozygote	MGI:3039592	Fads6	MP:0003271	abnormal duodenum morphology	undecided	female	Small intestine		2	1	829	0
+homozygote	MGI:3039592	Fads6	MP:0004906	enlarged uterus	undecided	female	Uterus		2	1	829	2
+homozygote	MGI:3045328	Cdcp2	MP:0000692	small spleen	not_significant	female	Spleen	0.000209	4	2	1598	8
+homozygote	MGI:3045345	Awat2	MP:0002092	abnormal eye morphology	significant	female	Eye with optic nerve	2.17e-13	8	8	1505	35
+homozygote	MGI:3526711	Xkr7	MP:0002060	abnormal skin morphology	undecided	male	Skin		2	1	151	10
+homozygote	MGI:3527427	Taar3	MP:0002135	abnormal kidney morphology	not_significant	female	Kidney	0.000293	4	2	1491	9
+homozygote	MGI:3527427	Taar3	MP:0002989	small kidney	significant	female	Kidney	3.22e-05	4	2	1491	2
+homozygote	MGI:3528583	Rnase11	MP:0002135	abnormal kidney morphology	undecided	male	Kidney		2	1	1497	17
+homozygote	MGI:3528583	Rnase11	MP:0002989	small kidney	significant	female	Kidney	7.19e-08	4	3	1491	2
+homozygote	MGI:3528592	Rnase13	MP:0002060	abnormal skin morphology	not_significant	male	Skin	0.00249	4	2	1523	30
+homozygote	MGI:3576484	Pigg	MP:0005675	small gallbladder	undecided	male	Gall bladder		2	1	606	0
+homozygote	MGI:3584372	Fbxw20	MP:0000689	abnormal spleen morphology	not_significant	male	Spleen	0.017	7	3	2207	188
+homozygote	MGI:3584372	Fbxw20	MP:0000691	enlarged spleen	not_significant	female	Spleen	0.0441	8	2	2294	98
+homozygote	MGI:3588253	Prr23a4	MP:0000266	abnormal heart morphology	undecided	male	Heart		2	1	820	0
+homozygote	MGI:3606482	Colec10	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	2	157	5
+homozygote	MGI:3607714	Slc15a5	MP:0009342	enlarged gallbladder	undecided	male	Gall bladder		2	1	401	0
+homozygote	MGI:3642684	Cep85l	MP:0002060	abnormal skin morphology	undecided	female	Skin		3	2	1548	31
+homozygote	MGI:3645090	Nhsl2	MP:0002637	small uterus	undecided	female	Uterus		2	1	157	0
+homozygote	MGI:3645856	Pnma8b	MP:0002092	abnormal eye morphology	undecided	male	Eye with optic nerve		2	1	151	3
+homozygote	MGI:3646006	Gm5148	MP:0000689	abnormal spleen morphology	not_significant	male	Spleen	0.0255	8	3	2207	188
+homozygote	MGI:3648404	Cstdc3	MP:0002060	abnormal skin morphology	undecided	male	Skin		2	1	151	10
+homozygote	MGI:3648539	Prr19	MP:0001146	abnormal testis morphology	significant	male	Testes	1.17e-07	4	4	1374	23
+homozygote	MGI:3648539	Prr19	MP:0001147	small testis	significant	male	Testes	4e-08	4	4	1374	17
+homozygote	MGI:3650152	Trabd2b	MP:0000703	abnormal thymus morphology	significant	female	Thymus	4.99e-05	7	5	2294	174
+homozygote	MGI:3650152	Trabd2b	MP:0000709	enlarged thymus	significant	female	Thymus	4.72e-05	7	5	2294	172
+homozygote	MGI:3650217	Btbd18	MP:0001146	abnormal testis morphology	significant	male	Testes	1.33e-12	8	7	2195	29
+homozygote	MGI:3650217	Btbd18	MP:0001147	small testis	significant	male	Testes	1.9e-13	8	7	2195	21
+homozygote	MGI:3702087	Rnaset2b	MP:0003068	enlarged kidney	undecided	female	Kidney		2	1	424	0
+homozygote	MGI:3769724	Tomt	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	157	5
+homozygote	MGI:3772572	Xaf1	MP:0002060	abnormal skin morphology	not_significant	male	Skin	0.00249	4	2	1523	30
+homozygote	MGI:3780136	Sirpd	MP:0002135	abnormal kidney morphology	not_significant	male	Kidney	0.000898	4	2	1497	17
+homozygote	MGI:3780136	Sirpd	MP:0003068	enlarged kidney	not_significant	male	Kidney	0.000291	4	2	1497	9
+homozygote	MGI:3783000	Gm15551	MP:0002059	abnormal seminal vesicle morphology	not_significant	male	Seminal vesicle	0.00361	7	2	2197	28
+homozygote	MGI:3783000	Gm15551	MP:0002997	enlarged seminal vesicle	not_significant	male	Seminal vesicle	0.000129	7	2	2197	4
+homozygote	MGI:87853	a	MP:0002060	abnormal skin morphology	significant	male	Skin	6.65e-14	8	8	1523	30
+homozygote	MGI:87886	Chrna2	MP:0001200	thick skin	undecided	male	Skin		2	2	1523	3
+homozygote	MGI:87886	Chrna2	MP:0002060	abnormal skin morphology	undecided	male	Skin		2	2	1523	30
+homozygote	MGI:87886	Chrna2	MP:0002135	abnormal kidney morphology	not_significant	female	Kidney	0.000293	4	2	1491	9
+homozygote	MGI:87886	Chrna2	MP:0002989	small kidney	significant	female	Kidney	3.22e-05	4	2	1491	2
+homozygote	MGI:87891	Chrnb2	MP:0002631	abnormal epididymis morphology	not_significant	male	Epididymis	0.00988	4	1	401	0
+homozygote	MGI:87931	Cfd	MP:0000639	abnormal adrenal gland morphology	undecided	male	Adrenal gland		2	2	1493	1
+homozygote	MGI:87931	Cfd	MP:0002768	small adrenal glands	undecided	male	Adrenal gland		2	2	1493	0
+homozygote	MGI:87938	Adrb2	MP:0002135	abnormal kidney morphology	undecided	female	Kidney		3	1	1491	9
+homozygote	MGI:87938	Adrb2	MP:0003068	enlarged kidney	undecided	female	Kidney		3	1	1491	4
+homozygote	MGI:87964	Agtr1a	MP:0002135	abnormal kidney morphology	undecided	female	Kidney		2	2	156	0
+homozygote	MGI:88005	Amelx	MP:0000703	abnormal thymus morphology	significant	female	Thymus	4.99e-05	7	5	2294	174
+homozygote	MGI:88005	Amelx	MP:0000709	enlarged thymus	significant	female	Thymus	4.72e-05	7	5	2294	172
+homozygote	MGI:88005	Amelx	MP:0013129	abnormal tooth color	significant	female	Tooth	5.08e-18	7	7	2283	4
+homozygote	MGI:88039	Apc	MP:0003795	abnormal bone structure	significant	female	Bone	6.07e-07	7	3	2286	4
+homozygote	MGI:88182	Bmp6	MP:0001944	abnormal pancreas morphology	significant	male	Pancreas	2.34e-18	7	7	2207	3
+homozygote	MGI:88248	Calb1	MP:0000703	abnormal thymus morphology	significant	female	Thymus	5.18e-06	8	6	2294	174
+homozygote	MGI:88248	Calb1	MP:0000709	enlarged thymus	significant	female	Thymus	4.84e-06	8	6	2294	172
+homozygote	MGI:88326	Cd27	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.000149	8	3	2195	29
+homozygote	MGI:88326	Cd27	MP:0001147	small testis	significant	male	Testes	6.14e-05	8	3	2195	21
+homozygote	MGI:88328	Tnfsf8	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	2	1374	23
+homozygote	MGI:88328	Tnfsf8	MP:0001148	enlarged testis	undecided	male	Testes		3	2	1374	5
+homozygote	MGI:88328	Tnfsf8	MP:0002135	abnormal kidney morphology	not_significant	female	Kidney	0.000293	4	2	1491	9
+homozygote	MGI:88328	Tnfsf8	MP:0002989	small kidney	significant	female	Kidney	3.22e-05	4	2	1491	2
+homozygote	MGI:88461	Col6a3	MP:0011874	enlarged urinary bladder	undecided	male	Urinary bladder		2	2	151	2
+homozygote	MGI:88547	Csnk2a2	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+homozygote	MGI:88547	Csnk2a2	MP:0001147	small testis	undecided	male	Testes		3	1	1374	17
+homozygote	MGI:88600	Cyp2b9	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	820	8
+homozygote	MGI:894686	Col9a3	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	151	2
+homozygote	MGI:894696	Serping1	MP:0002135	abnormal kidney morphology	undecided	male	Kidney		3	1	1497	17
+homozygote	MGI:894696	Serping1	MP:0002989	small kidney	undecided	male	Kidney		3	1	1497	1
+homozygote	MGI:93830	Adipor2	MP:0001147	small testis	undecided	male	Testes		2	2	401	0
+homozygote	MGI:95295	Egr1	MP:0002637	small uterus	undecided	female	Uterus		2	1	157	0
+homozygote	MGI:95295	Egr1	MP:0003642	absent seminal vesicle	undecided	male	Seminal vesicle		2	1	151	0
+homozygote	MGI:95478	Fabp2	MP:0000702	enlarged lymph nodes	undecided	female	Lymph node		2	1	829	1
+homozygote	MGI:95480	Fancc	MP:0000689	abnormal spleen morphology	not_significant	male	Spleen	0.0029	8	4	2207	188
+homozygote	MGI:95480	Fancc	MP:0000692	small spleen	not_significant	male	Spleen	0.0356	8	1	2207	9
+homozygote	MGI:95480	Fancc	MP:0001146	abnormal testis morphology	significant	male	Testes	2.82e-10	8	6	2195	29
+homozygote	MGI:95480	Fancc	MP:0001147	small testis	significant	male	Testes	5.17e-11	8	6	2195	21
+homozygote	MGI:95480	Fancc	MP:0001293	anophthalmia	not_significant	female	Eye with optic nerve	0.0138	8	1	2294	3
+homozygote	MGI:95480	Fancc	MP:0002092	abnormal eye morphology	significant	female	Eye with optic nerve	1.38e-06	8	4	2294	25
+homozygote	MGI:95490	Fbn2	MP:0000266	abnormal heart morphology	undecided	female	Heart		3	1	156	1
+homozygote	MGI:95490	Fbn2	MP:0000274	enlarged heart	undecided	female	Heart		3	1	156	1
+homozygote	MGI:95490	Fbn2	MP:0000598	abnormal liver morphology	undecided	female	Liver		3	3	156	1
+homozygote	MGI:95490	Fbn2	MP:0002092	abnormal eye morphology	undecided	female	Eye with optic nerve		3	1	154	0
+homozygote	MGI:95490	Fbn2	MP:0002135	abnormal kidney morphology	undecided	male	Kidney		3	3	155	1
+homozygote	MGI:95490	Fbn2	MP:0002152	abnormal brain morphology	undecided	male	Brain		3	2	154	0
+homozygote	MGI:95543	Fkbp4	MP:0000689	abnormal spleen morphology	significant	male	Spleen	7.48e-05	6	3	1587	23
+homozygote	MGI:95543	Fkbp4	MP:0000691	enlarged spleen	not_significant	male	Spleen	0.00105	6	2	1587	12
+homozygote	MGI:95543	Fkbp4	MP:0000702	enlarged lymph nodes	not_significant	male	Lymph node	0.000578	5	2	1497	10
+homozygote	MGI:95543	Fkbp4	MP:0001147	small testis	significant	male	Testes	2.57e-05	5	3	1374	17
+homozygote	MGI:95543	Fkbp4	MP:0001157	small seminal vesicle	significant	male	Seminal vesicle	3.66e-08	4	3	1376	1
+homozygote	MGI:95543	Fkbp4	MP:0002060	abnormal skin morphology	significant	male	Skin	8.92e-05	5	3	1523	30
+homozygote	MGI:95543	Fkbp4	MP:0002339	abnormal lymph node morphology	not_significant	male	Lymph node	0.000915	5	2	1497	13
+homozygote	MGI:95543	Fkbp4	MP:0004930	small epididymis	not_significant	male	Epididymis	0.00582	4	1	1369	1
+homozygote	MGI:95543	Fkbp4	MP:0004931	enlarged epididymis	not_significant	male	Epididymis	0.0402	4	1	1369	13
+homozygote	MGI:95543	Fkbp4	MP:0006415	absent testes	not_significant	male	Testes	0.00363	5	1	1374	0
+homozygote	MGI:95594	Fut4	MP:0002135	abnormal kidney morphology	undecided	male	Kidney		2	1	46	0
+homozygote	MGI:95691	Mstn	MP:0000759	abnormal skeletal muscle morphology	significant	female	Skeletal muscle	1.81e-17	7	7	829	0
+homozygote	MGI:95712	Gpr83	MP:0000703	abnormal thymus morphology	significant	female	Thymus	5.18e-06	8	6	2294	174
+homozygote	MGI:95712	Gpr83	MP:0000709	enlarged thymus	significant	female	Thymus	4.84e-06	8	6	2294	172
+homozygote	MGI:95764	Gnl1	MP:0001891	hydrocephaly	undecided	male	Brain		2	1	151	0
+homozygote	MGI:95770	Gna15	MP:0002060	abnormal skin morphology	undecided	male	Skin	0.00249	4	2	1523	30
+homozygote	MGI:95804	Gsr	MP:0002135	abnormal kidney morphology	undecided	male	Kidney		3	2	1497	17
+homozygote	MGI:95804	Gsr	MP:0003068	enlarged kidney	undecided	male	Kidney		3	2	1497	9
+homozygote	MGI:95816	Grik3	MP:0002060	abnormal skin morphology	significant	male	Skin	3.63e-05	4	3	1523	30
+homozygote	MGI:95816	Grik3	MP:0002135	abnormal kidney morphology	undecided	female	Kidney		3	2	1491	9
+homozygote	MGI:95816	Grik3	MP:0002989	small kidney	undecided	female	Kidney		3	2	1491	2
+homozygote	MGI:95818	Grik5	MP:0000598	abnormal liver morphology	significant	female	Liver	5.37e-05	4	2	1490	3
+homozygote	MGI:95818	Grik5	MP:0000601	small liver	significant	female	Liver	1.61e-05	4	2	1490	1
+homozygote	MGI:95893	H1f0	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		3	1	1382	4
+homozygote	MGI:95893	H1f0	MP:0009709	hydrometra	undecided	female	Uterus		3	1	1382	3
+homozygote	MGI:96176	Hoxa4	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		2	1	1382	4
+homozygote	MGI:96391	Ica1	MP:0000494	abnormal cecum morphology	significant	female	Large intestine	1.88e-11	8	5	1489	2
+homozygote	MGI:96391	Ica1	MP:0009476	enlarged cecum	significant	female	Large intestine	5.39e-12	8	5	1489	1
+homozygote	MGI:96398	Id3	MP:0000689	abnormal spleen morphology	significant	female	Spleen	9.6e-09	6	5	1598	25
+homozygote	MGI:96398	Id3	MP:0000691	enlarged spleen	significant	female	Spleen	7.88e-10	6	5	1598	14
+homozygote	MGI:96398	Id3	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+homozygote	MGI:96398	Id3	MP:0001147	small testis	undecided	male	Testes		3	1	1374	17
+homozygote	MGI:96398	Id3	MP:0001297	microphthalmia	undecided	female	Eye with optic nerve	0.0237	4	1	1505	8
+homozygote	MGI:96398	Id3	MP:0002092	abnormal eye morphology	significant	female	Eye with optic nerve	5.8e-05	4	3	1505	35
+homozygote	MGI:96549	Il2ra	MP:0000495	abnormal colon morphology	undecided	male	Large intestine		3	3	46	0
+homozygote	MGI:96549	Il2ra	MP:0000689	abnormal spleen morphology	undecided	male	Spleen		3	2	46	0
+homozygote	MGI:96549	Il2ra	MP:0000702	enlarged lymph nodes	undecided	male	Lymph node		3	3	46	0
+homozygote	MGI:96549	Il2ra	MP:0003271	abnormal duodenum morphology	undecided	male	Small intestine		3	3	46	0
+homozygote	MGI:96563	Il9	MP:0001120	abnormal uterus morphology	undecided	female	Uterus		3	1	1382	4
+homozygote	MGI:96563	Il9	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	2	1374	23
+homozygote	MGI:96563	Il9	MP:0001148	enlarged testis	undecided	male	Testes		3	2	1374	5
+homozygote	MGI:96615	Itgb6	MP:0013129	abnormal tooth color	significant	male	Tooth	8.15e-14	8	6	2196	5
+homozygote	MGI:96624	Itpr3	MP:0002060	abnormal skin morphology	significant	male	Skin	1.11e-10	6	6	1523	30
+homozygote	MGI:96662	Kcna5	MP:0001200	thick skin	undecided	male	Skin		3	1	1523	3
+homozygote	MGI:96662	Kcna5	MP:0002060	abnormal skin morphology	undecided	male	Skin		3	2	1523	30
+homozygote	MGI:96816	Loricrin	MP:0001146	abnormal testis morphology	significant	male	Testes	5.81e-05	5	3	1374	23
+homozygote	MGI:96816	Loricrin	MP:0001147	small testis	significant	male	Testes	2.57e-05	5	3	1374	17
+homozygote	MGI:96819	Anxa1	MP:0002631	abnormal epididymis morphology	not_significant	male	Epididymis	0.000781	7	2	2186	12
+homozygote	MGI:96819	Anxa1	MP:0004931	enlarged epididymis	not_significant	male	Epididymis	0.000568	7	2	2186	10
+homozygote	MGI:96877	Klrb1	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	820	8
+homozygote	MGI:96878	Blnk	MP:0000692	small spleen	undecided	male	Spleen		2	2	401	0
+homozygote	MGI:96929	Mc3r	MP:0002060	abnormal skin morphology	undecided	male	Skin		3	2	1523	30
+homozygote	MGI:96929	Mc3r	MP:0002135	abnormal kidney morphology	not_significant	female	Kidney	0.000293	4	2	1491	9
+homozygote	MGI:96929	Mc3r	MP:0002989	small kidney	significant	female	Kidney	3.22e-05	4	2	1491	2
+homozygote	MGI:97009	Mmp2	MP:0002060	abnormal skin morphology	significant	female	Skin	3.79e-05	4	3	1548	31
+homozygote	MGI:97180	Mapt	MP:0008528	polycystic kidney	undecided	female	Kidney		2	1	42	0
+homozygote	MGI:97283	Ncf1	MP:0000702	enlarged lymph nodes	significant	female	Lymph node	1.18e-06	7	4	1495	18
+homozygote	MGI:97283	Ncf1	MP:0002339	abnormal lymph node morphology	significant	female	Lymph node	1.42e-06	7	4	1495	19
+homozygote	MGI:97295	Casp2	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+homozygote	MGI:97295	Casp2	MP:0001148	enlarged testis	undecided	male	Testes		3	1	1374	5
+homozygote	MGI:97295	Casp2	MP:0002152	abnormal brain morphology	significant	female	Brain	3.24e-05	4	2	1487	2
+homozygote	MGI:97295	Casp2	MP:0005238	increased brain size	significant	female	Brain	5.4e-06	4	2	1487	0
+homozygote	MGI:97324	Nhlh2	MP:0000538	abnormal urinary bladder morphology	significant	male	Urinary bladder	2.57e-10	7	5	1499	7
+homozygote	MGI:97324	Nhlh2	MP:0001120	abnormal uterus morphology	significant	female	Uterus	2.27e-09	5	4	1382	4
+homozygote	MGI:97324	Nhlh2	MP:0001126	abnormal ovary morphology	significant	female	Ovary	4.98e-10	5	4	1375	2
+homozygote	MGI:97324	Nhlh2	MP:0001146	abnormal testis morphology	significant	male	Testes	5.01e-11	6	6	1374	23
+homozygote	MGI:97324	Nhlh2	MP:0002059	abnormal seminal vesicle morphology	significant	male	Seminal vesicle	1.82e-07	6	3	1376	1
+homozygote	MGI:97324	Nhlh2	MP:0002631	abnormal epididymis morphology	significant	male	Epididymis	3.07e-05	6	3	1369	14
+homozygote	MGI:97324	Nhlh2	MP:0002637	small uterus	significant	female	Uterus	3.26e-11	5	4	1382	0
+homozygote	MGI:97324	Nhlh2	MP:0003578	absent ovary	significant	female	Ovary	3.32e-11	5	4	1375	0
+homozygote	MGI:97324	Nhlh2	MP:0003642	absent seminal vesicle	significant	male	Seminal vesicle	4.56e-08	6	3	1376	0
+homozygote	MGI:97324	Nhlh2	MP:0004727	absent epididymis	significant	male	Epididymis	4.63e-08	6	3	1369	0
+homozygote	MGI:97324	Nhlh2	MP:0006415	absent testes	significant	male	Testes	1.05e-16	6	6	1374	0
+homozygote	MGI:97356	Nme2	MP:0001120	abnormal uterus morphology	not_significant	female	Uterus	0.000324	7	2	1382	4
+homozygote	MGI:97356	Nme2	MP:0004906	enlarged uterus	significant	female	Uterus	6.52e-05	7	2	1382	1
+homozygote	MGI:97362	Nos3	MP:0000702	enlarged lymph nodes	significant	female	Lymph node	3.17e-09	6	5	1495	18
+homozygote	MGI:97362	Nos3	MP:0002135	abnormal kidney morphology	significant	female	Kidney	3.92e-17	8	8	1491	9
+homozygote	MGI:97362	Nos3	MP:0002339	abnormal lymph node morphology	significant	female	Lymph node	4e-09	6	5	1495	19
+homozygote	MGI:97362	Nos3	MP:0002989	small kidney	significant	male	Kidney	2.35e-18	7	7	1497	1
+homozygote	MGI:97379	Slc10a1	MP:0001157	small seminal vesicle	undecided	male	Seminal vesicle		2	1	1376	1
+homozygote	MGI:97379	Slc10a1	MP:0002059	abnormal seminal vesicle morphology	undecided	male	Seminal vesicle		2	1	1376	1
+homozygote	MGI:97440	Oprl1	MP:0001297	microphthalmia	not_significant	female	Eye with optic nerve	0.0237	4	1	1505	8
+homozygote	MGI:97440	Oprl1	MP:0002060	abnormal skin morphology	undecided	male	Skin		3	1	1523	30
+homozygote	MGI:97440	Oprl1	MP:0002092	abnormal eye morphology	not_significant	female	Eye with optic nerve	0.0034	4	2	1505	35
+homozygote	MGI:97478	Reg3b	MP:0001146	abnormal testis morphology	undecided	male	Testes		3	1	1374	23
+homozygote	MGI:97478	Reg3b	MP:0001148	enlarged testis	undecided	male	Testes		3	1	1374	5
+homozygote	MGI:97579	Phkg1	MP:0002135	abnormal kidney morphology	undecided	female	Kidney		3	2	1491	9
+homozygote	MGI:97579	Phkg1	MP:0002989	small kidney	undecided	female	Kidney		3	2	1491	2
+homozygote	MGI:97748	Ctsa	MP:0000691	enlarged spleen	undecided	female	Spleen		2	2	424	0
+homozygote	MGI:97749	Ppia	MP:0000689	abnormal spleen morphology	significant	female	Spleen	2.91e-06	7	4	1598	25
+homozygote	MGI:97749	Ppia	MP:0000691	enlarged spleen	significant	female	Spleen	3.81e-07	7	4	1598	14
+homozygote	MGI:97850	Raly	MP:0001944	abnormal pancreas morphology	undecided	female	Pancreas		2	1	157	0
+homozygote	MGI:98738	Thbs2	MP:0001158	abnormal prostate gland morphology	undecided	male	Prostate		3	1	1372	0
+homozygote	MGI:98738	Thbs2	MP:0002060	abnormal skin morphology	undecided	male	Skin		3	1	1523	30
+homozygote	MGI:98738	Thbs2	MP:0004958	enlarged prostate gland	undecided	male	Prostate		3	1	1372	0
+homozygote	MGI:98823	Trh	MP:0002188	small heart	undecided	male	Heart		2	2	151	0
+homozygote	MGI:98847	Kdm3a	MP:0002135	abnormal kidney morphology	undecided	male	Kidney	0.0472	4	1	1497	17
+homozygote	MGI:98847	Kdm3a	MP:0002989	small kidney	undecided	male	Kidney	0.00532	4	1	1497	1
+homozygote	MGI:99217	Cdh11	MP:0000598	abnormal liver morphology	undecided	male	Liver		3	1	1493	9
+homozygote	MGI:99217	Cdh11	MP:0000601	small liver	undecided	male	Liver		3	1	1493	0
+homozygote	MGI:99217	Cdh11	MP:0001146	abnormal testis morphology	undecided	male	Testes		2	1	1374	23
+homozygote	MGI:99217	Cdh11	MP:0001147	small testis	undecided	male	Testes		2	1	1374	17
+homozygote	MGI:99217	Cdh11	MP:0002135	abnormal kidney morphology	undecided	male	Kidney	0.000898	4	2	1497	17
+homozygote	MGI:99217	Cdh11	MP:0003068	enlarged kidney	not_significant	male	Kidney	0.0264	4	1	1497	9
+homozygote	MGI:99420	Mc5r	MP:0001146	abnormal testis morphology	significant	male	Testes	5.81e-05	5	3	1374	23
+homozygote	MGI:99420	Mc5r	MP:0001148	enlarged testis	significant	male	Testes	1.28e-06	5	3	1374	5
+homozygote	MGI:99456	Mc1r	MP:0002060	abnormal skin morphology	significant	male	Skin	2.1e-11	8	7	1523	30
+homozygote	MGI:99560	Hoxc13	MP:0002060	abnormal skin morphology	significant	female	Skin	9.6e-10	8	8	2294	167
+homozygote	MGI:99611	Ephb2	MP:0000691	enlarged spleen	undecided	male	Spleen		3	1	1587	12
+homozygote	MGI:99611	Ephb2	MP:0000692	small spleen	undecided	male	Spleen		3	1	1587	9
+homozygote	MGI:99612	Epha3	MP:0000598	abnormal liver morphology	significant	female	Liver	3.59e-07	5	3	1490	3
+homozygote	MGI:99612	Epha3	MP:0000601	small liver	significant	female	Liver	7.19e-08	5	3	1490	1
+homozygote	MGI:99782	Nt5e	MP:0001146	abnormal testis morphology	not_significant	male	Testes	0.00186	4	2	1374	23
+homozygote	MGI:99782	Nt5e	MP:0001148	enlarged testis	not_significant	male	Testes	0.000132	4	2	1374	5
+homozygote	MGI:99782	Nt5e	MP:0002135	abnormal kidney morphology	undecided	female	Kidney	0.000293	4	2	1491	9
+homozygote	MGI:99782	Nt5e	MP:0002989	small kidney	significant	female	Kidney	3.22e-05	4	2	1491	2
+homozygote	MGI:99782	Nt5e	MP:0003068	enlarged kidney	undecided	male	Kidney		3	1	1497	9

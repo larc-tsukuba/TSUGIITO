@@ -1,0 +1,51 @@
+# Temporary reading of the transgenes that MGI does not record, so that MouseMine has no `expresses` field for
+# them. Written on 2026-12-07 by reading the allele symbol alone, against the MGI nomenclature in which the
+# regulatory element is named before the expressed sequence inside Tg(...). It is to be replaced by the reading
+# of the local language model of the monthly update (TSUGIITO-experiments 20261206-05); until then a card may
+# rest on it, so each row carries the reason it was read that way.
+#
+# `expressed_gene` empty means "nothing a design can use": the symbol names a promoter and a tool (thymidine
+# kinase, a fluorescent protein), an insertional mutation, or only the gene itself with no construct at all.
+# `wild_type` false means the sequence carries a tag, a point mutation or a repeat expansion, so the mouse is
+# not simply a mouse with extra copies. `needs_driver` true means a second line must be crossed in.
+allele	expressed_gene	expressed_species	promoter	tissue	wild_type	needs_driver	reason
+B6-Tg(MC1neopA-hCD2p-c-Maf-LCR)21Card	Maf	mouse	hCD2p	T cells	yes	no	human CD2 promoter and locus control region before c-Maf; MC1neopA is the selection cassette
+B6-Tg(MC1neopA-hCD2p-c-Maf-LCR)22Card	Maf	mouse	hCD2p	T cells	yes	no	same construct, another line
+B6-Tg(MC1neopA-hCD2p-c-Maf-LCR)27Card	Maf	mouse	hCD2p	T cells	yes	no	same construct, another line
+B6-Tg(MC1neopA-hCD2p-c-Maf-LCR)39Card	Maf	mouse	hCD2p	T cells	yes	no	same construct, another line
+Tg(dLck-Maf)ASytwu	Maf	mouse	dLck	mature T cells	yes	no	distal Lck promoter before Maf
+Tg(dLck-Maf)BSytwu	Maf	mouse	dLck	mature T cells	yes	no	same construct, another line
+Tg(Itgax-Aire)ESytwu	Aire	mouse	Itgax	dendritic cells	yes	no	Itgax (CD11c) promoter before Aire
+Tg(CAG-EGFP,-Aicda)20Hon	Aicda	mouse	CAG	whole body	yes	no	CAG promoter before EGFP and Aicda
+C57BL/6-Tg(CAG-Sphk1)H1Ytak	Sphk1	mouse	CAG	whole body	yes	no	CAG promoter before Sphk1
+Tg(Myh6-mCherry,-Trpv4)1Td	Trpv4	mouse	Myh6	heart muscle	yes	no	Myh6 promoter before mCherry and Trpv4
+C57BL/6N-Tg(Dmp1-Gja1,-GFP*)82Plot/Mmmh	Gja1	mouse	Dmp1	osteocytes	yes	no	Dmp1 promoter before Gja1; the gene expressed is Gja1, not Dmp1
+Tg(Clgn-Ppp3cc,FLAG)Osb/1	Ppp3cc	mouse	Clgn	male germ cells	no	no	Clgn promoter before Ppp3cc with a FLAG tag
+Tg(Clgn-Ppp3cc,FLAG)Osb/2	Ppp3cc	mouse	Clgn	male germ cells	no	no	same construct, another line
+Tg(CAG-FLAG-Six1-Myc)5Kwk	Six1	mouse	CAG	whole body	no	no	FLAG and Myc are epitope tags on Six1; the gene expressed is Six1, not Myc
+129.Cg-Tg(Th-MYCN)41WawKkad	MYCN	human	Th	neural crest	yes	no	Th promoter before human MYCN; the gene expressed is MYCN, not Th
+Tg(CAG-cat,-Bmp4)1Ysa	Bmp4	mouse	CAG	whole body	yes	yes	a CAT cassette between the CAG promoter and Bmp4; Cre must remove it first
+Tg(C9orf72*)30Rhbr	C9orf72	human		whole body	no	no	human C9orf72 carrying the repeat expansion, not the ordinary sequence
+Tg(C9orf72_i3)112Lutzy	C9orf72	human		whole body	no	no	human C9orf72 carrying the repeat expansion, not the ordinary sequence
+ICR/HaJ.Cg-Tg(Acta2-exMLCK)Jtst/Mmmh	Mylk	mouse	Acta2	smooth muscle	no	no	Acta2 promoter before a myosin light chain kinase fragment; not Acta2
+Tg(Acta2-TK*)1Rkl				smooth muscle			Acta2 promoter before thymidine kinase, a tool for ablating cells
+Tg(Cnp-EGFP*)1Qrlu				oligodendrocytes			Cnp promoter before EGFP, a reporter
+Tg(Nes-TK*,-EGFP)145Sker				neural stem cells			Nes promoter before thymidine kinase and EGFP
+C57BL/6-Tg(Irgm1-DsRed)1Nci/Mmjax				immune cells			Irgm1 promoter before DsRed, a reporter
+Tg(Il22-DY)01Stsc							the insert is not named plainly enough to read
+Tg(Col2a1)Tsf							the symbol names no promoter and no construct
+Chchd3<TgTn(sb-cHS4,Tyr)2503C-1bOve>							Sleeping Beauty transposon insertion, a mutation and not extra copies
+Ckap5<TgTn(sb-cHS4,Tyr)2320F-1Ove>							Sleeping Beauty transposon insertion, a mutation and not extra copies
+Pfdn2<TgTn(sb-cHS4,Tyr)2321E-3Ove>							Sleeping Beauty transposon insertion, a mutation and not extra copies
+Raf1<TgTn(sb-cHS4,Tyr)2526AOve>							Sleeping Beauty transposon insertion, a mutation and not extra copies
+Stag3<TgTn(sb-cHS4,Tyr)2312COve>							Sleeping Beauty transposon insertion, a mutation and not extra copies
+Tmc7<em1Osb>							an endonuclease-mediated allele, not a transgene
+Aicda							the strain name gives only the gene symbol
+Bmp6							the strain name gives only the gene symbol
+Cnp							the strain name gives only the gene symbol
+Crx							the strain name gives only the gene symbol
+Nanos2							the strain name gives only the gene symbol
+Nes							the strain name gives only the gene symbol
+Nrp1							the strain name gives only the gene symbol
+Sox2							the strain name gives only the gene symbol
+Th							the strain name gives only the gene symbol

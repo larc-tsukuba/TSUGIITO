@@ -4,13 +4,23 @@ build-backend = "poetry.core.masonry.api"
 
 [tool.poetry]
 name = "tsugiito"
-version = "0.1.0"
+version = "1.0.1"
 description = "Browse phenotype-driven gene-pair hypotheses"
 authors = ["Akihiro Kuno <akuno@md.tsukuba.ac.jp>"]
 readme = "README.md"
 license = "MIT"
 packages = [{ include = "tsugiito", from = "src" }]
-include = [{ path = "src/tsugiito/data/mp.obo", format = ["sdist", "wheel"] }]
+include = [
+    { path = "src/tsugiito/data/mp.obo", format = ["sdist", "wheel"] },
+    { path = "src/tsugiito/data/evidence_folds.tsv", format = ["sdist", "wheel"] },
+    { path = "src/tsugiito/data/continuous_measures.tsv", format = ["sdist", "wheel"] },
+    { path = "src/tsugiito/data/impc_parameters.tsv", format = ["sdist", "wheel"] },
+    { path = "src/tsugiito/data/mgi_notes.tsv.gz", format = ["sdist", "wheel"] },
+    { path = "src/tsugiito/data/impc_dataset_ids.tsv.gz", format = ["sdist", "wheel"] },
+    { path = "src/tsugiito/data/imsr_alleles.tsv", format = ["sdist", "wheel"] },
+    { path = "src/tsugiito/data/imsr_strains.tsv", format = ["sdist", "wheel"] },
+    { path = "src/tsugiito/data/imsr_strain_details.tsv", format = ["sdist", "wheel"] },
+]
 
 [tool.poetry.scripts]
 tsugiito = "tsugiito.cli:main"

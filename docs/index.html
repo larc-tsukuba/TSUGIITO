@@ -4,18 +4,22 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>TSUGIITO</title>
-<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+<link rel="icon" type="image/svg+xml" href="./favicon.svg?v=bow2" />
+<link rel="icon" type="image/png" sizes="180x180" href="./favicon.png?v=bow2" />
+<link rel="apple-touch-icon" href="./favicon.png?v=bow2" />
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:400,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&amp;display=swap">
 <style>
 /* Three colours in roughly 70 / 25 / 5: base = white panels on the peach page, main = charcoal and greys (text, borders, icons),
-   accent = orange, kept for the brand, the current selection, the underexplored gene and the hypothesis. */
+   accent = orange, kept for the brand, the current selection and the underexplored gene. */
 :root { --bg: #FFEBD8; --panel: #ffffff; --fg: #333333; --accent: #ff8c00; --accent-dark: #d65f00; color-scheme: light; }
 html, body { margin: 0; background: var(--bg); color: var(--fg); font-size: 16px; }
 .wrap { max-width: 1500px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 40px; }
 .main-container { background: var(--panel); border-radius: 20px; min-width: 0; }
-.note { color: #777; font-size: 0.85rem; margin: 10px 4px 0; }
-/* Hypothesis cards page, in the TSUMUGI house style: peach page, white rounded panels, Lato, orange accents. */
+.note { color: #555; font: 1rem "Lato", "Arial", "Helvetica", sans-serif; margin: 14px 4px 0; }
+.note a { color: inherit; }
+/* Research cards page, in the TSUMUGI house style: peach page, white rounded panels, Lato, orange accents. */
 body { background-color: #FFEBD8; }
 .hypothesis-page {
     font-family: "Lato", "Arial", "Helvetica", sans-serif;
@@ -25,9 +29,19 @@ body { background-color: #FFEBD8; }
 }
 .hypothesis-page .brand { font-weight: 700; letter-spacing: 0.04em; color: #ff8c00; text-decoration: none; }
 .hypothesis-page .brand:hover { text-decoration: none; opacity: 0.85; }
-.hypothesis-page .brand { display: block; width: fit-content; margin: 0 auto 8px; line-height: 0; }
-.hypothesis-page .brand img { display: block; height: 150px; width: auto; max-width: 100%; }
-@media (max-width: 640px) { .hypothesis-page .brand img { height: 100px; } }
+/* The logo is as wide as the tagline below it: the drawn part of the logo (84.8% of its SVG box) spans the
+   longer tagline line, which is 23.5 em of the tagline size (Comfortaa 700); 27.7 = 23.5 / 0.848. */
+.hypothesis-page { --brand-text-size: clamp(0.875rem, 1.6vw, 1.125rem); }
+.hypothesis-page .brand { display: block; width: min(100%, calc(var(--brand-text-size) * 27.7)); margin: 0 auto 8px; line-height: 0; }
+.hypothesis-page .brand img { display: block; width: 100%; height: auto; }
+.hypothesis-page .brand-expansion {
+    max-width: 66ch;
+    margin: 0 auto 24px;
+    color: #241f31;
+    font: 700 var(--brand-text-size)/1.55 "Comfortaa", "Lato", sans-serif;
+    text-align: center;
+    text-wrap: balance;
+}
 .hypothesis-page .lead { color: #666; margin: 0 auto 1.2em; max-width: 60ch; }
 .hypothesis-page a { color: #333; text-decoration: underline; text-decoration-color: #bbb; text-underline-offset: 2px; }
 .hypothesis-page a:hover { color: #d65f00; text-decoration-color: currentColor; }
@@ -58,9 +72,8 @@ body { background-color: #FFEBD8; }
 .hypothesis-page th {
     background: #f3f3f3; color: #333; text-align: left; padding: 10px 8px; border-bottom: 2px solid #ccc; font-weight: 700; line-height: 1.25;
 }
-.hypothesis-page td { padding: 9px 8px; border-bottom: 1px solid #eee; vertical-align: middle; }
+.hypothesis-page td { padding: 9px 8px; border-bottom: 2px solid #d0d0d0; vertical-align: middle; }
 .hypothesis-page tbody tr:last-child td { border-bottom: none; }
-.hypothesis-page tbody tr:hover td { background: #f7f7f7; }
 .hypothesis-page td.rank { color: #999; font-variant-numeric: tabular-nums; }
 .hypothesis-page th:first-child, .hypothesis-page td:first-child { padding-left: 14px; }
 .hypothesis-page td button.gene {
@@ -85,7 +98,7 @@ body { background-color: #FFEBD8; }
 }
 .hypothesis-page article:focus { outline: 2px solid #ccc; outline-offset: 2px; }
 .hypothesis-page ul.evidence { padding-left: 0; list-style: none; margin: 4px 0 0; }
-.hypothesis-page ul.evidence li { padding: 5px 0; border-bottom: 1px dashed #e2e2e2; }
+.hypothesis-page ul.evidence li { padding: 5px 0; border-bottom: 2px dashed #d0d0d0; }
 .hypothesis-page ul.evidence li:last-child { border-bottom: none; }
 .hypothesis-page ul.evidence .etype { color: #333; font-weight: 700; margin-right: 6px; }
 .hypothesis-page ul.evidence li.counted .etype::before { content: "●"; color: #333; margin-right: 6px; font-size: 0.7rem; vertical-align: 2px; }
@@ -102,14 +115,10 @@ body { background-color: #FFEBD8; }
 .gene-node { text-align: center; min-width: 72px; }
 .gene-node .gene-name { font-weight: 700; font-size: 1.1rem; margin-top: 4px; }
 .gene-node .gene-name a { color: inherit; }
-.gene-node .gene-mgi { font-size: 0.78rem; }
-.gene-node .gene-mgi a { color: #999; }
+.gene-node .gene-links { font-size: 0.78rem; color: #999; }
+.gene-node .gene-links a { color: #999; }
 .card-head .times { font-size: 1.6rem; color: #333; align-self: center; }
-.card-head .pheno { text-align: center; max-width: 18rem; }
-.pheno-icon { display: block; margin: 0 auto; }
-.card-head .pheno-name { font-weight: 700; margin-top: 2px; }
-.card-head .pheno-id { color: #999; font-size: 0.8rem; }
-.card-sec { padding: 12px 0 6px; border-bottom: 1px solid #eee; }
+.card-sec { padding: 12px 0 6px; border-bottom: 2px solid #d0d0d0; }
 .card-sec:last-of-type { border-bottom: none; }
 .card-sec h4 { color: #777; font-weight: 700; text-transform: uppercase; font-size: 0.78rem; letter-spacing: 0.08em; margin: 0 0 8px; }
 .known-row { display: flex; gap: 14px; align-items: center; }
@@ -126,41 +135,100 @@ body { background-color: #FFEBD8; }
 .ev-group:first-of-type { margin-top: 0; }
 .ev-group .glyph { width: 44px; height: 27px; margin-top: 1px; }
 .ev-type { font-weight: 700; color: #333; }
+.hypothesis-page td.score { font-variant-numeric: tabular-nums; }
 .hypothesis-page ul.ev-list { margin: 2px 0 0; padding-left: 1.2em; }
 .hypothesis-page ul.ev-list li { padding: 1px 0; overflow-wrap: anywhere; }
 .ev-more { margin-top: 4px; }
-.rel-text { margin: 0 0 6px; }
-.rel-head { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; }
-.rel-source { color: #777; font-size: 0.85rem; margin: 0; }
 .ev-more summary { cursor: pointer; color: #777; font-size: 0.9rem; }
-.reg-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .muted { color: #777; }
 .small { font-size: 0.9rem; margin: 6px 0 0; }
-.hyp-row { display: flex; gap: 12px; align-items: flex-start; background: #f7f7f7; border-left: 4px solid #ff8c00; border-radius: 8px; padding: 10px 14px; }
-.hyp-row .qmark { color: #d65f00; font-weight: 700; font-size: 1.8rem; line-height: 1; }
-.hyp-row p { margin: 2px 0 0; }
-.provenance { margin-top: 14px; border-top: 1px solid #eee; padding-top: 8px; }
-.provenance summary { cursor: pointer; color: #333; font-weight: 700; }
-.provenance h5 { margin: 10px 0 2px; color: #555; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; }
-
-/* two columns: the list on the left, the card pinned on the right so it is visible without scrolling */
-.hypothesis-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
-.hypothesis-layout > .hypothesis-table { min-width: 0; }
-.hypothesis-layout > article { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; margin-top: 0; }
-.hypothesis-page article .card-close { display: none; }
-.hypothesis-page article:not([hidden]) ~ .card-hint, .card-hint { color: #999; font-size: 0.9rem; }
-@media (max-width: 980px) {
-    .hypothesis-layout { grid-template-columns: minmax(0, 1fr); }
-    .hypothesis-layout > article:not([hidden]) {
-        position: fixed; inset: 0; z-index: 20; max-height: none; margin: 0; border-radius: 0; overflow: auto;
-        padding: 56px 20px 30px; background: #fff;
+.finding-term { margin: 0; font-weight: 700; color: #d65f00; }
+.finding-id { margin: 2px 0 0; color: #777; }
+.card-sec .known-term { color: #0072B2; font-weight: 700; }
+.card-sec ul.conditions { margin: 6px 0 0; }
+/* the kind of mouse under a published phenotype, close to the term it belongs to */
+.card-sec .ev-list ul.conditions { margin: 2px 0 0; }
+.card-sec .reports-side { margin: 10px 0 2px; font-weight: 600; color: #555; }
+.card-sec .ev-notes { margin: 2px 0 6px; padding-left: 14px; list-style: none; color: #555; font-size: 0.92em; }
+.card-sec .ev-notes li { margin: 1px 0; }
+.card-sec .ev-notes li::before { content: "\2013\00a0"; color: #aaa; }
+.card-sec .reports-side:first-of-type { margin-top: 0; }
+.strain-scroll { overflow-x: auto; margin: 0 0 6px; }
+.strain-table { width: 100%; border-collapse: collapse; font-size: 0.88em; }
+/* fixed columns, so that the tables of the two genes line up */
+.strain-table { table-layout: fixed; }
+.strain-table th:nth-child(1) { width: 56%; }
+.strain-table th:nth-child(2) { width: 44%; }
+.strain-table .strain-meta { color: #777; font-size: 0.9em; }
+.strain-table tr.strain-kind-row td { padding-top: 8px; border-bottom: 1px solid #ddd; }
+.strain-table th { text-align: left; color: #777; font-weight: 600; padding: 2px 8px 4px 0; border-bottom: 1px solid #ccc; white-space: nowrap; }
+.strain-table td { padding: 3px 8px 3px 0; vertical-align: top; border-bottom: 1px solid #eee; }
+.strain-gene-head { font-weight: 700; font-size: 1.05em; margin: 12px 0 4px; text-align: center; }
+.strain-gene-head a { font-weight: 400; font-size: 0.85em; color: #777; margin-left: 8px; }
+.strain-none { margin: 0 0 6px; font-size: 0.9em; color: #777; }
+.strain-unknown .strain-symbol { color: #d65f00; }
+.strain-known .strain-symbol { color: #0072B2; }
+.strain-table td.strain-kind { color: #555; font-weight: 600; }
+/* Two-column card: full-width sections have centred headings; the two genes' sections sit side by side, the
+   underexplored gene on the left and the known gene on the right as in the head. The layout follows the width of
+   the card itself, which the reader can resize, so a narrow card stacks the columns. */
+.hypothesis-page article { container: card / inline-size; }
+.card-sec.sec-full > h4 { text-align: center; }
+.card-sec h4 .sec-gene.unknown { color: #d65f00; }
+.card-sec h4 .sec-gene.known { color: #0072B2; }
+.card-pair { border-bottom: 2px solid #d0d0d0; }
+.card-pair > .card-sec { border-bottom: none; }
+.card-pair > .card-sec + .card-sec { border-top: 1px dashed #d0d0d0; }
+.strain-pair { border-bottom: none; }
+.strain-pair > .strain-column + .strain-column { margin-top: 12px; }
+/* as wide as its widest line and centred under the heading, so that the text is not left of the heading's centre;
+   at most 46em, in em so that it keeps its share of the card whatever the card's text size */
+.link-body { width: fit-content; max-width: min(100%, 46em); margin: 0 auto; }
+.hypothesis-page article .gene-unknown { color: #d65f00; }
+.hypothesis-page article .gene-known { color: #0072B2; }
+.more-pmids { border: none; background: none; padding: 0; font: inherit; color: inherit; text-decoration: underline;
+    text-decoration-color: #bbb; text-underline-offset: 2px; cursor: pointer; }
+.link-body .ev-group { grid-template-columns: 72px minmax(0, 1fr); column-gap: 14px; }
+.link-body .ev-group .glyph { width: 72px; height: 44px; margin-top: 0; }
+/* an identifier (R-HSA-9976102, PMID 26278622) is not broken across lines */
+.hypothesis-page .link-body ul.ev-list li a, .link-body a { white-space: nowrap; }
+@container card (min-width: 700px) {
+    .card-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; }
+    .card-pair > .card-sec + .card-sec, .strain-pair > .strain-column + .strain-column {
+        border-top: none; margin-top: 0; border-left: 1px dashed #d0d0d0; padding-left: 20px; margin-left: -20px;
     }
-    .hypothesis-page article .card-close {
-        display: flex; align-items: center; justify-content: center; position: fixed; top: 12px; right: 16px; z-index: 21;
-        width: 34px; height: 34px; padding: 0; border: 1px solid #ddd; border-radius: 50%; background: #fff; color: #666;
-        font: 400 22px/1 "Lato", "Arial", sans-serif; cursor: pointer;
+    /* the left column is inset by as much as the right one is from the rule between them */
+    .card-pair > .card-sec:first-child { padding-left: 20px; padding-right: 20px; }
+    /* the crosses are text read from the left, so they take the same inset as the left column */
+    .card-sec.sec-crosses { padding-left: 20px; padding-right: 20px; }
+    /* the two gene badges stand over the centres of the two columns below */
+    .hypothesis-page .card-head, .hypothesis-page .card-float .card-head {
+        display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); column-gap: 0;
+        justify-items: center; padding-left: 0; padding-right: 0;
     }
 }
+.strain-table td.strain-allele, .strain-table td.strain-stock { overflow-wrap: anywhere; }
+.strain-table .strain-states { color: #777; font-size: 0.9em; }
+.strain-table tr.strain-note td { color: #777; border-bottom: none; }
+.strain-read { color: #777; font-size: 0.85em; margin: 6px 0 12px; }
+.design-cross { margin: 14px 0 6px; font-weight: 600; }
+.design-cross:first-of-type { margin-top: 0; }
+.design-number { color: #888; }
+.design-mouse { font-weight: 700; white-space: nowrap; }
+#card sup, #gene-card sup { font-size: 0.78em; line-height: 0; vertical-align: super; }
+.card-missing { margin: 16px 18px; color: #555; }
+.design-mouse-missing { text-decoration-style: dotted; }
+.design-outcomes-fold { margin: 0 0 4px; padding-left: 20px; }
+.design-outcomes-fold > summary { cursor: pointer; color: #777; font-size: 0.9em; }
+.design-outcomes { margin: 4px 0; padding-left: 0; list-style: none; }
+.design-outcomes li { display: flex; gap: 10px; align-items: baseline; margin: 6px 0; }
+.design-sign { flex: none; width: 1.3em; text-align: center; color: #666; font-size: 1.05em; }
+.design-body { display: flex; flex-direction: column; }
+.design-result { font-weight: 700; }
+.design-reading { color: #666; font-size: 0.92em; }
+.provenance { margin-top: 14px; border-top: 2px solid #d0d0d0; padding-top: 8px; }
+.provenance summary { cursor: pointer; color: #333; font-weight: 700; }
+.provenance h5 { margin: 10px 0 2px; color: #555; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; }
 
 /* picker with pictograms */
 .hypothesis-form { flex-direction: column; align-items: stretch; gap: 12px; }
@@ -207,42 +275,228 @@ body { background-color: #FFEBD8; }
 .form-label { min-width: 0; }
 .gene-label { margin-left: 0; }
 .picker-group { text-align: center; }
+/* intermediate and term levels: a grid of at most four aligned columns (fewer on narrow screens), name left and count right */
+.picker:not(.level-top) .picker-items {
+    display: grid; gap: 6px 8px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(220px, calc((100% - 3 * 8px) / 4))), 1fr));
+}
+.picker:not(.level-top) .picker-item { display: flex; width: 100%; border-radius: 10px; text-align: left; }
+.picker:not(.level-top) .picker-count { flex: none; margin-left: auto; }
+/* the filter hides items with the hidden attribute, which the display rules above would otherwise override */
+.picker-item[hidden], .picker:not(.level-top) .picker-item[hidden] { display: none; }
 #entry-modes { margin: 0 0 18px; }
 #gene-mode { font-size: 16pt; }
-#gene-results h3 { margin-bottom: 0.4rem; }
-#gene-results h3.organ-heading { display: flex; align-items: center; gap: 8px; }
-#gene-results h3.organ-heading .organ-icon { flex: none; }
+.hypothesis-page .heading-help {
+    display: inline-grid;
+    place-items: center;
+    width: 1.15em;
+    height: 1.15em;
+    margin-inline-start: 0.35em;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 0.75em;
+    line-height: 1;
+    text-decoration: none;
+    vertical-align: super;
+}
+.hypothesis-page .heading-help:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 #gene-results .status-note { color: #777; font-size: 0.9em; }
 #gene-results .hypothesis-table { margin-bottom: 1rem; }
-#gene-results { min-width: 0; }
+.hypothesis-page .reports summary { cursor: pointer; color: #333; text-decoration: underline; text-decoration-color: #bbb; text-underline-offset: 2px; }
+.hypothesis-page .reports summary:hover { color: #d65f00; text-decoration-color: currentColor; }
+#gene-results .reports ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
+#gene-results .reports li { margin-bottom: 0.25rem; }
+#gene-results .reports .reports-side { margin-top: 0.4rem; font-weight: 600; }
+#gene-results .reports { font-size: inherit; }
+.conditions { list-style: none; margin: 0; padding: 0; font-size: 1rem; color: #444; }
+.conditions li + li { margin-top: 4px; }
+#gene-results td .conditions { font-size: inherit; }
+#gene-results td .ev-chip { font-size: inherit; white-space: normal; }
+#gene-results td .ev-chip .glyph { flex: none; width: 64px; height: 39px; }
+#gene-results td .conditions li { min-width: 13ch; }
+.gene-entries { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 0 0 20px; }
+.gene-entry { padding: 10px 16px; border: 2px solid #ccc; border-radius: 12px; background: #fff; color: #666; font: inherit; max-width: 100%; }
+button.gene-entry { color: #333; cursor: pointer; }
+.gene-entry.unknown-entry { border-color: #d65f00; }
+.gene-entry.known-entry { border-color: #0072B2; }
+.role-heading { margin: 32px 0 8px; }
+#gene-results .field-rank { font-variant-numeric: tabular-nums; }
+#gene-results .field-rank summary { width: fit-content; cursor: pointer; font-weight: 700; white-space: nowrap; }
+#gene-results .field-rank summary:hover { color: #d65f00; }
+#gene-results .field-share { margin-left: 0.5em; color: #666; font-weight: 400; }
+#gene-results .field-note { width: 9em; margin-top: 4px; color: #666; font-size: 0.85em; line-height: 1.3; }
+.gene-entry small { display: block; color: #777; }
+#gene-results .known-gene-cards .phenotype-cell { color: #0072B2; font-weight: 700; }
+#gene-results .unknown-gene-cards .phenotype-cell { color: #d65f00; font-weight: 700; }
+#gene-results .top-levels { list-style: none; margin: 0; padding: 0; }
+#gene-results .top-levels li { display: flex; align-items: center; gap: 6px; }
+#gene-results .top-levels li + li { margin-top: 4px; }
+#gene-results .top-levels .organ-icon { flex: none; }
+#gene-results .known-gene-cards .gene-card-link { color: #d65f00; }
+#gene-results .unknown-gene-cards .gene-card-link { color: #0072B2; }
+#gene-results .gene-card-link:hover { text-decoration-color: currentColor; }
+#gene-search .form-row { gap: 16px; width: 100%; min-width: 0; justify-content: center; }
+#entry-modes .level-tab, #gene-search .form-label, #gene-search input { font-size: 1.3333rem; }
+#gene-search .form-label { width: auto; min-width: 0; }
+.gene-box { position: relative; width: 620px; max-width: 100%; }
+#gene-search input { padding: 12px 56px 12px 16px; width: 100%; box-sizing: border-box; }
+#gene-search button[type="submit"] { position: absolute; top: 0; right: 0; width: 52px; height: 100%; padding: 0; border: 0; background: none; color: #555; display: grid; place-items: center; }
+#gene-search button[type="submit"]:hover { color: #d65f00; background: none; }
+#gene-suggestions { position: absolute; z-index: 50; top: calc(100% + 6px); left: 0; right: 0; margin: 0; padding: 6px; list-style: none; max-height: 420px; overflow-y: auto; background: #fff; border: 1px solid #ccc; border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16); text-align: left; }
+#gene-suggestions[hidden] { display: none; }
+#gene-suggestions li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 18px; padding: 9px 12px; border-radius: 8px; cursor: pointer; color: #333; }
+#gene-suggestions li[aria-selected="true"], #gene-suggestions li[role="option"]:hover { background: #fff1e3; }
+#gene-suggestions strong { font-size: 1.2rem; }
+#gene-suggestions .counts { font-size: 1rem; display: flex; flex-wrap: wrap; gap: 2px 16px; }
+#gene-suggestions .counts > span::before { content: "●"; margin-right: 5px; }
+#gene-suggestions .as-unknown { color: #d65f00; }
+#gene-suggestions .as-known { color: #0072B2; }
+#gene-suggestions .counts > .plain { color: #666; }
+#gene-suggestions .counts > .plain::before { content: none; }
+@media (max-width: 640px) { .hypothesis-page article.card-float { padding: 18px 14px; } .card-head { padding-right: 24px; } }
+.more-cards { padding: 8px 12px; border: 2px solid #ccc; border-radius: 10px; background: #fff; color: #333; font: inherit; font-weight: 700; cursor: pointer; }
+.more-cards:hover { border-color: #ff8c00; color: #d65f00; }
+td.more-cell { text-align: center; }
+.less-tested { max-width: 780px; margin: 0 auto 24px; text-align: center; }
+.less-tested label { cursor: pointer; }
+th a { color: inherit; }
+.other-reports { color: #333; font-size: inherit; }
+.wide-note { color: #777; font-size: 0.9em; }
+.gene-results-column { min-width: 0; }
 /* gene view: the table keeps the full width and the card opens below the table that was clicked */
-#gene-mode .hypothesis-layout { display: block; }
 #gene-card { margin: 0 0 1.5rem; }
-#gene-results .gene-card-link { display: inline-block; margin: 2px 8px 2px 0; }
-tr.gene-card-row > td { padding: 0 0 12px; background: #fafafa; }
-#gene-mode #gene-card:not([hidden]) {
-    position: relative; margin: 8px 8px 0; inset: auto; max-height: none; overflow: visible; z-index: auto; padding-top: 18px;
+#gene-results .gene-card-link { display: inline-block; margin: 2px 8px 2px 0; font-weight: 700; }
+/* phenotype view: the IMPC gene in orange and the linked known gene in blue, as in the gene view and the logo */
+#cards td.unknown-gene button.gene { color: #d65f00; }
+#cards td.known-gene > a { font-weight: 700; color: #0072B2; }
+#cards td.known-gene > a:hover { text-decoration-color: currentColor; }
+.hypothesis-table { container-type: inline-size; }
+/* the card is laid over the table, under the gene that was clicked, so that the rows stay where they are */
+#results, #gene-results { position: relative; }
+.hypothesis-page article.card-float {
+    position: absolute; z-index: 30; box-sizing: border-box; margin: 0; padding-top: 18px;
+    overflow: auto; box-shadow: 0 12px 34px rgba(0, 0, 0, 0.24);
+    /* the reader can drag the corner to any size; the size chosen is kept for the next card */
+    resize: both; min-width: 260px; min-height: 140px; max-width: 96vw;
 }
-#gene-mode #gene-card .card-close {
+.hypothesis-page .card-float .card-close {
     display: flex; align-items: center; justify-content: center; position: absolute; top: 12px; right: 12px; z-index: 1;
     width: 34px; height: 34px; padding: 0; border: 1px solid #ddd; border-radius: 50%; background: #fff; color: #666;
     font: 400 22px/1 "Lato", "Arial", sans-serif; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
-#gene-mode #gene-card .card-close:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-#gene-mode #gene-card .card-close:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+.hypothesis-page .card-float .card-close:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.hypothesis-page .card-float .card-close:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+/* the handle in the top left corner moves the card; it matches the close button in size and colour */
+.hypothesis-page .card-float .card-move {
+    display: flex; align-items: center; justify-content: center; position: absolute; top: 12px; left: 12px; z-index: 1;
+    width: 34px; height: 34px; padding: 0; border: 1px solid #ddd; border-radius: 50%; background: #fff; color: #666;
+    cursor: move; touch-action: none; transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.hypothesis-page .card-float .card-move svg { width: 20px; height: 20px; fill: currentColor; }
+.hypothesis-page .card-float .card-move:hover,
+.hypothesis-page .card-float .card-move.dragging { background: var(--accent); border-color: var(--accent); color: #fff; }
+.hypothesis-page .card-float .card-move:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+.hypothesis-page .card-float.dragging { user-select: none; }
+/* the pin beside it keeps the card open when the reader clicks elsewhere and records it in the list of pinned cards */
+.hypothesis-page .card-float .card-pin {
+    display: flex; align-items: center; justify-content: center; position: absolute; top: 12px; left: 52px; z-index: 1;
+    width: 34px; height: 34px; padding: 0; border: 1px solid #ddd; border-radius: 50%; background: #fff; color: #666;
+    cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.hypothesis-page .card-float .card-pin svg { width: 20px; height: 20px; fill: currentColor; }
+.hypothesis-page .card-float .card-pin:hover { border-color: var(--accent); color: var(--accent-dark); }
+.hypothesis-page .card-float .card-pin[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.hypothesis-page .card-float .card-pin:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+.hypothesis-page .card-float .card-head { padding-left: 86px; padding-right: 86px; }
+@media (max-width: 640px) { .hypothesis-page .card-float .card-head { padding: 44px 0 14px; } }
+/* a pinned card opened from the list while its row is not on the screen is laid over the window */
+.hypothesis-page article.card-float.card-fixed { position: fixed; }
+/* the list of pinned cards, kept in the corner of the window like a list of things to come back to */
+#pin-tray { position: fixed; right: 20px; bottom: 20px; z-index: 40; font-family: "Lato", "Arial", sans-serif; }
+#pin-tray-toggle {
+    display: flex; align-items: center; gap: 6px; padding: 8px 14px; border: 2px solid #ccc; border-radius: 999px;
+    background: #fff; color: #333; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+}
+#pin-tray-toggle:hover, #pin-tray-toggle[aria-expanded="true"] { border-color: var(--accent); color: var(--accent-dark); }
+#pin-tray-toggle svg { width: 18px; height: 18px; fill: currentColor; }
+#pin-panel {
+    position: absolute; right: 0; bottom: calc(100% + 8px); width: min(340px, 90vw); max-height: 60vh; overflow: auto;
+    box-sizing: border-box; padding: 10px 12px; border: 1px solid #ddd; border-radius: 14px; background: #fff;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.24);
+}
+#pin-panel h2 { margin: 2px 4px 8px; color: #777; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+#pin-list { list-style: none; margin: 0; padding: 0; }
+#pin-list li { display: flex; align-items: flex-start; gap: 6px; padding: 6px 0; border-bottom: 2px dashed #d0d0d0; }
+#pin-list li:last-child { border-bottom: none; }
+#pin-list .pin-open { flex: 1; min-width: 0; padding: 4px; border: none; border-radius: 8px; background: none; color: #333; font: inherit; text-align: left; cursor: pointer; }
+#pin-list .pin-open:hover { background: #fff3e6; }
+#pin-list .pin-pair { display: block; font-weight: 700; }
+#pin-list .pin-pair .unknown { color: #d65f00; }
+#pin-list .pin-pair .known { color: #0072B2; }
+#pin-list .pin-term { display: block; color: #777; font-size: 0.88em; }
+#pin-list .pin-status { display: block; color: #d65f00; font-size: 0.85em; }
+#pin-list .pin-remove {
+    flex: none; width: 26px; height: 26px; margin-top: 4px; padding: 0; border: 1px solid #ddd; border-radius: 50%;
+    background: #fff; color: #666; font: 400 18px/1 "Lato", "Arial", sans-serif; cursor: pointer;
+}
+#pin-list .pin-remove:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+/* Card type: two text colours and two sizes, so that a colour always means the same thing. Dark text (#333) and the
+   two gene colours are the body size, 16pt, the size of the gene-search tables (#gene-mode); grey text (#666, 5.7:1
+   on white) is secondary and one step smaller, 14pt. The section headings are grey and small, in capitals. A link takes the colour of the text around it.
+   Superscripts of allele symbols stay relative to their text. Bold is 700 throughout, the weight Lato is loaded in. */
+.hypothesis-page article { --card-ink: #333; --card-grey: #666; --card-body: 16pt; --card-small: 14pt; font-size: var(--card-body); }
+.hypothesis-page article .card-sec, .hypothesis-page article .ev-type, .hypothesis-page article ul.ev-list li,
+.hypothesis-page article .conditions, .hypothesis-page article .conditions li, .hypothesis-page article .finding-term,
+.hypothesis-page article .known-term, .hypothesis-page article .reports-side, .hypothesis-page article .strain-table,
+.hypothesis-page article .strain-table td, .hypothesis-page article .strain-gene-head,
+.hypothesis-page article .strain-table td.strain-kind, .hypothesis-page article .design-cross,
+.hypothesis-page article .design-number, .hypothesis-page article .design-sign, .hypothesis-page article .design-result,
+.hypothesis-page article .card-head .times,
+.hypothesis-page article .other-reports { font-size: var(--card-body); }
+/* the section headings, grey and in capitals, are 2pt above the other grey text, so that they read as headings */
+.hypothesis-page article section.card-sec h4 { font-size: 16pt; }
+/* the two gene names of the head are the card's title, one step above the body */
+.hypothesis-page article .gene-node .gene-name { font-size: 20pt; }
+.hypothesis-page article .card-sec, .hypothesis-page article .ev-type, .hypothesis-page article .conditions li,
+.hypothesis-page article .reports-side, .hypothesis-page article .strain-table td,
+.hypothesis-page article .strain-table td.strain-kind, .hypothesis-page article .design-cross,
+.hypothesis-page article .design-number, .hypothesis-page article .design-sign,
+.hypothesis-page article .design-result, .hypothesis-page article .card-head .times { color: var(--card-ink); }
+.hypothesis-page article .reports-side, .hypothesis-page article .strain-table td.strain-kind,
+.hypothesis-page article .design-cross, .hypothesis-page article .design-number,
+.hypothesis-page article .strain-table th, .hypothesis-page article .card-sec h4 { font-weight: 700; }
+.hypothesis-page article .card-sec h4, .hypothesis-page article .gene-node .gene-links,
+.hypothesis-page article .strain-table th, .hypothesis-page article .strain-table .strain-meta,
+.hypothesis-page article .strain-table .strain-states, .hypothesis-page article .strain-table tr.strain-note td,
+.hypothesis-page article .strain-none, .hypothesis-page article .strain-gene-head a,
+.hypothesis-page article .ev-more summary, .hypothesis-page article .design-outcomes-fold > summary,
+.hypothesis-page article .design-reading, .hypothesis-page article .muted, .hypothesis-page article .small,
+.hypothesis-page article .wide-note, .hypothesis-page article .card-sec .ev-notes,
+.hypothesis-page article .card-sec .ev-notes li, .hypothesis-page article .card-sec .ev-notes li::before {
+    color: var(--card-grey); font-size: var(--card-small);
+}
+.hypothesis-page article .card-sec .ev-notes li::before { font-size: inherit; }
+.hypothesis-page article .gene-node .gene-links a, .hypothesis-page article .strain-table .strain-meta a,
+.hypothesis-page article .strain-table tr.strain-note a, .hypothesis-page article .strain-read a,
+.hypothesis-page article .design-reading a,
+.hypothesis-page article .muted a, .hypothesis-page article .small a, .hypothesis-page article .wide-note a,
+.hypothesis-page article .card-sec .ev-notes a { color: inherit; }
+.hypothesis-page article a:hover { color: #d65f00; }
+/* the headings of the two columns are centred over their column, as the full-width headings are over the card */
+.hypothesis-page article .card-pair > .card-sec > h4 { text-align: center; }
 </style>
 </head>
 <body>
 <div class="wrap">
 <main class="main-container hypothesis-page">
     <a class="brand" href="./"><img src="img/tsugiito-logo.svg" alt="TSUGIITO" width="200" height="92"></a>
+    <p class="brand-expansion">Trait Screens Used to Guide Investigations and Identify Targeted research Opportunities</p>
     <div id="entry-modes" class="level-tabs" role="group" aria-label="Search by">
         <button type="button" class="level-tab selected" aria-pressed="true" aria-controls="gene-mode" id="gene-tab">Gene</button>
         <button type="button" class="level-tab" aria-pressed="false" aria-controls="phenotype-mode" id="phenotype-tab">Phenotype</button>
     </div>
     <section id="phenotype-mode" hidden>
-    <p class="lead">Choose a phenotype. Each card pairs a gene whose IMPC finding is <strong>not yet reported in MGI</strong> with a <strong>linked known gene</strong>: a gene reported in MGI for that phenotype and linked to it by a recorded molecular relation.</p>
-        <form id="hypothesis-search" class="hypothesis-form">
+        <form id="hypothesis-search" class="hypothesis-form" onsubmit="return false">
             <div class="form-row">
                 <span class="form-label">Resolution</span>
                 <div id="level-tabs" class="level-tabs" role="group" aria-label="Phenotype resolution"></div>
@@ -263,12 +517,13 @@ tr.gene-card-row > td { padding: 0 0 12px; background: #fafafa; }
             <table>
                 <thead>
                     <tr>
-                        <th scope="col">Rank</th>
-                        <th scope="col">IMPC gene (not yet reported in MGI)</th>
-                        <th scope="col">Linked known gene (MGI)</th>
-                        <th scope="col" id="term-column" hidden>Phenotype term</th>
-                        <th scope="col">No. of relation types</th>
-                        <th scope="col">Relations</th>
+                        <th scope="col">Rank<a class="heading-help" href="notes.html#rank" target="_blank" rel="noopener" title="About Rank" aria-label="About Rank">?</a></th>
+                        <th scope="col">Unknown gene</th>
+                        <th scope="col">Zygosity · Sex · Life stage<a class="heading-help" href="notes.html#sex" target="_blank" rel="noopener" title="About Zygosity · Sex · Life stage" aria-label="About Zygosity · Sex · Life stage">?</a></th>
+                        <th scope="col">Linked known gene</th>
+                        <th scope="col" id="term-column" hidden>IMPC phenotype</th>
+                        <th scope="col" title="Decayed sum of ln(TP/FP) over the linking evidence: the largest weight, plus the second divided by 3, the third divided by 9, and so on; evidence from the same experiments or the same paper counts once">Evidence score<a class="heading-help" href="notes.html#evidence-score" target="_blank" rel="noopener" title="About Evidence score" aria-label="About Evidence score">?</a></th>
+                        <th scope="col">Linking evidence</th>
                     </tr>
                 </thead>
                 <tbody id="cards"></tbody>
@@ -277,49 +532,369 @@ tr.gene-card-row > td { padding: 0 0 12px; background: #fafafa; }
         <article id="card" tabindex="-1" hidden></article>
         </div>
     </section>
+    <div id="phenotype-card-options">
+        <div class="card-options">
+            <div class="less-tested">
+                <input type="checkbox" id="show-untested" />
+                <label for="show-untested" id="untested-label">Show the untested cards from IMPC embryos, late adults and hemizygotes</label><a class="heading-help" href="notes.html#not-tested" target="_blank" rel="noopener" title="Why not tested?" aria-label="Why not tested?">?</a>
+            </div>
+        </div>
+    </div>
     <section id="gene-mode">
-        <p class="lead">Browse the IMPC findings of a gene. <strong>Not yet reported in MGI</strong> means that no knockout study curated by MGI reports the phenotype for this gene. Phenotypes reported only in the literature are listed on the gene's MGI page.</p>
-        <form id="gene-search" class="hypothesis-form">
+        <form id="gene-search" class="hypothesis-form" onsubmit="return false">
             <div class="form-row">
                 <label class="form-label" for="gene-symbol">Gene symbol</label>
-                <input id="gene-symbol" type="search" list="gene-suggestions" autocomplete="off" placeholder="e.g. Mylip" required />
-                <datalist id="gene-suggestions"></datalist>
-                <button type="submit">Show findings</button>
+                <div class="gene-box">
+                    <input id="gene-symbol" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="gene-suggestions" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="e.g. Maf" />
+                    <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+                    <ul id="gene-suggestions" role="listbox" aria-label="Genes" hidden></ul>
+                </div>
             </div>
         </form>
-        <p id="gene-status" class="lead" role="status"></p>
+        <p id="gene-status" class="lead" role="status">Loading…</p>
         <div class="hypothesis-layout">
-            <div id="gene-results"></div>
+            <div class="gene-results-column">
+                <div id="gene-card-options" hidden>
+                    <div id="gene-entries" class="gene-entries"></div>
+                </div>
+                <div id="gene-results"></div>
+            </div>
             <article id="gene-card" tabindex="-1" hidden></article>
         </div>
     </section>
     </main>
-<p class="note">2,106 cards · IMPC release 25.0 · MGI · UniProt 2026_04 · relation statements: protocol 0.2</p>
+<aside id="pin-tray" hidden>
+    <div id="pin-panel" hidden>
+        <h2>Pinned cards</h2>
+        <ol id="pin-list"></ol>
+    </div>
+    <button type="button" id="pin-tray-toggle" aria-expanded="false" aria-controls="pin-panel"></button>
+</aside>
+<footer>
+    <p class="note"><a href="notes.html" target="_blank" rel="noopener">Notes</a></p>
+    <p class="note"><span id="build-label">TSUGIITO</span> &middot; <a href="https://github.com/larc-tsukuba/TSUGIITO">GitHub</a></p>
+</footer>
 </div>
 <script type="module">
-const CARDS = await fetch("data/cards.json").then((response) => response.json());
-const LEVELDATA = await fetch("data/hypothesis_levels.json").then((response) => response.json());
-// Hypothesis card rendering with pictograms (same visual language as the paper figures).
+const loadJson = (path, options) => fetch(path, options).then((response) => {
+    if (!response.ok) throw new Error(`${path}: ${response.status}`);
+    return response.json();
+});
+// heterozygous cards are ranked apart from the homozygous ones and listed after them
+const MAIN_SETS = ["", "_het"];
+// the sets of groups 3 to 5, which together are ten times those of groups 1 and 2: the page would be slow to open
+// if it waited for them, so it opens on groups 1 and 2 and takes these in when they arrive (loadFurther)
+const FURTHER_SETS = ["_wide", "_wide_het", "_mgi", "_mgi_het", "_any"];
+// Each card is split in two. What the tables, the search and the ranking read is in the index of its set;
+// the rest of the card — the evidence texts, the hypothesis, the MGI reports and the experiments — is one small
+// file per card, fetched when a reader opens it (fetchDetail). The index of all seven sets is a fraction of the
+// cards themselves, which is what keeps the first load small.
+// The files of one build belong together, so every file is asked for with the version the manifest names: a
+// file left in the browser's cache by an earlier build is never read beside a newer index.
+// the manifest itself is asked for afresh on every visit, since it is what names the version of the rest
+const MANIFEST = await loadJson("data/manifest.json", { cache: "no-cache" });
+const VERSION = MANIFEST.version ? `?v=${MANIFEST.version}` : "";
+// the footer names the release the page shows, or the day of the build for data that is not a release, and the IMPC release
+const versionLabel = MANIFEST.release || MANIFEST.built;
+if (versionLabel) document.getElementById("build-label").textContent = `TSUGIITO (version ${versionLabel}${
+    MANIFEST.impc ? `; IMPC release ${MANIFEST.impc}` : ""})`;
+const loadData = (file) => loadJson(`data/${file}${VERSION}`);
+const loadCardSet = (name) => Promise.all([
+    loadData(`cards${name}_index.json`),
+    loadData(`hypothesis_levels${name}.json`),
+]);
+const [mainSets, CONDITIONS, OTHER_REPORTS, CARD_TEXT, SOURCE_IDS] = await Promise.all([
+    Promise.all(MAIN_SETS.map(loadCardSet)),
+    loadData("impc_conditions.json"),
+    loadData("other_reports.json"),
+    loadData(MANIFEST.text),
+    // the SIGNOR entity and the ConnectomeDB page of each relation on a card (pipeline/source_links.py); without
+    // it those two names are not linked
+    loadData("source_ids.json").catch(() => ({ SIGNOR: {}, ConnectomeDB: {} })),
+]);
+const mainCards = mainSets.map(([cards]) => cards);
+const mainLevels = mainSets.map(([, levels]) => levels);
+const CARDS = mainCards.flat();
+const LEVELDATA = mainLevels[0];
+/** The levels of a set of groups 3 to 5 fill gaps only: where the sets of groups 1 and 2 name a term, their name stays. */
+const mergeLevels = (sets) => {
+    for (const other of sets) {
+        for (const key of ["levels", "names", "parent"]) LEVELDATA[key] = { ...other[key], ...LEVELDATA[key] };
+    }
+};
+mergeLevels(mainLevels.slice(1));
+// whether the sets of groups 3 to 5 are still on their way, so that a view can say so instead of reporting nothing found
+let furtherPending = true;
+
+// The detail of a card: everything a card shows that its table does not. One file holds one card, so opening a
+// card fetches a couple of kilobytes. What has arrived is kept while the page is open, up to a few thousand
+// cards; past that the cards fetched longest ago are dropped, and the browser's own cache still holds the files.
+const DETAILS = new Map();
+const DETAIL_LIMIT = 3000;
+const detailFetches = new Map();
+const detailPath = (id) => `data/${MANIFEST.details}/${id.slice(0, 3)}/${id}.json${VERSION}`;
+
+/** Fetch the detail of one card, at most once at a time, and remember it. */
+function fetchDetail(id) {
+    if (DETAILS.has(id)) return Promise.resolve(DETAILS.get(id));
+    let pending = detailFetches.get(id);
+    if (!pending) {
+        pending = loadJson(detailPath(id)).then((detail) => {
+            DETAILS.set(id, detail);
+            while (DETAILS.size > DETAIL_LIMIT) DETAILS.delete(DETAILS.keys().next().value);
+            return detail;
+        }).catch((error) => {
+            console.error(`the card ${id} could not be loaded`, error);
+            return null;
+        }).finally(() => detailFetches.delete(id));
+        detailFetches.set(id, pending);
+    }
+    return pending;
+}
+
+// What the MGI curator wrote about each published phenotype a card names, one file per known gene
+// (pipeline/mgi_notes.py). An MP term says a mouse had an enlarged spleen; the curator's line says how much.
+const NOTES = new Map();
+const noteFetches = new Map();
+
+/** Fetch the notes of one known gene, at most once, and remember a gene that has none. */
+function fetchNotes(gene) {
+    if (!gene || NOTES.has(gene)) return Promise.resolve(NOTES.get(gene));
+    let pending = noteFetches.get(gene);
+    if (!pending) {
+        pending = loadJson(`data/notes/${gene.split(":").pop()}.json${VERSION}`)
+            .catch(() => null)
+            .then((notes) => { NOTES.set(gene, notes); return notes; })
+            .finally(() => noteFetches.delete(gene));
+        noteFetches.set(gene, pending);
+    }
+    return pending;
+}
+
+/** A per-gene file kept while the page is open: fetched at most once at a time, and remembered as null when the
+ *  gene has none, so a card of that gene asks for it only once. */
+function geneFileCache(directory) {
+    const files = new Map();
+    const fetches = new Map();
+    const fetchGene = (gene) => {
+        if (!gene || files.has(gene)) return Promise.resolve(files.get(gene));
+        let pending = fetches.get(gene);
+        if (!pending) {
+            pending = loadData(`${directory}/${gene.split(":").pop()}.json`)
+                .catch(() => null)
+                .then((file) => { files.set(gene, file); return file; })
+                .finally(() => fetches.delete(gene));
+            fetches.set(gene, pending);
+        }
+        return pending;
+    };
+    return { get: (gene) => files.get(gene), fetch: fetchGene };
+}
+
+// The strains IMSR held for a gene, kind by kind, with name, background and allele (pipeline/imsr_strains.py).
+// One small file per gene, fetched with a card of the gene; a gene IMSR was never read for has no file.
+const STRAINS = geneFileCache("imsr");
+// the kinds of allele in the order a card lists them (pipeline/imsr_strains.KINDS)
+const STRAIN_KINDS = ["null", "conditional", "point", "overexpression"];
+
+// The IMPC supporting-data pages behind each condition line of a finding, one file per underexplored gene
+// (pipeline/impc_datasets.py); without it the lines are not linked.
+const IMPC_DATASETS = geneFileCache("impc_datasets");
+
+/** Everything a card needs beyond its index row: its detail, the curator's notes of the known gene, the strains of
+ *  both genes and the IMPC pages of the underexplored gene. Each is a small file; resolves to whether the detail
+ *  arrived. */
+async function fetchCardFiles(card) {
+    const [ready] = await Promise.all([ensureDetails([card]), fetchNotes(card.known_mgi),
+        STRAINS.fetch(card.unknown_mgi), STRAINS.fetch(card.known_mgi), IMPC_DATASETS.fetch(card.unknown_mgi)]);
+    return ready;
+}
+
+/** The supporting-data URLs of one condition line ([zygosity, sex, life stage]) of a gene's finding. */
+function impcDataUrls(gene, term, [zygosity, , stage]) {
+    return (IMPC_DATASETS.get(gene)?.[term]?.[`${zygosity}|${stage}`] ?? []).map(([allele, impcStage, dataset]) =>
+        "https://www.mousephenotype.org/data/supporting-data?" + new URLSearchParams({
+            mgiGeneAccessionId: gene, mpTermId: term, alleleAccessionId: allele, lifeStageName: impcStage,
+            zygosity: zygosity.toLowerCase(), datasetId: dataset,
+        }).toString().replace(/\+/g, "%20"));
+}
+
+/** The descriptions of one published-phenotype line, each with the genotype it was written for and the MGI
+ *  genotype id whose page holds the description. */
+function notesOf(gene, term, pmid) {
+    const file = NOTES.get(gene);
+    const lines = file?.lines?.[`${term}|${pmid}`] ?? [];
+    return lines.map(([place, text]) => {
+        const [symbol, zygosity, background, genotypeId] = file.genotypes[place] ?? [];
+        return { text, genotype: [symbol, zygosity, background], genotypeId };
+    });
+}
+
+/** Fetch what is missing, a few files at a time, and say whether every card of the list is now in hand. */
+async function ensureDetails(cards, atOnce = 12) {
+    const missing = cards.filter((card) => !DETAILS.has(card.card_id));
+    for (let i = 0; i < missing.length; i += atOnce) {
+        await Promise.all(missing.slice(i, i + atOnce).map((card) => fetchDetail(card.card_id)));
+    }
+    return cards.every((card) => DETAILS.has(card.card_id));
+}
+
+/** The card as the page reads it: its index, the detail that was fetched for it, and the text every card
+ *  shares — the outcomes every cross lists. */
+function withDetail(card) {
+    const detail = DETAILS.get(card.card_id);
+    if (!detail) return card;
+    const full = { ...card, ...detail };
+    if (full.designs) {
+        full.designs = full.designs.map((design) => ({
+            ...design,
+            outcomes: typeof design.outcomes === "string" ? CARD_TEXT.outcomes[design.outcomes] : design.outcomes,
+        }));
+    }
+    return full;
+}
+
+/** Fetch in the background the details of the cards a table has just drawn, so that opening one of them needs
+ *  no wait. Only the first cards of a long table are fetched, and a failure is ignored: a card opened before
+ *  its file arrives fetches it then. */
+function prefetchDetails(cards, first = 120) {
+    const wanted = cards.slice(0, first).filter((card) => !DETAILS.has(card.card_id));
+    if (!wanted.length) return;
+    const run = () => ensureDetails(wanted, 6).catch(() => {});
+    if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 2000 });
+    else setTimeout(run, 300);
+}
+const isHet = (card) => card.unknown_zygosity === "heterozygote";
+const zygosityOf = (card) => (isAny(card) ? "Other" : isHet(card) ? "Heterozygote" : "Homozygote");
+// cards of groups 3 to 5 (sets K to P), whose known gene follows a rule other than that of groups 1 and 2: MGI
+// papers on any kind of knockout, with or without an IMPC finding. They are listed and ranked after groups 1 and 2.
+const isWide = (card) => Boolean(card.known_rule);
+// group 5: IMPC findings outside the homozygous and heterozygous adult ones
+const isAny = (card) => card.known_rule === "any";
+// groups 4 and 5: known genes chosen from MGI reports alone
+const isMgiOnly = (card) => card.known_rule === "mgi" || isAny(card);
+// cards outside the tested conditions: closed at first, opened with the checkbox
+let showUntested = false;
+// cards whose IMPC finding rests on a gross pathology call that came without a statistical test and that our own
+// test of the per-animal records could not judge, too few animals having been examined. The page never lists
+// them; they stay in the data for later analyses and updates (notes.html#re-tested)
+const isUndecided = (card) => card.impc_recheck === "undecided";
+const isShown = (card) => !isUndecided(card) && (showUntested || !isAny(card));
+// cards that reach the display threshold only with protein-family evidence (paralogs, shared InterPro domains;
+// family_tab in the data) are listed after all other cards of a phenotype, since their large weights would place
+// them first although the threshold was not checked on pairs of the same family
+const isFamilyOnly = (card) => Boolean(card.family_tab);
+// a phenotype lists its first cards; the rest open with a button
+const CARDS_FIRST_SHOWN = 10;
+// the cards one press of a "Show more" button adds to a phenotype's list
+const CARDS_PAGE = 200;
+const cardSet = (card) => isAny(card) ? 6 : 2 * (Number(isWide(card)) + Number(isMgiOnly(card))) + Number(isHet(card));
+// ranks start again in each group: the card sets, then the family-only cards of all sets
+const cardGroup = (card) => isFamilyOnly(card) ? 7 : cardSet(card);
+const byZygosity = (a, b) => cardGroup(a) - cardGroup(b) || cardSet(a) - cardSet(b);
+// zygosity, sex and life stage share one column, written as in the column of the linked gene ("Homozygote · Both · Early adult")
+const CONDITION_HEADING = "Zygosity · Sex · Life stage";
+const STAGE_ORDER = ["Embryo", "Preweaning", "Early adult", "Middle-aged adult", "Late adult", "Unknown"];
+const ZYGOSITY_ORDER = ["Homozygote", "Heterozygote", "Hemizygote"];
+const SEX_ORDER = ["Both", "Female", "Male", "Sexes combined", "Unknown"];
+/** [zygosity, sex, life stage] of every IMPC call behind a finding, one entry per combination.
+ * "Both": females and males each show the finding; the analysis of both sexes together is then left out.
+ * "Sexes combined": the analysis of both sexes together. */
+function conditionsOf(gene, term) {
+    const rank = ([zygosity, sex, stage]) => 100 * ZYGOSITY_ORDER.indexOf(zygosity) + 10 * STAGE_ORDER.indexOf(stage) + SEX_ORDER.indexOf(sex);
+    const groups = new Map();
+    for (const i of CONDITIONS.genes[gene]?.[term] ?? []) {
+        const [zygosity, sex, stage] = CONDITIONS.conditions[i];
+        const key = `${zygosity}|${stage}`;
+        if (!groups.has(key)) groups.set(key, { zygosity, stage, sexes: new Set() });
+        groups.get(key).sexes.add(sex === "Combined analysis" ? "Sexes combined" : sex);
+    }
+    return [...groups.values()].flatMap(({ zygosity, stage, sexes }) => {
+        if (sexes.has("Female") && sexes.has("Male")) {
+            for (const sex of ["Female", "Male", "Sexes combined"]) sexes.delete(sex);
+            sexes.add("Both");
+        }
+        return [...sexes].map((sex) => [zygosity, sex, stage]);
+    }).sort((a, b) => rank(a) - rank(b));
+}
+const unknownOfCard = (card) => conditionsOf(card.unknown_mgi, card.mp_term_id);
+
+/** MGI reports of other kinds of mice for an IMPC finding that the published rule calls not yet reported. */
+const otherReports = (gene, term) => OTHER_REPORTS[gene]?.[term];
+function otherReportDetails(gene, term) {
+    const box = el(document, "div", "other-reports");
+    for (const [label, reports] of Object.entries(otherReports(gene, term) ?? {})) box.append(reportDetails(`MGI report of another kind of mouse: ${label}`, reports, gene));
+    return box;
+}
+/** One line per combination, e.g. "Heterozygote · Female · Late adult". */
+function conditionList(doc, conditions, urlsOf = null) {
+    const list = el(doc, "ul", "conditions");
+    if (!conditions.length) list.append(el(doc, "li", "", "—"));
+    for (const condition of conditions) {
+        const li = el(doc, "li", "", condition.join(" · "));
+        // on a card, each line links to the IMPC page with the data behind it, numbered where there are several
+        const urls = urlsOf ? urlsOf(condition) : [];
+        if (urls.length) {
+            li.append(" (");
+            urls.forEach((url, i) => {
+                if (i) li.append(", ");
+                appendLink(li, urls.length === 1 ? "IMPC data" : `IMPC data ${i + 1}`, url);
+            });
+            li.append(")");
+        }
+        list.append(li);
+    }
+    return list;
+}
+// Research card rendering with pictograms (same visual language as the paper figures).
 // Accent (orange) marks the underexplored gene; everything else is drawn in the main ink colour.
 const INK = "#444", DARK = "#d65f00", KNOWN = "#0072B2", GREY = "#9a9a9a", LIGHT = "#e6e6e6";
 const KNOWN_SHOWN = 5;
+// the curator's descriptions shown under one published phenotype before the rest are folded away
+const NOTES_SHOWN = 3;
 // relation types whose double-knockout reading is specific (redundancy, epistasis, receptor compensation, separation of function);
 // for the other types the prediction is the same generic sentence on every card and is not shown
-const DKO_DESIGN = new Set(["Protein family", "Direct relation", "Ligand–receptor", "Shared ligand", "Shared receptor", "Physical interaction"]);
-// grades of the relation statement (relation_protocol.md); `class` is split by the shared element into a kind of
-// molecule or a broad process (class_type)
-const RELATION_GRADE = { specific: ["consistent", "Shared molecule or pathway"], molecule: ["inconsistent", "Same kind of molecule"],
-    process: ["broad", "Same broad process"], none: ["na", "No link in the descriptions"] };
-const COUNTED = new Set(["Direct relation", "Ligand–receptor", "Shared ligand", "Shared receptor", "Protein family",
-    "Shared GO-MF", "Shared pathway", "Functional network", "Physical interaction"]);
-const GLYPH_KIND = { "Direct relation": "direct", "Ligand–receptor": "ligand", "Shared ligand": "shared_ligand", "Shared receptor": "shared_receptor",
-    "Protein family": "family", "Shared GO-MF": "function", "Shared pathway": "pathway", "Functional network": "network", "Physical interaction": "physical" };
+const DKO_DESIGN = new Set(["Protein family", "Protein complex", "Direct relation", "Ligand–receptor",
+    "Transcriptional regulation", "Physical interaction", "Experimental protein links", "Shared pathway",
+    "Co-expression"]);
+// relation types that create and rank cards; protein complex, physical interaction and experimental protein
+// links are shown separately but record the same experiments, so only the largest of their weights is added
+const COUNTED = new Set(["Direct relation", "Transcriptional regulation", "Ligand–receptor", "Protein family",
+    "Shared GO-MF", "Shared GO-CC", "Shared pathway", "Protein complex", "Physical interaction", "Experimental protein links",
+    "Co-expression"]);
+const DOMAIN_NOTES = [
+    {
+        ids: ["IPR004827", "IPR046347"],
+        text: "Both proteins contain a basic leucine zipper (bZIP) domain involved in dimerization.",
+        pmid: "12805554",
+    },
+    {
+        ids: ["IPR002219"],
+        text: "This C1 domain is involved in recognizing the lipid signal diacylglycerol (DAG).",
+        pmid: "11221888",
+    },
+    {
+        ids: ["IPR041489"],
+        text: "PDZ domains often recognize short sequences at the ends of partner proteins.",
+        pmid: "8974395",
+    },
+];
+const GLYPH_KIND = { "Direct relation": "direct", "Transcriptional regulation": "regulation", "Ligand–receptor": "ligand",
+    "Protein family": "family", "Shared GO-MF": "function", "Shared GO-CC": "location", "Shared pathway": "pathway", "Protein complex": "complex",
+    "Physical interaction": "physical", "Experimental protein links": "string", "Co-expression": "coexpression" };
 const LINK = "#8a8a8a";
 
 /** Source gene and sign of a directed relation ("A ->  (+) B [SIGNOR]", "A (ligand) ->  (+) B (receptor)"). */
 function relationDirection(text) {
-    const match = /^\s*([^\s(]+)(?:\s*\(ligand\))?\s*(?:->|→|⊣)\s*\(([+\-−])\)\s*([^\s(\[]+)/.exec(text || "");
+    const match = /^\s*([^\s(]+)(?:\s*\([^()]*\))?\s*(?:->|→|⊣)\s*\(([+\-−])\)\s*([^\s(\[]+)/.exec(text || "");
     return match ? { source: match[1], sign: match[2] === "+" ? "+" : "−", target: match[3] } : null;
+}
+
+/** Transcription factor, sign ("+", "−" or "?") and target of the first transcriptional regulation ("A→ (+) B [CollecTRI]"). */
+function regulationDirection(text) {
+    const match = /^\s*([^\s;→⊣]+)\s*(?:->|→|⊣)\s*\(([+\-−]|sign unknown)\)\s*([^\s;\[]+)/.exec(text || "");
+    if (!match) return null;
+    return { source: match[1], sign: match[2] === "+" ? "+" : match[2] === "sign unknown" ? "?" : "−", target: match[3] };
 }
 
 /** Pictogram for one relation on one card. The underexplored gene (vermillion) is always on the left and the
@@ -331,6 +906,13 @@ function glyphFor(card, entry) {
     const opts = { reverse: false, sign: "+" };
     if (kind === "direct" || kind === "ligand") {
         const dir = relationDirection(entry.text);
+        if (dir) {
+            opts.sign = dir.sign;
+            opts.reverse = dir.source.toLowerCase() === card.known_gene.toLowerCase();
+        }
+    }
+    if (kind === "regulation") {
+        const dir = regulationDirection(entry.text);
         if (dir) {
             opts.sign = dir.sign;
             opts.reverse = dir.source.toLowerCase() === card.known_gene.toLowerCase();
@@ -361,13 +943,19 @@ function glyphSVG(kind, { reverse = false, sign = "+" } = {}) {
                 : `${disc(14, 24, a)}<path d="M22 24 H44" stroke="${m}" stroke-width="2" stroke-dasharray="3 3"/>` +
                   `<path d="M58 12 A13 13 0 0 0 58 36" stroke="${b}" stroke-width="5" fill="none"/><path d="M58 36 V44" stroke="${b}" stroke-width="3"/>`;
             break;
-        case "shared_ligand": // the two genes are receptors for the same ligand
-            body = `${disc(36, 9, m)}<path d="M36 15 L16 24 M36 15 L56 24" stroke="${m}" stroke-width="2" stroke-dasharray="3 3"/>` +
-                `<path d="M8 30 A9 9 0 0 1 24 30" stroke="${a}" stroke-width="4" fill="none"/><path d="M48 30 A9 9 0 0 1 64 30" stroke="${b}" stroke-width="4" fill="none"/>` +
-                `<path d="M16 32 V44" stroke="${a}" stroke-width="3"/><path d="M56 32 V44" stroke="${b}" stroke-width="3"/>`; break;
-        case "shared_receptor": // the two genes are ligands of the same receptor
-            body = `${disc(14, 10, a)}${disc(58, 10, b)}<path d="M18 15 L31 27 M54 15 L41 27" stroke="${m}" stroke-width="2" stroke-dasharray="3 3"/>` +
-                `<path d="M26 32 A10 10 0 0 1 46 32" stroke="${m}" stroke-width="4" fill="none"/><path d="M36 34 V44" stroke="${m}" stroke-width="3"/>`; break;
+        case "regulation": {
+            // the transcription factor is a disc; its target is a gene box with a bent arrow (transcription start);
+            // the shaft runs from the factor to the target, its head shows the sign (none when the sign is unknown)
+            const gene = (x, c) => `<rect x="${x}" y="23" width="22" height="10" rx="1" fill="${c}"/>` +
+                `<path d="M${x + 4} 23 V15 H${x + 14}" stroke="${c}" stroke-width="2" fill="none"/><path d="M${x + 13} 12 L${x + 18} 15 L${x + 13} 18 Z" fill="${c}"/>`;
+            const head = reverse
+                ? (sign === "−" ? `<path d="M30 22 V34" stroke="${m}" stroke-width="3"/>` : sign === "+" ? `<path d="M35 23 L29 28 L35 33 Z" fill="${m}"/>` : "")
+                : (sign === "−" ? `<path d="M42 22 V34" stroke="${m}" stroke-width="3"/>` : sign === "+" ? `<path d="M37 23 L43 28 L37 33 Z" fill="${m}"/>` : "");
+            body = reverse
+                ? `${gene(4, a)}${disc(58, 28, b)}<path d="M${sign === "?" ? 30 : 34} 28 H50" stroke="${m}" stroke-width="2.5"/>${head}`
+                : `${disc(14, 28, a)}${gene(46, b)}<path d="M22 28 H${sign === "?" ? 42 : 38}" stroke="${m}" stroke-width="2.5"/>${head}`;
+            break;
+        }
         case "family":
             body = `<polygon points="14,12 24,18 24,30 14,36 4,30 4,18" fill="${a}"/><polygon points="58,12 68,18 68,30 58,36 48,30 48,18" fill="${b}"/>` +
                 `<text x="36" y="29" font-size="16" text-anchor="middle" fill="${m}">≈</text>`; break;
@@ -378,11 +966,18 @@ function glyphSVG(kind, { reverse = false, sign = "+" } = {}) {
             body = `${disc(10, 24, a)}<circle cx="27" cy="24" r="4.5" fill="#fff" stroke="${m}" stroke-width="2"/>` +
                 `<circle cx="45" cy="24" r="4.5" fill="#fff" stroke="${m}" stroke-width="2"/>${disc(62, 24, b)}` +
                 `<path d="M16 24 H22 M31 24 H40 M49 24 H55" stroke="${m}" stroke-width="2"/>`; break;
-        case "network":
-            body = `<path d="M14 24 L30 8 L42 32 L58 24 M14 24 L42 32 M30 8 L58 24 M14 24 L46 14 L58 24" stroke="${LIGHT}" stroke-width="2" fill="none"/>` +
-                `${disc(14, 24, a)}${disc(58, 24, b)}${disc(30, 8, m, 3.5)}${disc(42, 32, m, 3.5)}${disc(46, 14, m, 3.5)}`; break;
+        case "location": // both gene products sit in the same cellular compartment
+            body = `<ellipse cx="36" cy="24" rx="32" ry="18" fill="#fff" stroke="${m}" stroke-width="2"/>` +
+                `<ellipse cx="36" cy="24" rx="9" ry="7" fill="${LIGHT}"/>${disc(17, 24, a)}${disc(55, 24, b)}`; break;
+        case "coexpression": // two expression profiles that rise and fall together
+            body = `<path d="M4 18 Q13 4 22 18 T40 18 T58 18 T68 14" stroke="${a}" stroke-width="3" fill="none"/>` +
+                `<path d="M4 32 Q13 18 22 32 T40 32 T58 32 T68 28" stroke="${b}" stroke-width="3" fill="none"/>`; break;
+        case "complex":
+            body = `${disc(26, 18, a, 10)}${disc(46, 18, b, 10)}${disc(36, 32, m, 9)}`; break;
         case "physical":
             body = `${disc(29, 24, a, 11)}<circle cx="43" cy="24" r="11" fill="${b}" fill-opacity="0.8" stroke="#fff" stroke-width="1.5"/>`; break;
+        case "string": // a binding measured in experiments: the two proteins nearly touch, with short contact ticks
+            body = `${disc(25, 24, a, 9)}${disc(47, 24, b, 9)}<path d="M34 18 H38 M34 24 H38 M34 30 H38" stroke="${m}" stroke-width="2"/>`; break;
         default:
             body = disc(36, 24, m);
     }
@@ -421,13 +1016,6 @@ function organIcon(id, size = 40) {
     return `<svg class="organ-icon" viewBox="0 0 48 48" width="${size}" height="${size}" aria-hidden="true">${body}</svg>`;
 }
 
-/** Phenotype pictogram: the organ-system icon of the card's term. */
-function phenotypeIcon(card) {
-    const organ = (card.organ_ids || []).find((id) => ORGAN_ICON[id]);
-    const body = organ ? ORGAN_ICON[organ] : MOUSE_ICON;
-    return `<svg class="pheno-icon" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true">${body}</svg>`;
-}
-
 function el(doc, tag, cls, text) {
     const node = doc.createElement(tag);
     if (cls) node.className = cls;
@@ -435,14 +1023,48 @@ function el(doc, tag, cls, text) {
     return node;
 }
 
-/** Chip for the direction check. "Not assessed" in the data means there was no direction to compare. */
-function chip(doc, consistency, reason = "") {
-    const span = doc.createElement("span");
-    const cls = consistency === "Consistent" ? "consistent" : consistency === "Inconsistent" ? "inconsistent" : "na";
-    span.className = `chip ${cls}`;
-    span.textContent = cls === "na" ? "Not testable" : consistency;
-    if (reason) span.title = reason;
-    return span;
+// The markup MGI curators write in their descriptions: superscripts (allele symbols such as App<sup>tm1Dbo</sup>,
+// units such as mg/cm<sup>3</sup>), subscripts, italics and links to MGI pages. Only these four tags are made
+// into elements; anything else in angle brackets, such as Tg<+> or <virus: VSV>, is text as written.
+const MARKUP_TAG = /<(\/?)(sup|sub|i|a)\b((?:\s+href\s*=\s*"[^"]*")?)\s*>/gi;
+const MARKUP_HREF = /href\s*=\s*"([^"]*)"/i;
+
+/** Append text holding the curators' markup to `host`, with the four tags as elements and the rest as text.
+ *  Nothing is parsed as HTML: each piece of text becomes a text node. Returns `host`. */
+function appendMarkup(doc, host, text) {
+    // the elements still open, innermost last, each with the tag it was opened by
+    const open = [host];
+    const names = [""];
+    let last = 0;
+    const append = (part) => { if (part) open[open.length - 1].append(doc.createTextNode(part)); };
+    for (const match of (text || "").matchAll(MARKUP_TAG)) {
+        append(text.slice(last, match.index));
+        last = match.index + match[0].length;
+        const name = match[2].toLowerCase();
+        if (match[1]) {
+            // a closing tag closes the innermost element of its name; one with nothing to close is dropped
+            const at = names.lastIndexOf(name);
+            if (at > 0) { open.length = at; names.length = at; }
+            continue;
+        }
+        const href = MARKUP_HREF.exec(match[3] || "")?.[1] ?? "";
+        let node;
+        if (name === "a") {
+            node = doc.createElement(/^https?:\/\//i.test(href) ? "a" : "span");
+            if (node.localName === "a") {
+                node.href = href.replace(/^http:\/\/www\.informatics\.jax\.org/i, "https://www.informatics.jax.org");
+                node.target = "_blank";
+                node.rel = "noopener";
+            }
+        } else {
+            node = doc.createElement(name);
+        }
+        open[open.length - 1].append(node);
+        open.push(node);
+        names.push(name);
+    }
+    append((text || "").slice(last));
+    return host;
 }
 
 function renderRows(tbody, cards, onSelect, options = {}) {
@@ -452,24 +1074,25 @@ function renderRows(tbody, cards, onSelect, options = {}) {
         // rank within the list shown: the release rank for a single term, the rank across terms otherwise
         const shown = options.rankOf ? options.rankOf(card) : card.rank_within_term;
         const rank = el(doc, "td", "rank", String(shown));
-        const unknown = doc.createElement("td");
+        const unknown = el(doc, "td", "unknown-gene");
         const button = el(doc, "button", "gene", card.unknown_gene);
         button.type = "button";
         button.setAttribute("aria-label", `Open card for ${card.unknown_gene} and ${card.known_gene}`);
+        button.dataset.cardId = card.card_id;
         button.addEventListener("click", () => {
-            for (const other of tbody.querySelectorAll?.("button.gene") ?? []) other.removeAttribute("aria-current");
-            for (const other of tbody.querySelectorAll?.("tr.selected") ?? []) other.classList.remove("selected");
-            button.setAttribute("aria-current", "true");
-            row.classList?.add("selected");
-            onSelect(card);
+            onSelect(card, row);
         });
         unknown.append(button);
-        const known = doc.createElement("td");
+        const known = el(doc, "td", "known-gene");
         if (card.known_mgi) appendLink(known, card.known_gene, `https://www.informatics.jax.org/marker/${encodeURIComponent(card.known_mgi)}`);
         else known.textContent = card.known_gene;
-        const cells = [rank, unknown, known];
+        // the known gene is chosen from MGI reports alone; its IMPC findings are not shown
+        const unknownCell = el(doc, "td", "");
+        unknownCell.append(conditionList(doc, unknownOfCard(card)));
+        const cells = [rank, unknown, unknownCell, known];
         if (options.showTerm) cells.push(el(doc, "td", "term", card.mp_term_name));
-        const count = el(doc, "td", "", String(card.relation_count));
+        const count = el(doc, "td", "score", scoreText(card.evidence_score));
+        count.title = weightSummary(card);
         const seen = new Set();
         const top = el(doc, "td", "relations");
         for (const entry of card.linking_evidence) {
@@ -502,6 +1125,36 @@ const ID_LINKS = [
     [/^HP:\d{7}$/, (id) => `https://hpo.jax.org/browse/term/${id}`],
 ];
 
+/** Where each database name written after a relation links to. ConnectomeDB has a page per ligand-receptor pair.
+ *  The others have none: CollecTRI goes to the OmniPath query that returns this one record with its references,
+ *  TRRUST to the transcription factor's mouse page and SIGNOR to the source entity's relation page, each of which
+ *  lists the target. */
+const omnipath = (query, dir) => "https://omnipathdb.org/interactions?" + query
+    + `&sources=${encodeURIComponent(dir.source)}&targets=${encodeURIComponent(dir.target)}`
+    + "&source_target=AND&organisms=10090&genesymbols=yes&fields=references";
+const SOURCE_LINKS = {
+    CollecTRI: (dir) => omnipath("datasets=collectri", dir),
+    ConnectomeDB: (dir) => {
+        const page = SOURCE_IDS.ConnectomeDB?.[`${dir.source}|${dir.target}`];
+        return page ? `https://connectomedb.org/cards/${page}.html` : null;
+    },
+    TRRUST: (dir) => `https://www.grnpedia.org/trrust/result.php?gene=${encodeURIComponent(dir.source)}&species=mouse`,
+    SIGNOR: (dir) => {
+        const id = SOURCE_IDS.SIGNOR?.[`${dir.source}|${dir.target}`];
+        return id ? `https://signor.uniroma2.it/relation_result.php?id=${id}` : null;
+    },
+};
+/** "A → (+) B [CollecTRI, TRRUST]" as "A → (+) B (CollecTRI, TRRUST)", each database name linked where it can be. */
+function sourceLinks(text) {
+    return text.replace(/\[((?:CollecTRI|TRRUST|SIGNOR|ConnectomeDB)\b[^\]]*)\](?!\()/, (all, inside) => {
+        const dir = relationDirection(text) ?? regulationDirection(text);
+        const linked = inside.replace(/\b(CollecTRI|TRRUST|SIGNOR|ConnectomeDB)\b/g, (name) => {
+            const url = dir && SOURCE_LINKS[name](dir);
+            return url ? `[${name}](${url})` : name;
+        });
+        return `(${linked})`;
+    });
+}
 function appendRich(parent, text) {
     const links = /\[([^\]]+)\]\((https:\/\/[^\s)]+)\)|\bPMID\s*:?\s*(\d+)|\b(IPR\d{6}|GO:\d{7}|R-HSA-\d+|MP:\d{7}|HP:\d{7})\b/g;
     let start = 0;
@@ -521,18 +1174,102 @@ function knownItems(entries) {
     for (const segment of entries.map((e) => e.text).join("; ").split(/;\s*(?=[^;]*\[PMID )|;\s*(?=[^[;]+$)/)) {
         const term = segment.split(/\.\s*\[PMID/)[0].replace(/\.$/, "").trim();
         const pmids = [...new Set([...segment.matchAll(/PMID (\d+)/g)].map((m) => m[1]))];
+        // the year the build wrote after each link, so how old a report is can be read beside it
+        const years = {};
+        for (const m of segment.matchAll(/PMID (\d+)\]\([^)]*\)\s*\(([^)]*)\)/g)) years[m[1]] = m[2];
         if (!term) continue;
         const same = items.find((item) => item.term === term);
-        if (same) same.pmids.push(...pmids.filter((p) => !same.pmids.includes(p)));
-        else items.push({ term, pmids });
+        if (same) {
+            same.pmids.push(...pmids.filter((p) => !same.pmids.includes(p)));
+            Object.assign(same.years, years);
+        } else items.push({ term, pmids, years });
     }
     return items;
 }
 
 // Linking evidence as short items per relation type; member-gene lists and scores stay in the tooltip.
 function linkingItems(entry) {
-    if (entry.type === "Functional network") return [entry.text.split(/[\s(;]/)[0]];
-    return entry.text.split(/;\s*/).map((part) => part.trim()).filter((part) => part && !part.startsWith("other member genes:"));
+    if (entry.type === "Protein complex") { // one line per complex: "name; CORUM id, species; PMIDs"
+        const items = [];
+        for (const part of entry.text.split(/;\s*/)) {
+            if (items.length && /^(CORUM \d|\[PMID )/.test(part)) items.at(-1).push(part);
+            else items.push([part]);
+        }
+        return items.map(([name, ...rest]) => `${name} (${rest.join(", ")})`);
+    }
+    // a semicolon inside brackets, as in "[ConnectomeDB; type corrected]", does not end an item
+    return entry.text.split(/;\s*(?![^[]*\])/).map((part) => part.trim()).filter((part) => part && !part.startsWith("other member genes:"));
+}
+
+/** Write the two gene symbols of a card in their colours wherever they stand as words in the plain text of a node
+ * (not inside a link): the underexplored gene orange, the known gene blue, as in the head and the pictograms. */
+function colourGenes(node, card) {
+    const doc = node.ownerDocument;
+    const colour = { [card.unknown_gene]: "gene-unknown", [card.known_gene]: "gene-known" };
+    const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const words = new RegExp(`(?<![\\w-])(${Object.keys(colour).map(escape).join("|")})(?![\\w-])`, "g");
+    const walker = doc.createTreeWalker(node, NodeFilter.SHOW_TEXT,
+        { acceptNode: (text) => (text.parentElement.closest("a") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+    const texts = [];
+    while (walker.nextNode()) texts.push(walker.currentNode);
+    for (const text of texts) {
+        const value = text.nodeValue;
+        if (!words.test(value)) continue;
+        words.lastIndex = 0;
+        const parts = doc.createDocumentFragment();
+        let last = 0;
+        for (const found of value.matchAll(words)) {
+            parts.append(value.slice(last, found.index), el(doc, "span", colour[found[1]], found[1]));
+            last = found.index + found[1].length;
+        }
+        parts.append(value.slice(last));
+        text.replaceWith(parts);
+    }
+}
+
+/** PubMed links within a line: the first three, then a button "N more" that puts the rest in its place. */
+function appendPmids(parent, pmids) {
+    const doc = parent.ownerDocument;
+    const add = (list, first) => list.forEach((pmid, i) => {
+        if (i || !first) parent.append(", ");
+        appendLink(parent, `PMID ${pmid}`, `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`);
+    });
+    add(pmids.slice(0, 3), true);
+    if (pmids.length > 3) {
+        parent.append(", ");
+        const more = el(doc, "button", "more-pmids", `${pmids.length - 3} more`);
+        more.type = "button";
+        more.addEventListener("click", () => {
+            const tail = doc.createDocumentFragment();
+            pmids.slice(3).forEach((pmid, i) => {
+                if (i) tail.append(", ");
+                const a = el(doc, "a", "", `PMID ${pmid}`);
+                a.href = `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`; a.target = "_blank"; a.rel = "noopener";
+                tail.append(a);
+            });
+            more.replaceWith(tail);
+        });
+        parent.append(more);
+    }
+}
+
+/** PubMed links of a database record: the first three, and the rest behind "N more". */
+function pmidLine(doc, pmids) {
+    const line = el(doc, "div", "muted small", "");
+    const add = (parent, list) => list.forEach((pmid, i) => {
+        if (i) parent.append(", ");
+        appendLink(parent, `PMID ${pmid}`, `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`);
+    });
+    add(line, pmids.slice(0, 3));
+    if (pmids.length > 3) {
+        const more = el(doc, "details", "ev-more");
+        more.append(el(doc, "summary", "", `${pmids.length - 3} more`));
+        const rest = el(doc, "span", "", "");
+        add(rest, pmids.slice(3));
+        more.append(rest);
+        line.append(more);
+    }
+    return line;
 }
 
 function appendList(parent, className, build) {
@@ -542,23 +1279,168 @@ function appendList(parent, className, build) {
     return list;
 }
 
-function geneNode(doc, letter, symbol, color, url, mgi) {
+function geneNode(doc, letter, symbol, color, impcUrl, mgi) {
     const box = el(doc, "div", "gene-node");
     const size = letter.length > 3 ? 11 : letter.length > 1 ? 13 : 18;
     box.innerHTML = `<svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="${color}"/><text x="24" y="${24 + size * 0.36}" font-size="${size}" font-weight="700" text-anchor="middle" fill="#fff">${letter}</text></svg>`;
-    const name = el(doc, "div", "gene-name");
-    appendLink(name, symbol, url);
+    // the symbol is plain text; the gene's IMPC and MGI pages are the two links under it
+    const name = el(doc, "div", "gene-name", symbol);
     name.style.color = color;
     box.append(name);
     if (mgi) {
-        const id = el(doc, "div", "gene-mgi");
-        appendLink(id, mgi, `https://www.mousephenotype.org/data/genes/${encodeURIComponent(mgi)}`);
-        box.append(id);
+        const links = el(doc, "div", "gene-links");
+        appendLink(links, "IMPC", impcUrl);
+        links.append(" · ");
+        appendLink(links, "MGI", `https://www.informatics.jax.org/marker/${mgi}`);
+        box.append(links);
     }
     return box;
 }
 
-function renderCard(article, card, geneUrl) {
+const OUTCOME_SIGN = { up: "↗", same: "≈", back: "↩", only: "⊕", none: "·" };
+
+/** One mouse of a cross: the genotype, linking to the IMSR page of the gene, with the strains this snapshot
+ * read held in the tooltip, so that the sentence stays short while the mice to order stay one click away. */
+// the gene symbol and its alleles, as MGI asks for a published allele symbol: the symbol in italics with the
+// alleles raised (nomenclature rules 1.5.1, 3.1.2 and 3.1.3). The short forms +/−, −/− and fl/fl are the ones
+// used in the literature and are defined on the Notes page; a transgene is written Tg(gene) and carries no
+// italics, since it is not part of the native genome (rule 4.1), so it is written as it stands.
+const GENOTYPE = /([A-Za-z0-9][\w.-]*) ([+−-]\/[+−-]|fl\/fl)/g;
+
+/** Add a text to a node, writing every genotype it names as MGI writes an allele symbol. A text that names
+ * none, such as the transgene Tg(Maf), is added as it stands. */
+function writeGenotypes(doc, node, text) {
+    let last = 0;
+    for (const found of text.matchAll(GENOTYPE)) {
+        if (found.index > last) node.append(doc.createTextNode(text.slice(last, found.index)));
+        node.append(el(doc, "i", "", found[1]), el(doc, "sup", "", found[2]));
+        last = found.index + found[0].length;
+    }
+    if (last < text.length) node.append(doc.createTextNode(text.slice(last)));
+    return node;
+}
+
+function mouseLink(doc, part) {
+    const anchor = writeGenotypes(doc, el(doc, "a", "design-mouse", ""), part.label);
+    anchor.href = `https://www.findmice.org/summary?gaccid=${part.mgi}`;
+    anchor.target = "_blank";
+    anchor.rel = "noopener";
+    const strains = (part.strains || []).map((strain) =>
+        `${strain.repository} ${strain.strain} (${strain.states.join(", ")})`);
+    const rest = (part.total || 0) - strains.length;
+    if (rest > 0) strains.push(`and ${rest} more at IMSR`);
+    // the day IMSR was read belongs beside the stock numbers, since that is all they hold for
+    // the month IMSR was read is in the Notes, with the other data versions, not on each genotype
+    if (strains.length) strains.push("As IMSR held them when it was read (see Notes)");
+    // a genotype no repository holds is still named, since the experiment needs it, but is marked as such
+    anchor.title = strains.length ? strains.join("\n")
+        : "No strain of this kind was listed when IMSR was read; its page shows what it holds for this "
+          + "gene now.";
+    if (!strains.length) anchor.classList.add("design-mouse-missing");
+    return anchor;
+}
+
+const KIND_LABELS = { null: "Knockout allele", conditional: "Floxed allele", point: "Point mutation", overexpression: "Transgene with extra copies" };
+const imsrGeneUrl = (mgi) => `https://www.findmice.org/summary?gaccid=${mgi}`;
+
+/** Add an allele symbol as MGI writes it: the gene in italics and the allele raised (Irf4<tm1Mak>). A name
+ * with no allele in angle brackets, such as a transgene Tg(CAG-Maf)1Abc, is added as it stands. */
+function writeAllele(doc, node, text) {
+    let last = 0;
+    for (const found of text.matchAll(/([A-Za-z0-9][\w.-]*)<([^>]+)>/g)) {
+        if (found.index > last) node.append(doc.createTextNode(text.slice(last, found.index)));
+        node.append(el(doc, "i", "", found[1]), el(doc, "sup", "", found[2]));
+        last = found.index + found[0].length;
+    }
+    if (last < text.length) node.append(doc.createTextNode(text.slice(last)));
+    return node;
+}
+
+const STRAIN_COLUMNS = ["Allele", "Stock"];
+
+/** One strain as a row: its allele with the allele type and the genetic background under it, and the repository
+ * page that holds it with the states it is held in under it. Two columns, so that the tables of the two genes fit
+ * side by side in half a card each; the kind is a row of its own above its strains. */
+function strainRow(doc, mgi, [repository, strain, url, states, name, background, allele, type]) {
+    const row = el(doc, "tr", "");
+    const alleleCell = writeAllele(doc, el(doc, "td", "strain-allele", ""), allele || name || strain);
+    const meta = [type, background].filter(Boolean).join(" · ");
+    if (meta) alleleCell.append(el(doc, "div", "strain-meta", meta));
+    row.append(alleleCell);
+    const stock = el(doc, "td", "strain-stock");
+    appendLink(stock, strain.startsWith(`${repository}:`) ? strain : `${repository} ${strain}`, url || imsrGeneUrl(mgi));
+    if (states.length) stock.append(el(doc, "div", "strain-states", states.join(", ")));
+    row.append(stock);
+    // the full strain name carries more than the background, and stays one hover away
+    if (name) row.title = name;
+    return row;
+}
+
+/** The strains IMSR held for the two genes of a card: for each gene, in a column of its own (the underexplored gene
+ * on the left, the known gene on the right, as in the card head), a heading with its IMSR page, then a table of
+ * its strains kind by kind. Within a kind the data put first the strains that can be had most readily (live,
+ * then embryo or sperm, then ovaries or ES cells, then archived). A gene IMSR has not yet been read for says so
+ * and points to its IMSR page. The month IMSR was read is given in the Notes, not on the card. */
+function strainList(doc, host, card) {
+    const pair = el(doc, "div", "card-pair strain-pair");
+    host.append(pair);
+    for (const [side, gene, mgi] of [["unknown", card.unknown_gene, card.unknown_mgi],
+                                     ["known", card.known_gene, card.known_mgi]]) {
+        const column = el(doc, "div", `strain-column strain-${side}`);
+        pair.append(column);
+        const head = el(doc, "div", "strain-gene-head");
+        head.append(el(doc, "i", "strain-symbol", gene));
+        appendLink(head, "IMSR", imsrGeneUrl(mgi));
+        column.append(head);
+        const kinds = STRAINS.get(mgi);
+        if (!kinds) {
+            // IMSR was read for the genes of groups 1 and 2 first; the other genes are being read
+            const missing = el(doc, "p", "strain-none", "Not yet read from IMSR for this gene; its ");
+            appendLink(missing, "IMSR page", imsrGeneUrl(mgi));
+            missing.append(" lists the strains held now.");
+            column.append(missing);
+            continue;
+        }
+        if (!Object.keys(kinds).length) {
+            column.append(el(doc, "p", "strain-none", "None listed."));
+            continue;
+        }
+        const table = el(doc, "table", "strain-table");
+        const thead = el(doc, "thead", "");
+        const columns = el(doc, "tr", "");
+        for (const column of STRAIN_COLUMNS) columns.append(el(doc, "th", "", column));
+        thead.append(columns);
+        const body = el(doc, "tbody", "");
+        for (const kind of STRAIN_KINDS) {
+            const entry = kinds[kind];
+            if (!entry) continue;
+            const kindRow = el(doc, "tr", "strain-kind-row");
+            const kindCell = el(doc, "td", "strain-kind", KIND_LABELS[kind] ?? kind);
+            kindCell.colSpan = STRAIN_COLUMNS.length;
+            kindRow.append(kindCell);
+            body.append(kindRow);
+            entry.strains.forEach((strain) => body.append(strainRow(doc, mgi, strain)));
+            const rest = entry.total - entry.strains.length;
+            if (rest > 0) {
+                const more = el(doc, "tr", "strain-note");
+                const moreCell = el(doc, "td", "");
+                moreCell.colSpan = STRAIN_COLUMNS.length;
+                appendLink(moreCell, `${rest} more at IMSR`, imsrGeneUrl(mgi));
+                more.append(moreCell);
+                body.append(more);
+            }
+        }
+        table.append(thead, body);
+        const scroller = el(doc, "div", "strain-scroll");
+        scroller.append(table);
+        column.append(scroller);
+    }
+}
+
+/** Empty a card and give it its move handle, its pin and its close button: where both a card and the message
+ *  that its file could not be fetched start. Returns the document, which the caller builds the rest of the card
+ *  with. */
+function cardShell(article, card) {
     const doc = article.ownerDocument;
     article.replaceChildren();
     const close = el(doc, "button", "card-close", "×");
@@ -566,59 +1448,432 @@ function renderCard(article, card, geneUrl) {
     close.setAttribute("aria-label", "Close");
     close.title = "Close";
     close.addEventListener("click", () => {
-        if (article.id === "gene-card") closeGeneCard();
-        else article.hidden = true;
+        closeCard(article);
     });
-    article.append(close);
-    // header: the pair and the phenotype
+    article.append(moveHandle(article), pinButton(card), close);
+    return doc;
+}
+
+// a grey four-way arrow, drawn on a 24 x 24 grid
+const MOVE_ICON_POINTS = "12,1 16,6 13.5,6 13.5,10.5 18,10.5 18,8 23,12 18,16 18,13.5 13.5,13.5 13.5,18 16,18 12,23 "
+    + "8,18 10.5,18 10.5,13.5 6,13.5 6,16 1,12 6,8 6,10.5 10.5,10.5 10.5,6 8,6";
+// a push pin, head up and needle down, on the same grid
+const PIN_ICON_PATH = "M8 2h8v2h-1.5v5.5L18 13v2h-5v6.5l-1 1.5-1-1.5V15H6v-2l3.5-3.5V4H8z";
+
+/** An icon drawn on the 24 x 24 grid, filled with the colour of the text around it. */
+function icon(doc, tag, attribute, value) {
+    const svg = doc.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    const shape = doc.createElementNS("http://www.w3.org/2000/svg", tag);
+    shape.setAttribute(attribute, value);
+    svg.append(shape);
+    return svg;
+}
+
+// The pinned cards: what is needed to find each card again and to name it in the list, newest first. They are
+// kept in the browser for the next visit. A card is found again by its id, or, where a later build has given
+// the same pair, phenotype and zygosity another id, by those.
+const PIN_KEY = "tsugiito-pinned-cards";
+let pins = (() => {
+    try {
+        const saved = JSON.parse(localStorage.getItem(PIN_KEY) || "[]");
+        return Array.isArray(saved) ? saved.filter((entry) => entry && typeof entry.id === "string") : [];
+    } catch (err) {
+        return [];
+    }
+})();
+const isPinned = (cardId) => pins.some((entry) => entry.id === cardId);
+
+/** Pin a card, or take the pin away, and redraw the pins of the open cards and the list. */
+function togglePin(card) {
+    if (isPinned(card.card_id)) {
+        pins = pins.filter((entry) => entry.id !== card.card_id);
+    } else {
+        pins.unshift({
+            id: card.card_id, unknown_gene: card.unknown_gene, unknown_mgi: card.unknown_mgi,
+            known_gene: card.known_gene, known_mgi: card.known_mgi, mp_term_id: card.mp_term_id,
+            mp_term_name: card.mp_term_name, zygosity: zygosityOf(card), pinned_at: new Date().toISOString(),
+        });
+    }
+    savePins();
+}
+
+function savePins() {
+    try { localStorage.setItem(PIN_KEY, JSON.stringify(pins)); } catch (err) {}
+    for (const button of document.querySelectorAll(".card-pin")) markPin(button);
+    drawPinTray();
+}
+
+/** Show on a pin whether its card is pinned. */
+function markPin(button) {
+    const pinned = isPinned(button.dataset.cardId);
+    button.setAttribute("aria-pressed", String(pinned));
+    button.title = pinned ? "Unpin this card" : "Pin this card: it stays open and is kept in the list of pinned cards";
+}
+
+/** The pin of a card, beside its move handle. */
+function pinButton(card) {
+    const button = el(document, "button", "card-pin");
+    button.type = "button";
+    button.dataset.cardId = card.card_id;
+    button.setAttribute("aria-label", "Pin this card");
+    button.append(icon(document, "path", "d", PIN_ICON_PATH));
+    markPin(button);
+    button.addEventListener("click", () => togglePin(card));
+    return button;
+}
+
+/** The card a pin refers to, or null where it is not among the cards that have arrived. */
+function pinnedCard(entry) {
+    const same = (card) => card.unknown_mgi === entry.unknown_mgi && card.known_mgi === entry.known_mgi
+        && card.mp_term_id === entry.mp_term_id;
+    const byId = cardsById.get(entry.id);
+    if (byId && same(byId)) return byId;
+    return CARDS.find((card) => same(card) && zygosityOf(card) === entry.zygosity) ?? null;
+}
+
+const pinTray = document.getElementById("pin-tray");
+const pinPanel = document.getElementById("pin-panel");
+const pinToggle = document.getElementById("pin-tray-toggle");
+pinToggle.addEventListener("click", () => {
+    pinPanel.hidden = !pinPanel.hidden;
+    pinToggle.setAttribute("aria-expanded", String(!pinPanel.hidden));
+});
+
+/** Draw the list of pinned cards in the corner of the window; it is there only while a card is pinned. */
+function drawPinTray() {
+    pinTray.hidden = !pins.length;
+    if (!pins.length) {
+        pinPanel.hidden = true;
+        pinToggle.setAttribute("aria-expanded", "false");
+    }
+    pinToggle.replaceChildren(icon(document, "path", "d", PIN_ICON_PATH), `Pinned (${pins.length})`);
+    const list = document.getElementById("pin-list");
+    list.replaceChildren(...pins.map((entry) => {
+        const item = el(document, "li");
+        const open = el(document, "button", "pin-open");
+        open.type = "button";
+        const pair = el(document, "span", "pin-pair");
+        pair.append(el(document, "span", "unknown", entry.unknown_gene), " × ", el(document, "span", "known", entry.known_gene));
+        open.append(pair, el(document, "span", "pin-term", `${entry.mp_term_name} · ${entry.zygosity}`));
+        open.addEventListener("click", () => openPinned(entry, open));
+        const remove = el(document, "button", "pin-remove", "×");
+        remove.type = "button";
+        remove.title = "Unpin";
+        remove.setAttribute("aria-label", `Unpin ${entry.unknown_gene} × ${entry.known_gene}`);
+        remove.addEventListener("click", () => {
+            pins = pins.filter((other) => other !== entry);
+            savePins();
+        });
+        item.append(open, remove);
+        return item;
+    }));
+}
+
+/** Open a pinned card. Where its row is in the table of the view on the screen, the card opens under that row
+ *  as if its gene had been clicked; otherwise it is laid over the window. */
+async function openPinned(entry, button) {
+    button.querySelector(".pin-status")?.remove();
+    const card = pinnedCard(entry);
+    if (!card) {
+        button.append(el(document, "span", "pin-status", furtherPending
+            ? "The cards are still loading; try again in a moment."
+            : "This card is not in the current data."));
+        return;
+    }
+    const phenotypeView = !document.getElementById("phenotype-mode").hidden;
+    const article = phenotypeView ? document.getElementById("card") : geneCard;
+    if (article.classList.contains("card-float") && article.dataset.cardId === card.card_id) {
+        article.scrollIntoView({ block: "nearest" });
+        article.focus({ preventScroll: true });
+        return;
+    }
+    const root = phenotypeView ? document.getElementById("results") : geneResults;
+    const opener = root.querySelector(`[data-card-id="${CSS.escape(card.card_id)}"]`);
+    if (opener) {
+        opener.scrollIntoView({ block: "center", behavior: "instant" });
+        opener.click();
+        return;
+    }
+    closeCard(article);
+    article.dataset.cardId = card.card_id;
+    const ready = await fetchCardFiles(card);
+    if (article.dataset.cardId !== card.card_id) return;
+    if (ready) renderCard(article, withDetail(card), geneUrl);
+    else renderCardMissing(article, card);
+    article.classList.add("card-float", "card-fixed");
+    placeOverWindow(article);
+    article.focus({ preventScroll: true });
+}
+
+/** Lay a card over the window, near its top and centred, in the size the reader last chose. */
+function placeOverWindow(article) {
+    const host = cardHost(article);
+    if (article.parentNode !== host) host.append(article);
+    placingUntil = performance.now() + 400;
+    const view = article.ownerDocument.defaultView;
+    const top = 72;
+    const width = Math.max(260, Math.min(cardSize ? cardSize.width : 1040, view.innerWidth - 24));
+    article.style.width = `${Math.round(width)}px`;
+    article.style.left = `${Math.round((view.innerWidth - width) / 2)}px`;
+    article.style.top = `${top}px`;
+    article.style.height = "";
+    const natural = article.scrollHeight + 2;
+    const height = cardSize ? cardSize.height : Math.min(natural, view.innerHeight * 0.72);
+    article.style.height = `${Math.round(Math.max(140, Math.min(height, view.innerHeight - top - 12)))}px`;
+    cardResize.observe(article);
+}
+
+/** The handle in the top left corner of a card: dragging it moves the card, and the arrow keys move it in steps
+ *  of 20 pixels. A card that has been moved stays where the reader left it until it is closed. */
+function moveHandle(article) {
+    const doc = article.ownerDocument;
+    const handle = el(doc, "button", "card-move");
+    handle.type = "button";
+    handle.setAttribute("aria-label", "Move the card");
+    handle.title = "Drag to move the card";
+    handle.append(icon(doc, "polygon", "points", MOVE_ICON_POINTS));
+
+    let start = null;
+    handle.addEventListener("pointerdown", (event) => {
+        if (event.button !== 0) return;
+        event.preventDefault();
+        handle.setPointerCapture(event.pointerId);
+        start = { x: event.clientX, y: event.clientY, ...cardPlace(article) };
+        handle.classList.add("dragging");
+        article.classList.add("dragging");
+    });
+    handle.addEventListener("pointermove", (event) => {
+        if (!start || !handle.hasPointerCapture(event.pointerId)) return;
+        moveCardTo(article, start.left + event.clientX - start.x, start.top + event.clientY - start.y);
+    });
+    const stop = (event) => {
+        if (!start) return;
+        start = null;
+        if (handle.hasPointerCapture(event.pointerId)) handle.releasePointerCapture(event.pointerId);
+        handle.classList.remove("dragging");
+        article.classList.remove("dragging");
+    };
+    handle.addEventListener("pointerup", stop);
+    handle.addEventListener("pointercancel", stop);
+    const steps = { ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, -20], ArrowDown: [0, 20] };
+    handle.addEventListener("keydown", (event) => {
+        const step = steps[event.key];
+        if (!step) return;
+        event.preventDefault();
+        const { left, top } = cardPlace(article);
+        moveCardTo(article, left + step[0], top + step[1]);
+    });
+    return handle;
+}
+
+/** Where a card is: its left and top as its style sets them, in its container or, for a card laid over the
+ *  window, in the window. */
+const cardPlace = (article) => ({ left: parseFloat(article.style.left) || 0, top: parseFloat(article.style.top) || 0 });
+
+/** Put a card at the given place in its container, or in the window for a card laid over the window, keeping
+ *  its top left corner inside the window so that the handle can always be reached again. */
+function moveCardTo(article, left, top) {
+    const view = article.ownerDocument.defaultView;
+    const frame = article.classList.contains("card-fixed") ? { left: 0, top: 0 } : cardHost(article).getBoundingClientRect();
+    const x = Math.min(Math.max(frame.left + left, 60 - article.offsetWidth), view.innerWidth - 60);
+    const y = Math.min(Math.max(frame.top + top, 0), view.innerHeight - 60);
+    article.style.left = `${Math.round(x - frame.left)}px`;
+    article.style.top = `${Math.round(y - frame.top)}px`;
+    article.dataset.moved = "true";
+}
+
+/** The two genes and one line, where the file of a card did not arrive. */
+function renderCardMissing(article, card) {
+    const doc = cardShell(article, card);
+    article.append(el(doc, "p", "card-missing",
+        `${card.unknown_gene} × ${card.known_gene}: the rest of this card could not be loaded. `
+        + "Check the connection and open the card again."));
+    article.hidden = false;
+}
+
+function renderCard(article, card, geneUrl) {
+    const doc = cardShell(article, card);
+    // header: the pair
     const head = el(doc, "div", "card-head");
-    head.append(geneNode(doc, "IMPC", card.unknown_gene, DARK, geneUrl(card.unknown_gene), card.unknown_mgi));
+    head.append(geneNode(doc, "IMPC", card.unknown_gene, DARK, geneUrl(card.unknown_mgi), card.unknown_mgi));
     head.append(el(doc, "div", "times", "×"));
-    head.append(geneNode(doc, "MGI", card.known_gene, KNOWN, geneUrl(card.known_gene), card.known_mgi));
-    const pheno = el(doc, "div", "pheno");
-    pheno.innerHTML = phenotypeIcon(card);
-    pheno.append(el(doc, "div", "pheno-name", card.mp_term_name), el(doc, "div", "pheno-id", `${card.mp_term_id} · rank ${card.rank_within_term}`));
-    head.append(pheno);
+    head.append(geneNode(doc, "MGI", card.known_gene, KNOWN, geneUrl(card.known_mgi), card.known_mgi));
     article.append(head);
 
-    const sec = (title) => { const s = el(doc, "section", "card-sec"); s.append(el(doc, "h4", "", title)); article.append(s); return s; };
+    if (otherReports(card.unknown_mgi, card.mp_term_id)) article.append(otherReportDetails(card.unknown_mgi, card.mp_term_id));
+    // such a card is no longer listed, but one pinned before can still be opened from the list of pinned cards
+    if (isUndecided(card)) article.append(el(doc, "p", "wide-note",
+        `The IMPC finding of ${card.unknown_gene} comes from a gross pathology record that IMPC supplies without a `
+        + "statistical test. Our own test of the per-animal records could neither confirm nor reject it: fewer than "
+        + "four mutants were examined, or the wild-type group to compare them with was too small."));
+    // a section with its heading; `host` is the card or one column of a two-column pair, and a heading may end
+    // in the gene symbol it is about, written in that gene's colour
+    const sec = (title, { host = article, cls = "", gene = null, side = "" } = {}) => {
+        const s = el(doc, "section", `card-sec ${cls}`.trim());
+        const h = el(doc, "h4", "", title);
+        if (gene) h.append(el(doc, "span", `sec-gene ${side}`, gene));
+        s.append(h);
+        host.append(s);
+        return s;
+    };
+    // The card reads from the top: what links the two genes across the full width, then the two genes side by
+    // side as in the head (the underexplored gene on the left, the known gene on the right), then the mice for
+    // each gene side by side, then the crosses across the full width. A narrow card stacks the two columns.
+    const link = sec("Linking evidence", { cls: "sec-full" });
+    const linkBody = el(doc, "div", "link-body");
+    link.append(linkBody);
+    const pair = el(doc, "div", "card-pair");
+    article.append(pair);
 
-    // known evidence: one line per term with its papers, closest to the card's phenotype first
-    const known = sec(`Known evidence for ${card.known_gene}`);
-    const kitems = knownItems(card.known_evidence);
+    // the finding the card starts from: the phenotype IMPC recorded for the underexplored gene, named on the
+    // card itself rather than left to the phenotype the reader picked in the list
+    // the MP id is not shown: the term name says what was found, and the id added a line without adding to it
+    const finding = sec("IMPC finding in ", { host: pair, gene: card.unknown_gene, side: "unknown" });
+    finding.append(el(doc, "p", "finding-term", card.mp_term_name));
+    // the conditions of the calls behind the finding, as the tables give them
+    const conditions = unknownOfCard(card);
+    if (conditions.length) finding.append(conditionList(doc, conditions,
+        (condition) => impcDataUrls(card.unknown_mgi, card.mp_term_id, condition)));
+
+    // the phenotypes the known gene's papers report: the card's own term, and the finer terms below it that
+    // say what that term looked like in a mouse. Both come from MGI annotations for the term or a descendant
+    // of it, so a term that is not the card's own is always a more specific one.
+    const known = sec("Published phenotypes in ", { host: pair, gene: card.known_gene, side: "known" });
+    // a card resting on another kind of mouse than the homozygous knockout names, under each term, the kind of
+    // mouse the papers report it in, as the IMPC column names the zygosity under its finding; one line per term
+    // and kind of mouse, so that each paper stays with the mice it reports
+    const evidenceItems = knownItems(card.known_evidence);
+    const years = Object.assign({}, ...evidenceItems.map((item) => item.years));
+    const kitems = isWide(card)
+        ? Object.entries(card.known_reports).flatMap(([label, entries]) => entries.map(([, term, pmids]) => ({
+            term, pmids, years, kind: label === "Conditional knockout"
+                ? "Conditional knockout (gene removed only in some tissues or at some times)" : label,
+        })))
+        : evidenceItems;
     const knownLine = (list, item) => {
-        const li = el(doc, "li", "", item.term);
+        const li = el(doc, "li", "");
+        li.append(el(doc, "span", "known-term", item.term));
         if (item.pmids.length) {
-            li.append(" (PMID: ");
-            item.pmids.forEach((pmid, i) => { if (i) li.append(", "); appendLink(li, pmid, `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`); });
+            li.append(" (");
+            item.pmids.forEach((pmid, i) => {
+                if (i) li.append(", ");
+                appendLink(li, `PMID ${pmid}`, `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`);
+                // where the build found no year it wrote "year not recorded", which is not worth the space here
+                const year = item.years?.[pmid];
+                if (/^\d{4}$/.test(year || "")) li.append(` ${year}`);
+            });
             li.append(")");
+        }
+        if (item.kind) li.append(conditionList(doc, [[item.kind]]));
+        // what the MP term looked like in those mice, in the curator's own words; the genotype and the genetic
+        // background the line was written for are on the line itself, where a reader can rest on it
+        const notes = item.pmids.flatMap((pmid) => notesOf(card.known_mgi, item.term, pmid));
+        if (notes.length) {
+            const noteLine = (host, note) => {
+                const line = appendMarkup(doc, el(doc, "li", ""), note.text);
+                line.title = note.genotype.filter(Boolean).join(" · ");
+                // the MGI genotype page carries the curator's line under the phenotype it describes
+                if (note.genotypeId) {
+                    line.append(" (");
+                    appendLink(line, "MGI curation", `https://www.informatics.jax.org/allele/genoview/${note.genotypeId}`);
+                    line.append(")");
+                }
+                host.append(line);
+            };
+            appendList(li, "ev-notes", (host) => notes.slice(0, NOTES_SHOWN).forEach((n) => noteLine(host, n)));
+            if (notes.length > NOTES_SHOWN) {
+                const more = el(doc, "details", "ev-more");
+                const rest = notes.length - NOTES_SHOWN;
+                more.append(el(doc, "summary", "", `${rest} more description${rest === 1 ? "" : "s"}`));
+                appendList(more, "ev-notes", (host) => notes.slice(NOTES_SHOWN).forEach((n) => noteLine(host, n)));
+                li.append(more);
+            }
         }
         list.append(li);
     };
-    appendList(known, "ev-list", (list) => kitems.slice(0, KNOWN_SHOWN).forEach((item) => knownLine(list, item)));
-    if (kitems.length > KNOWN_SHOWN) {
-        const more = doc.createElement("details");
-        more.className = "ev-more";
-        const rest = kitems.length - KNOWN_SHOWN;
-        more.append(el(doc, "summary", "", `${rest} more term${rest === 1 ? "" : "s"}`));
-        appendList(more, "ev-list", (list) => kitems.slice(KNOWN_SHOWN).forEach((item) => knownLine(list, item)));
-        known.append(more);
+    if (isWide(card)) {
+        if (isAny(card)) {
+            // the note names the two genes rather than the group number, which the reader of a card has not met
+            known.append(el(doc, "p", "wide-note",
+                `IMPC found this phenotype in embryos, late adults or hemizygotes of ${card.unknown_gene}; `
+                + `${card.known_gene} was chosen from MGI papers on any kind of knockout, whether or not IMPC found it.`
+                + " Only pairs whose evidence score reaches 2.72 are shown. "
+                + "This group has not been tested: only about 30 pairs of published double mutants can serve as known answers."));
+        }
+    }
+    // the card's own term first, then the finer terms below it. The finer block is left out where the papers
+    // report none: a card carries the terms that exist for its pair and is not padded to a fixed amount.
+    const sameTerm = kitems.filter((item) => item.term === card.mp_term_name);
+    // a term reported in several kinds of mice keeps its lines together (the sort is stable)
+    const finer = kitems.filter((item) => item.term !== card.mp_term_name)
+        .sort((a, b) => (isWide(card) ? a.term.localeCompare(b.term) : 0));
+    if (sameTerm.length) {
+        known.append(el(doc, "div", "reports-side", "Reported as the same phenotype"));
+        appendList(known, "ev-list", (list) => sameTerm.forEach((item) => knownLine(list, item)));
+    }
+    if (finer.length) {
+        // the heading names what the terms are finer than, since in two columns the IMPC finding is not above it
+        known.append(el(doc, "div", "reports-side", "More specific than the IMPC finding"));
+        appendList(known, "ev-list", (list) => finer.slice(0, KNOWN_SHOWN).forEach((item) => knownLine(list, item)));
+        if (finer.length > KNOWN_SHOWN) {
+            const more = doc.createElement("details");
+            more.className = "ev-more";
+            const rest = finer.length - KNOWN_SHOWN;
+            more.append(el(doc, "summary", "", `${rest} more term${rest === 1 ? "" : "s"}`));
+            appendList(more, "ev-list", (list) => finer.slice(KNOWN_SHOWN).forEach((item) => knownLine(list, item)));
+            known.append(more);
+        }
     }
 
-    // linking evidence: one block per counted relation type, each item linked to its source
-    const link = sec("Linking evidence");
+    // linking evidence: one block per relation type, each item linked to its source, with its ranking weight; the
+    // pictogram stands left of the type, the blocks centred in the card
     for (const e of card.linking_evidence) {
         if (!COUNTED.has(e.type)) continue;
         const group = el(doc, "div", "ev-group");
         group.title = e.text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
         group.innerHTML = glyphFor(card, e);
         const body = el(doc, "div", "");
-        body.append(el(doc, "div", "ev-type", `${e.type}:`));
-        appendList(body, "ev-list", (list) => linkingItems(e).forEach((text) => { const li = el(doc, "li", ""); appendRich(li, text.replace(/\[(PMID \d+)\]\([^)]+\)/g, "$1")); list.append(li); }));
+        const head = el(doc, "div", "ev-type", e.type);
+        body.append(head);
+        const items = linkingItems(e).map((text) => sourceLinks(text.replace(/\[(PMID \d+)\]\([^)]+\)/g, "$1")));
+        // papers of a database record whose text names only the database (CollecTRI, TRRUST, SIGNOR, ConnectomeDB):
+        // on a record of one line they go inside its brackets, "(CollecTRI, PMID 26278622)"; a record of two lines
+        // (A → B and B → A) has one list of papers for both, which cannot be split between them, so it stays a line
+        // of its own under them
+        const papers = e.pmids?.length && !/PMID/.test(e.text) ? e.pmids : [];
+        const inline = papers.length && items.length === 1 && items[0].endsWith(")");
+        appendList(body, "ev-list", (list) => items.forEach((text) => {
+            const li = el(doc, "li", "");
+            if (inline) {
+                appendRich(li, text.slice(0, -1));
+                li.append(", ");
+                appendPmids(li, papers);
+                li.append(")");
+            } else {
+                appendRich(li, text);
+            }
+            colourGenes(li, card);
+            list.append(li);
+        }));
+        if (papers.length && !inline) body.append(pmidLine(doc, papers));
+        if (e.type === "Protein family") {
+            const ids = new Set(e.text.match(/\bIPR\d{6}\b/g));
+            for (const note of DOMAIN_NOTES) {
+                if (!note.ids.some((id) => ids.has(id))) continue;
+                const explanation = el(doc, "p", "muted small", `${note.text} (`);
+                appendLink(explanation, `PMID ${note.pmid}`, `https://pubmed.ncbi.nlm.nih.gov/${note.pmid}/`);
+                explanation.append(")");
+                body.append(explanation);
+            }
+        }
         group.append(body);
-        link.append(group);
+        linkBody.append(group);
     }
-    // the directed relation was checked against the cited papers (directed-card audit, notes/directed_audit.json)
+    // No "Regulatory structure" section: it restated one linking-evidence line ("A → (+) B") as a sentence with the
+    // same source. What it added, whether the direction was checked against the cited papers, follows here.
+    // The directed relation was checked against the cited papers (directed-card audit, notes/directed_audit.json)
     if (card.audit) {
         const note = el(doc, "p", "muted small", card.audit.directed_reading
             ? "Direction checked against the cited papers"
@@ -626,70 +1881,58 @@ function renderCard(article, card, geneUrl) {
         note.append(card.audit.note ? ` (${card.audit.note}` : " (");
         card.audit.pmids.forEach((pmid, i) => { note.append(i || card.audit.note ? (i ? ", " : "; ") : ""); appendLink(note, `PMID ${pmid}`, `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`); });
         note.append(").");
-        link.append(note);
+        linkBody.append(note);
     }
 
-    // regulatory structure
-    const reg = sec("Regulatory structure");
-    const rrow = el(doc, "div", "reg-row");
-    const st = card.structure_type;
-    if (st === "Activation" || st === "Inhibition") {
-        const sign = st === "Activation" ? "+" : "−";
-        const directed = card.linking_evidence.find((e) => e.type === "Direct relation" || e.type === "Ligand–receptor");
-        const dir = directed && relationDirection(directed.text);
-        const reverse = Boolean(dir && dir.source.toLowerCase() === card.known_gene.toLowerCase());
-        // IMPC (underexplored) is always on the left and MGI (literature) on the right; the arrow points to the target
-        const head = st === "Activation"
-            ? (reverse ? `<path d="M60 20 L48 26 L60 32 Z" fill="#333"/>` : `<path d="M120 20 L132 26 L120 32 Z" fill="#333"/>`)
-            : (reverse ? `<path d="M50 14 V38" stroke="#333" stroke-width="3"/>` : `<path d="M130 14 V38" stroke="#333" stroke-width="3"/>`);
-        rrow.innerHTML = `<svg viewBox="0 0 180 52" width="180" height="52" aria-hidden="true"><circle cx="26" cy="26" r="20" fill="${DARK}"/><text x="26" y="30" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">IMPC</text>` +
-            `<path d="M${reverse ? 52 : 48} 26 H${reverse ? 132 : (st === "Activation" ? 120 : 128)}" stroke="#333" stroke-width="2.5"/>${head}<text x="90" y="16" font-size="14" text-anchor="middle" fill="#333">${sign}</text>` +
-            `<circle cx="154" cy="26" r="20" fill="${KNOWN}"/><text x="154" y="30" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">MGI</text></svg>`;
-    } else if (st === "Parallel") {
-        rrow.innerHTML = `<svg viewBox="0 0 190 52" width="190" height="52" aria-hidden="true"><circle cx="50" cy="26" r="20" fill="${DARK}"/><text x="50" y="30" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">IMPC</text><circle cx="130" cy="26" r="20" fill="${KNOWN}"/><text x="130" y="30" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">MGI</text><text x="90" y="31" font-size="16" text-anchor="middle" fill="#333">∥</text></svg>`;
-    } else {
-        rrow.append(el(doc, "span", "muted", "direction unknown"));
-    }
-    rrow.append(chip(doc, card.consistency));
-    reg.append(rrow);
-    if (card.regulatory_structure && !card.regulatory_structure.startsWith("Unknown")) reg.append(el(doc, "p", "muted small", card.regulatory_structure));
-
-    // how the two genes may relate: the stored statement written from the UniProt function descriptions
-    const relation = card.relation;
-    if (relation) {
-        const rel = sec("How the two genes may relate");
-        const head = el(doc, "div", "rel-head");
-        // a missing UniProt description is not the same as two descriptions that name nothing in common
-        const missing = relation.grade === "none" && (!relation.k_sentence || !relation.u_sentence);
-        const [cls, label] = missing ? ["na", "No UniProt description for one gene"]
-            : RELATION_GRADE[relation.grade === "class" ? relation.class_type : relation.grade];
-        head.append(el(doc, "span", `chip ${cls}`, label));
-        rel.append(head, el(doc, "p", "rel-text", [relation.k_sentence, relation.u_sentence, relation.shared_sentence].filter(Boolean).join(" ")));
-        const src = el(doc, "p", "rel-source", "Source: UniProt function description");
-        if (relation.sources.length) {
-            src.append(" of ");
-            relation.sources.forEach((s, i) => {
-                if (i) src.append(" and ");
-                appendLink(src, `${s.gene} (${s.accession}${s.species === "human" ? ", human ortholog" : ""})`, `https://www.uniprot.org/uniprotkb/${s.accession}/entry#function`);
-            });
+    // No "How the two genes may relate" section: its statements were written once, by a language model, for the
+    // 2,106 cards of 2026-12-01, so only the cards of group 1 that existed then carried one and every card added
+    // since, and every card of groups 2 to 5, did not; a card without it read as a pair with no relation. The
+    // statements stay in the data (`relation`).
+    // The card shows no written hypothesis and no research question. The hypothesis generated from the relation
+    // type by fixed rules (`hypothesis` in the card data) repeated what the evidence already says, and the
+    // question written the same way (`research_question`) told the reader what to study. Why a pair is on a card
+    // is the linking evidence above; what to study with it is the reader's own. Both fields stay in the data.
+    // the mice IMSR lists for the pair, with the crosses they make possible; shown only where the relation type
+    // gets an experiment
+    const strains = sec("Available mouse strains", { cls: "sec-full" });
+    strainList(doc, strains, card);
+    // the crosses get a section of their own across the full width, below the strains they are made from
+    const crossesUsed = designRelation(card) && ((card.designs || []).length || card.prediction);
+    const pred = crossesUsed ? sec("Crosses these strains make possible", { cls: "sec-full sec-crosses" }) : null;
+    if (designRelation(card) && (card.designs || []).length) {
+        for (const [index, design] of card.designs.entries()) {
+            const line = el(doc, "p", "design-cross");
+            line.append(el(doc, "span", "design-number", `${index + 1}.`), doc.createTextNode(" "));
+            for (const part of design.parts || [design.cross]) {
+                line.append(typeof part === "string" ? doc.createTextNode(part) : mouseLink(doc, part));
+            }
+            // a cross with extra copies of a gene is proposed only because the relation has a direction, and that
+            // direction is the database's own: name the database beside the cross
+            if (design.outcomes.some((o) => (o.interpretation || "").startsWith("Dosage dependence"))) {
+                const sources = card.linking_evidence.find((e) => e.type === designRelation(card))?.databases ?? [];
+                if (sources.length) {
+                    line.append(" ", el(doc, "span", "muted small", `(uses the direction recorded in ${sources.join(" and ")})`));
+                }
+            }
+            // the readings a result could carry are folded away, closed until the reader opens them: what the
+            // card offers is the experiment the mice IMSR lists make possible, and how to read its result is
+            // the reader's own call
+            const outcomes = el(doc, "details", "design-outcomes-fold");
+            outcomes.append(el(doc, "summary", "", "Possible outcomes and interpretations"));
+            pred.append(line, outcomes);
+            const list = el(doc, "ul", "design-outcomes");
+            for (const outcome of design.outcomes) {
+                const item = el(doc, "li", "");
+                item.append(el(doc, "span", "design-sign", OUTCOME_SIGN[outcome.sign] || OUTCOME_SIGN.none));
+                const body = el(doc, "span", "design-body");
+                body.append(writeGenotypes(doc, el(doc, "span", "design-result", ""), outcome.outcome || outcome.result),
+                    writeGenotypes(doc, el(doc, "span", "design-reading", ""), outcome.interpretation || outcome.reading));
+                item.append(body);
+                list.append(item);
+            }
+            outcomes.append(list);
         }
-        src.append(` (release ${relation.uniprot_release})`);
-        src.title = `${relation.protocol}; written ${relation.written}`;
-        rel.append(src);
-    }
-    // hypothesis and prediction, generated from the top-ranked relation type by fixed rules
-    // (a functional-network link alone names no mechanism, so those cards carry no hypothesis)
-    if (card.hypothesis) {
-        const hyp = sec("Hypothesis");
-        const hrow = el(doc, "div", "hyp-row");
-        const htext = el(doc, "p", "");
-        appendRich(htext, card.hypothesis);
-        hrow.append(el(doc, "span", "qmark", "?"), htext);
-        hyp.append(hrow);
-    }
-    // a double-knockout design is shown only when the relation type implies a specific one
-    if (card.prediction && DKO_DESIGN.has(card.top_relation)) {
-        const pred = sec("Double-knockout design");
+    } else if (card.prediction && designRelation(card)) {
         pred.append(el(doc, "p", "", card.prediction));
     }
 
@@ -720,21 +1963,29 @@ function termsUnder(index, levels, level, id) {
 }
 
 // the order of relation types used to break ties, as in the release ranking (hypothesis_builder.RELATION_ORDER)
-const RELATION_ORDER = ["Direct relation", "Curated path", "Ligand–receptor", "Shared ligand", "Shared receptor",
-    "Protein family", "Shared GO-MF", "Shared pathway", "Functional network", "Physical interaction"];
+const RELATION_ORDER = ["Direct relation", "Curated path", "Ligand–receptor", "Transcriptional regulation", "Protein family",
+    "Shared GO-MF", "Shared GO-CC", "Shared pathway", "Protein complex", "Physical interaction", "Experimental protein links",
+    "Co-expression"];
 
-const DIRECTED = new Set(["Direct relation", "Ligand–receptor"]);
 const relationPriority = (type) => { const i = RELATION_ORDER.indexOf(type); return i < 0 ? RELATION_ORDER.length : i; };
-const directedFlag = (card) => (card.linking_evidence.some((e) => DIRECTED.has(e.type)) ? 0 : 1);
+/** The relation type a card's crosses are written for (hypothesis_builder.design_relation): the top relation where
+ *  it gets an experiment, otherwise the first type of RELATION_ORDER on the card that gets one. Every card linked
+ *  by such a type carries crosses; null for a card linked only by shared GO terms. */
+function designRelation(card) {
+    const types = new Set((card.linking_evidence || []).map((e) => e.type));
+    if (DKO_DESIGN.has(card.top_relation) && types.has(card.top_relation)) return card.top_relation;
+    return RELATION_ORDER.find((type) => DKO_DESIGN.has(type) && types.has(type)) ?? null;
+}
+const scoreText = (value) => (value ?? 0).toFixed(2);
+/** Tooltip of the score column: each relation type with its weight, and which weights were not added. */
+const weightSummary = (card) => card.linking_evidence.filter((e) => e.weight !== undefined)
+    .map((e) => `${e.type} ${scoreText(e.weight)}${e.counted ? "" : " (not added)"}`).join("; ");
 
 /** Cards from several terms, ordered by the release rule applied across terms (tsugiito.hypothesis_builder.rank_key):
- *  number of relation types; then cards with a directed relation (direct or ligand–receptor) first; then evidence
- *  strength (each type's percentile among all cards carrying it, comparable across terms); then the top relation's
+ *  evidence score (decayed sum of fixed weights ln(TP/FP), comparable across terms), larger first; then the top relation's
  *  place in the fixed order and the card id. */
 function orderAcrossTerms(cards) {
-    return [...cards].sort((a, b) => b.relation_count - a.relation_count
-        || directedFlag(a) - directedFlag(b)
-        || (b.evidence_strength ?? 0) - (a.evidence_strength ?? 0)
+    return [...cards].sort((a, b) => byZygosity(a, b) || (b.evidence_score ?? 0) - (a.evidence_score ?? 0)
         || relationPriority(a.top_relation) - relationPriority(b.top_relation)
         || a.card_id.localeCompare(b.card_id));
 }
@@ -820,18 +2071,28 @@ function filterPicker(container, text) {
 
 const index = {};
 const byTerm = {};
-for (const c of CARDS) {
-    (byTerm[c.mp_term_id] ||= []).push(c);
-    const e = index[c.mp_term_id] ||= { name: c.mp_term_name, count: 0 };
-    e.count += 1;
+function indexCards() {
+    for (const store of [index, byTerm]) for (const key of Object.keys(store)) delete store[key];
+    for (const c of CARDS.filter(isShown)) {
+        (byTerm[c.mp_term_id] ||= []).push(c);
+        const e = index[c.mp_term_id] ||= { name: c.mp_term_name, count: 0 };
+        e.count += 1;
+    }
 }
+indexCards();
 const status = document.getElementById("status");
-const geneUrl = (symbol) => `https://www.mousephenotype.org/data/search?term=${encodeURIComponent(symbol)}`;
+/** IMPC page of a gene, e.g. MGI:95574 for Fos. */
+const geneUrl = (mgi) => `https://www.mousephenotype.org/data/genes/${mgi}`;
 const geneInput = document.getElementById("known-gene");
 const tabs = document.getElementById("level-tabs");
 const picker = document.getElementById("picker");
 const filter = document.getElementById("picker-filter");
 let level = "term", id = "MP:0001399";
+// the phenotype list whose cards are all shown (key of present), and the row groups of the gene view shown in full
+let phenotypeExpanded = "";
+let phenotypeExtra = 0;
+const geneExpanded = new Set();
+let geneExpandedFor = "";
 try {
     const l = localStorage.getItem("tsumugi-level"), i = localStorage.getItem("tsumugi-id");
     if (l && Object.hasOwn(LEVELS, l) && i && termsUnder(index, LEVELDATA, l, i).length) { level = l; id = i; }
@@ -861,27 +2122,57 @@ function present() {
     const terms = termsUnder(index, LEVELDATA, level, id);
     for (const button of picker.querySelectorAll(".picker-item")) button.classList.toggle("selected", button.dataset.id === id);
     document.getElementById("results").hidden = true;
-    document.getElementById("card").hidden = true;
+    closeCard(document.getElementById("card"));
     if (!terms.length) {
         document.getElementById("phenotype-title").textContent = "";
-        status.textContent = id ? "No hypothesis cards for this phenotype." : "Select a phenotype.";
+        status.textContent = id ? "No research cards for this phenotype." : "Select a phenotype.";
         return;
     }
     document.getElementById("phenotype-title").textContent = level === "term" ? index[id].name : (LEVELDATA.names[id] || id);
-    const all = level === "term" ? [...byTerm[id]].sort((a, b) => a.rank_within_term - b.rank_within_term) : orderAcrossTerms(terms.flatMap((t) => byTerm[t]));
+    const all = level === "term" ? [...byTerm[id]].sort((a, b) => byZygosity(a, b) || a.rank_within_term - b.rank_within_term) : orderAcrossTerms(terms.flatMap((t) => byTerm[t]));
     const visible = all.filter((c) => !gene || c.known_gene.toLowerCase() === gene.toLowerCase());
-    status.textContent = visible.length
-        ? `${visible.length} of ${all.length} cards` + (level === "term" ? "" : ` in ${terms.length} phenotype term${terms.length === 1 ? "" : "s"}`)
-        : "No cards match the linked known gene.";
+    status.textContent = visible.length ? "" : "No cards match the linked known gene.";
     document.getElementById("term-column").hidden = level === "term";
-    const position = new Map(all.map((card, i) => [card, i + 1]));
-    renderRows(document.getElementById("cards"), visible, (card) => renderCard(document.getElementById("card"), card, geneUrl), { showTerm: level !== "term", rankOf: (card) => position.get(card) });
-    document.getElementById("results").hidden = !visible.length;
-    if (visible.length && !window.matchMedia("(max-width: 980px)").matches) {
-        renderCard(document.getElementById("card"), visible[0], geneUrl);
-        const first = document.querySelector("#cards button.gene");
-        if (first) { first.setAttribute("aria-current", "true"); first.closest("tr")?.classList.add("selected"); }
+    // ranks restart with each group (cardGroup)
+    const counts = {};
+    const position = new Map(all.map((card) => [card, (counts[cardGroup(card)] = (counts[cardGroup(card)] ?? 0) + 1)]));
+    // each phenotype lists its first cards; the button opens the rest of this list
+    const listKey = [level, id, gene.toLowerCase(), showUntested].join("|");
+    // past the first cards of each phenotype, the button adds the next CARDS_PAGE cards of the list in its order:
+    // a list of ten thousand cards drawn at once holds the page still for seconds
+    const perTerm = {};
+    const extra = listKey === phenotypeExpanded ? phenotypeExtra : 0;
+    let added = 0;
+    const listed = visible.filter((c) => (perTerm[c.mp_term_id] = (perTerm[c.mp_term_id] ?? 0) + 1) <= CARDS_FIRST_SHOWN
+        || added++ < extra);
+    const tbody = document.getElementById("cards");
+    renderRows(tbody, listed, async (card, row) => {
+        const article = document.getElementById("card");
+        await toggleCard(article, card, row.querySelector("button.gene") || row);
+        if (article.hidden) return;
+        row.classList.add("selected");
+        row.querySelector("button.gene").setAttribute("aria-current", "true");
+    }, { showTerm: level !== "term", rankOf: (card) => position.get(card) });
+    prefetchDetails(listed);
+    const more = visible.length - listed.length;
+    if (more) {
+        const cell = tbody.insertRow().insertCell();
+        // across the visible columns (the term column is hidden for a single term)
+        cell.colSpan = [...tbody.closest("table").tHead.rows[0].cells].filter((head) => !head.hidden).length;
+        cell.className = "more-cell";
+        const next = Math.min(more, CARDS_PAGE);
+        const button = el(document, "button", "more-cards", next < more
+            ? `Show ${next.toLocaleString("en-US")} more of ${more.toLocaleString("en-US")} cards`
+            : `Show ${more.toLocaleString("en-US")} more card${more === 1 ? "" : "s"}`);
+        button.type = "button";
+        button.addEventListener("click", () => {
+            if (phenotypeExpanded !== listKey) { phenotypeExpanded = listKey; phenotypeExtra = 0; }
+            phenotypeExtra += CARDS_PAGE;
+            present();
+        });
+        cell.append(button);
     }
+    document.getElementById("results").hidden = !visible.length;
     try { localStorage.setItem("tsumugi-level", level); localStorage.setItem("tsumugi-id", id); } catch (err) {}
 }
 const phenotypeTab = document.getElementById("phenotype-tab");
@@ -891,23 +2182,40 @@ const symbolInput = document.getElementById("gene-symbol");
 const suggestions = document.getElementById("gene-suggestions");
 const geneStatus = document.getElementById("gene-status");
 const geneResults = document.getElementById("gene-results");
+const geneCardOptions = document.getElementById("gene-card-options");
+const geneEntries = document.getElementById("gene-entries");
+const phenotypeCardOptions = document.getElementById("phenotype-card-options");
+const lessTestedControl = phenotypeCardOptions.firstElementChild;
 const geneCard = document.getElementById("gene-card");
 const findingStatus = {
     recorded: "Reported in MGI",
-    underexplored_annotated_gene: "Not yet reported in MGI (other phenotypes of this gene are reported)",
-    underexplored_unannotated_gene: "Not yet reported in MGI (no phenotype of this gene is reported)",
+    underexplored_annotated_gene: "—",
+    underexplored_unannotated_gene: "— (no phenotype of this gene is reported)",
     opposite_direction_only: "Only the opposite change reported in MGI",
     both_directions: "Both directions reported in MGI",
 };
-const cardsById = new Map(CARDS.map((card) => [card.card_id, card]));
+const cardsById = new Map();
+/** Wider-rule cards of an IMPC finding; the findings files list the other cards. */
+const wideCards = new Map();
 const symbolKey = (symbol) => symbol.toLowerCase();
+/** The symbols the search suggests: every gene IMPC tested, and every known gene of a card. */
+function buildSymbols() {
+    symbols = [...new Set([
+        ...findings.genes.map(([symbol]) => symbol),
+        ...CARDS.map((card) => card.known_gene),
+    ].filter(Boolean))].sort((a, b) => a.localeCompare(b));
+}
 let findingsRequest;
 let findings;
 let symbols;
+// for the order of the gene tables (pipeline/mp_order.py): the place of each MP term in the hierarchy, and its ancestors
+let MP_ORDER = new Map();
+let MP_ANCESTORS = new Map();
 
 function entryMode(useGene) {
     document.getElementById("phenotype-mode").hidden = useGene;
     document.getElementById("gene-mode").hidden = !useGene;
+    (useGene ? geneCardOptions : phenotypeCardOptions).append(lessTestedControl);
     for (const [button, selected] of [[phenotypeTab, !useGene], [geneTab, useGene]]) {
         button.classList.toggle("selected", selected);
         button.setAttribute("aria-pressed", String(selected));
@@ -918,79 +2226,297 @@ function entryMode(useGene) {
     }
 }
 
+/** A row of the merged findings whose IMPC call our re-test could not judge; the gene tables leave it out, as the
+ * page leaves out the cards of such a finding (`isUndecided`). */
+const ROW_UNDECIDED = 6;
+const rowUndecided = (row) => row[ROW_UNDECIDED] === true;
+
+/** One list of findings; each row ends with its zygosity and whether the re-test could judge its IMPC call.
+ * Findings seen in both genotypes are listed once. */
+function mergeFindings(hom, het, any) {
+    const merged = { genes: [...hom.genes], terms: [...hom.terms], organ_names: { ...any.organ_names, ...het.organ_names, ...hom.organ_names } };
+    const geneIndex = new Map(merged.genes.map(([, mgi], i) => [mgi, i]));
+    const termIndex = new Map(merged.terms.map(([id], i) => [id, i]));
+    const indexOf = (list, map, key, entry) => {
+        if (!map.has(key)) { map.set(key, list.length); list.push(entry); }
+        return map.get(key);
+    };
+    const shared = new Set(het.also_homozygous.map(([gene, term]) => `${geneIndex.get(gene)}|${termIndex.get(term)}`));
+    // the findings whose IMPC call the re-test could not judge, by gene and term as each set names them
+    const undecided = new Map([hom, het, any].map((set) =>
+        [set, new Set((set.undecided ?? []).map(([gene, term]) => `${gene}|${term}`))]));
+    const unjudged = (set, gene, term) => undecided.get(set).has(`${set.genes[gene][1]}|${set.terms[term][0]}`);
+    merged.rows = hom.rows.map(([gene, term, state, ids, reports]) => [gene, term, state, ids, reports,
+        shared.has(`${gene}|${term}`) ? "Homozygote and heterozygote" : "Homozygote", unjudged(hom, gene, term)]);
+    for (const [set, zygosity] of [[het, "Heterozygote"], [any, "Other"]]) {
+        for (const [gene, term, state, ids, reports] of set.rows) {
+            merged.rows.push([indexOf(merged.genes, geneIndex, set.genes[gene][1], set.genes[gene]),
+                indexOf(merged.terms, termIndex, set.terms[term][0], set.terms[term]), state, zygosity === "Other" ? [] : ids,
+                reports, zygosity, unjudged(set, gene, term)]);
+        }
+    }
+    return merged;
+}
+
 async function loadFindings() {
     if (findingsRequest) return;
     geneStatus.textContent = "Loading IMPC findings…";
-    findingsRequest = fetch("data/findings.json").then((response) => {
-        if (!response.ok) throw new Error(response.status);
-        return response.json();
-    });
+    findingsRequest = Promise.all([loadData("findings.json"), loadData("findings_het.json"), loadData("findings_any.json"),
+        // without the hierarchy order the gene tables keep the top-level grouping and fall back to names
+        loadData("mp_order.json").catch(() => ({ order: [], ancestors: [] })),
+        // without the paper counts the gene tables have no field rank and keep the order of the hierarchy
+        loadData("research_fields.json").catch(() => undefined)]);
     try {
-        findings = await findingsRequest;
-        symbols = [...new Set([
-            ...findings.genes.map(([symbol]) => symbol),
-            ...CARDS.map((card) => card.known_gene),
-        ].filter(Boolean))].sort((a, b) => a.localeCompare(b));
-        updateSuggestions();
-        if (symbolInput.value.trim()) presentGene();
-        else geneStatus.textContent = "";
+        const [hom, het, any, mpOrder, fields] = await findingsRequest;
+        researchFields = fields;
+        findings = mergeFindings(hom, het, any);
+        MP_ORDER = new Map(mpOrder.order.map((term, i) => [term, i]));
+        MP_ANCESTORS = new Map(mpOrder.order.map((term, i) => [term, new Set(mpOrder.ancestors[i].map((j) => mpOrder.order[j]))]));
+        buildSymbols();
+        geneStatus.textContent = "";
+        if (searchWaiting) chooseGene();
+        else if (document.activeElement === symbolInput) updateSuggestions();
     } catch {
         findingsRequest = undefined;
         geneStatus.textContent = "Could not load IMPC findings. Select Gene again to retry.";
     }
 }
 
+/** Cards of each gene by role, counted once: lower-case symbol -> { unknown, known }. */
+const cardsByRole = new Map();
+/** Put one card into the three indexes over the cards: by id, by IMPC finding, and by gene and role. */
+function indexCard(card) {
+    cardsById.set(card.card_id, card);
+    if (isWide(card)) {
+        const key = `${card.unknown_mgi}|${card.mp_term_id}|${zygosityOf(card)}`;
+        if (!wideCards.has(key)) wideCards.set(key, []);
+        wideCards.get(key).push(card);
+    }
+    for (const role of ["unknown", "known"]) {
+        const key = symbolKey(card[`${role}_gene`]);
+        if (!cardsByRole.has(key)) cardsByRole.set(key, { unknown: [], known: [] });
+        cardsByRole.get(key)[role].push(card);
+    }
+}
+for (const card of CARDS) indexCard(card);
+let searchWaiting = false;
+let activeOption = -1;
+
+function closeSuggestions() {
+    suggestions.hidden = true;
+    activeOption = -1;
+    symbolInput.setAttribute("aria-expanded", "false");
+    symbolInput.removeAttribute("aria-activedescendant");
+}
+
+/** Genes starting with the typed letters, with the number of cards of each role. */
 function updateSuggestions() {
-    if (!symbols) return;
     const query = symbolKey(symbolInput.value.trim());
-    suggestions.replaceChildren(...symbols.filter((symbol) => symbolKey(symbol).startsWith(query)).slice(0, 30)
-        .map((symbol) => {
-            const option = document.createElement("option");
-            option.value = symbol;
-            return option;
-        }));
+    closeSuggestions();
+    if (!symbols || !query) return;
+    // the exact symbol comes first
+    const found = symbols.filter((symbol) => symbolKey(symbol).startsWith(query))
+        .sort((a, b) => (symbolKey(b) === query) - (symbolKey(a) === query)).slice(0, 30);
+    suggestions.replaceChildren(...found.map((symbol, i) => {
+        const option = el(document, "li", "");
+        option.id = `gene-option-${i}`;
+        option.dataset.symbol = symbol;
+        option.setAttribute("role", "option");
+        option.setAttribute("aria-selected", "false");
+        option.append(el(document, "strong", "", symbol));
+        const counts = el(document, "span", "counts");
+        const cards = cardsByRole.get(symbolKey(symbol)) ?? { unknown: [], known: [] };
+        let hidden = 0;
+        for (const role of ["unknown", "known"]) {
+            // hidden: the cards the box leaves out while it is not ticked; cards never listed are not counted
+            const listable = cards[role].filter((card) => !isUndecided(card));
+            const shown = listable.filter(isShown).length;
+            hidden += listable.length - shown;
+            if (shown) counts.append(el(document, "span", `as-${role}`, `${shown} card${shown === 1 ? "" : "s"} as ${role} gene`));
+        }
+        if (hidden) counts.append(el(document, "span", "plain", `+${hidden} hidden`));
+        if (!counts.childElementCount) counts.append(el(document, "span", "plain", "No cards yet"));
+        option.append(counts);
+        return option;
+    }));
+    if (!found.length) {
+        const none = el(document, "li", "", "No gene matches that symbol.");
+        none.setAttribute("role", "presentation");
+        suggestions.append(none);
+    }
+    suggestions.hidden = false;
+    symbolInput.setAttribute("aria-expanded", "true");
+}
+
+function moveOption(step) {
+    const options = [...suggestions.querySelectorAll('[role="option"]')];
+    if (!options.length) return;
+    options[activeOption]?.setAttribute("aria-selected", "false");
+    activeOption = activeOption < 0 ? (step > 0 ? 0 : options.length - 1) : (activeOption + step + options.length) % options.length;
+    options[activeOption].setAttribute("aria-selected", "true");
+    options[activeOption].scrollIntoView({ block: "nearest" });
+    symbolInput.setAttribute("aria-activedescendant", options[activeOption].id);
+}
+
+/** Open the results of a gene: the one given, or the typed symbol. */
+function chooseGene(symbol) {
+    if (symbol) symbolInput.value = symbol;
+    closeSuggestions();
+    searchWaiting = !findings;
+    if (!findings) loadFindings();
+    else if (symbolInput.value.trim()) presentGene();
 }
 
 function geneCardLink(card, label) {
     const link = el(document, "a", "gene-card-link", label);
     link.href = "#gene-card";
+    link.dataset.cardId = card.card_id;
     link.addEventListener("click", (event) => {
         event.preventDefault();
-        const row = link.closest("tr");
-        const opened = geneCard.closest("tr.gene-card-row");
-        // a second click on the same link closes the card
-        if (opened && !geneCard.hidden && geneCard.dataset.cardId === card.card_id) {
-            closeGeneCard();
-            return;
-        }
-        renderCard(geneCard, card, geneUrl);
-        geneCard.dataset.cardId = card.card_id;
-        // open the card as a full-width row directly below the clicked row (after the last row of a finding
-        // whose phenotype cell spans several rows); the page does not scroll
-        let anchor = row;
-        while (anchor.nextElementSibling && anchor.nextElementSibling.dataset.group === row.dataset.group
-            && row.dataset.group !== undefined && !anchor.nextElementSibling.classList.contains("gene-card-row")) {
-            anchor = anchor.nextElementSibling;
-        }
-        if (opened) opened.remove();
-        const cardRow = document.createElement("tr");
-        cardRow.className = "gene-card-row";
-        const cell = cardRow.insertCell();
-        cell.colSpan = row.closest("table").tHead.rows[0].cells.length;
-        cell.append(geneCard);
-        anchor.after(cardRow);
-        geneCard.hidden = false;
+        toggleCard(geneCard, card, link);
     });
     return link;
 }
 
-/** Close the card opened in the gene view and remove its table row. */
-function closeGeneCard() {
-    const opened = geneCard.closest("tr.gene-card-row");
-    geneCard.hidden = true;
-    geneResults.after(geneCard);
-    if (opened) opened.remove();
+// the element each open card is anchored to, so that it can be placed again when the window changes size
+const cardAnchors = new Map();
+
+/** The container a card is laid over: the one that holds the table it was opened from. */
+function cardHost(article) {
+    return article === geneCard ? geneResults : document.getElementById("results");
 }
+
+/** Put the card under the gene that was clicked and keep it inside the container on both sides. The card is
+ * laid over the table rather than inserted into it, so that no row moves when a card opens. */
+const CARD_SIZE_KEY = "tsugiito-card-size";
+// the size the reader last dragged the card to, kept for the next card and for the next visit
+let cardSize = (() => {
+    try {
+        const saved = JSON.parse(localStorage.getItem(CARD_SIZE_KEY) || "null");
+        return saved && saved.width > 0 && saved.height > 0 ? saved : null;
+    } catch (err) {
+        return null;
+    }
+})();
+// while the card is being placed its size changes under the observer below, which must not read that as the
+// reader resizing it
+let placingUntil = 0;
+
+/** Watch for the reader dragging the corner of a card, and keep the size they chose. */
+const cardResize = new ResizeObserver((entries) => {
+    if (performance.now() < placingUntil) return;
+    for (const entry of entries) {
+        const article = entry.target;
+        if (!article.classList.contains("card-float")) continue;
+        cardSize = { width: article.offsetWidth, height: article.offsetHeight };
+        try { localStorage.setItem(CARD_SIZE_KEY, JSON.stringify(cardSize)); } catch (err) {}
+    }
+});
+
+/** Put the card under the gene that was clicked. It is as wide as the table it belongs to, unless the reader
+ * has dragged it to a size of their own, and no taller than most of the window. */
+function placeCard(article, anchor) {
+    const host = cardHost(article);
+    if (article.parentNode !== host) host.append(article);
+    placingUntil = performance.now() + 400;
+    const box = anchor.getBoundingClientRect();
+    // the card opens on the line under the whole row, not under the gene alone, so that it does not cover the
+    // second line of a cell that wraps
+    const line = (anchor.closest("tr") ?? anchor).getBoundingClientRect();
+    const frame = host.getBoundingClientRect();
+    const table = anchor.closest("table");
+    const spread = table ? table.getBoundingClientRect() : frame;
+    const room = article.ownerDocument.defaultView.innerHeight;
+    // a width within a few pixels of the table is read as following the table, so that dragging the card back
+    // to the width of the table gives the default again
+    const chosen = cardSize && Math.abs(cardSize.width - spread.width) > 24 ? cardSize.width : spread.width;
+    const width = Math.max(260, Math.min(chosen, frame.width));
+    // flush with the table, and under the gene itself where the reader has made the card narrower
+    let left = spread.left - frame.left;
+    if (width < spread.width) {
+        left = Math.max(left, Math.min(box.left - frame.left, left + spread.width - width));
+    }
+    article.style.width = `${Math.round(width)}px`;
+    article.style.left = `${Math.round(Math.max(0, left))}px`;
+    article.style.top = `${Math.round(line.bottom - frame.top + 1)}px`;
+    article.style.height = "";
+    const natural = article.scrollHeight + 2;
+    const height = cardSize ? cardSize.height : Math.min(natural, room * 0.72);
+    article.style.height = `${Math.round(Math.max(140, Math.min(height, room - 24)))}px`;
+    // where the gene sits low on the screen the card would open below the fold, so it opens upwards instead
+    const shown = article.offsetHeight;
+    if (line.bottom + shown + 12 > room && line.top - shown - 12 > 0) {
+        article.style.top = `${Math.round(line.top - frame.top - shown - 1)}px`;
+    }
+    cardResize.observe(article);
+}
+
+/** Open a card over the table, under the gene that was clicked; the page does not scroll and the table does
+ * not change. A second click on the same gene closes it, as do Escape and a click outside. */
+async function toggleCard(article, card, anchor) {
+    if (article.classList.contains("card-float") && article.dataset.cardId === card.card_id) {
+        closeCard(article);
+        return;
+    }
+    closeCard(article);
+    article.dataset.cardId = card.card_id;
+    // the rest of the card is a file of its own; the card is drawn once it is in hand, and a reader who clicks
+    // another gene while it is on its way gets that card instead of this one
+    const ready = await fetchCardFiles(card);
+    if (article.dataset.cardId !== card.card_id) return;
+    if (ready) renderCard(article, withDetail(card), geneUrl);
+    else renderCardMissing(article, card);
+    article.classList.add("card-float");
+    cardAnchors.set(article, anchor);
+    placeCard(article, anchor);
+    article.focus({ preventScroll: true });
+}
+
+/** Close an opened card and take it back out of the table's container. */
+function closeCard(article) {
+    const host = cardHost(article);
+    article.hidden = true;
+    cardResize.unobserve(article);
+    article.classList.remove("card-float");
+    article.removeAttribute("style");
+    article.classList.remove("dragging", "card-fixed");
+    delete article.dataset.moved;
+    cardAnchors.delete(article);
+    host.after(article);
+    for (const row of host.querySelectorAll("tr.selected")) row.classList.remove("selected");
+    for (const button of host.querySelectorAll("button.gene[aria-current]")) button.removeAttribute("aria-current");
+}
+
+/** The cards open in the two views. */
+function openCards() {
+    return [document.getElementById("card"), geneCard].filter((article) => article.classList.contains("card-float"));
+}
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") for (const article of openCards()) closeCard(article);
+});
+
+// a click anywhere else closes the card, as a reader expects of something laid over the page; the genes that
+// open a card are left out, because their own handler decides whether to open or to close
+document.addEventListener("click", (event) => {
+    if (event.target.closest("a.gene-card-link, button.gene, #pin-tray")) return;
+    // a pinned card stays open; its close button, Escape or another gene closes it
+    // the path is the one the click had when it was dispatched: a control that replaces itself on click, such as
+    // the "N more" button of a list of papers, is no longer in the card by the time the click reaches the document
+    const path = event.composedPath();
+    for (const article of openCards()) {
+        if (!path.includes(article) && !isPinned(article.dataset.cardId)) closeCard(article);
+    }
+});
+
+window.addEventListener("resize", () => {
+    for (const [article, anchor] of cardAnchors) {
+        // a card the reader has moved stays where they put it
+        if (anchor.isConnected && article.dataset.moved) continue;
+        if (anchor.isConnected) placeCard(article, anchor);
+        else closeCard(article);
+    }
+});
 
 /** Compact list of the counted relation types of a card: pictogram and type name, one chip per type. */
 function evidenceChips(card) {
@@ -1011,12 +2537,108 @@ function evidenceChips(card) {
 /** MGI page listing every phenotype annotation of a marker. */
 const mgiPhenotypeUrl = (mgiId) => `https://www.informatics.jax.org/marker/phenotypes/${mgiId}`;
 
+function newTabLink(label, url) {
+    const link = el(document, "a", "", label);
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    return link;
+}
+
+const REPORT_LINES = 3; // lines shown before "Show n more"
+/** MGI terms behind a status; without a label the first lines are always shown, otherwise the label opens them. Each with its papers; "same" and "opposite" are split when both or only the opposite exist. */
+function reportDetails(label, reports, mgiId) {
+    const details = el(document, label ? "details" : "div", "reports");
+    if (label) details.append(el(document, "summary", "", label));
+    for (const [side, heading] of [["same", "Same change"], ["opposite", "Opposite change"]]) {
+        if (!reports[side]) continue;
+        if (reports.opposite) details.append(el(document, "div", "reports-side", heading));
+        const list = document.createElement("ul");
+        for (const [, name, pmids] of reports[side]) {
+            const item = el(document, "li", "", `${name}: `);
+            if (pmids.length) {
+                pmids.forEach((pmid, i) => item.append(i ? ", " : "PMID ",
+                    newTabLink(pmid, `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`)));
+            } else {
+                // some MGI records have no PubMed paper
+                item.append(newTabLink("MGI only (no PMID)", mgiPhenotypeUrl(mgiId)));
+            }
+            list.append(item);
+        }
+        details.append(list);
+        const extra = label ? [] : [...list.children].slice(REPORT_LINES);
+        if (extra.length) {
+            const more = el(document, "details", "");
+            const rest = document.createElement("ul");
+            const summary = el(document, "summary", "", `Show ${extra.length} more`);
+            more.addEventListener("toggle", () => { summary.textContent = more.open ? "Show fewer" : `Show ${extra.length} more`; });
+            rest.append(...extra);
+            more.append(summary, rest);
+            details.append(more);
+        }
+    }
+    return details;
+}
+
+/** Papers of each gene by research field (research_fields.json). */
+let researchFields;
+const FIELD_HEADING = "Field rank";
+
+/** The field rank of each phenotype: {mpId: {rank, papers, inField, names}}. Rank 1 is the phenotype whose
+ * research field has the fewest papers of the gene; the best evidence score breaks ties. A phenotype without a field and
+ * a gene without a paper get no rank. Only the phenotypes of the table are ranked. */
+function fieldRanks(mgiId, entries) {
+    const [papers, inFields] = researchFields?.genes[mgiId] ?? [0, {}];
+    const found = new Map();
+    for (const { mpId, cards } of papers ? entries : []) {
+        if (!(mpId in inFields)) continue;
+        const score = Math.max(found.get(mpId)?.score ?? 0, ...cards.map((card) => card.evidence_score));
+        const inField = inFields[mpId];
+        found.set(mpId, { score, inField, papers,
+            names: researchFields.terms[mpId].map((field) => researchFields.fields[field]) });
+    }
+    const all = [...found.values()];
+    for (const one of all) {
+        one.rank = 1 + all.filter((other) => other.inField < one.inField || (other.inField === one.inField && other.score > one.score)).length;
+    }
+    return found;
+}
+
+/** A share of papers in percent: whole numbers, and "<1%" so that a field with a paper never reads 0%. */
+const paperShare = (part, all) => (part && part / all < 0.01 ? "<1%" : `${Math.round(100 * part / all)}%`);
+
+/** The field rank of one phenotype with the share of the gene's papers in its field; a click shows the papers it rests on, or why there is no rank. A gene without
+ * a paper has no column at all, so a dash always stands for a phenotype without a field. */
+function fieldRankCell(field) {
+    const note = !field ? "No single research field"
+        : `${field.inField.toLocaleString("en-US")} of ${field.papers.toLocaleString("en-US")} paper${field.papers === 1 ? "" : "s"} on ${field.names.join(" or ")}`;
+    const details = document.createElement("details");
+    const summary = el(document, "summary", "", field ? String(field.rank) : "—");
+    if (field) summary.append(el(document, "span", "field-share", ` (${paperShare(field.inField, field.papers)})`));
+    summary.title = field ? "Show the papers behind this rank" : "Show why there is no rank";
+    details.append(summary, el(document, "div", "field-note", note));
+    return [details];
+}
+
+/** Column headings explained in the notes page. */
+const HEADING_NOTES = { [FIELD_HEADING]: "notes.html#field-rank", [CONDITION_HEADING]: "notes.html#sex", "Phenotype reports in MGI": "notes.html#status", "Evidence score": "notes.html#evidence-score" };
+
 function geneTable(parent, headings) {
     const wrapper = el(document, "div", "hypothesis-table");
     const table = document.createElement("table");
     const header = table.createTHead().insertRow();
     for (const label of headings) {
         const cell = el(document, "th", "", label);
+        const note = HEADING_NOTES[label];
+        if (note) {
+            const link = el(document, "a", "heading-help", "?");
+            link.href = note;
+            link.target = "_blank";
+            link.rel = "noopener";
+            link.title = `About ${label}`;
+            link.setAttribute("aria-label", link.title);
+            cell.append(link);
+        }
         cell.scope = "col";
         header.append(cell);
     }
@@ -1027,118 +2649,404 @@ function geneTable(parent, headings) {
 
 function presentGene() {
     if (!findings) return;
-    geneCard.hidden = true;
-    geneResults.after(geneCard);
+    closeCard(geneCard);
     geneResults.replaceChildren();
+    geneEntries.replaceChildren();
     const query = symbolKey(symbolInput.value.trim());
+    if (query !== geneExpandedFor) {
+        geneExpanded.clear();
+        geneExpandedFor = query;
+    }
     const geneIndexes = new Set(findings.genes.flatMap(([symbol], i) =>
         symbol && symbolKey(symbol) === query ? [i] : []));
-    const rows = findings.rows.filter(([gene]) => geneIndexes.has(gene));
-    const literatureCards = CARDS.filter((card) => symbolKey(card.known_gene) === query);
-    if (!rows.length && !literatureCards.length) {
-        geneStatus.textContent = "No gene matches that symbol.";
+    const rows = findings.rows.filter((row) => geneIndexes.has(row[0]) && !rowUndecided(row));
+    const ownCards = CARDS.filter((card) => symbolKey(card.unknown_gene) === query);
+    const partnerCards = CARDS.filter((card) => symbolKey(card.known_gene) === query);
+    geneCardOptions.hidden = !rows.length && !partnerCards.length;
+    if (geneCardOptions.hidden) {
+        geneStatus.textContent = furtherPending
+            ? "No gene matches that symbol yet; the rest of the cards are still loading."
+            : "No gene matches that symbol.";
         return;
     }
-    const symbol = rows.length ? findings.genes[rows[0][0]][0] : literatureCards[0].known_gene;
-    const mgiId = rows.length ? findings.genes[rows[0][0]][1] : literatureCards[0].known_mgi;
-    // the page lists IMPC findings only; MGI's own phenotype page lists every literature annotation of the gene
-    geneStatus.replaceChildren(`${symbol} · ${rows.length} IMPC finding${rows.length === 1 ? "" : "s"} · `);
-    if (mgiId) {
-        const mgiLink = el(document, "a", "", "all phenotypes reported in MGI");
-        mgiLink.href = mgiPhenotypeUrl(mgiId);
-        mgiLink.target = "_blank";
-        mgiLink.rel = "noopener";
-        geneStatus.append(mgiLink);
+    const symbol = rows.length ? findings.genes[rows[0][0]][0] : partnerCards[0].known_gene;
+    const mgiId = rows.length ? findings.genes[rows[0][0]][1] : partnerCards[0].known_mgi;
+    // the page lists IMPC findings only; MGI's own phenotype page lists every literature annotation of the gene,
+    // and the IMPC gene page lists the findings with their data
+    // a gene without any phenotype in MGI has no MGI link
+    const noMgiPhenotype = rows.length && rows.every(([, , state]) => state === "underexplored_unannotated_gene");
+    const parts = [symbol];
+    if (mgiId) parts.push(newTabLink("All phenotypes in IMPC", `${geneUrl(mgiId)}#data`));
+    if (mgiId && !noMgiPhenotype) parts.push(newTabLink("All phenotypes in MGI", mgiPhenotypeUrl(mgiId)));
+    geneStatus.replaceChildren(...parts.flatMap((part, i) => (i ? [" · ", part] : [part])));
+    // the two questions of a user: which other genes join this one, and what explains its own findings
+    const addEntry = (role, cards, target) => {
+        const listable = cards.filter((card) => !isUndecided(card));
+        const shown = listable.filter(isShown).length, hidden = listable.length - shown;
+        // a role the gene has no card in is not named, and no count of zero is written
+        if (!listable.length) return;
+        const label = `${symbol} as the ${role} gene: ${shown} card${shown === 1 ? "" : "s"}`;
+        const entry = el(document, shown ? "button" : "span", `gene-entry ${role}-entry`, label);
+        if (shown) {
+            entry.type = "button";
+            entry.addEventListener("click", () => target()?.scrollIntoView({ behavior: "smooth", block: "start" }));
+        }
+        // the box above hides the cards outside the tested conditions
+        if (hidden) entry.append(el(document, "small", "", `${hidden} more hidden by the box above`));
+        geneEntries.append(entry);
+    };
+    // unknown on the left and known on the right, in the order of the logo (orange left, blue right)
+    addEntry("unknown", ownCards, () => geneResults.querySelector(".unknown-gene-cards"));
+    addEntry("known", partnerCards, () => geneResults.querySelector(".known-gene-cards"));
+    // the searched gene as the unknown gene: its IMPC findings
+    const own = rows.map(([, term, state, ids, reports, zygosity]) => {
+        const [mpId, name, organs] = findings.terms[term];
+        const kind = zygosity.startsWith("Homozygote") ? "Homozygote" : zygosity;
+        const conditions = conditionsOf(mgiId, mpId);
+        if (!conditions.length) conditions.push([kind === "Other" ? "Unknown" : kind, "Unknown", "Unknown"]);
+        const status = () => {
+            // the bracketed note goes on its own line under the status; a reported finding opens its papers
+            const [main, note] = findingStatus[state].split(/ (?=\()/);
+            const nodes = [reports ? reportDetails(state === "recorded" ? "" : main, reports, mgiId) : main];
+            if (note) nodes.push(document.createElement("br"), el(document, "span", "status-note", note));
+            if (otherReports(mgiId, mpId)) nodes.push(otherReportDetails(mgiId, mpId));
+            return nodes;
+        };
+        const cards = [...ids.map((id) => cardsById.get(id)).filter(Boolean), ...(wideCards.get(`${mgiId}|${mpId}|${kind}`) ?? [])].filter(isShown);
+        return { mpId, name, organs, conditions, status, cards };
+    });
+    // the searched gene as the known gene: one entry per phenotype
+    const partner = new Map();
+    for (const card of partnerCards.filter(isShown)) {
+        if (!partner.has(card.mp_term_id)) partner.set(card.mp_term_id, []);
+        partner.get(card.mp_term_id).push(card);
     }
+    const known = [...partner].map(([mpId, cards]) => {
+        const found = conditionsOf(mgiId, mpId);
+        return {
+            mpId, name: cards[0].mp_term_name, organs: cards[0].organ_ids, cards,
+            conditions: found.length ? found : [["—", "—", "—"]],
+            status: () => [reportDetails("", { same: labelledReports(knownReportsOf(cards), cards[0].mp_term_name) }, mgiId)],
+        };
+    });
+    // same order as the entry buttons: the searched gene as the unknown gene first
+    // the MGI column is kept only where no card exists: with a linked gene, every finding of the searched gene as the
+    // unknown gene is unreported ("—"), and its MGI reports as the known gene are shown in the card ("Known evidence for")
+    // these findings are the gaps worth aiming at: not reported for this gene, and reported for a linked known gene
+    const linked = own.filter(({ cards }) => cards.length);
+    geneSection("unknown-gene-cards", "", "known", linked, false, fieldRanks(mgiId, linked));
+    geneSection("known-gene-cards", "", "unknown", known, false, fieldRanks(mgiId, known));
+    // the tab of paralogs and shared domains lists only the phenotypes with such cards
+    geneSection("other-findings", `Other IMPC findings of ${symbol} (no linked gene)`, "known", own.filter(({ cards }) => !cards.length), true);
+    prefetchDetails([...ownCards, ...partnerCards].filter(isShown));
+}
+
+/** MGI reports of the known gene behind its cards: {kind of mouse: [[term ID, name, PMIDs], ...]}. */
+function knownReportsOf(cards) {
+    const merged = {};
+    for (const card of cards) {
+        // both fields are in the detail of a card, so a caller has to have fetched it (ensureDetails)
+        const reports = isWide(card) ? card.known_reports ?? {}
+            : { Homozygote: knownItems(card.known_evidence ?? []).map(({ term, pmids }) => ["", term, pmids]) };
+        for (const [label, entries] of Object.entries(reports)) {
+            const list = merged[label] ||= [];
+            for (const [id, name, pmids] of entries) {
+                const same = list.find((entry) => entry[1] === name);
+                if (same) same[2] = [...new Set([...same[2], ...pmids])];
+                else list.push([id, name, [...pmids]]);
+            }
+        }
+    }
+    return merged;
+}
+
+const KIND_LABEL = { Homozygote: "Homo", Heterozygote: "Hetero", Hemizygote: "Hemi", "Conditional knockout": "cKO" };
+/** One line per phenotype and kind of mouse; no label when every kind that reports the phenotype cites the same papers. */
+function labelledReports(reports, name) {
+    const byName = new Map();
+    for (const [kind, entries] of Object.entries(reports)) {
+        for (const [, term, pmids] of entries) {
+            if (!byName.has(term)) byName.set(term, []);
+            byName.get(term).push([kind, [...pmids].sort((a, b) => a - b)]);
+        }
+    }
+    // the phenotype of the row first, then the more specific terms by name
+    return [...byName].sort(([a], [b]) => (b === name) - (a === name) || a.localeCompare(b)).flatMap(([term, kinds]) => {
+        const same = kinds.length > 1 && kinds.every(([, pmids]) => pmids.join() === kinds[0][1].join());
+        return same ? [["", term, kinds[0][1]]] : kinds.map(([kind, pmids]) => ["", `${term} (${KIND_LABEL[kind]})`, pmids]);
+    });
+}
+
+/** One table of the phenotypes of the searched gene in one role, one row group per phenotype, with its top-level
+ * phenotypes (organ systems) in the second column, and the genes of the other role linked to it. */
+function geneSection(sectionId, title, role, entries, withStatus, ranks = new Map()) {
+    if (!entries.length) return;
+    // the colour of the phenotype names tells the role; only the findings without a linked gene have a title
+    const section = el(document, "section", sectionId);
+    if (title) section.append(el(document, "h2", "role-heading", title));
+    // a linked known gene is chosen from MGI reports alone, so only a linked unknown gene has a column of IMPC findings
+    // with linked known genes the phenotypes are IMPC findings of the searched gene; with linked unknown genes they are
+    // reported in MGI for the searched gene
+    const body = geneTable(section, [...(ranks.size ? [FIELD_HEADING] : []), role === "known" ? "IMPC phenotype" : "MGI phenotype", "Top-level phenotype", CONDITION_HEADING, ...(withStatus ? ["Phenotype reports in MGI"] : []), `Linked ${role} gene`,
+        ...(role === "unknown" ? ["Phenotype of linked unknown gene in IMPC"] : []), "Evidence score", "Linking evidence"]);
+    const ordered = geneTableOrder(entries);
+    // the phenotypes without a rank stay at the end; equal ranks keep the order of the hierarchy
+    const place = ({ mpId }) => ranks.get(mpId)?.rank ?? ranks.size + 1;
+    ordered.sort((a, b) => place(a) - place(b));
+    for (const entry of ordered) geneRows(body, entry, role, withStatus, ranks);
+    geneResults.append(section);
+}
+
+const organName = (id) => findings.organ_names[id] || LEVELDATA.names[id] || "Unclassified";
+/** Names of the top-level phenotypes of a phenotype, sorted, as listed in the Top-level phenotype column. */
+const topLevelNames = (organs) => (organs.length ? organs : [""]).map(organName).sort((a, b) => a.localeCompare(b));
+
+/** Compare two lists of names one name at a time; a list that is the start of the other comes first. */
+function compareNameLists(a, b) {
+    for (let i = 0; i < Math.min(a.length, b.length); i++) {
+        const diff = a[i].localeCompare(b[i]);
+        if (diff) return diff;
+    }
+    return a.length - b.length;
+}
+
+/** Order of the gene tables: phenotypes with the same top-level phenotypes together, the groups ordered by their sorted
+ * names so that similar sets are next to each other; within a group, parent before child (hierarchyOrder). */
+function geneTableOrder(entries) {
     const groups = new Map();
-    for (const row of rows) {
-        const organs = findings.terms[row[1]][2];
-        for (const organ of organs.length ? organs : [""]) {
-            if (!groups.has(organ)) groups.set(organ, []);
-            groups.get(organ).push(row);
-        }
+    for (const entry of entries) {
+        const names = topLevelNames(entry.organs), key = names.join("\n");
+        if (!groups.has(key)) groups.set(key, { names, entries: [] });
+        groups.get(key).entries.push(entry);
     }
-    const organName = (id) => findings.organ_names[id] || "Unclassified";
-    for (const [organ, group] of [...groups].sort(([a], [b]) => organName(a).localeCompare(organName(b)))) {
-        const section = el(document, "section", "");
-        const heading = el(document, "h3", "organ-heading");
-        heading.innerHTML = organIcon(organ, 30);
-        heading.append(el(document, "span", "", organName(organ)));
-        section.append(heading);
-        const body = geneTable(section, ["Phenotype", "Status", "Linked known gene", "Linking evidence"]);
-        for (const [, term, state, ids] of group.sort((a, b) => findings.terms[a[1]][1].localeCompare(findings.terms[b[1]][1]))) {
-            const [mpId, name] = findings.terms[term];
-            // one table row per card; the phenotype and status cells span the rows of the finding
-            const cards = ids.map((id) => cardsById.get(id)).filter(Boolean)
-                .sort((a, b) => a.rank_within_term - b.rank_within_term);
-            const span = Math.max(cards.length, 1);
-            const row = body.insertRow();
-            const group = String(body.rows.length);
-            row.dataset.group = group;
-            const termCell = row.insertCell();
-            termCell.textContent = `${name} (${mpId})`;
-            termCell.rowSpan = span;
-            const statusCell = row.insertCell();
-            // the bracketed note goes on its own line under the status
-            const [statusMain, statusNote] = findingStatus[state].split(/ (?=\()/);
-            // a finding reported in MGI links to the gene's MGI phenotype annotations
-            if (mgiId && state !== "underexplored_annotated_gene" && state !== "underexplored_unannotated_gene") {
-                const link = el(document, "a", "", statusMain);
-                link.href = mgiPhenotypeUrl(mgiId);
-                link.target = "_blank";
-                link.rel = "noopener";
-                statusCell.append(link);
-            } else {
-                statusCell.append(statusMain);
-            }
-            if (statusNote) statusCell.append(document.createElement("br"), el(document, "span", "status-note", statusNote));
-            statusCell.rowSpan = span;
-            if (!cards.length) {
-                row.insertCell().textContent = "—";
-                row.insertCell().textContent = "—";
-                continue;
-            }
-            cards.forEach((card, i) => {
-                const cardRow = i === 0 ? row : body.insertRow();
-                cardRow.dataset.group = group;
-                cardRow.insertCell().append(geneCardLink(card, card.known_gene));
-                cardRow.insertCell().append(evidenceChips(card));
-            });
-        }
-        geneResults.append(section);
+    return [...groups.values()].sort((a, b) => compareNameLists(a.names, b.names)).flatMap((group) => hierarchyOrder(group.entries));
+}
+
+/** Phenotypes of one table, each after the shown phenotypes it is a kind of, depth-first with the children of a phenotype
+ * in the order of the MP hierarchy and then by name. Only the shown phenotypes count, so a child follows the shown
+ * parent even when MP gives it another parent that is not shown. */
+function hierarchyOrder(entries) {
+    const place = (id) => MP_ORDER.get(id) ?? MP_ORDER.size;
+    const rows = new Map();
+    for (const entry of entries) {
+        if (!rows.has(entry.mpId)) rows.set(entry.mpId, []);
+        rows.get(entry.mpId).push(entry);
     }
-    // the section appears only when the searched gene is the known gene of some pair (it is reported in MGI for
-    // a phenotype and linked to another gene whose finding is not yet reported)
-    if (!literatureCards.length) return;
-    geneResults.append(el(document, "h3", "", `${symbol} as the linked known gene of a pair`));
-    const body = geneTable(geneResults, ["Phenotype", "IMPC gene (not yet reported in MGI)", "Linking evidence"]);
-    for (const card of literatureCards) {
-        const row = body.insertRow();
-        row.insertCell().textContent = card.mp_term_name;
-        row.insertCell().append(geneCardLink(card, card.unknown_gene));
-        row.insertCell().append(evidenceChips(card));
+    const ids = [...rows.keys()];
+    const name = (id) => rows.get(id)[0].name;
+    const byPlace = (a, b) => place(a) - place(b) || name(a).localeCompare(name(b));
+    const above = new Map(ids.map((id) => [id, ids.filter((other) => other !== id && MP_ANCESTORS.get(id)?.has(other))]));
+    const children = new Map(ids.map((id) => [id, []]));
+    const waiting = new Map();
+    for (const id of ids) {
+        // the nearest shown ancestors: those that are not an ancestor of another shown ancestor
+        const nearest = above.get(id).filter((parent) => !above.get(id).some((other) => above.get(other).includes(parent)));
+        waiting.set(id, nearest.length);
+        for (const parent of nearest) children.get(parent).push(id);
+    }
+    // the stack takes the last item first: push in reverse order
+    const stack = ids.filter((id) => !waiting.get(id)).sort(byPlace).reverse();
+    const order = [];
+    while (stack.length) {
+        const id = stack.pop();
+        order.push(id);
+        const ready = children.get(id).filter((child) => { waiting.set(child, waiting.get(child) - 1); return !waiting.get(child); });
+        stack.push(...ready.sort(byPlace).reverse());
+    }
+    // a safeguard: anything left (not expected for is_a) keeps the order of the hierarchy
+    const left = ids.filter((id) => !order.includes(id)).sort(byPlace);
+    return [...order, ...left].flatMap((id) => rows.get(id));
+}
+
+/** The top-level phenotypes (organ systems) of a phenotype, one per line with its icon, sorted by name. */
+function topLevelList(organs) {
+    const list = el(document, "ul", "top-levels");
+    for (const organ of [...(organs.length ? organs : [""])].sort((a, b) => organName(a).localeCompare(organName(b)))) {
+        const item = el(document, "li", "");
+        item.innerHTML = organIcon(organ, 24);
+        // the column heading already says "phenotype"; shortName drops the suffix and lets names wrap after slashes
+        item.append(el(document, "span", "", shortName(organName(organ))));
+        list.append(item);
+    }
+    return list;
+}
+
+/** One row per combination of zygosity, sex and life stage, and at least one per card. */
+function geneRows(body, { mpId, name, organs, conditions, status, cards: unsorted }, role, withStatus, ranks) {
+    const sorted = [...unsorted].sort((a, b) => byZygosity(a, b) || a.rank_within_term - b.rank_within_term);
+    // the first cards of the phenotype; a last line holds the button that shows the rest
+    const key = sorted.length ? [role, sorted[0].card_id, showUntested].join("|") : "";
+    const cards = geneExpanded.has(key) ? sorted : sorted.slice(0, CARDS_FIRST_SHOWN);
+    const more = sorted.length - cards.length;
+    const span = Math.max(cards.length + (more ? 1 : 0), conditions.length, 1);
+    const row = body.insertRow();
+    const group = String(body.rows.length);
+    row.dataset.group = group;
+    if (key) row.dataset.key = key;
+    const lines = [row];
+    while (lines.length < span) {
+        const line = body.insertRow();
+        line.dataset.group = group;
+        lines.push(line);
+    }
+    if (ranks.size) {
+        const rankCell = el(document, "td", "field-rank");
+        rankCell.append(...fieldRankCell(ranks.get(mpId)));
+        rankCell.rowSpan = span;
+        row.append(rankCell);
+    }
+    const termCell = el(document, "td", "phenotype-cell");
+    row.append(termCell);
+    termCell.textContent = `${name} (${mpId})`;
+    termCell.rowSpan = span;
+    const topCell = row.insertCell();
+    topCell.append(topLevelList(organs));
+    topCell.rowSpan = span;
+    conditions.forEach((condition, i) => {
+        const cell = lines[i].insertCell();
+        // a placeholder ("—" or "Unknown") repeated three times is written once; a no-break space keeps each "·"
+        // at the end of a line when the cell wraps
+        cell.textContent = new Set(condition).size === 1 ? condition[0] : condition.join(" · ");
+        if (i === conditions.length - 1) cell.rowSpan = span - i;
+    });
+    if (withStatus) {
+        const statusCell = row.insertCell();
+        statusCell.append(...status());
+        statusCell.rowSpan = span;
+    }
+    // linked gene, its IMPC findings (unknown genes only, as in geneSection), the evidence score and the linking evidence
+    const width = role === "unknown" ? 4 : 3;
+    if (!cards.length) {
+        for (let i = 0; i < width; i++) {
+            const cell = row.insertCell();
+            cell.textContent = "—";
+            cell.rowSpan = span;
+        }
+        return;
+    }
+    cards.forEach((card, i) => {
+        const cells = Array.from({ length: width }, () => lines[i].insertCell());
+        if (role === "known") {
+            cells[0].append(geneCardLink(card, card.known_gene));
+        } else {
+            cells[0].append(geneCardLink(card, card.unknown_gene));
+            if (otherReports(card.unknown_mgi, card.mp_term_id)) cells[0].append(otherReportDetails(card.unknown_mgi, card.mp_term_id));
+            cells[1].append(conditionList(document, unknownOfCard(card)));
+        }
+        // the score as in the Phenotype view, with the weights in the tooltip
+        const score = cells.at(-2);
+        score.className = "score";
+        score.textContent = scoreText(card.evidence_score);
+        score.title = weightSummary(card);
+        cells.at(-1).append(evidenceChips(card));
+        if (i === cards.length - 1 && !more) for (const cell of cells) cell.rowSpan = span - i;
+    });
+    if (more) {
+        const cell = lines[cards.length].insertCell();
+        cell.colSpan = width;
+        cell.rowSpan = span - cards.length;
+        cell.className = "more-cell";
+        const button = el(document, "button", "more-cards", `Show ${more.toLocaleString("en-US")} more card${more === 1 ? "" : "s"}`);
+        button.type = "button";
+        button.addEventListener("click", () => {
+            // redraw with this group in full, keeping the group where it was on the screen
+            const before = row.getBoundingClientRect().top;
+            geneExpanded.add(key);
+            presentGene();
+            const again = [...geneResults.querySelectorAll("tr[data-key]")].find((line) => line.dataset.key === key);
+            if (again) window.scrollBy(0, again.getBoundingClientRect().top - before);
+        });
+        cell.append(button);
     }
 }
 
+const untestedLabel = document.getElementById("untested-label");
+/** The checkbox tells how many cards it adds. */
+function updateUntestedLabel() {
+    const count = CARDS.filter((card) => isAny(card) && !isUndecided(card)).length;
+    // the group number is a Notes term the reader of the tables has not met, so the label says what the cards are
+    untestedLabel.textContent = `Show ${count.toLocaleString("en-US")} untested card${count === 1 ? "" : "s"} from IMPC embryos, late adults and hemizygotes`;
+}
+updateUntestedLabel();
+/** Open again the card that was open before the tables were drawn afresh, so that a card a reader is reading
+ * does not close under them when a card set of groups 3 to 5 arrives. */
+function reopenCard(root, cardId) {
+    if (cardId) root.querySelector(`[data-card-id="${CSS.escape(cardId)}"]`)?.click();
+}
+
+function refreshCards(keepPhenotype) {
+    const openCards = [document.getElementById("card"), geneCard]
+        .map((article) => (article.classList.contains("card-float") ? article.dataset.cardId : ""));
+    indexCards();
+    if (!keepPhenotype && id && !termsUnder(index, LEVELDATA, level, id).length) id = "";
+    drawPicker();
+    present();
+    if (symbolInput.value.trim()) presentGene();
+    reopenCard(document.getElementById("results"), openCards[0]);
+    reopenCard(geneResults, openCards[1]);
+}
+document.getElementById("show-untested").addEventListener("change", (event) => {
+    showUntested = event.target.checked;
+    refreshCards(false);
+});
 phenotypeTab.addEventListener("click", () => entryMode(false));
 geneTab.addEventListener("click", () => entryMode(true));
 // the page opens in the Gene mode: most users start from a gene they study
 entryMode(true);
 symbolInput.addEventListener("input", () => {
+    searchWaiting = false;
     updateSuggestions();
-    if (symbols?.some((symbol) => symbolKey(symbol) === symbolKey(symbolInput.value.trim()))) {
-        presentGene();
-    }
+});
+symbolInput.addEventListener("focus", updateSuggestions);
+symbolInput.addEventListener("click", () => { if (suggestions.hidden) updateSuggestions(); });
+symbolInput.addEventListener("blur", closeSuggestions);
+symbolInput.addEventListener("keydown", (event) => {
+    if (event.isComposing) return;
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        if (suggestions.hidden) updateSuggestions();
+        moveOption(event.key === "ArrowDown" ? 1 : -1);
+    } else if (event.key === "Escape") closeSuggestions();
+});
+// keep the focus in the input so that the list stays open until the click is done
+suggestions.addEventListener("mousedown", (event) => event.preventDefault());
+suggestions.addEventListener("click", (event) => {
+    const option = event.target.closest('[role="option"]');
+    if (option) chooseGene(option.dataset.symbol);
 });
 geneForm.addEventListener("submit", (event) => {
     event.preventDefault();
-    if (findings) presentGene();
-    else loadFindings();
+    chooseGene(suggestions.querySelector('[aria-selected="true"]')?.dataset.symbol);
 });
 
 drawTabs();
+drawPinTray();
 drawPicker();
 present();
+
+/** The card sets of groups 3 to 5, taken in one after another once the page is up, so that neither the download nor the
+ * reading of them holds up the first search. Each set enters the indexes and the view is drawn again, with the
+ * phenotype kept, so that a reader who has already chosen one is not moved away. */
+async function loadFurther() {
+    try {
+        for (const name of FURTHER_SETS) {
+            const [cards, levels] = await loadCardSet(name);
+            mergeLevels([levels]);
+            for (const card of cards) {
+                CARDS.push(card);
+                indexCard(card);
+            }
+            if (symbols) buildSymbols();
+            updateUntestedLabel();
+            refreshCards(true);
+        }
+    } catch (error) {
+        console.error("the card sets of groups 3 to 5 could not be loaded", error);
+    }
+    furtherPending = false;
+}
+// the IMPC findings go first: the page opens on the gene search, and that is what a search needs
+Promise.resolve(findingsRequest).catch(() => {}).then(loadFurther);
 
 
 </script>

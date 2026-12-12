@@ -1,0 +1,411 @@
+pipeline_stable_id	pipeline_name	procedure	procedure_name	life_stage	basis
+BCMLA_001	BCM late adult	BCMLA_ACS	Acoustic Startle and Pre-pulse Inhibition (PPI)	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+BCMLA_001	BCM late adult	BCMLA_CSD	Combined SHIRPA and Dysmorphology	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+BCMLA_001	BCM late adult	BCMLA_DXA	Body Composition (DEXA lean/fat)	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+BCMLA_001	BCM late adult	BCMLA_ECH	Echo	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+BCMLA_001	BCM late adult	BCMLA_EYE	Eye Morphology	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+BCMLA_001	BCM late adult	BCMLA_IPG	Intraperitoneal glucose tolerance test (IPGTT)	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+BCMLA_001	BCM late adult	BCMLA_LDT	Light-Dark Test	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+BCMLA_001	BCM late adult	BCMLA_OFD	Open Field	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+BCMLA_001	BCM late adult	BCMLA_XRY	X-ray	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+BCM_001	BCM Pipeline	BCM_CSD	Combined SHIRPA and Dysmorphology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+BCM_001	BCM Pipeline	BCM_OFD	Open Field - centre start	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+BCM_001	BCM Pipeline	IMPC_ACS	Acoustic Startle and Pre-pulse Inhibition (PPI)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+BCM_001	BCM Pipeline	IMPC_CAL	Indirect Calorimetry	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+BCM_001	BCM Pipeline	IMPC_CBC	Clinical Chemistry	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+BCM_001	BCM Pipeline	IMPC_CSD	Combined SHIRPA and Dysmorphology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+BCM_001	BCM Pipeline	IMPC_DXA	Body Composition (DEXA lean/fat)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+BCM_001	BCM Pipeline	IMPC_ECG	Electrocardiogram (ECG)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+BCM_001	BCM Pipeline	IMPC_ECH	Echo	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+BCM_001	BCM Pipeline	IMPC_EVL	Viability E9.5 Secondary Screen	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+BCM_001	BCM Pipeline	IMPC_EVM	Viability E12.5 Secondary Screen	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+BCM_001	BCM Pipeline	IMPC_EVO	Viability E14.5-E15.5 Secondary Screen	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+BCM_001	BCM Pipeline	IMPC_EVP	Viability E18.5 Secondary Screen	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+BCM_001	BCM Pipeline	IMPC_EYE	Eye Morphology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+BCM_001	BCM Pipeline	IMPC_FER	Fertility of Homozygous Knock-out Mice	Unknown	IMPReSS: unrestricted schedule
+BCM_001	BCM Pipeline	IMPC_GEL	Gross Morphology Embryo E9.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+BCM_001	BCM Pipeline	IMPC_GEM	Gross Morphology Embryo E12.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+BCM_001	BCM Pipeline	IMPC_GEO	Gross Morphology Embryo E14.5-E15.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+BCM_001	BCM Pipeline	IMPC_GEP	Gross Morphology Embryo E18.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+BCM_001	BCM Pipeline	IMPC_GPM	Gross Morphology Placenta E12.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+BCM_001	BCM Pipeline	IMPC_GPO	Gross Morphology Placenta E14.5-E15.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+BCM_001	BCM Pipeline	IMPC_GPP	Gross Morphology Placenta E18.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+BCM_001	BCM Pipeline	IMPC_GRS	Grip Strength	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+BCM_001	BCM Pipeline	IMPC_HEM	Hematology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+BCM_001	BCM Pipeline	IMPC_HWT	Heart Weight	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+BCM_001	BCM Pipeline	IMPC_IPG	Intraperitoneal glucose tolerance test (IPGTT)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+BCM_001	BCM Pipeline	IMPC_LDT	Light-Dark Test	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+BCM_001	BCM Pipeline	IMPC_OFD	Open Field	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+BCM_001	BCM Pipeline	IMPC_OWT	Organ Weight	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+BCM_001	BCM Pipeline	IMPC_PAT	Gross Pathology and Tissue Collection	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+BCM_001	BCM Pipeline	IMPC_VIA	Viability Primary Screen	Preweaning	IMPReSS: unrestricted schedule; primary viability screen, scored on pups before weaning
+BCM_001	BCM Pipeline	IMPC_XRY	X-ray	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+CCP_001	CCP Pipeline	CCP_IMM	Immunophenotyping - one panel	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+CCP_001	CCP Pipeline	CCP_LDT	Dark-Light Test	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+CCP_001	CCP Pipeline	CCP_LFO	Lung mechanics by forced oscillations	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+CCP_001	CCP Pipeline	CCP_XRY	X-ray	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+CCP_001	CCP Pipeline	IMPC_ACS	Acoustic Startle and Pre-pulse Inhibition (PPI)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+CCP_001	CCP Pipeline	IMPC_CAL	Indirect Calorimetry	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+CCP_001	CCP Pipeline	IMPC_CBC	Clinical Chemistry	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+CCP_001	CCP Pipeline	IMPC_CSD	Combined SHIRPA and Dysmorphology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+CCP_001	CCP Pipeline	IMPC_DXA	Body Composition (DEXA lean/fat)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+CCP_001	CCP Pipeline	IMPC_ECG	Electrocardiogram (ECG)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+CCP_001	CCP Pipeline	IMPC_ECH	Echo	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+CCP_001	CCP Pipeline	IMPC_EVL	Viability E9.5 Secondary Screen	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+CCP_001	CCP Pipeline	IMPC_EVM	Viability E12.5 Secondary Screen	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+CCP_001	CCP Pipeline	IMPC_EVO	Viability E14.5-E15.5 Secondary Screen	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+CCP_001	CCP Pipeline	IMPC_EVP	Viability E18.5 Secondary Screen	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+CCP_001	CCP Pipeline	IMPC_EYE	Eye Morphology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+CCP_001	CCP Pipeline	IMPC_FEA	Fear Conditioning	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+CCP_001	CCP Pipeline	IMPC_FER	Fertility of Homozygous Knock-out Mice	Unknown	IMPReSS: unrestricted schedule
+CCP_001	CCP Pipeline	IMPC_GEL	Gross Morphology Embryo E9.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+CCP_001	CCP Pipeline	IMPC_GEM	Gross Morphology Embryo E12.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+CCP_001	CCP Pipeline	IMPC_GEO	Gross Morphology Embryo E14.5-E15.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+CCP_001	CCP Pipeline	IMPC_GEP	Gross Morphology Embryo E18.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+CCP_001	CCP Pipeline	IMPC_GRS	Grip Strength	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+CCP_001	CCP Pipeline	IMPC_HEM	Hematology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+CCP_001	CCP Pipeline	IMPC_HWT	Heart Weight	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+CCP_001	CCP Pipeline	IMPC_IMM	Immunophenotyping	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+CCP_001	CCP Pipeline	IMPC_IPG	Intraperitoneal glucose tolerance test (IPGTT)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+CCP_001	CCP Pipeline	IMPC_OFD	Open Field	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+CCP_001	CCP Pipeline	IMPC_OWT	Organ Weight	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+CCP_001	CCP Pipeline	IMPC_PAT	Gross Pathology and Tissue Collection	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+CCP_001	CCP Pipeline	IMPC_VIA	Viability Primary Screen	Preweaning	IMPReSS: unrestricted schedule; primary viability screen, scored on pups before weaning
+HMGUIP_001	GMC Interval Pipeline	HMGUIP_AGE	Age monitoring	Middle-aged adult	IMPReSS: pipeline between the early adult and late adult pipelines (scheduled procedures: week 26)
+HMGULA_001	GMC late adult (53 weeks)	HMGULA_CAL	Indirect Calorimetry	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_001	GMC late adult (53 weeks)	HMGULA_CBC	Clinical Chemistry	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_001	GMC late adult (53 weeks)	HMGULA_DXA	Body Composition (DEXA lean/fat)	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_001	GMC late adult (53 weeks)	HMGULA_ECG	Electrocardiogram (ECG)	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_001	GMC late adult (53 weeks)	HMGULA_ECH	Echo	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_001	GMC late adult (53 weeks)	HMGULA_GRS	Grip Strength	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_001	GMC late adult (53 weeks)	HMGULA_HEM	Hematology	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_001	GMC late adult (53 weeks)	HMGULA_HWT	Heart Weight	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_001	GMC late adult (53 weeks)	HMGULA_IMM	Immunophenotyping	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_001	GMC late adult (53 weeks)	HMGULA_IPG	Intraperitoneal glucose tolerance test (IPGTT)	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_001	GMC late adult (53 weeks)	HMGULA_MIN	Minispec	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_001	GMC late adult (53 weeks)	HMGULA_OFD	Open Field	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_001	GMC late adult (53 weeks)	HMGULA_PAT	Gross Pathology and Tissue Collection	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_001	GMC late adult (53 weeks)	HMGULA_SHI	SHIRPA	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_002	GMC late adult (70 weeks)	HMGULA_CAL	Indirect Calorimetry	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_002	GMC late adult (70 weeks)	HMGULA_CBC	Clinical Chemistry	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_002	GMC late adult (70 weeks)	HMGULA_DXA	Body Composition (DEXA lean/fat)	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_002	GMC late adult (70 weeks)	HMGULA_DYS	Dysmorphology	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_002	GMC late adult (70 weeks)	HMGULA_ECG	Electrocardiogram (ECG)	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_002	GMC late adult (70 weeks)	HMGULA_ECH	Echo	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_002	GMC late adult (70 weeks)	HMGULA_GRS	Grip Strength	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_002	GMC late adult (70 weeks)	HMGULA_HEM	Hematology	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_002	GMC late adult (70 weeks)	HMGULA_HWT	Heart Weight	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_002	GMC late adult (70 weeks)	HMGULA_IMM	Immunophenotyping	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_002	GMC late adult (70 weeks)	HMGULA_IPG	Intraperitoneal glucose tolerance test (IPGTT)	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_002	GMC late adult (70 weeks)	HMGULA_MIN	Minispec	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_002	GMC late adult (70 weeks)	HMGULA_OCT	OCT	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_002	GMC late adult (70 weeks)	HMGULA_OFD	Open Field	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_002	GMC late adult (70 weeks)	HMGULA_OWT	Organ Weight	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_002	GMC late adult (70 weeks)	HMGULA_PAT	Gross Pathology and Tissue Collection	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_002	GMC late adult (70 weeks)	HMGULA_SHI	SHIRPA	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGULA_002	GMC late adult (70 weeks)	HMGULA_XRY	X-ray	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HMGU_001	German Mouse Clinic	HMGU_ROT	Rotarod	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HMGU_001	German Mouse Clinic	IMPC_ABR	Auditory Brain Stem Response	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HMGU_001	German Mouse Clinic	IMPC_ACS	Acoustic Startle and Pre-pulse Inhibition (PPI)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HMGU_001	German Mouse Clinic	IMPC_CAL	Indirect Calorimetry	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HMGU_001	German Mouse Clinic	IMPC_CBC	Clinical Chemistry	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HMGU_001	German Mouse Clinic	IMPC_CSD	Combined SHIRPA and Dysmorphology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HMGU_001	German Mouse Clinic	IMPC_DXA	Body Composition (DEXA lean/fat)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HMGU_001	German Mouse Clinic	IMPC_ECG	Electrocardiogram (ECG)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HMGU_001	German Mouse Clinic	IMPC_ECH	Echo	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HMGU_001	German Mouse Clinic	IMPC_EYE	Eye Morphology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HMGU_001	German Mouse Clinic	IMPC_FER	Fertility of Homozygous Knock-out Mice	Unknown	IMPReSS: unrestricted schedule
+HMGU_001	German Mouse Clinic	IMPC_GRS	Grip Strength	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HMGU_001	German Mouse Clinic	IMPC_HEM	Hematology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HMGU_001	German Mouse Clinic	IMPC_HIS	Histopathology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HMGU_001	German Mouse Clinic	IMPC_HWT	Heart Weight	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HMGU_001	German Mouse Clinic	IMPC_IMM	Immunophenotyping	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HMGU_001	German Mouse Clinic	IMPC_INS	Insulin Blood Level	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HMGU_001	German Mouse Clinic	IMPC_IPG	Intraperitoneal glucose tolerance test (IPGTT)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HMGU_001	German Mouse Clinic	IMPC_OFD	Open Field	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HMGU_001	German Mouse Clinic	IMPC_OWT	Organ Weight	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HMGU_001	German Mouse Clinic	IMPC_PAT	Gross Pathology and Tissue Collection	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HMGU_001	German Mouse Clinic	IMPC_VIA	Viability Primary Screen	Preweaning	IMPReSS: unrestricted schedule; primary viability screen, scored on pups before weaning
+HMGU_001	German Mouse Clinic	IMPC_XRY	X-ray	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HRWLIP_001	Harwell interval pipeline	HRWLIP_CSD	Combined SHIRPA and Dysmorphology	Middle-aged adult	IMPReSS: pipeline between the early adult and late adult pipelines (scheduled procedures: week 26)
+HRWLLA_001	Harwell late adult	HRWLLA_CBC	Clinical Chemistry	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HRWLLA_001	Harwell late adult	HRWLLA_CSD	Combined SHIRPA and Dysmorphology	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HRWLLA_001	Harwell late adult	HRWLLA_DXA	Body Composition (DEXA lean/fat)	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HRWLLA_001	Harwell late adult	HRWLLA_ECG	Electrocardiogram (ECG)	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HRWLLA_001	Harwell late adult	HRWLLA_ECH	Echo	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HRWLLA_001	Harwell late adult	HRWLLA_EYE	Eye Morphology	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HRWLLA_001	Harwell late adult	HRWLLA_FEA	Fear Conditioning	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HRWLLA_001	Harwell late adult	HRWLLA_GRS	Grip Strength	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HRWLLA_001	Harwell late adult	HRWLLA_HEM	Hematology	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HRWLLA_001	Harwell late adult	HRWLLA_IPG	Intraperitoneal glucose tolerance test (IPGTT)	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HRWLLA_001	Harwell late adult	HRWLLA_OFD	Open Field	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HRWLLA_001	Harwell late adult	HRWLLA_OWT	Organ Weight	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HRWLLA_001	Harwell late adult	HRWLLA_PAT	Gross Pathology and Tissue Collection	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HRWLLA_001	Harwell late adult	HRWLLA_XRY	X-ray	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+HRWL_001	Harwell	HRWL_OWT	Organ Weight	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HRWL_001	Harwell	IMPC_ABR	Auditory Brain Stem Response	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HRWL_001	Harwell	IMPC_ACS	Acoustic Startle and Pre-pulse Inhibition (PPI)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HRWL_001	Harwell	IMPC_CAL	Indirect Calorimetry	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HRWL_001	Harwell	IMPC_CBC	Clinical Chemistry	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HRWL_001	Harwell	IMPC_CSD	Combined SHIRPA and Dysmorphology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HRWL_001	Harwell	IMPC_DXA	Body Composition (DEXA lean/fat)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HRWL_001	Harwell	IMPC_ECG	Electrocardiogram (ECG)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HRWL_001	Harwell	IMPC_ECH	Echo	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HRWL_001	Harwell	IMPC_EMA	MicroCT E18.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+HRWL_001	Harwell	IMPC_EMO	MicroCT E14.5-E15.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+HRWL_001	Harwell	IMPC_EVL	Viability E9.5 Secondary Screen	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+HRWL_001	Harwell	IMPC_EVM	Viability E12.5 Secondary Screen	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+HRWL_001	Harwell	IMPC_EVO	Viability E14.5-E15.5 Secondary Screen	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+HRWL_001	Harwell	IMPC_EVP	Viability E18.5 Secondary Screen	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+HRWL_001	Harwell	IMPC_EYE	Eye Morphology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HRWL_001	Harwell	IMPC_FEA	Fear Conditioning	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HRWL_001	Harwell	IMPC_FER	Fertility of Homozygous Knock-out Mice	Unknown	IMPReSS: unrestricted schedule
+HRWL_001	Harwell	IMPC_GRS	Grip Strength	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HRWL_001	Harwell	IMPC_HEM	Hematology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HRWL_001	Harwell	IMPC_IPG	Intraperitoneal glucose tolerance test (IPGTT)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HRWL_001	Harwell	IMPC_OFD	Open Field	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HRWL_001	Harwell	IMPC_PAT	Gross Pathology and Tissue Collection	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+HRWL_001	Harwell	IMPC_VIA	Viability Primary Screen	Preweaning	IMPReSS: unrestricted schedule; primary viability screen, scored on pups before weaning
+HRWL_001	Harwell	IMPC_XRY	X-ray	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+ICSLA_001	ICS late adult	ICSLA_ACS	Acoustic Startle and Pre-pulse Inhibition (PPI)	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+ICSLA_001	ICS late adult	ICSLA_CBC	Clinical Chemistry	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+ICSLA_001	ICS late adult	ICSLA_CSD	Combined SHIRPA and Dysmorphology	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+ICSLA_001	ICS late adult	ICSLA_DXA	Body Composition (DEXA lean/fat)	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+ICSLA_001	ICS late adult	ICSLA_ECH	Echo	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+ICSLA_001	ICS late adult	ICSLA_EYE	Eye Morphology	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+ICSLA_001	ICS late adult	ICSLA_FEA	Fear Conditioning	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+ICSLA_001	ICS late adult	ICSLA_HEM	Hematology	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+ICSLA_001	ICS late adult	ICSLA_OFD	Open Field	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+ICS_001	ICS	ICS_FEA	Fear Conditioning	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+ICS_001	ICS	ICS_IMM	Immunophenotyping	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+ICS_001	ICS	ICS_ROT	Rotarod	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+ICS_001	ICS	IMPC_ABR	Auditory Brain Stem Response	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+ICS_001	ICS	IMPC_ACS	Acoustic Startle and Pre-pulse Inhibition (PPI)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+ICS_001	ICS	IMPC_CAL	Indirect Calorimetry	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+ICS_001	ICS	IMPC_CBC	Clinical Chemistry	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+ICS_001	ICS	IMPC_CSD	Combined SHIRPA and Dysmorphology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+ICS_001	ICS	IMPC_DXA	Body Composition (DEXA lean/fat)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+ICS_001	ICS	IMPC_ECG	Electrocardiogram (ECG)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+ICS_001	ICS	IMPC_ECH	Echo	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+ICS_001	ICS	IMPC_EVL	Viability E9.5 Secondary Screen	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+ICS_001	ICS	IMPC_EVM	Viability E12.5 Secondary Screen	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+ICS_001	ICS	IMPC_EYE	Eye Morphology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+ICS_001	ICS	IMPC_FER	Fertility of Homozygous Knock-out Mice	Unknown	IMPReSS: unrestricted schedule
+ICS_001	ICS	IMPC_GEL	Gross Morphology Embryo E9.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+ICS_001	ICS	IMPC_GRS	Grip Strength	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+ICS_001	ICS	IMPC_HEM	Hematology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+ICS_001	ICS	IMPC_HWT	Heart Weight	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+ICS_001	ICS	IMPC_IPG	Intraperitoneal glucose tolerance test (IPGTT)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+ICS_001	ICS	IMPC_OFD	Open Field	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+ICS_001	ICS	IMPC_PAT	Gross Pathology and Tissue Collection	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+ICS_001	ICS	IMPC_VIA	Viability Primary Screen	Preweaning	IMPReSS: unrestricted schedule; primary viability screen, scored on pups before weaning
+ICS_001	ICS	IMPC_XRY	X-ray	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+IMPC_001	IMPC Pipeline	IMPC_ABR	Auditory Brain Stem Response	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+IMPC_001	IMPC Pipeline	IMPC_ACS	Acoustic Startle and Pre-pulse Inhibition (PPI)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+IMPC_001	IMPC Pipeline	IMPC_CAL	Indirect Calorimetry	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+IMPC_001	IMPC Pipeline	IMPC_CBC	Clinical Chemistry	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+IMPC_001	IMPC Pipeline	IMPC_CSD	Combined SHIRPA and Dysmorphology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+IMPC_001	IMPC Pipeline	IMPC_DXA	Body Composition (DEXA lean/fat)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+IMPC_001	IMPC Pipeline	IMPC_ECG	Electrocardiogram (ECG)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+IMPC_001	IMPC Pipeline	IMPC_ECH	Echo	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+IMPC_001	IMPC Pipeline	IMPC_EVL	Viability E9.5 Secondary Screen	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+IMPC_001	IMPC Pipeline	IMPC_EVM	Viability E12.5 Secondary Screen	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+IMPC_001	IMPC Pipeline	IMPC_EVP	Viability E18.5 Secondary Screen	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+IMPC_001	IMPC Pipeline	IMPC_EYE	Eye Morphology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+IMPC_001	IMPC Pipeline	IMPC_FEA	Fear Conditioning	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+IMPC_001	IMPC Pipeline	IMPC_FER	Fertility of Homozygous Knock-out Mice	Unknown	IMPReSS: unrestricted schedule
+IMPC_001	IMPC Pipeline	IMPC_GEL	Gross Morphology Embryo E9.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+IMPC_001	IMPC Pipeline	IMPC_GEM	Gross Morphology Embryo E12.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+IMPC_001	IMPC Pipeline	IMPC_GEO	Gross Morphology Embryo E14.5-E15.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+IMPC_001	IMPC Pipeline	IMPC_GEP	Gross Morphology Embryo E18.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+IMPC_001	IMPC Pipeline	IMPC_GRS	Grip Strength	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+IMPC_001	IMPC Pipeline	IMPC_HEM	Hematology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+IMPC_001	IMPC Pipeline	IMPC_HWT	Heart Weight	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+IMPC_001	IMPC Pipeline	IMPC_IMM	Immunophenotyping	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+IMPC_001	IMPC Pipeline	IMPC_IPG	Intraperitoneal glucose tolerance test (IPGTT)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+IMPC_001	IMPC Pipeline	IMPC_OFD	Open Field	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+IMPC_001	IMPC Pipeline	IMPC_PAT	Gross Pathology and Tissue Collection	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+IMPC_001	IMPC Pipeline	IMPC_VIA	Viability Primary Screen	Preweaning	IMPReSS: unrestricted schedule; primary viability screen, scored on pups before weaning
+IMPC_001	IMPC Pipeline	IMPC_XRY	X-ray	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+IMPC_001	IMPC Pipeline	IMPC_YMZ	Y-maze	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+JAXLA_001	Jax late adult	JAXLA_CBC	Clinical Chemistry	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+JAXLA_001	Jax late adult	JAXLA_CSD	Combined SHIRPA and Dysmorphology	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+JAXLA_001	Jax late adult	JAXLA_DXA	Body Composition (DEXA lean/fat)	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+JAXLA_001	Jax late adult	JAXLA_ECG	Electrocardiogram (ECG)	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+JAXLA_001	Jax late adult	JAXLA_EYE	Eye Morphology	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+JAXLA_001	Jax late adult	JAXLA_GRS	Grip Strength	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+JAXLA_001	Jax late adult	JAXLA_HBD	Hole-board Exploration	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+JAXLA_001	Jax late adult	JAXLA_HEM	Hematology	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+JAXLA_001	Jax late adult	JAXLA_HWT	Heart Weight	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+JAXLA_001	Jax late adult	JAXLA_IPG	Intraperitoneal glucose tolerance test (IPGTT)	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+JAXLA_001	Jax late adult	JAXLA_LDT	Light-Dark Test	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+JAXLA_001	Jax late adult	JAXLA_OFD	Open Field - centre start	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+JAX_001	JAX Pipeline	IMPC_ABR	Auditory Brain Stem Response	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+JAX_001	JAX Pipeline	IMPC_ACS	Acoustic Startle and Pre-pulse Inhibition (PPI)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+JAX_001	JAX Pipeline	IMPC_CBC	Clinical Chemistry	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+JAX_001	JAX Pipeline	IMPC_CSD	Combined SHIRPA and Dysmorphology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+JAX_001	JAX Pipeline	IMPC_DXA	Body Composition (DEXA lean/fat)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+JAX_001	JAX Pipeline	IMPC_ECG	Electrocardiogram (ECG)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+JAX_001	JAX Pipeline	IMPC_EVL	Viability E9.5 Secondary Screen	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+JAX_001	JAX Pipeline	IMPC_EVM	Viability E12.5 Secondary Screen	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+JAX_001	JAX Pipeline	IMPC_EVO	Viability E14.5-E15.5 Secondary Screen	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+JAX_001	JAX Pipeline	IMPC_EVP	Viability E18.5 Secondary Screen	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+JAX_001	JAX Pipeline	IMPC_EYE	Eye Morphology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+JAX_001	JAX Pipeline	IMPC_FER	Fertility of Homozygous Knock-out Mice	Unknown	IMPReSS: unrestricted schedule
+JAX_001	JAX Pipeline	IMPC_GEL	Gross Morphology Embryo E9.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+JAX_001	JAX Pipeline	IMPC_GEM	Gross Morphology Embryo E12.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+JAX_001	JAX Pipeline	IMPC_GEO	Gross Morphology Embryo E14.5-E15.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+JAX_001	JAX Pipeline	IMPC_GEP	Gross Morphology Embryo E18.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+JAX_001	JAX Pipeline	IMPC_GPL	Gross Morphology Placenta E9.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+JAX_001	JAX Pipeline	IMPC_GPM	Gross Morphology Placenta E12.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+JAX_001	JAX Pipeline	IMPC_GPO	Gross Morphology Placenta E14.5-E15.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+JAX_001	JAX Pipeline	IMPC_GPP	Gross Morphology Placenta E18.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+JAX_001	JAX Pipeline	IMPC_GRS	Grip Strength	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+JAX_001	JAX Pipeline	IMPC_HEM	Hematology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+JAX_001	JAX Pipeline	IMPC_HWT	Heart Weight	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+JAX_001	JAX Pipeline	IMPC_INS	Insulin Blood Level	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+JAX_001	JAX Pipeline	IMPC_IPG	Intraperitoneal glucose tolerance test (IPGTT)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+JAX_001	JAX Pipeline	IMPC_PAT	Gross Pathology and Tissue Collection	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+JAX_001	JAX Pipeline	IMPC_VIA	Viability Primary Screen	Preweaning	IMPReSS: unrestricted schedule; primary viability screen, scored on pups before weaning
+JAX_001	JAX Pipeline	JAX_ECT	Electroconvulsive Threshold Testing	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+JAX_001	JAX Pipeline	JAX_HBD	Hole-board Exploration	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+JAX_001	JAX Pipeline	JAX_LDT	Light-Dark Test	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+JAX_001	JAX Pipeline	JAX_OFD	Open Field - centre start	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+JAX_001	JAX Pipeline	JAX_PLC	Plasma Chemistry	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+JAX_001	JAX Pipeline	JAX_ROT	Rotarod	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+JAX_001	JAX Pipeline	JAX_SLW	Sleep Wake	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+JAX_001	JAX Pipeline	JAX_TLS	Tail Suspension	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+JAX_001	JAX Pipeline	JAX_URI	Urinalysis	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+KMPCIP_001	KMPC interval pipeline	KMPCIP_CSD	Combined SHIRPA and Dysmorphology	Middle-aged adult	IMPReSS: pipeline between the early adult and late adult pipelines (scheduled procedures: week 26)
+KMPCLA_001	KMPC late adult	KMPCLA_ACS	Acoustic Startle and Pre-pulse Inhibition (PPI)	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+KMPCLA_001	KMPC late adult	KMPCLA_CBC	Clinical Chemistry	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+KMPCLA_001	KMPC late adult	KMPCLA_CSD	Combined SHIRPA and Dysmorphology	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+KMPCLA_001	KMPC late adult	KMPCLA_DXA	Body Composition (DEXA lean/fat)	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+KMPCLA_001	KMPC late adult	KMPCLA_ECG	Electrocardiogram (ECG)	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+KMPCLA_001	KMPC late adult	KMPCLA_EYE	Eye Morphology	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+KMPCLA_001	KMPC late adult	KMPCLA_FEA	Fear Conditioning	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+KMPCLA_001	KMPC late adult	KMPCLA_GRS	Grip Strength	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+KMPCLA_001	KMPC late adult	KMPCLA_HEM	Hematology	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+KMPCLA_001	KMPC late adult	KMPCLA_HWT	Heart Weight	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+KMPCLA_001	KMPC late adult	KMPCLA_IPG	Intraperitoneal glucose tolerance test (IPGTT)	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+KMPCLA_001	KMPC late adult	KMPCLA_OFD	Open Field	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+KMPCLA_001	KMPC late adult	KMPCLA_PAT	Gross Pathology and Tissue Collection	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+KMPCLA_001	KMPC late adult	KMPCLA_XRY	X-ray	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+MGP_001	MGP Select Pipeline	IMPC_ABR	Auditory Brain Stem Response	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+MGP_001	MGP Select Pipeline	IMPC_CAL	Indirect Calorimetry	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+MGP_001	MGP Select Pipeline	IMPC_CBC	Clinical Chemistry	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+MGP_001	MGP Select Pipeline	IMPC_DXA	Body Composition (DEXA lean/fat)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+MGP_001	MGP Select Pipeline	IMPC_EVL	Viability E9.5 Secondary Screen	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+MGP_001	MGP Select Pipeline	IMPC_EVO	Viability E14.5-E15.5 Secondary Screen	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+MGP_001	MGP Select Pipeline	IMPC_EYE	Eye Morphology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+MGP_001	MGP Select Pipeline	IMPC_FER	Fertility of Homozygous Knock-out Mice	Unknown	IMPReSS: unrestricted schedule
+MGP_001	MGP Select Pipeline	IMPC_GRS	Grip Strength	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+MGP_001	MGP Select Pipeline	IMPC_HEM	Hematology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+MGP_001	MGP Select Pipeline	IMPC_HIS	Histopathology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+MGP_001	MGP Select Pipeline	IMPC_HWT	Heart Weight	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+MGP_001	MGP Select Pipeline	IMPC_INS	Insulin Blood Level	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+MGP_001	MGP Select Pipeline	IMPC_IPG	Intraperitoneal glucose tolerance test (IPGTT)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+MGP_001	MGP Select Pipeline	IMPC_VIA	Viability Primary Screen	Preweaning	IMPReSS: unrestricted schedule; primary viability screen, scored on pups before weaning
+MGP_001	MGP Select Pipeline	MGP_CSD	Combined SHIRPA and Dysmorphology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+MGP_001	MGP Select Pipeline	MGP_IPG	Intraperitoneal glucose tolerance test (IPGTT)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+MGP_001	MGP Select Pipeline	MGP_MTB	Trabecular Bone MicroCT	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+MGP_001	MGP Select Pipeline	MGP_XRY	X-ray	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+RBRCLA_001	Riken late adult	RBRCLA_CBC	Clinical Chemistry	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+RBRCLA_001	Riken late adult	RBRCLA_CSD	Combined SHIRPA and Dysmorphology	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+RBRCLA_001	Riken late adult	RBRCLA_EYE	Eye Morphology	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+RBRCLA_001	Riken late adult	RBRCLA_HEM	Hematology	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+RBRCLA_001	Riken late adult	RBRCLA_HWT	Heart Weight	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+RBRCLA_001	Riken late adult	RBRCLA_OWT	Organ Weight	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+RBRCLA_001	Riken late adult	RBRCLA_PAT	Gross Pathology and Tissue Collection	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+RBRCLA_001	Riken late adult	RBRCLA_YMZ	Y-maze	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+TCPIP_001	TCP Interval Pipeline	TCPIP_CSD	Combined SHIRPA and Dysmorphology	Middle-aged adult	IMPReSS: pipeline between the early adult and late adult pipelines (scheduled procedures: week 26)
+TCPIP_001	TCP Interval Pipeline	TCPIP_GRS	Grip Strength	Middle-aged adult	IMPReSS: pipeline between the early adult and late adult pipelines (scheduled procedures: week 26)
+TCPLA_001	TCP late adult	TCPLA_CBC	Clinical Chemistry	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+TCPLA_001	TCP late adult	TCPLA_CSD	Combined SHIRPA and Dysmorphology	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+TCPLA_001	TCP late adult	TCPLA_DXA	Body Composition (DEXA lean/fat)	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+TCPLA_001	TCP late adult	TCPLA_ECG	Electrocardiogram (ECG)	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+TCPLA_001	TCP late adult	TCPLA_EYE	Eye Morphology	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+TCPLA_001	TCP late adult	TCPLA_GRS	Grip Strength	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+TCPLA_001	TCP late adult	TCPLA_HEM	Hematology	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+TCPLA_001	TCP late adult	TCPLA_HIS	Histopathology	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+TCPLA_001	TCP late adult	TCPLA_HWT	Heart Weight	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+TCPLA_001	TCP late adult	TCPLA_IPG	Intraperitoneal glucose tolerance test (IPGTT)	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+TCPLA_001	TCP late adult	TCPLA_OWT	Organ Weight	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+TCPLA_001	TCP late adult	TCPLA_XRY	X-ray	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+TCP_001	TCP Pipeline	IMPC_ABR	Auditory Brain Stem Response	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+TCP_001	TCP Pipeline	IMPC_ACS	Acoustic Startle and Pre-pulse Inhibition (PPI)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+TCP_001	TCP Pipeline	IMPC_CAL	Indirect Calorimetry	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+TCP_001	TCP Pipeline	IMPC_CBC	Clinical Chemistry	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+TCP_001	TCP Pipeline	IMPC_CSD	Combined SHIRPA and Dysmorphology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+TCP_001	TCP Pipeline	IMPC_DXA	Body Composition (DEXA lean/fat)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+TCP_001	TCP Pipeline	IMPC_ECG	Electrocardiogram (ECG)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+TCP_001	TCP Pipeline	IMPC_EVL	Viability E9.5 Secondary Screen	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+TCP_001	TCP Pipeline	IMPC_EVM	Viability E12.5 Secondary Screen	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+TCP_001	TCP Pipeline	IMPC_EVO	Viability E14.5-E15.5 Secondary Screen	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+TCP_001	TCP Pipeline	IMPC_EYE	Eye Morphology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+TCP_001	TCP Pipeline	IMPC_FEA	Fear Conditioning	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+TCP_001	TCP Pipeline	IMPC_FER	Fertility of Homozygous Knock-out Mice	Unknown	IMPReSS: unrestricted schedule
+TCP_001	TCP Pipeline	IMPC_GEL	Gross Morphology Embryo E9.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+TCP_001	TCP Pipeline	IMPC_GEM	Gross Morphology Embryo E12.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+TCP_001	TCP Pipeline	IMPC_GEO	Gross Morphology Embryo E14.5-E15.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+TCP_001	TCP Pipeline	IMPC_GEP	Gross Morphology Embryo E18.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+TCP_001	TCP Pipeline	IMPC_GPM	Gross Morphology Placenta E12.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+TCP_001	TCP Pipeline	IMPC_GPO	Gross Morphology Placenta E14.5-E15.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+TCP_001	TCP Pipeline	IMPC_GPP	Gross Morphology Placenta E18.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+TCP_001	TCP Pipeline	IMPC_GRS	Grip Strength	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+TCP_001	TCP Pipeline	IMPC_HEM	Hematology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+TCP_001	TCP Pipeline	IMPC_HIS	Histopathology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+TCP_001	TCP Pipeline	IMPC_HWT	Heart Weight	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+TCP_001	TCP Pipeline	IMPC_IPG	Intraperitoneal glucose tolerance test (IPGTT)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+TCP_001	TCP Pipeline	IMPC_LDT	Light-Dark Test	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+TCP_001	TCP Pipeline	IMPC_OFD	Open Field	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+TCP_001	TCP Pipeline	IMPC_OWT	Organ Weight	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+TCP_001	TCP Pipeline	IMPC_PAT	Gross Pathology and Tissue Collection	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+TCP_001	TCP Pipeline	IMPC_VIA	Viability Primary Screen	Preweaning	IMPReSS: unrestricted schedule; primary viability screen, scored on pups before weaning
+TCP_001	TCP Pipeline	IMPC_XRY	X-ray	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+TCP_001	TCP Pipeline	TCP_CHL	Challenge Whole Body Plethysmography	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+UCDIP_001	UCD Interval Pipeline	UCDIP_CSD	Combined SHIRPA and Dysmorphology	Middle-aged adult	IMPReSS: pipeline between the early adult and late adult pipelines (scheduled procedures: week 26)
+UCDIP_001	UCD Interval Pipeline	UCDIP_GRS	Grip Strength	Middle-aged adult	IMPReSS: pipeline between the early adult and late adult pipelines (scheduled procedures: week 26)
+UCDLA_001	UCD late adult	UCDLA_CBC	Clinical Chemistry	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+UCDLA_001	UCD late adult	UCDLA_CSD	Combined SHIRPA and Dysmorphology	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+UCDLA_001	UCD late adult	UCDLA_DXA	Body Composition (DEXA lean/fat)	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+UCDLA_001	UCD late adult	UCDLA_ECG	Electrocardiogram (ECG)	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+UCDLA_001	UCD late adult	UCDLA_EYE	Eye Morphology	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+UCDLA_001	UCD late adult	UCDLA_HEM	Hematology	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+UCDLA_001	UCD late adult	UCDLA_HIS	Histopathology	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+UCDLA_001	UCD late adult	UCDLA_HWT	Heart Weight	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+UCDLA_001	UCD late adult	UCDLA_IPG	Intraperitoneal glucose tolerance test (IPGTT)	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+UCDLA_001	UCD late adult	UCDLA_PAT	Gross Pathology and Tissue Collection	Late adult	IMPReSS schedule of the pipeline: weeks 49-80
+UCD_001	UCD Pipeline	IMPC_ABR	Auditory Brain Stem Response	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+UCD_001	UCD Pipeline	IMPC_ACS	Acoustic Startle and Pre-pulse Inhibition (PPI)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+UCD_001	UCD Pipeline	IMPC_CAL	Indirect Calorimetry	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+UCD_001	UCD Pipeline	IMPC_CBC	Clinical Chemistry	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+UCD_001	UCD Pipeline	IMPC_CSD	Combined SHIRPA and Dysmorphology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+UCD_001	UCD Pipeline	IMPC_DXA	Body Composition (DEXA lean/fat)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+UCD_001	UCD Pipeline	IMPC_ECG	Electrocardiogram (ECG)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+UCD_001	UCD Pipeline	IMPC_EVL	Viability E9.5 Secondary Screen	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+UCD_001	UCD Pipeline	IMPC_EVM	Viability E12.5 Secondary Screen	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+UCD_001	UCD Pipeline	IMPC_EVO	Viability E14.5-E15.5 Secondary Screen	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+UCD_001	UCD Pipeline	IMPC_EYE	Eye Morphology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+UCD_001	UCD Pipeline	IMPC_FEA	Fear Conditioning	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+UCD_001	UCD Pipeline	IMPC_FER	Fertility of Homozygous Knock-out Mice	Unknown	IMPReSS: unrestricted schedule
+UCD_001	UCD Pipeline	IMPC_GEL	Gross Morphology Embryo E9.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+UCD_001	UCD Pipeline	IMPC_GEM	Gross Morphology Embryo E12.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+UCD_001	UCD Pipeline	IMPC_GEO	Gross Morphology Embryo E14.5-E15.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+UCD_001	UCD Pipeline	IMPC_GEP	Gross Morphology Embryo E18.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+UCD_001	UCD Pipeline	IMPC_GPO	Gross Morphology Placenta E14.5-E15.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+UCD_001	UCD Pipeline	IMPC_GPP	Gross Morphology Placenta E18.5	Embryo	IMPReSS: embryonic schedule (E9.5-E18.5)
+UCD_001	UCD Pipeline	IMPC_GRS	Grip Strength	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+UCD_001	UCD Pipeline	IMPC_HEM	Hematology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+UCD_001	UCD Pipeline	IMPC_HIS	Histopathology	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+UCD_001	UCD Pipeline	IMPC_HWT	Heart Weight	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+UCD_001	UCD Pipeline	IMPC_IMM	Immunophenotyping	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+UCD_001	UCD Pipeline	IMPC_INS	Insulin Blood Level	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+UCD_001	UCD Pipeline	IMPC_IPG	Intraperitoneal glucose tolerance test (IPGTT)	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+UCD_001	UCD Pipeline	IMPC_LDT	Light-Dark Test	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+UCD_001	UCD Pipeline	IMPC_OFD	Open Field	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+UCD_001	UCD Pipeline	IMPC_PAT	Gross Pathology and Tissue Collection	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+UCD_001	UCD Pipeline	IMPC_VIA	Viability Primary Screen	Preweaning	IMPReSS: unrestricted schedule; primary viability screen, scored on pups before weaning
+UCD_001	UCD Pipeline	IMPC_XRY	X-ray	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+UCD_001	UCD Pipeline	UCD_HBD	Hole-board Exploration	Early adult	IMPReSS: baseline pipeline, weeks 8-17
+UCD_001	UCD Pipeline	UCD_OWT	Organ Weight	Early adult	IMPReSS: baseline pipeline, weeks 8-17

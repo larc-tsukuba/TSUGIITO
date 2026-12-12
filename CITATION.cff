@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use TSUGIITO, please cite the archived release."
-title: "TSUGIITO: Trait Screens Used to Generate hypotheses by Integrating Inter-gene evidence Through Ontologies"
-version: 1.0.0
-doi: 10.5281/zenodo.24732718
-date-released: 2026-12-02
+title: "TSUGIITO: Trait Screens Used to Guide Investigations and Identify Targeted research Opportunities"
+version: "2026.12"
+doi: 10.5281/zenodo.24732717
+date-released: 2026-12-12
 license: MIT
 repository-code: "https://github.com/larc-tsukuba/TSUGIITO"
 url: "https://larc-tsukuba.github.io/TSUGIITO/"

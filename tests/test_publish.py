@@ -1,0 +1,47 @@
+"""What may be published without the author, and the citation file of a version."""
+
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "pipeline"))
+
+pytest.importorskip("fcntl")  # the update runs on Linux only
+
+import monthly_update  # noqa: E402
+import publish_release  # noqa: E402
+
+
+def test_refusal():
+    state = {"done": {"commit": 0.1}, "stopped": False, "new_impc": False}
+    assert publish_release.refusal(state, approved=False) is None
+    assert publish_release.refusal(state | {"new_impc": True}, approved=False)
+    assert publish_release.refusal(state | {"new_impc": True}, approved=True) is None
+    for wrong in ({"stopped": True}, {"done": {}}):
+        with pytest.raises(SystemExit):
+            publish_release.refusal(state | wrong, approved=True)
+
+
+def test_only_texts_may_change_after_the_build():
+    for name, text in (("docs/index.html", True), ("README.md", True), ("notes/ROADMAP.md", True), ("docs/data/manifest.json", False),
+                       ("pipeline/build.py", False), ("pipeline/README.md", False), ("src/tsugiito/data/imsr_strains.tsv", False)):
+        assert bool(publish_release.TEXTS.match(name)) == text, name
+
+
+def test_citation():
+    text = publish_release.citation((ROOT / "CITATION.cff").read_text(encoding="utf-8"), "2027.01", "2027-01-02")
+    assert 'version: "2027.01"\n' in text and "date-released: 2027-01-02\n" in text
+    assert "doi: 10.5281/zenodo.24732717\n" in text  # the DOI of all versions
+
+
+def test_root_of_takes_the_snapshot_with_the_same_files(tmp_path):
+    head = "key\tlocation\tlocal_path\tsha256\n"
+    for month, checksum in (("2027-01", "aa"), ("2027-02", "bb")):
+        (tmp_path / month).mkdir()
+        (tmp_path / month / "data_manifest.tsv").write_text(f"{head}mgi\tdata\tmgi.rpt\t{checksum}\n")
+    wanted = tmp_path / "wanted.tsv"
+    for checksum, root in (("aa", tmp_path / "2027-01"), ("bb", tmp_path / "2027-02"), ("cc", monthly_update.DATA)):
+        wanted.write_text(f"{head}mgi\tdata\tmgi.rpt\t{checksum}\n")
+        assert monthly_update.root_of(wanted, tmp_path) == root

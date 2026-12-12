@@ -1,0 +1,17 @@
+# Words of the report the author reads (pipeline/update_report.py). The release notes are in English.
+sets:
+  cards: ホモ接合体（論文で検証した規則）
+  cards_het: ヘテロ接合体
+  cards_wide: 既知側がほかの種類のマウス（ホモ接合体）
+  cards_wide_het: 既知側がほかの種類のマウス（ヘテロ接合体）
+  cards_mgi: 既知側がMGIの論文だけ（ホモ接合体）
+  cards_mgi_het: 既知側がMGIの論文だけ（ヘテロ接合体）
+  cards_any: 胚、高齢、ヘミ接合体
+reasons:
+  MGI now reports the phenotype: MGIがその表現型を報告した
+  MGI now reports the opposite phenotype: MGIが逆向きの表現型を報告した
+  the IMPC finding is gone: IMPCの所見がなくなった
+  a gene was withdrawn or merged in MGI: 遺伝子がMGIで廃止または統合された
+  no evidence links the two genes any more: 2つの遺伝子をつなぐ根拠がなくなった
+  the evidence score fell below the threshold: 根拠のスコアが閾値を下回った
+  the report of the known gene no longer qualifies: 既知遺伝子の報告が条件を満たさなくなった

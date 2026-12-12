@@ -5,109 +5,51 @@ import gzip
 import json
 import re
 from collections import defaultdict
+from functools import lru_cache
+from itertools import combinations
 from pathlib import Path
 
 from . import io_handler
 
 RELATION_ORDER = (
-    "Direct relation", "Curated path", "Ligand–receptor", "Shared ligand",
-    "Shared receptor", "Protein family", "Shared GO-MF", "Shared pathway",
-    "Functional network", "Physical interaction",
+    "Direct relation", "Curated path", "Ligand–receptor", "Transcriptional regulation", "Protein family",
+    "Shared GO-MF", "Shared GO-CC", "Shared pathway", "Protein complex", "Physical interaction",
+    "Experimental protein links", "Co-expression",
 )
+# a protein complex, a physical interaction and an experimental STRING link are counted as one type: they record
+# the same kind of evidence, proteins that bind
+COUNTED_AS = {"Protein complex": "Physical interaction", "Experimental protein links": "Physical interaction"}
+
+
+def count_types(types):
+    """Number of relation types of a card, with the types of COUNTED_AS counted as one."""
+    return len({COUNTED_AS.get(t, t) for t in set(types).intersection(RELATION_ORDER)})
+
+
+def strength_sum(strengths):
+    """Sum of the percentiles of a card's relation types; types counted as one add the larger percentile once."""
+    best = {}
+    for kind in RELATION_ORDER:
+        if kind in strengths:
+            group = COUNTED_AS.get(kind, kind)
+            best[group] = max(strengths[kind], best.get(group, 0.0))
+    return sum(best.values())
+
+
 LABELS = {
     "不明": "Unknown", "想定できない": "Cannot infer", "並列": "Parallel",
-    "活性化": "Activation", "抑制": "Inhibition", "整合": "Consistent",
-    "不整合": "Inconsistent", "判定しない": "Not assessed",
+    "活性化": "Activation", "抑制": "Inhibition",
 }
-SEGMENTS = {"既知": "known", "関係": "relation", "未知": "unknown",
-            "仮説": "hypothesis", "予測": "prediction"}
 
-# Match complete phrases emitted by the card generator, preserving captured names.
-PHRASES = (
-    (r"(.+?)には(.+)の文献注釈がある", r"Literature annotations for \1 include \2"),
-    (r"(.+?)の対象領域に該当する文献注釈が見つからなかった",
-     r"No relevant literature annotations were found for \1"),
-    (r"(.+?)のKOで(.+)が記録されている", r"\2 was recorded in \1 knockout mice"),
-    (r"(.+?)と(.+)にはヒトのオルソログを介した機能的な関連が記録されている",
-     r"A functional association between \1 and \2 is recorded through their human orthologs"),
-    (r"(.+?)と(.+)のタンパク質の物理的相互作用がマウスで記録されている",
-     r"A physical interaction between the \1 and \2 proteins is recorded in mice"),
-    (r"(.+?)は(.+)と同じ族に属する（(.+)）", r"\1 and \2 belong to the same family (\3)"),
-    (r"(.+?)は(.+)と同じ特異的な過程に関わる（(.+)）",
-     r"\1 and \2 participate in the same specific process (\3)"),
-    (r"(.+?)は(.+)を直接制御する（(.+)）", r"\1 directly regulates \2 (\3)"),
-    (r"(.+?)（リガンド）は(.+)（受容体）に作用する（(.+)）",
-     r"The ligand \1 acts on the receptor \2 (\3)"),
-    (r"(.+?)と(.+)の間に向きまたは符号が異なる関係が記録されている",
-     r"Relationships with differing directions or signs are recorded between \1 and \2"),
-    (r"(.+?)は(.+)から始まる経路の下流にある", r"\1 is downstream in a pathway starting at \2"),
-    (r"(.+?)と(.+)は同じリガンドと受容体の系にある",
-     r"\1 and \2 are in the same ligand–receptor system"),
-    (r"(.+?)の(.+)と(.+)の(.+)に共通する機構があり、(.+)と(.+)の両方がその機構に関わる可能性がある",
-     r"\2 in \1 and \4 in \3 may share a mechanism involving both \5 and \6"),
-    (r"(.+?)と(.+)のタンパク質の相互作用が、(.+)の(.+)と(.+)の(.+)に関わる可能性がある",
-     r"The interaction between the \1 and \2 proteins may contribute to \4 in \3 and \6 in \5"),
-    (r"(.+?)の(.+)と、(.+)の(.+)は、同じ仕組みで生じているのではないか",
-     r"\2 in \1 and \4 in \3 may arise through the same mechanism"),
-    (r"(.+?)の(.+)は、(.+)による制御を介しているのではないか",
-     r"\2 in \1 may be mediated by regulation from \3"),
-    (r"(.+?)の(.+)は、(.+)による制御の下流で生じ、(.+)の(.+)の一部を担っているのではないか",
-     r"\2 in \1 may arise downstream of regulation by \3 and account for part of \5 in \4"),
-    (r"(.+?)と(.+)の関係が、(.+)の(.+)と(.+)の(.+)に関わる可能性がある",
-     r"The relationship between \1 and \2 may contribute to \4 in \3 and \6 in \5"),
-    (r"(.+?)の欠失による(.+)の一部を、(.+)の枝が担っているのではないか",
-     r"The branch involving \3 may mediate part of \2 caused by loss of \1"),
-    (r"(.+?)の効果の一部を(.+)が仲介し、仲介していなければ別の受容体が代わるのではないか",
-     r"\2 may mediate part of the effect of \1, with another receptor as a possible alternative"),
-    (r"(.+?)が担う(.+)の働きを(.+)も分担し、(.+)を欠いたときに(.+)が代わりを務めているのではないか",
-     r"\3 may share the role of \1 in \2 and compensate for the loss of \4"),
-    (r"現時点では組にする根拠がない", "The available evidence does not support pairing these genes"),
-    (r"二重KOを両方の単独KOと比較し、同じ表現型について各単独KOの効果の和からのずれを調べる",
-     "Compare the double knockout with both single knockouts for departures from additive effects on the same phenotype"),
-    (r"相互作用を選択的に損なう変異と単独KOを比較し、(.+)への影響を調べる",
-     r"Compare a mutation that selectively disrupts the interaction with single knockouts for effects on \1"),
-    (r"二重KOで(.+)単独KOより強まれば同じ仕組みへの寄与を支持し、同等なら2つは独立に(.+)に関わる",
-     r"A stronger phenotype in the double knockout than in the \1 single knockout would support a shared mechanism. A similar phenotype would suggest independent contributions to \2"),
-    (r"二重KOが下流側（(.+)）の単独KOと同じなら同じ経路を支持し、両方の単独KOから離れれば別の経路で(.+)に関わる",
-     r"If the double knockout resembles the downstream \1 single knockout, that would support a shared pathway. A difference from both single knockouts would suggest separate pathways affecting \2"),
-    (r"単独KOの結果と二重KOの結果を比較すると、両遺伝子が(.+)に及ぼす影響を検討できる",
-     r"Compare the single and double knockouts to assess the effects of both genes on \1"),
-    (r"二重KOで(.+)単独KOの表現型が弱まればこの枝の寄与を支持し、同等なら(.+)は必須ではなく、別の枝が代わる",
-     r"A weaker phenotype in the double knockout than in the \1 single knockout would support this branch's contribution. A similar phenotype would suggest that another branch can compensate for \2"),
-    (r"二重KOで(.+)単独KOの表現型が変わらなければ(.+)は必須ではなく別の受容体が代わり、弱まれば(.+)が仲介している",
-     r"An unchanged phenotype relative to the \1 single knockout would suggest that another receptor can compensate for \2. A weaker phenotype would support mediation by \3"),
-    (r"二重KOが(.+)単独KOより重ければ分担を支持し、同等なら(.+)は代わりを務めておらず、(.+)の(.+)は別の仕組みによる。その場合、同じ族の残りの遺伝子が次の候補になる",
-     r"A more severe double knockout than the \1 single knockout would support a shared role. A similar phenotype would suggest that \2 does not compensate and that \4 in \3 arises through a separate mechanism. Other family members would then be candidates"),
-    (r"不明。共有する注釈から制御の向きと符号は決まらない",
-     "Unknown. Shared annotations do not establish the direction or sign of regulation"),
-    (r"不明。記録された向きまたは符号が一つに定まらない",
-     "Unknown. The recorded direction or sign is ambiguous"),
-    (r"想定できない。向きと符号の記録がない", "Cannot infer. No direction or sign is recorded"),
-    (r"(.+)。共通表現型（(.+)）の向きに基づく整合性は判定しない",
-     r"\1. Consistency with the direction of the shared phenotype (\2) was not assessed"),
-    (r"(.+)。単独KOが同じ向き（(.+)）に動く観察と整合する",
-     r"\1. This is consistent with both single knockouts changing in the same direction (\2)"),
-    (r"(.+)。単独KOは逆向きと予想され、どちらも(.+)である観察と整合しない。共通表現型はこの辺を介さない別の経路によるか、関係が単調でない可能性がある",
-     r"\1. Opposite changes are expected in the single knockouts, which conflicts with observing \2 in both. The phenotype may arise through another pathway or the relationship may be non-monotonic"),
-)
 LINES = re.compile(r"<br\s*/?>", re.IGNORECASE)
 
 EVIDENCE_PHRASES = (
-    (r"ヒトのオルソログ、スコア、共引用を含まない", "human orthologs, score, no co-citation"),
-    (r"ヒトのオルソログ", "human orthologs"),
-    (r"スコア([+-]?[0-9]+(?:\.[0-9]+)?)、対応する陰性対照の第([0-9]+(?:\.[0-9]+)?)百分位",
-     r"score \1; percentile \2 of matched negatives"),
-    (r"スコア(?=[+-]?[0-9])", "score "),
-    (r"CoExpressDBのz値", "CoExpressDB z"),
-    (r"細胞種間の発現相関", "expression correlation across cell types"),
     (r"共通用語(1)件", r"\1 shared term"),
     (r"共通用語([0-9]+)件", r"\1 shared terms"),
     (r"ほかの構成遺伝子：\s*", "other member genes: "),
     (r"(上流|下流)側の([^は]+)は([^の]+)の([^、。；]+)", r"\1 \2 is \4 of \3"),
     (r"上流(?= )", "upstream"),
     (r"下流(?= )", "downstream"),
-    (r"同じリガンド（([^）]+)）に対応する受容体", r"receptors for the same ligands (\1)"),
-    (r"同じ受容体（([^）]+)）に対応するリガンド", r"ligands for the same receptors (\1)"),
     (r"リガンド", "ligand"),
     (r"受容体", "receptor"),
     (r"文献の共引用を含む", "includes literature co-citation"),
@@ -118,6 +60,7 @@ EVIDENCE_PHRASES = (
     (r"年の記録なし", "year not recorded"),
     (r"（([0-9]{4})年）", r" (\1)"),
     (r"([→⊣])（([＋−])）", r"\1 (\2) "),
+    (r"→（符号不明）", "→ (sign unknown) "),
     (r"〔([^〕]+)〕", r" [\1]"),
     (r"(?<=[\w)])（", " ("),
     (r"。(?=\[PMID )", ". "),
@@ -136,257 +79,409 @@ def translate_evidence(text):
     return text.translate(EVIDENCE_CHARACTERS)
 
 
-def translate(text):
-    text = text.replace("表現型に関する働き", "phenotype-related functions")
-    text = text.replace("Ensemblのパラログ", "Ensembl paralogs")
-    text = text.replace("並列。同じ出力に向かうと想定する。", "Parallel regulation is assumed to converge on the same output。")
-    prefix = ""
-    if text.startswith("制御構造とは整合しない点に注意。"):
-        prefix = "This is inconsistent with the regulatory structure. "
-        text = text.removeprefix("制御構造とは整合しない点に注意。")
-    for pattern, replacement in PHRASES:
-        if match := re.fullmatch(pattern, text.removesuffix("。")):
-            return prefix + translate_evidence(match.expand(replacement)) + "."
-    return prefix + translate_evidence(text)
 
 
-DIRECTED_EDGE = re.compile(r"(\S+?)\s*([→⊣])\s*\(([+−])\)\s*(\S+)")
-KNOWN_TERMS_SHOWN = 3
 
 
-def known_terms(card):
-    """Literature-annotated phenotypes of the literature gene, as listed in its known evidence."""
-    names = [segment.split(". [PMID")[0] for item in card.get("known_evidence", [])
-             for segment in item["text"].split("; ") if ". [PMID" in segment]
-    names = list(dict.fromkeys(names))[:KNOWN_TERMS_SHOWN]
-    if len(names) <= 1:
-        return names[0] if names else ""
-    return ", ".join(names[:-1]) + " and " + names[-1]
 
 
-def directed_hypothesis(card):
-    """Hypothesis for a card whose relation has a single direction and sign, written to explain the finding in the
-    underexplored gene: the loss of that gene is followed through the signed relation to the literature gene,
-    whose knockout phenotype is known. Returns None when the card has no single directed, signed relation."""
-    match = DIRECTED_EDGE.fullmatch(card.get("structure", "").strip())
-    if card.get("structure_type") not in ("Activation", "Inhibition") or not match:
+
+
+
+
+
+
+
+
+MEASURE_TABLE = Path(__file__).resolve().parent / "data" / "continuous_measures.tsv"
+PARAMETER_TABLE = Path(__file__).resolve().parent / "data" / "impc_parameters.tsv"
+ALLELE_TABLE = Path(__file__).resolve().parent / "data" / "imsr_alleles.tsv"
+STRAIN_TABLE = Path(__file__).resolve().parent / "data" / "imsr_strains.tsv"
+NO_MOUSE = "IMSR lists no {k} mouse, so this relation cannot be tested by a cross with the strains IMSR lists."
+
+
+def read_measures(path=MEASURE_TABLE):
+    """{MP term: (parameter name, procedure name)} from the measure table; lines starting with # are provenance."""
+    with open(path, encoding="utf-8", newline="") as handle:
+        lines = [line for line in handle if not line.startswith("#")]
+    return {row["mp_term_id"]: (row["parameter_name"], row["procedure_name"])
+            for row in csv.DictReader(lines, delimiter="\t")}
+
+
+def read_alleles(path=ALLELE_TABLE):
+    """{MGI identifier: the kinds of mouse IMSR lists}; lines starting with # are provenance."""
+    with open(path, encoding="utf-8", newline="") as handle:
+        lines = [line for line in handle if not line.startswith("#")]
+    return {row["mgi_id"]: frozenset(row["kinds"].split(",")) for row in csv.DictReader(lines, delimiter="\t")}
+
+
+def read_parameters(path=PARAMETER_TABLE):
+    """{(MGI identifier, MP term): (parameter name, data type)} of the call IMPC made for that gene and term;
+    lines starting with # are provenance."""
+    with open(path, encoding="utf-8", newline="") as handle:
+        lines = [line for line in handle if not line.startswith("#")]
+    return {(row["mgi_id"], row["mp_term_id"]): (row["parameter_name"], row["data_type"])
+            for row in csv.DictReader(lines, delimiter="	")}
+
+
+@lru_cache(maxsize=None)
+def release_measures():
+    return read_measures(MEASURE_TABLE)
+
+
+@lru_cache(maxsize=None)
+def release_parameters():
+    return read_parameters(PARAMETER_TABLE)
+
+
+def strain_snapshot_date(path=STRAIN_TABLE):
+    """The day IMSR was read, from the provenance comment of the strain table, so that the page and the table
+    cannot disagree about it: what a card says about a strain holds for that day alone."""
+    with open(path, encoding="utf-8") as handle:
+        for line in handle:
+            if not line.startswith("#"):
+                break
+            if found := re.search(r"\d{4}-\d{2}-\d{2}", line):
+                return found.group()
+    raise ValueError(f"The provenance comment of {path} names no day")
+
+
+def read_strains(path=STRAIN_TABLE):
+    """{(MGI identifier, kind): the strains IMSR listed}; lines starting with # are provenance.
+
+    Each entry holds the few strains the table names, in the order it names them, and `total`, how many strains
+    of that kind the snapshot held. The difference is what a card reports as not named.
+    """
+    with open(path, encoding="utf-8", newline="") as handle:
+        lines = [line for line in handle if not line.startswith("#")]
+    strains = {}
+    for row in csv.DictReader(lines, delimiter="\t"):
+        entry = strains.setdefault((row["mgi_id"], row["kind"]), {"total": int(row["total"]), "strains": []})
+        entry["strains"].append({"strain": row["strain"], "states": row["states"].split("|"),
+                                 "repository": row["repository"], "url": row["url"]})
+    return strains
+
+
+@lru_cache(maxsize=None)
+def release_alleles():
+    return read_alleles(ALLELE_TABLE)
+
+
+@lru_cache(maxsize=None)
+def release_strains():
+    return read_strains(STRAIN_TABLE)
+
+
+def mice(card, side, kind):
+    """The strains a card names for one experiment: which gene to order, of which kind, and where they are held.
+
+    `side` is "known" or "unknown". Returns None when the gene has no strain of that kind in the snapshot, which
+    is how a card says nothing rather than claiming that no mouse exists.
+    """
+    mgi_id = card.get(f"{side}_mgi")
+    entry = release_strains().get((mgi_id, kind))
+    if entry is None:
         return None
-    source, arrow, _, target = match.groups()
-    u, k, phenotype = card["unknown_gene"], card["known_gene"], card["mp_term_name"]
-    if {source, target} != {u, k}:
-        return None
-    seen = known_terms(card) or phenotype
-    finding = "the same finding" if seen == phenotype else phenotype
-    # the audited mechanism (directed-card audit) replaces "activates"/"inhibits" where the papers show something
-    # more specific, such as transcription, stabilisation, relocalisation or degradation
-    mechanism = card.get("mechanism")
-    if arrow == "→" and source == u:
-        opening = (f"{mechanism}. Loss of {u} may weaken this effect on {k}." if mechanism
-                   else f"Loss of {u} may reduce its activation of {k}.")
-        return f"{opening} Because {k} knockout mice show {seen}, this could explain {finding} in {u} knockout mice."
-    if arrow == "→":
-        opening = mechanism or f"{k} activates {u}"
-        return (f"{opening}, and {k} knockout mice show {seen}. Loss of {u} may remove the part of the "
-                f"action of {k} that passes through {u}, which could explain {finding} in {u} knockout mice.")
-    if mechanism:
-        lead = (f"{mechanism}. Loss of {u} may lift this effect and so increase {k}" if source == u
-                else f"{mechanism}, so loss of {k} would increase {u}, whereas loss of {u} removes it")
-    else:
-        lead = (f"Loss of {u} may release its inhibition of {k} and so increase the activity of {k}" if source == u
-                else f"{k} inhibits {u}, so loss of {k} would increase the activity of {u}, whereas loss of {u} removes it")
-    if card.get("consistency") == "Inconsistent":
-        return (f"{lead}, which would be expected to give the opposite of the {k} knockout phenotype ({seen}). "
-                f"Because {u} knockout mice show {phenotype} as well, the finding may arise through another pathway.")
-    active = k if source == u else u
-    return (f"{lead}. Because {k} knockout mice also show {seen}, too much as well as too little activity of "
-            f"{active} may disturb this trait, which could explain {finding} in {u} knockout mice.")
+    return {"gene": card[f"{side}_gene"], "mgi": mgi_id, "kind": kind,
+            "total": entry["total"], "strains": entry["strains"]}
 
 
-def _shared_partners(card, kind):
-    """Receptors (for shared-receptor ligands) or ligands (for shared-ligand receptors) named in the evidence."""
-    for item in card.get("linking_evidence", []):
-        if item["type"] == kind and (match := re.search(r"same (?:receptors|ligands) \(([^)]+)\)", item["text"])):
-            return match[1]
+def measured(card):
+    """What to read in the cross, as (verb, name): the IMPC parameter whose own significant call of this gene
+    produced the finding, and the verb that fits it.
+
+    Which parameter produced a call belongs to the gene and the term together, not to the term alone, so the
+    gene's own one comes first. Where IMPC has no row for the pair, the term-level table of continuous
+    parameters answers, and failing that the phenotype itself is named. A parameter IMPC records as a measured
+    value is measured; one it scores, such as a gross-pathology observation of an organ, is scored. A card asks
+    for no number where IMPC recorded none: a phenotype can be the presence of an abnormality as much as a
+    value, and the cross reads it as IMPC reads it.
+    """
+    entry = release_parameters().get((card.get("unknown_mgi"), card.get("mp_term_id")))
+    if entry:
+        name, data_type = entry
+        return ("measure" if data_type == "unidimensional" else "score"), name
+    measure = release_measures().get(card.get("mp_term_id"))
+    if measure:
+        return "measure", measure[0]
+    return "score", card["mp_term_name"]
+
+
+def carrier(card):
+    """The mouse the researcher already has: the underexplored gene in the zygosity IMPC recorded."""
+    if card.get("unknown_zygosity") == "heterozygote":
+        return f"heterozygous {card['unknown_gene']} knockout"
+    return f"{card['unknown_gene']} knockout"
+
+
+def genotype(gene, kind, het=False):
+    """The genotype in the short form a reader can scan: Maf +/-, Irf4 -/-, Irf4 fl/fl, Tg(Maf).
+
+    The gene symbol carries the alleles, as MGI writes an allele symbol (nomenclature rules 3.1.2 and 3.1.3:
+    the mutant symbol and the wild-type + are superscripts of the gene symbol); the web page sets the symbol
+    in italics and raises the alleles. A transgene is a random insertion and not an allele of the gene, so it
+    takes the form MGI gives it (rule 4.1) and no italics.
+    """
+    if kind == "null":
+        return f"{gene} +/−" if het else f"{gene} −/−"
+    if kind == "conditional":
+        return f"{gene} fl/fl"
+    return f"Tg({gene})"
+
+
+def mouse(card, side, kind, het=False):
+    """One mouse of a cross: its genotype, the IMSR page of its gene, and the strains the snapshot named."""
+    mgi_id = card.get(f"{side}_mgi")
+    entry = release_strains().get((mgi_id, kind))
+    return {"label": genotype(card[f"{side}_gene"], kind, het), "mgi": mgi_id,
+            "strains": entry["strains"] if entry else [], "total": entry["total"] if entry else 0}
+
+
+def known_het(card):
+    """Whether the known gene keeps one working copy in the cross: the zygosity its phenotype was reported in.
+
+    `known_reports` holds the MGI reports of the card's phenotype by the genotype each was made in, so a
+    phenotype reported in homozygotes is compared in homozygotes and one reported only in heterozygotes is
+    compared in heterozygotes: the cross then asks what the evidence the card cites actually recorded. A report
+    in a hemizygote or in a conditional knockout names no zygosity this cross can set, so those keep the
+    zygosity of the underexplored gene, as before.
+
+    The same null strain is ordered either way, because IMSR records the kind of mouse and not the zygosity
+    (`release_strains` is keyed by kind): this decides which littermates to compare, not which mouse to order.
+
+    A card without the field at all is one of the sets of groups 1 and 2, which are built from the homozygous
+    literature alone (the `Homozygote` class of pipeline/build.py), so the known gene is homozygous there. The
+    cards of groups 3 to 5 get `known_reports` after `build-web` has run, and the pipeline recomputes their
+    designs once it has been added.
+    """
+    reports = card.get("known_reports")
+    if reports is None:  # groups 1 and 2: homozygous reports are the only literature behind them
+        return False
+    if "Homozygote" in reports:
+        return False
+    if "Heterozygote" in reports:
+        return True
+    return card.get("unknown_zygosity") == "heterozygote"
+
+
+def tissue_first(card):
+    """Whether the tissue-limited experiment comes before the whole-animal cross: the known gene's phenotype is
+    reported in a conditional knockout alone, so that experiment, and not the cross of two whole-animal
+    mutants, is the one the cited evidence was recorded in. The whole-animal cross stays, as the next
+    experiment, since IMSR lists a knockout line for the gene either way."""
+    return set(card.get("known_reports") or {}) == {"Conditional knockout"}
+
+
+def genotypes(card, known_kinds):
+    """Which mice to cross, named after the mice IMSR lists for the known gene.
+
+    Returns the sentence as parts (text and mice) and the word for the combined genotype. Returns None when
+    IMSR lists no mouse of the known gene that the design could use.
+
+    The sentence names the genotypes to compare and not how many generations they take: the two genes can carry
+    different zygosities, and only a cross of two heterozygotes puts all of them in one litter at equal
+    frequencies.
+    """
+    k = card["known_gene"]
+    het = card.get("unknown_zygosity") == "heterozygote"
+    verb, measure = measured(card)
+    carrier_mouse = mouse(card, "unknown", "null", het)
+    if "null" in known_kinds:
+        parts = ["Cross ", carrier_mouse, " with ", mouse(card, "known", "null", known_het(card)),
+                 f" and {verb} {measure} in each littermate genotype: wild type, both single mutants and the "
+                 "double mutant."]
+        return parts, "double mutant"
+    if "conditional" in known_kinds:
+        # the knockout of the known gene is limited to one tissue, so the cross is written as the four groups
+        # it compares; what it tests is the function of that gene in that tissue, not in the whole animal
+        return ([f"IMSR lists no global knockout line for {k}. Make tissue-limited knockout mice from ",
+                 mouse(card, "known", "conditional"), " and a tissue Cre line, cross them with ",
+                 carrier_mouse, f", then compare {measure} across all four groups: control, each single "
+                 "mutant and the double mutant."],
+                "double mutant")
     return None
 
 
-def undirected_hypothesis(card):
-    """Hypothesis for a card whose relation has no single direction, rewritten from the translated symmetric template
-    so that it explains the finding in the underexplored gene: the two genes share an element, the literature gene's
-    knockout phenotype is known, and the finding follows if loss of the underexplored gene disturbs the same element.
-    For a protein family with parallel structure, the finding is read as the literature gene, still present, not
-    fully taking over the role of the underexplored gene. Returns None when no template applies."""
-    u, k, phenotype = card["unknown_gene"], card["known_gene"], card["mp_term_name"]
-    text = card.get("hypothesis", "")
-    seen = known_terms(card) or phenotype
-    known = f"{k} knockout mice show {seen}"
-    end = f"this could explain {phenotype} in {u} knockout mice."
-    names = rf"(?:{re.escape(u)} and {re.escape(k)}|{re.escape(k)} and {re.escape(u)})"
-    if match := re.fullmatch(rf"{names} both take part in (.+), so they may act together in .+\.", text):
-        return f"{u} and {k} both take part in {match[1]}, and {known}. If loss of {u} also disturbs this pathway, {end}"
-    if match := re.fullmatch(rf"{names} share (.+), so they may act together in .+\.", text):
-        return f"{u} and {k} share {match[1]}, and {known}. If loss of {u} removes the same activity, {end}"
-    if match := re.fullmatch(rf"{names} are both (.+), so they may act together in .+\.", text):
-        return f"{u} and {k} are both {match[1]}, and {known}. If {u} acts as {k} does in this trait, {end}"
-    if match := re.fullmatch(rf"{names} (belong to the same family \(.+\)|are paralogs), so they may have overlapping roles in .+\.",
-                             text):
-        return f"{u} and {k} {match[1]}, and {known}. If {u} has a role like that of {k} in this trait, {end}"
-    if match := re.fullmatch(rf"{names} are receptors for the same ligands \((.+)\), so they may act through the same signal in .+\.",
-                             text):
-        return (f"{u} and {k} are receptors for the same ligands ({match[1]}), and {known}. If loss of {u} reduces the "
-                f"response to these ligands, {end}")
-    if re.fullmatch(rf"{re.escape(u)} may share the role of {re.escape(k)} in .+ and compensate for the loss of "
-                    rf"{re.escape(k)}\.", text):
-        family = next((item["text"].split(";")[0].strip() for item in card.get("linking_evidence", [])
-                       if item["type"] == "Protein family"), "")
-        relation = ("are paralogs" if not family or family.startswith("Ensembl paralogs")
-                    else f"belong to the same family ({family})")
-        return (f"{u} and {k} {relation}, and {known}. {u} knockout mice show {phenotype} although {k} is still "
-                f"present, so {k} does not fully take over this role. If the two genes share the role, the double "
-                f"knockout should be more severe than either single knockout.")
-    if re.fullmatch(rf"The interaction between the {names} proteins may contribute to .+\.", text):
-        return f"The {u} and {k} proteins interact, and {known}. If loss of {u} disrupts this interaction, {end}"
-    if re.fullmatch(rf"{re.escape(u)} may mediate part of the effect of {re.escape(k)}, with another receptor as a "
-                    r"possible alternative\.", text):
-        if card.get("top_relation") == "Shared receptor" and (receptors := _shared_partners(card, "Shared receptor")):
-            return (f"{u} and {k} are ligands of the same receptors ({receptors}), and {known}. If loss of {u} reduces "
-                    f"signalling through these receptors, {end}")
-        if card.get("top_relation") == "Shared ligand" and (ligands := _shared_partners(card, "Shared ligand")):
-            return (f"{u} and {k} are receptors for the same ligands ({ligands}), and {known}. If loss of {u} reduces "
-                    f"the response to these ligands, {end}")
-    return None
+# relation types that get an experiment: those where a cross answers the question the relation itself raises
+DESIGN_RELATIONS = ("Protein family", "Protein complex", "Physical interaction", "Experimental protein links",
+                    "Direct relation", "Ligand–receptor", "Transcriptional regulation", "Shared pathway",
+                    "Co-expression")
+
+# what a cross asks, by the relation that links the two genes. The relation decides the question, not the
+# result: TSUGIITO proposes experiments and does not say how likely each outcome is.
+RESEARCH_QUESTIONS = {
+    "Protein family": "Is there functional redundancy between the two genes?",
+    "Protein complex": "Do the two genes act together as members of one complex?",
+    "Physical interaction": "Does the interaction between the two proteins contribute to the phenotype of the "
+                            "animal?",
+    "Experimental protein links": "Does the experimental link between the two proteins contribute to the "
+                                  "phenotype of the animal?",
+    "Ligand–receptor": "Do the two genes control the phenotype through the same signalling axis?",
+    "Transcriptional regulation": "Does the transcriptional control of one gene by the other contribute to the "
+                                  "phenotype?",
+    "Direct relation": "Does the recorded relation between the two genes contribute to the phenotype?",
+    "Shared pathway": "Do the two genes contribute to the phenotype through a shared pathway?",
+    "Co-expression": "Do the two co-expressed genes functionally interact to regulate the phenotype?",
+}
+
+# The patterns a measured value could fall into, with the readings each one would be consistent with. The list
+# is the same on every card, because the relation decides what a cross asks and not how likely an outcome is.
+# The four are examples rather than a complete or exclusive classification: synergy is read against an additive
+# expectation on a chosen scale, and a value close to a single mutant does not by itself establish masking.
+# Every reading is a hypothesis to test, never a result.
+OUTCOME_PATTERNS = (
+    ("up", "Stronger than both single mutants", "Additivity or synergy"),
+    ("same", "Similar to one or both single mutants", "Masking epistasis or a shared functional mechanism"),
+    ("back", "Closer to wild type than both single mutants", "Suppression or opposing effects"),
+    ("only", "Abnormal only in the double mutant", "Synthetic phenotype, possibly due to functional redundancy"),
+)
 
 
-COMPARE = "Compare wild type, both single knockouts and the double knockout for {p}, at the same age and sex."
-NOT_INFORMATIVE = "If a single knockout already reaches the limit of the measurement, the comparison cannot decide."
-
-
-def double_knockout_reading(card):
-    """How a double knockout would be read, for the relation types that imply a specific reading (DKO_DESIGN in the
-    web page). Outcomes are stated as consistent or not with one simple model, never as proof of a pathway layout,
-    and the case the comparison cannot decide is named. Returns None for other relation types."""
-    u, k, p = card["unknown_gene"], card["known_gene"], card["mp_term_name"]
+def design_relation(card):
+    """The relation type the crosses of a card are written for. Every card linked by a type that gets an
+    experiment carries one, whatever its top relation: the top relation where it gets an experiment, otherwise
+    the first such type of RELATION_ORDER on the card. None for a card linked only by shared GO terms (or by
+    nothing that is counted), which gets no experiment."""
     top = card.get("top_relation")
-    compare = COMPARE.format(p=p)
-    if top in DIRECTED:
-        match = DIRECTED_EDGE.fullmatch(card.get("structure", "").strip())
-        down = match[4] if match and {match[1], match[4]} == {u, k} else None
-        model = (f"a simple model in which {match[1]} acts through {down}" if down
-                 else "a simple model in which the two genes act in one pathway")
-        like = f"the {down} single knockout" if down else "one of the single knockouts"
-        conflict = (f" The shared phenotype already conflicts with this model, so a double knockout unlike {like} "
-                    f"would favour another pathway." if card.get("consistency") == "Inconsistent" else "")
-        return (f"{compare} A double knockout like {like} is consistent with {model}. A more severe phenotype suggests "
-                f"additional routes, and a milder one (suppression) is not explained by this model.{conflict} "
-                f"{NOT_INFORMATIVE}")
-    if top == "Protein family":
-        return (f"{compare} A double knockout more severe than expected from adding the two single-knockout effects is "
-                f"consistent with a shared role; a roughly additive change suggests separate contributions. A milder "
-                f"double knockout (suppression), or single knockouts that change the trait in opposite directions, "
-                f"is not covered by this reading. {NOT_INFORMATIVE}")
-    if top in ("Shared receptor", "Shared ligand"):
-        partner = "receptors" if top == "Shared receptor" else "ligands"
-        return (f"{compare} A double knockout more severe than either single knockout is consistent with both genes "
-                f"acting in parallel through the shared {partner}; a phenotype like one single knockout is also consistent "
-                f"with only that gene acting through them, or with a trait already at its limit. A milder double knockout (suppression) is not covered by "
-                f"this reading. {NOT_INFORMATIVE}")
-    if top == "Physical interaction":
-        return (f"Compare a mutation that selectively disrupts the {u}–{k} interaction with wild type and the {u} "
-                f"single knockout for {p}. A similar phenotype is consistent with the interaction mediating the finding, "
-                f"provided the mutation disrupts the interaction and spares other functions of {u}; a weaker one "
-                f"suggests that {u} also acts through other functions.")
+    if "linking_evidence" not in card:  # a card given by its top relation alone
+        return top if top in DESIGN_RELATIONS else None
+    types = {item["type"] for item in card["linking_evidence"]}
+    if top in DESIGN_RELATIONS and top in types:
+        return top
+    return next((kind for kind in RELATION_ORDER if kind in DESIGN_RELATIONS and kind in types), None)
+
+
+def outcome_patterns(card):
+    """The patterns the measured values could fall into, as (sign, outcome, interpretation). None for the
+    cards that get no experiment."""
+    if design_relation(card) is None:
+        return None
+    return list(OUTCOME_PATTERNS)
+
+
+# a single signed edge as recorded in the `structure` field, for example "Nfe2l2 → (+) Maf"
+DIRECTED_EDGE = re.compile(r"(\S+?)\s*([→⊣])\s*\(([+−])\)\s*(\S+)")
+
+
+def downstream(card):
+    """The gene the relation points at, when the card's relation has a direction between its two genes."""
+    if design_relation(card) not in DIRECTED:
+        return None
+    match = DIRECTED_EDGE.fullmatch(card.get("structure", "").strip())
+    if match and {match[1], match[4]} == {card["unknown_gene"], card["known_gene"]}:
+        return match[4]
     return None
 
 
-def with_directed_hypothesis(card):
-    """The card with its hypothesis written to explain the finding in the underexplored gene, when a rule applies
-    (through the signed relation for directed cards, through the shared element otherwise), and with the
-    double-knockout reading of its relation type."""
-    # both fields are recomputed from the structured fields for every card, so any pipeline gives the same text
-    text = directed_hypothesis(card) or structured_hypothesis(card)
-    reading = double_knockout_reading(card) or GENERIC_PREDICTION
-    return dict(card, hypothesis=text, prediction=reading)
+def in_one_tissue(card, double):
+    """A second experiment, where the known gene is removed only in the tissue the finding appears in."""
+    het = card.get("unknown_zygosity") == "heterozygote"
+    verb, measure = measured(card)
+    return (["Cross ", mouse(card, "unknown", "null", het), " with ", mouse(card, "known", "conditional"),
+             f" and a tissue Cre line, then {verb} {measure} in the double mutant and in the tissue "
+             "knockout alone."],
+            [("same", f"Similar to the {double}", "Tissue-specific interaction"),
+             ("none", "No further change", "No interaction in this tissue, or too few animals")])
+
+
+def rescue(card, known_kinds):
+    """A second experiment, where extra copies of the known gene are put back. Only for a relation that points
+    at the known gene, since the point is to raise the gene the underexplored one is thought to act through."""
+    k = card["known_gene"]
+    if "overexpression" not in known_kinds or downstream(card) != k:
+        return None
+    het = card.get("unknown_zygosity") == "heterozygote"
+    verb, measure = measured(card)
+    return (["Cross ", mouse(card, "unknown", "null", het), " with ", mouse(card, "known", "overexpression"),
+             f" and {verb} {measure}."],
+            [("back", "Back towards wild type", f"Dosage dependence on {k}"),
+             ("none", "Unchanged", f"No rescue by {k}, or too few animals")])
+
+
+def extra_copies(card, unknown_kinds):
+    """A second experiment, where the underexplored gene is raised instead of lowered. Only for a relation with
+    a direction, since without one there is nothing to predict from raising the gene."""
+    u, k = card["unknown_gene"], card["known_gene"]
+    if "overexpression" not in unknown_kinds or design_relation(card) not in DIRECTED:
+        return None
+    verb, measure = measured(card)
+    return (["Compare ", mouse(card, "unknown", "overexpression"),
+             f" with wild type and {verb} {measure}."],
+            [("back", f"Opposite to the {u} knockout", f"Dosage dependence on {u}"),
+             ("none", "No change", "No gain-of-function effect, or too few animals")])
+
+
+def sentence(parts):
+    """The parts of a cross as plain text, for the places that carry no markup."""
+    return "".join(part if isinstance(part, str) else part["label"] for part in parts)
+
+
+def design(card):
+    """The experiments a card proposes with the mice IMSR lists: each one short sentence naming the cross, with
+    the mice as genotypes that link to IMSR, and the patterns its result could fall into. Returns None for the
+    relation types the web page shows no design for.
+
+    The first experiment crosses the two mutants. Where IMSR lists more than a knockout, further experiments
+    follow: the known gene removed in one tissue, extra copies of the known gene put back, and the underexplored
+    gene raised instead of lowered. A card whose known gene carries the phenotype in a conditional knockout
+    alone leads with the tissue-limited experiment instead (`tissue_first`) and keeps the whole-animal cross
+    next, so that the experiment the cited evidence was recorded in comes first.
+
+    The sentence returned alongside the experiments is the first one of them.
+    """
+    if outcome_patterns(card) is None:  # a relation type that gets no experiment
+        return None
+    # a gene with no row in the table was not covered by the snapshot; the design then names no resource at all
+    known_kinds = release_alleles().get(card.get("known_mgi"))
+    covered = known_kinds is not None
+    plan = genotypes(card, known_kinds if covered else frozenset({"null"}))
+    if plan is None:
+        return NO_MOUSE.format(k=card["known_gene"]), []
+    parts, double = plan
+    designs = [(parts, outcome_patterns(card))]
+    if covered:
+        unknown_kinds = release_alleles().get(card.get("unknown_mgi")) or frozenset()
+        if {"null", "conditional"} <= known_kinds:
+            designs.append(in_one_tissue(card, double))
+            if tissue_first(card):
+                # the cited evidence was recorded in a conditional knockout, so that experiment leads
+                designs[0], designs[1] = designs[1], designs[0]
+        designs.extend(filter(None, (rescue(card, known_kinds), extra_copies(card, unknown_kinds))))
+    return sentence(designs[0][0]), [{"cross": sentence(steps), "parts": steps,
+                              "outcomes": [{"sign": sign, "outcome": outcome, "interpretation": reading}
+                                           for sign, outcome, reading in outcomes]}
+                             for steps, outcomes in designs]
+
+
+
+
+def with_experiment(card):
+    """The card with the experiment its relation type implies: the question the cross asks, the crosses themselves
+    and the patterns their results could fall into. The card carries no written hypothesis; the reader reads the
+    evidence and the recorded relation and decides what to test."""
+    # computed from the structured fields for every card, so any pipeline gives the same text
+    cross, designs = design(card) or (GENERIC_PREDICTION, [])
+    return dict(card, prediction=cross, designs=designs,
+                research_question=RESEARCH_QUESTIONS.get(card.get("top_relation"), ""))
+
+
+
+
 
 
 DIRECTED_MIDDLE_STRENGTH = 0.5  # directed relations carry the middle within-type strength (S1 Text, section 9)
-GENERIC_PREDICTION = ("Compare the double knockout with both single knockouts for departures from additive effects "
+# one sentence for every card: the two genes can carry different zygosities, so the text names the mutants and
+# not the number of working copies each one keeps
+GENERIC_PREDICTION = ("Compare the double mutant with both single mutants for departures from additive effects "
                       "on the same phenotype.")
 
 
-def _first_item(card, kind):
-    """The first named element of one relation type in the linking evidence (text before ';')."""
-    for item in card.get("linking_evidence", []):
-        if item["type"] == kind:
-            return item["text"].split(";")[0].strip()
-    return ""
 
 
-# relation types that name an element a hypothesis can reason from, in the order used to choose the basis
-HYPOTHESIS_BASIS = ("Direct relation", "Ligand–receptor", "Shared ligand", "Shared receptor", "Protein family",
-                    "Shared GO-MF", "Shared pathway", "Physical interaction")
 
 
-def structured_hypothesis(card):
-    """Hypothesis of a card without a single directed, signed relation, computed from the card's structured fields
-    only (relation types present, their first named element, the literature gene's known phenotypes), so that the
-    same card always receives the same text whatever pipeline produced it. The basis is the first relation type of
-    HYPOTHESIS_BASIS present on the card; a card linked only by the functional network gets no hypothesis ("")."""
-    u, k, phenotype = card["unknown_gene"], card["known_gene"], card["mp_term_name"]
-    present = {item["type"] for item in card.get("linking_evidence", [])}
-    # the top relation is the basis when it names an element, so the hypothesis and the experimental reading rest
-    # on the same relation; otherwise the first type of HYPOTHESIS_BASIS present on the card
-    top = card.get("top_relation")
-    basis = top if top in HYPOTHESIS_BASIS and top in present else next(
-        (kind for kind in HYPOTHESIS_BASIS if kind in present), None)
-    if basis is None:
-        return ""
-    known = f"{k} knockout mice show {known_terms(card) or phenotype}"
-    end = f"this could explain {phenotype} in {u} knockout mice."
-    element = _first_item(card, basis)
-    if basis in DIRECTED:
-        return (f"A regulation between {u} and {k} is recorded, but its direction or sign is not resolved, and "
-                f"{known}. If loss of {u} disturbs this regulation, {end}")
-    if basis in ("Shared ligand", "Shared receptor"):
-        partners = _shared_partners(card, basis) or element
-        if basis == "Shared receptor":
-            return (f"{u} and {k} are ligands of the same receptors ({partners}), and {known}. If loss of {u} "
-                    f"reduces signalling through these receptors, {end}")
-        return (f"{u} and {k} are receptors for the same ligands ({partners}), and {known}. If loss of {u} reduces "
-                f"the response to these ligands, {end}")
-    if basis == "Protein family":
-        relation = ("are paralogs" if not element or element.startswith("Ensembl paralogs")
-                    else f"belong to the same family ({element})")
-        if card.get("structure_type") == "Parallel":
-            return (f"{u} and {k} {relation}, and {known}. {u} knockout mice show {phenotype} although {k} is still "
-                    f"present, so {k} does not fully take over this role. If the two genes share the role, the double "
-                    f"knockout should be more severe than either single knockout.")
-        return f"{u} and {k} {relation}, and {known}. If {u} has a role like that of {k} in this trait, {end}"
-    if basis == "Shared GO-MF":
-        return f"{u} and {k} share {element}, and {known}. If loss of {u} removes the same activity, {end}"
-    if basis == "Shared pathway":
-        return (f"{u} and {k} both take part in {element}, and {known}. If loss of {u} also disturbs this pathway, "
-                f"{end}")
-    return f"The {u} and {k} proteins interact, and {known}. If loss of {u} disrupts this interaction, {end}"
 
 
-def shared_element_hypothesis(card):
-    """Hypothesis from the top relation of a card without a directed relation, in the same form as
-    undirected_hypothesis; empty for a card whose top relation is the functional network."""
-    u, k, phenotype = card["unknown_gene"], card["known_gene"], card["mp_term_name"]
-    known = f"{k} knockout mice show {known_terms(card) or phenotype}"
-    end = f"this could explain {phenotype} in {u} knockout mice."
-    top = card.get("top_relation")
-    if top == "Shared GO-MF":
-        return f"{u} and {k} share {_first_item(card, top)}, and {known}. If loss of {u} removes the same activity, {end}"
-    if top == "Shared pathway":
-        return (f"{u} and {k} both take part in {_first_item(card, top)}, and {known}. If loss of {u} also disturbs "
-                f"this pathway, {end}")
-    if top == "Protein family":
-        return (f"{u} and {k} belong to the same family ({_first_item(card, top)}), and {known}. If {u} has a role "
-                f"like that of {k} in this trait, {end}")
-    if top == "Physical interaction":
-        return f"The {u} and {k} proteins interact, and {known}. If loss of {u} disrupts this interaction, {end}"
-    return ""
 
 
 def apply_directed_audit(cards, audit_path):
@@ -409,14 +504,14 @@ def apply_directed_audit(cards, audit_path):
                     linking_evidence=[dict(item) for item in card["linking_evidence"]])
         if record["label"]:
             for item in card["linking_evidence"]:
-                if item["type"] in DIRECTED:
+                if item["type"] in AUDITED:
                     item["text"] = record["label"]
         if record["directed_reading"]:
             if record["mechanism"]:
                 card["mechanism"] = record["mechanism"]
         else:
-            removed = [item for item in card["linking_evidence"] if item["type"] in DIRECTED]
-            linking = [item for item in card["linking_evidence"] if item["type"] not in DIRECTED]
+            removed = [item for item in card["linking_evidence"] if item["type"] in AUDITED]
+            linking = [item for item in card["linking_evidence"] if item["type"] not in AUDITED]
             present = {item["type"] for item in linking}
             card.update(
                 linking_evidence=linking,
@@ -424,12 +519,10 @@ def apply_directed_audit(cards, audit_path):
                 evidence_strength=round(card.get("evidence_strength", 0.0)
                                         - DIRECTED_MIDDLE_STRENGTH * len({item["type"] for item in removed}), 4),
                 top_relation=next((kind for kind in RELATION_ORDER if kind in present), card["top_relation"]),
-                structure="Unknown", structure_type="Unknown", consistency="Not assessed",
-                regulatory_structure=("Unknown. The direction recorded in the database is not supported by the "
-                                      "cited papers (directed-card audit)."),
+                structure="Unknown", structure_type="Unknown",
                 prediction=GENERIC_PREDICTION,
+                designs=[],
             )
-            card["hypothesis"] = structured_hypothesis(card)
         audited.append(card)
     return audited
 
@@ -461,19 +554,13 @@ def build_cards(cards_path, mp_obo):
     with gzip.open(cards_path, "rt", encoding="utf-8", newline="") as source:
         reader = csv.DictReader(source, delimiter="\t")
         has_strengths = "relation_strengths" in (reader.fieldnames or ())
+        has_sources = "relation_sources" in (reader.fieldnames or ())
         for row in reader:
             term = row["mp_term_id"]
             linking = evidence(row["2つを結ぶ根拠"])
+            if has_sources:
+                attach_sources(linking, json.loads(row["relation_sources"]))
             relation_types = {item["type"] for item in linking}
-            segments = {}
-            for segment in LINES.split(row["仮説想起"]):
-                label, _, content = segment.partition("：")
-                if label in SEGMENTS:
-                    segments[SEGMENTS[label]] = translate(content)
-            hypothesis = segments.pop("hypothesis", "")
-            prediction = segments.pop("prediction", "")
-            if not hypothesis and not segments and not prediction:
-                hypothesis = translate(row["仮説想起"])
             card = {
                 "card_id": row["card_id"],
                 "mp_term_id": term,
@@ -484,16 +571,12 @@ def build_cards(cards_path, mp_obo):
                 "known_mgi": mgi_id(row["既知"]),
                 "organ_ids": [value for value in row["organ_ids"].split("|") if value],
                 "top_relation": row["top_relation"],
-                "relation_count": len(relation_types.intersection(RELATION_ORDER)),
+                "relation_count": count_types(relation_types),
                 "structure": translate_evidence(LABELS.get(row["structure"], row["structure"])),
                 "structure_type": LABELS.get(row["structure_type"], row["structure_type"]),
-                "consistency": LABELS.get(row["consistency"], row["consistency"]),
                 "known_evidence": evidence(row["既知の根拠"], "Literature annotation"),
                 "linking_evidence": linking,
-                "regulatory_structure": translate(row["制御構造"]),
-                "hypothesis": hypothesis,
-                "prediction": prediction,
-                "hypothesis_context": segments,
+                "prediction": "",
             }
             if has_strengths:
                 strengths = json.loads(row["relation_strengths"])
@@ -501,38 +584,155 @@ def build_cards(cards_path, mp_obo):
                     if item["type"] in strengths:
                         values = strengths[item["type"]]
                         item.update(strength=values["strength"], raw=values["raw"])
-                card["evidence_strength"] = round(sum(
-                    strengths[kind]["strength"] for kind in RELATION_ORDER
-                    if kind in relation_types and kind in strengths
-                ), 4)
-            groups[term].append(with_directed_hypothesis(card))
+                card["evidence_strength"] = round(strength_sum({
+                    kind: strengths[kind]["strength"] for kind in relation_types if kind in strengths
+                }), 4)
+            groups[term].append(with_experiment(card))
     for cards in groups.values():
         for card in rank_cards(cards):
             yield card
 
 
-DIRECTED = ("Direct relation", "Ligand–receptor")
+# relation types with a direction (source -> target); their hypotheses name the direction
+DIRECTED = ("Direct relation", "Ligand–receptor", "Transcriptional regulation")
+# directed types covered by the directed-card audit (notes/directed_audit.json)
+AUDITED = ("Direct relation", "Ligand–receptor")
+
+# Weights of the release ranking, one row per (relation type, database): log_fold = ln(TP/FP), from the reported
+# double-mutant pairs against random pairs (TSUGIITO-experiments 20261203-03, paper Fig 1B and Fig 4C).
+# This table is the single source of the weights.
+FOLD_TABLE = Path(__file__).resolve().parent / "data" / "evidence_folds.tsv"
+
+
+def read_folds(path=FOLD_TABLE):
+    """{(relation type, database): (group, log fold)} from the weight table; lines starting with # are provenance."""
+    with open(path, encoding="utf-8", newline="") as handle:
+        lines = [line for line in handle if not line.startswith("#")]
+    return {(row["web_type"], row["database"]): (row["group"], float(row["log_fold"]))
+            for row in csv.DictReader(lines, delimiter="	")}
+
+
+@lru_cache(maxsize=None)
+def release_folds():
+    return read_folds(FOLD_TABLE)
+
+
+def attach_sources(linking, sources):
+    """Copy the databases and PMIDs behind each relation type (the relation_sources column) onto the linking items."""
+    for item in linking:
+        if item["type"] in sources:
+            item.update(databases=list(sources[item["type"]]["databases"]),
+                        pmids=list(sources[item["type"]]["pmids"]))
+    return linking
+
+
+def evidence_weight(item, folds):
+    """(group, log fold) of one linking item: the largest log fold among the item's databases. An item without
+    recorded databases (cards built before the databases were stored) takes the smallest log fold of its type.
+    Types outside the table (HPO terms, cell types and other context rows) have no weight."""
+    options = {database: value for (kind, database), value in folds.items() if kind == item["type"]}
+    if not options:
+        return None
+    if "databases" not in item:
+        return min(options.values(), key=lambda value: value[1])
+    if unknown := sorted(set(item["databases"]) - options.keys()):
+        raise ValueError(f"No weight for {item['type']} from {', '.join(unknown)}")
+    return max((options[database] for database in item["databases"]), key=lambda value: value[1], default=None)
+
+
+# The counted weights are combined by a decayed sum: sorted in decreasing order, the i-th weight (from 0) is divided
+# by DECAY**i, w1 + w2/3 + w3/9 + ..., the rank-weighted sum of Lee et al. 2004 (Science 306:1555). A plain sum
+# assumes independent evidence and over-counts overlapping types; D = 3 was chosen by cross-fitting on the reported
+# double-mutant pairs (TSUGIITO-experiments 20261206-01) and fixed (20261206-02).
+DECAY = 3.0
+FAMILY_GROUP = "Protein family"
+# Display rule of the cards of groups 4 and 5 (cards_mgi, cards_mgi_het, cards_any): a card is shown when
+# the decayed score of its non-family evidence is at least DISPLAY_THRESHOLD, the lowest score passed by at most 1%
+# of the control pairs (TSUGIITO-experiments 20261206-02, outputs/01_threshold.json, Web weights). Cards that reach
+# it only with the protein-family evidence (InterPro, Ensembl paralogs) are listed after the other cards of their term.
+DISPLAY_THRESHOLD = 2.720313
+
+
+def decayed_sum(weights):
+    """w1 + w2/DECAY + w3/DECAY**2 + ... over the weights sorted in decreasing order."""
+    return sum(weight / DECAY ** index for index, weight in enumerate(sorted(weights, reverse=True)))
+
+
+def score_evidence(card, folds=None):
+    """Card score of the release ranking: the decayed sum (decayed_sum) of log(TP/FP) over the card's linking evidence.
+
+    Evidence from the same experiments is not summed: within a group of the weight table (Physical: BioGRID,
+    BioGRID human, IntAct, CORUM and STRING experiments; Protein family: InterPro and Ensembl paralogs) only the
+    largest log fold counts. Groups whose evidence cites a common PMID rest on the same paper: they are joined
+    (transitively) and count once, with the largest log fold. Returns the card with `evidence_score` and, on each
+    weighted linking item, its `weight` and whether it is `counted` in the score."""
+    folds = release_folds() if folds is None else folds
+    linking = [dict(item) for item in card.get("linking_evidence", [])]
+    groups = {}
+    for index, item in enumerate(linking):
+        weight = evidence_weight(item, folds)
+        if weight is None:
+            continue
+        group, value = weight
+        item.update(weight=round(value, 4), counted=False)
+        best = groups.setdefault(group, {"weight": value, "index": index, "pmids": set()})
+        if value > best["weight"]:
+            best.update(weight=value, index=index)
+        best["pmids"].update(item.get("pmids", ()))
+    names = sorted(groups)
+    parent = {name: name for name in names}
+
+    def root(name):
+        while parent[name] != name:
+            name = parent[name]
+        return name
+
+    for a, b in combinations(names, 2):
+        if groups[a]["pmids"] & groups[b]["pmids"]:
+            parent[root(b)] = root(a)
+    kept = {}
+    for name in names:
+        top = root(name)
+        if top not in kept or groups[name]["weight"] > groups[kept[top]]["weight"]:
+            kept[top] = name
+    counted = []
+    for name in sorted(kept.values()):
+        counted.append(groups[name]["weight"])
+        linking[groups[name]["index"]]["counted"] = True
+    return dict(card, linking_evidence=linking, evidence_score=round(decayed_sum(counted), 6))
+
+
+def display_group(card, folds=None):
+    """Where a card of groups 4 and 5 (sets M, N, P) is shown: "cards" when the decayed score of its counted non-family
+    evidence reaches DISPLAY_THRESHOLD, "family" when only the score with the protein-family evidence does (listed
+    after the other cards of the term), None when neither does."""
+    folds = release_folds() if folds is None else folds
+    scored = score_evidence(card, folds)
+    counted = [evidence_weight(item, folds) for item in scored["linking_evidence"] if item.get("counted")]
+    nonfamily = round(decayed_sum(value for group, value in counted if group != FAMILY_GROUP), 6)
+    if nonfamily >= DISPLAY_THRESHOLD - 1e-9:
+        return "cards"
+    if scored["evidence_score"] >= DISPLAY_THRESHOLD - 1e-9:
+        return "family"
+    return None
 
 
 def rank_key(card):
-    """Release ranking: more relation types first; with the same number, cards that carry a directed relation
-    (a signed direct relation or a ligand–receptor relation) first; then evidence strength, the sum over types of
-    the pair's percentile among all cards carrying the type; then the top relation's place in RELATION_ORDER and
-    the card id. Directed relations have no graded value, so they would otherwise all share the middle percentile
-    and fall below stronger but less specific relations."""
+    """Release ranking within an MP term: evidence score (score_evidence), larger first; ties are broken by the
+    top relation's place in RELATION_ORDER and then by the card id."""
     priority = {relation: index for index, relation in enumerate(RELATION_ORDER)}
-    types = {e["type"] for e in card.get("linking_evidence", [])}
-    directed = 0 if types.intersection(DIRECTED) else 1
-    return (-card["relation_count"], directed, -card.get("evidence_strength", 0.0),
-            priority.get(card.get("top_relation"), len(priority)), card["card_id"])
+    return (-card["evidence_score"], priority.get(card.get("top_relation"), len(priority)), card["card_id"])
 
 
-def rank_cards(cards):
-    """Cards of one MP term in release order, each with its rank_within_term."""
-    return [dict(card, rank_within_term=rank) for rank, card in enumerate(sorted(cards, key=rank_key), 1)]
+def rank_cards(cards, folds=None):
+    """Cards of one MP term in release order, each with its evidence_score and rank_within_term."""
+    scored = [score_evidence(card, folds) for card in cards]
+    return [dict(card, rank_within_term=rank) for rank, card in enumerate(sorted(scored, key=rank_key), 1)]
 
 
-def write_hypotheses_to_stdout(cards_path, mp_obo):
+
+
+def write_cards_to_stdout(cards_path, mp_obo):
     for card in build_cards(cards_path, mp_obo):
         print(json.dumps(card, ensure_ascii=False))
 
@@ -569,11 +769,27 @@ def phenotype_levels(terms, term_ids):
     return {"levels": levels, "names": names, "parent": parent}
 
 
-RELATION_GRADES = ("specific", "class", "none")
+# grades of the relation statement (relation_protocol.md): a specific shared molecule or pathway, the same type of
+# molecule, a shared process, or no clear link in the descriptions (shown as Specific link, Same molecule type,
+# Shared process and No clear link in the descriptions)
+RELATION_GRADES = ("specific", "molecule", "process", "none")
 RELATION_FIELDS = ("grade", "shared_element", "k_sentence", "u_sentence", "shared_sentence", "k_quote", "u_quote",
-                   "uniprot_release", "protocol", "writer", "written", "class_type")
-# sub-grades of `class`: the shared element is a kind of molecule or a broad process (empty for other grades)
-CLASS_TYPES = ("molecule", "process")
+                   "uniprot_release", "protocol", "writer", "written")
+
+
+def relation_grade(record):
+    """The grade of a stored statement in the current names. Statements written under protocol version 0.2 store
+    the grade `class` and its sub-grade in `class_type` (molecule or process); they take the sub-grade as grade."""
+    grade, class_type = record.get("grade"), record.get("class_type", "")
+    if grade == "class":
+        if class_type not in ("molecule", "process"):
+            raise ValueError(f"Invalid class type for {record['card_id']}: {class_type!r}")
+        return class_type
+    if grade not in RELATION_GRADES:
+        raise ValueError(f"Invalid relation grade for {record['card_id']}: {grade}")
+    if class_type:
+        raise ValueError(f"Invalid class type for {record['card_id']}: {class_type!r}")
+    return grade
 
 
 def read_accessions(path):
@@ -593,12 +809,7 @@ def attach_relations(cards, relations_path, accessions=None):
     for record in io_handler.read_jsonl(relations_path):
         if record["card_id"] in relations:
             raise ValueError(f"Duplicate relation statement: {record['card_id']}")
-        if record.get("grade") not in RELATION_GRADES:
-            raise ValueError(f"Invalid relation grade for {record['card_id']}: {record.get('grade')}")
-        if "class_type" in record and record["class_type"] not in (
-                CLASS_TYPES if record["grade"] == "class" else ("",)):
-            raise ValueError(f"Invalid class type for {record['card_id']}: {record['class_type']}")
-        relations[record["card_id"]] = record
+        relations[record["card_id"]] = dict(record, grade=relation_grade(record))
     ids = {card["card_id"] for card in cards}
     if missing := sorted(ids - relations.keys()):
         raise ValueError(f"Cards without a relation statement: {', '.join(missing[:5])}")
@@ -623,7 +834,9 @@ def write_hypothesis_assets(cards_path, output_dir, mp_obo, relations_path=None,
     cards = list(io_handler.read_jsonl(cards_path))
     if audit_path is not None:
         cards = apply_directed_audit(cards, audit_path)
-    cards = [with_directed_hypothesis(card) for card in cards]
+    # a card whose only counted link was removed by the audit no longer has a reason to be on the page
+    cards = [card for card in cards if card.get("relation_count", 1) > 0]
+    cards = [with_experiment(card) for card in cards]
     if relations_path is not None:
         accessions = read_accessions(accessions_path) if accessions_path is not None else None
         attach_relations(cards, relations_path, accessions)

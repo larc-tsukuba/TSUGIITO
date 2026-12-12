@@ -9,23 +9,26 @@
   ],
   "terms": [
     ["MP:0000002", "increased test trait", ["MP:0000002"]],
-    ["MP:0000003", "abnormal test trait", ["MP:0000003"]],
-    ["MP:0000004", "decreased test trait", ["MP:0000004"]]
+    ["MP:0000004", "decreased test trait", ["MP:0000004"]],
+    ["MP:0000003", "abnormal test trait", ["MP:0000003"]]
   ],
   "organ_names": {
     "MP:0000002": "increased test trait",
-    "MP:0000003": "abnormal test trait",
-    "MP:0000004": "decreased test trait"
+    "MP:0000004": "decreased test trait",
+    "MP:0000003": "abnormal test trait"
   },
   "rows": [
     [0, 0, "underexplored_unannotated_gene", ["A000010"]],
-    [0, 1, "underexplored_unannotated_gene", []],
-    [1, 0, "recorded", []],
-    [1, 2, "opposite_direction_only", []],
-    [2, 1, "underexplored_annotated_gene", ["A000005"]],
-    [3, 0, "both_directions", []],
-    [3, 1, "recorded", []],
-    [4, 2, "underexplored_unannotated_gene", ["A000051"]],
-    [5, 2, "recorded", []]
-  ]
+    [1, 0, "recorded", [], {"same": [["MP:0000002", "increased test trait", ["101"]]]}],
+    [1, 1, "opposite_direction_only", [], {"opposite": [["MP:0000002", "increased test trait", ["101"]]]}],
+    [2, 2, "underexplored_annotated_gene", ["A000005"]],
+    [3, 0, "both_directions", [], {
+      "same": [["MP:0000002", "increased test trait", ["102"]]],
+      "opposite": [["MP:0000004", "decreased test trait", ["102"]]]
+    }],
+    [3, 2, "recorded", [], {"same": [["MP:0000003", "abnormal test trait", ["102"]]]}],
+    [4, 1, "underexplored_unannotated_gene", ["A000051"]],
+    [5, 1, "recorded", [], {"same": [["MP:0000004", "decreased test trait", ["103"]]]}]
+  ],
+  "undecided": [["MGI:5", "MP:0000004"]]
 }

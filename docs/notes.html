@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>TSUGIITO notes</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg?v=bow2" />
+<link rel="icon" type="image/png" sizes="180x180" href="./favicon.png?v=bow2" />
+<link rel="apple-touch-icon" href="./favicon.png?v=bow2" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:400,700&display=swap">
+<style>
+:root { color-scheme: light; }
+body { margin: 0; background: #FFEBD8; color: #333; font: 18px/1.6 "Lato", "Arial", "Helvetica", sans-serif; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 24px 16px 40px; }
+main { background: #fff; border-radius: 20px; padding: 28px 40px 44px; }
+.brand { display: block; width: fit-content; margin: 0 auto; line-height: 0; }
+.brand img { height: 100px; width: auto; max-width: 100%; }
+h1 { font-size: 1.6rem; text-align: center; margin: 16px 0 8px; }
+h2 { font-size: 1.25rem; margin: 2em 0 0.4em; padding-bottom: 4px; border-bottom: 2px solid #ddd; scroll-margin-top: 16px; }
+p, ul { margin: 0.5em 0; }
+a { color: #333; text-decoration-color: #bbb; text-underline-offset: 2px; }
+a:hover { color: #d65f00; text-decoration-color: currentColor; }
+nav { text-align: center; }
+nav a { display: inline-block; margin: 4px 10px; }
+.unknown { color: #d65f00; } .known { color: #0072B2; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid #ddd; }
+thead th { background: #f3f3f3; }
+td.n { text-align: right; white-space: nowrap; }
+figure { margin: 16px 0; } figure img { display: block; width: 100%; min-width: 640px; height: auto; } figcaption { font-size: 0.9rem; color: #555; margin-top: 6px; }
+@media (max-width: 640px) { main { padding: 20px 16px 32px; } th, td { padding: 8px 6px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<main>
+    <a class="brand" href="./"><img src="img/tsugiito-logo.svg" alt="TSUGIITO" width="200" height="92"></a>
+    <h1>Notes</h1>
+    <nav aria-label="On this page"><a href="#card">What a card shows</a><a href="#sets">Which cards are listed</a><a href="#designs">Mouse strains and crosses</a><a href="#status">Phenotype reports in MGI</a><a href="#sex">Zygosity, sex and life stage</a><a href="#rank">Rank</a><a href="#evidence-score">Evidence score</a><a href="#not-tested">What has not been checked</a><a href="#re-tested">Findings we tested ourselves</a><a href="#family-tab">Paralogs and shared domains</a><a href="#numbers">Data sources</a></nav>
+
+    <h2 id="card">What a card shows</h2>
+    <p>Each card pairs two genes for one phenotype.</p>
+    <ul>
+        <li><strong class="unknown">Unknown gene</strong> (orange): IMPC found the phenotype, but it is not yet reported in MGI for this gene.</li>
+        <li><strong class="known">Linked known gene</strong> (blue): MGI reports the phenotype for this gene.</li>
+    </ul>
+    <p>A recorded molecular relation links the two genes.</p>
+    <p><strong>How a card is laid out.</strong> The linking evidence comes first, across the card, with a pictogram beside each kind of relation; in the pictogram, too, the orange gene is on the left and the blue gene on the right. Below it the two genes stand side by side: the IMPC finding of the orange gene on the left, the published phenotypes of the blue gene on the right, and under them the mice IMSR lists for each gene. The crosses those mice make possible close the card. On a narrow screen, or on a card made narrow by dragging its corner, the two columns are stacked, the orange gene first. The pin at the top of a card keeps it open and adds it to the list of pinned cards in the corner of the window, which your browser keeps for your next visit.</p>
+    <p><strong>Direction of a relation.</strong> An arrow between the two genes shows the direction recorded in the database named beside it (SIGNOR, ConnectomeDB, CollecTRI or TRRUST). We do not check each direction against the cited papers, so read the papers before you plan an experiment on it. The direction does not change the score or the rank. A cross that uses extra copies of a gene depends on it, and names the database the direction comes from.</p>
+    <p><strong>The IMPC finding.</strong> The left column names the phenotype IMPC recorded for the orange gene (its MP term) and the <a href="#sex">zygosity, sex and life stage</a> of every call behind it. Where available, each condition links to the supporting IMPC data.</p>
+    <p><strong>Published phenotypes.</strong> The right column lists what the papers on the known gene report, in two parts: <em>Reported as the same phenotype</em> (the card’s own MP term) and <em>More specific than the IMPC finding</em> (terms below it in the MP hierarchy, such as <em>enlarged spleen</em> under <em>abnormal spleen morphology</em>). A part with nothing in it is not shown. Each term comes with the paper and its year. Under a term stands what the MGI curator who read the paper wrote about it — for <em>enlarged spleen</em>, <em>spleen enlarged 3-5X by 10-15 weeks of age</em> — and resting the pointer on such a line gives the genotype, its zygosity and its genetic background. About 70% of the terms on the cards carry such a description. Only mice with a mutation in a single gene are read, so a description never speaks of a double mutant, and descriptions of what was <em>no different</em> from the controls are left out. These phenotypes are what the known gene’s mutants showed; they are not established for the orange gene.</p>
+
+    <h2 id="sets">Which cards are listed</h2>
+    <p>The cards fall into five sets, which differ in where the two genes come from and in how far the rules behind them have been checked. Lists follow the order of this table.</p>
+    <div class="scroll"><table>
+        <thead><tr><th scope="col">Unknown gene: IMPC finding in</th><th scope="col">Linked known gene: phenotype reported in</th><th scope="col">Shown</th><th scope="col">Checked against published double mutants</th><th scope="col">Cards shown</th></tr></thead>
+        <tbody>
+            <tr><td>Adult homozygous knockouts</td><td>MGI papers on homozygous knockouts, and also found by IMPC in adult homozygous knockouts</td><td>Always</td><td>Yes, in the paper</td><td class="n">2,775</td></tr>
+            <tr><td>Adult heterozygous knockouts</td><td>as above</td><td>Always</td><td>No</td><td class="n">787</td></tr>
+            <tr><td>Adult homozygous or heterozygous knockouts</td><td>MGI papers and IMPC, at least one of them in a heterozygote, a hemizygote or a conditional knockout</td><td>Always</td><td>No: too few published double mutants</td><td class="n">1,501</td></tr>
+            <tr><td>Adult homozygous or heterozygous knockouts</td><td>MGI papers on any kind of knockout, not found by IMPC</td><td>Evidence score at least 2.72</td><td>Only the <a href="#not-tested">score threshold</a></td><td class="n">31,750</td></tr>
+            <tr><td>Embryos, late adults or hemizygotes</td><td>MGI papers on any kind of knockout, whether or not IMPC found it</td><td>Evidence score at least 2.72, after you tick the box</td><td>No</td><td class="n">11,067</td></tr>
+            <tr><td><strong>Total</strong></td><td></td><td></td><td></td><td class="n"><strong>47,880</strong></td></tr>
+        </tbody>
+    </table></div>
+    <ul>
+        <li>The cards of the last set are hidden until you tick the box <em>Show … untested cards from IMPC embryos, late adults and hemizygotes</em>, which counts them. Late adults are the mice of the <a href="https://www.mousephenotype.org/data/late-adult-data" target="_blank" rel="noopener">IMPC late-adult tests</a> (weeks 49 to 80).</li>
+        <li>In the last two sets, cards that reach 2.72 only with protein-family evidence are listed after all others; see <a href="#family-tab">Paralogs and shared domains</a>.</li>
+        <li>Where the known gene comes from a kind of mouse other than the homozygous knockout, the card names it on the line under each published phenotype, as the IMPC finding names its zygosity (for example, <em>Conditional knockout</em> under a phenotype of <em>Chd7</em>), because a conditional knockout removes the gene only in some tissues or at some times.</li>
+        <li>In the last three sets, MGI reports neither the phenotype nor its opposite for the unknown gene in any kind of mouse (homozygote, heterozygote, hemizygote or conditional knockout). The first two sets check the homozygous reports only; where MGI reports the phenotype in another kind of mouse, the page says so.</li>
+        <li>A further 1,849 cards are kept in the data but not shown, because their IMPC finding <a href="#re-tested">could not be judged</a>; with them the data hold 49,729 cards.</li>
+    </ul>
+
+    <h2 id="designs">Mouse strains and crosses</h2>
+    <p><strong>The strains.</strong> For each of the two genes the card lists the strains that <a href="https://www.findmice.org" target="_blank" rel="noopener">IMSR</a> held in December 2026, by kind of allele: knockout, floxed, point mutation, and transgenes carrying extra copies of the gene. Each row gives the allele with its MGI allele type and genetic background, and the stock with a link to the repository page and the states it is held in; the full strain name is shown when you rest the pointer on the row. Within a kind, the strains that can be had most readily come first: live mice, then embryos or sperm (mice must be recovered), then ovaries or ES cells (recovery needs a special technique), then archived strains (ask the repository). Three are shown per kind; the rest are counted and reached through the IMSR page of the gene. Where IMSR held no strain of these kinds for a gene, its table says so.</p>
+    <ul>
+        <li>IMSR lists a strain by its allele, not by genotype: a heterozygote is made from the knockout strain itself, and sperm recovered by in vitro fertilisation with wild-type eggs gives heterozygotes only.</li>
+        <li>The genetic background is the part of the strain name before the first allele (<code>C57BL/6N</code> in <code>C57BL/6N-Syt4&lt;em2(IMPC)H&gt;/H</code>); a name starting with STOCK is a mixed background.</li>
+        <li>Most knockouts are held only frozen. Of the 6,519 genes on the cards with a knockout in IMSR, 263 have one as live mice; 6,778 genes have a conditional allele and 167 have mice carrying extra copies of the gene.</li>
+        <li>IMSR stock changes, so check the IMSR page linked from the card for what can be ordered now. An order goes to the repository, not to IMSR.</li>
+    </ul>
+    <p><strong>Which mice are named in a cross.</strong> Only the kinds of allele IMSR listed for that gene, and only strains held as live mice, sperm, embryos or ovaries; an archived strain is not counted. The kind of each allele comes from its attributes in MGI where MGI records it, and otherwise from the strain name. Reporter, recombinase and gene-trap alleles are left out. A transgene counts as extra copies of a gene only when MGI records that it expresses that gene, because the gene named first inside <code>Tg(…)</code> is usually the promoter: <code>Tg(Col2a1-Npr2*B1)2Gar</code> expresses Npr2 under the Col2a1 promoter and is not extra copies of Col2a1. Transgenes that need a second line to switch them on, that carry a changed sequence, or that express the human gene are left out as well.</p>
+    <p><strong>The crosses.</strong> Each experiment is one sentence: the cross and the measurement to read in it. Every genotype in it links to the IMSR page of its gene; resting the pointer on a genotype lists up to three strains of that kind with their stock numbers and states. A genotype that no repository listed is marked with a dotted underline: the experiment still needs that mouse, but it would have to be made or found elsewhere. Beside each experiment, folded away, are the patterns the result could fall into. A card states no research question and no hypothesis: why the two genes are on one card is the linking evidence, and what to study with them is yours to decide.</p>
+    <p>These rules hold for every experiment and are not repeated on the cards:</p>
+    <ul>
+        <li>Each gene enters the cross in the zygosity its phenotype was recorded in. The unknown gene is mutated as IMPC tested it. The known gene is homozygous if any MGI paper reports the phenotype in homozygotes, and heterozygous if the papers report it only in heterozygotes; where they report it only in hemizygotes or conditional knockouts, it takes the zygosity of the unknown gene. The same knockout strain is ordered either way; the zygosity decides which littermates to compare.</li>
+        <li>Where the papers report the known gene’s phenotype only in conditional knockouts, the tissue-limited experiment comes first, because that is where the cited evidence was recorded. The whole-animal cross follows as the second experiment.</li>
+        <li>Compare littermates of the same age and sex, raised together. The genotypes an experiment names — wild type, each single mutant and the double mutant — have to come from the same litters: a difference between colonies would otherwise be read as an interaction. Litter belongs in the analysis, since littermates are not independent.</li>
+        <li>A cross reads the IMPC parameter whose significant call produced the finding, as IMPC read it. A parameter IMPC records as a value is measured (<em>measure Bone Mineral Density</em>); one it scores, such as the gross-pathology observation of an organ, is scored (<em>score Spleen</em>). Where a phenotype is scored and every mutant already shows it, how often it occurs cannot rise further, so a finer measurement of the same organ, where you have one, separates the genotypes better than the score does.</li>
+        <li>A knockout that does not survive to the age of the measurement can be compared as a double heterozygote instead. If neither single heterozygote shows the finding and the double heterozygote does, that is a <em>synthetic phenotype</em> (synthetic haploinsufficiency).</li>
+        <li>Reading a departure from the additive expectation takes more animals than reading the difference from wild type. The comparison is a difference of differences, so its standard error is about twice as large and about four times as many animals are needed to see an effect of the same size.</li>
+        <li>A conditional allele is a floxed mouse. Limiting the knockout to one tissue needs a Cre line expressed there, which IMSR lists separately. A card names no tissue and no Cre line: which tissue to use follows from the phenotype and from the biology of the two genes, which the card does not decide.</li>
+        <li>A tissue-limited knockout needs its own controls, since the Cre line itself, the floxed allele itself and how completely the recombination works all change the measurement. Compare against littermates carrying the floxed allele without Cre and against the Cre line alone, and check that the gene is actually removed in the tissue measured. Its result tests the function of the gene in that tissue and does not stand in for a knockout in the whole animal.</li>
+    </ul>
+    <p><strong>How the genotypes are written.</strong> The gene symbol is in italics and its alleles are raised,
+        as <a href="https://www.informatics.jax.org/mgihome/nomen/gene.shtml" target="_blank" rel="noopener">MGI's
+        nomenclature rules</a> ask for a published allele symbol. <code>+</code> is
+        the wild-type allele, <code>−</code> a null allele, and <code>fl</code> a conditional (floxed) allele.
+        <code>+/−</code>, <code>−/−</code> and <code>fl/fl</code> are the short forms used in the literature
+        rather than MGI allele symbols, which name the mutation itself (<em>Cftr<sup>tm1Unc</sup></em>). Extra copies of a gene are written
+        <code>Tg(gene)</code> without italics, because a transgene is a random insertion and not part of the native
+        genome. The IMSR page behind each genotype names the strains and the allele symbol each one
+        carries.</p>
+    <p><strong>The words used for the outcomes.</strong> Every cross lists the same four patterns the measurement
+        could fall into, and beside each one the readings it would be consistent with. The list does not change
+        with the relation between the two genes: the relation decides the question a cross asks, not how likely an
+        outcome is. A pattern carries more than one reading because a single measurement does not separate them,
+        and every reading is a hypothesis to test, not a result.</p>
+    <div class="scroll"><table>
+        <thead><tr><th scope="col">Possible outcome</th><th scope="col">Possible interpretations</th></tr></thead>
+        <tbody>
+            <tr><td>Stronger than both single mutants</td><td>Additivity or synergy</td></tr>
+            <tr><td>Similar to one or both single mutants</td><td>Masking epistasis or a shared functional mechanism</td></tr>
+            <tr><td>Closer to wild type than both single mutants</td><td>Suppression or opposing effects</td></tr>
+            <tr><td>Abnormal only in the double mutant</td><td>Synthetic phenotype, possibly due to functional redundancy</td></tr>
+        </tbody>
+    </table></div>
+    <p>The four are examples of what a result could look like, not a complete or exclusive classification.
+        Synergy is read against an additive expectation, which has to be built from the single mutants on a chosen
+        scale, and a double mutant that resembles a single mutant does not by itself establish masking. The
+        tissue-limited experiment and the experiment that raises a gene instead of lowering it carry their own
+        two patterns.</p>
+    <div class="scroll"><table>
+        <thead><tr><th scope="col">Word</th><th scope="col">Meaning</th></tr></thead>
+        <tbody>
+            <tr><td>Additivity</td><td>The double mutant is what the two single mutants predict together, so no interaction is detected. The expectation depends on the scale the measurement is read on, which is why additivity and synergy are named together on a card.</td></tr>
+            <tr><td>A shared functional mechanism</td><td>The two genes act on the measurement through the same mechanism, so removing the second one changes nothing further. A pattern that looks like masking also arises this way, so the two are named together.</td></tr>
+            <tr><td>Opposing effects</td><td>The two single mutants move the measurement in opposite directions, so a value between them is the additive expectation rather than suppression.</td></tr>
+            <tr><td>Synergy</td><td>The double mutant goes beyond the additive expectation.</td></tr>
+            <tr><td>Epistasis</td><td>The effect of one gene stands in for the other, so the double mutant resembles one of the single mutants (masking). Read this way, it needs the other single mutant to show the finding as well. With null alleles the resemblance also orders the two genes; where both genes keep a working copy, a departure from additivity is called epistasis too, and the two senses are not the same claim.</td></tr>
+            <tr><td>Suppression</td><td>The double mutant lies closer to wild type than the single mutants. Where the two single mutants move the measurement in opposite directions, an intermediate value is the additive expectation rather than suppression.</td></tr>
+            <tr><td>Synthetic phenotype</td><td>A phenotype appears only in the double mutant, with neither single mutant showing it; in a double heterozygote, synthetic haploinsufficiency. The word names what was seen, not why.</td></tr>
+            <tr><td>Functional redundancy</td><td>One gene covers for the other, so a phenotype appears only when both are removed. It is one mechanism behind a synthetic phenotype, and not the only one: two pathways that compensate for each other produce the same picture. Any pair of genes can be redundant, whatever links them on the card.</td></tr>
+            <tr><td>Dosage dependence</td><td>The measurement follows the number of working copies, so extra copies move it the other way from losing the gene.</td></tr>
+            <tr><td>Tissue-specific interaction</td><td>The reading holds when the known gene is removed only in the tissue the finding appears in. It needs the tissue knockout alone as a control, and the efficiency of the Cre line, the cells it works in and the age of the measurement all affect it.</td></tr>
+            <tr><td>No detectable interaction</td><td>The experiment shows no departure from the expectation. With the numbers used, a real departure may still be too small to see.</td></tr>
+        </tbody>
+    </table></div>
+    <p><strong>When a single mutant does not show the finding again.</strong> Both genes on a card were reported
+        with the same phenotype, so it should appear in both single mutants of the cross. Two situations have to be
+        kept apart, and only the second is a result of the cross.</p>
+    <div class="scroll"><table>
+        <thead><tr><th scope="col">What is seen</th><th scope="col">What to do with it</th></tr></thead>
+        <tbody>
+            <tr><td>The shared phenotype does not appear in a single mutant</td><td>Check the experiment before reading the cross: the allele, the genetic background, the age and conditions of the measurement, and the number of animals.</td></tr>
+            <tr><td>Another phenotype appears only in the double mutant</td><td>Read it as a synthetic phenotype, for which functional redundancy is one possible mechanism.</td></tr>
+        </tbody>
+    </table></div>
+    <p><strong>Cards without a cross.</strong> A card whose only link is a shared GO term carries no experiment.
+        GO terms differ so widely in how narrow they are that the same link means something different from one
+        card to the next. A card that has a shared GO term besides another link carries the experiment of that
+        other link. Every other link does carry an experiment: that two proteins sit in one complex is reason
+        enough to cross their mice, even where the complex was recorded in another species (each complex names
+        the species it was found in), and co-expression, though it establishes no cause, links two genes already
+        reported with the same phenotype. Where IMSR lists no mouse of the known gene that a cross could use, the
+        card says so (“IMSR lists no … mouse, so this relation cannot be tested by a cross with the strains IMSR
+        lists”). Of the 49,729 cards in the data, 47,120 (95%) carry an experiment, 1,576 are linked only by a
+        shared GO term, and 1,033 name no mouse that IMSR lists.</p>
+
+    <h2 id="status">Phenotype reports in MGI</h2>
+    <p>In the <em>Gene</em> view, this column says whether MGI already reports each IMPC finding for the gene. A report counts when MGI annotates the same MP term or a more specific one below it.</p>
+    <div class="scroll"><table>
+        <thead><tr><th scope="col">Label</th><th scope="col">Meaning</th></tr></thead>
+        <tbody>
+            <tr><td>Reported in MGI</td><td>MGI reports the phenotype for this gene; the papers are listed.</td></tr>
+            <tr><td>—</td><td>Not yet reported in MGI: no matching phenotype was found in the MGI mouse studies of this gene. A paper may exist that MGI does not list.</td></tr>
+            <tr><td>— (no phenotype of this gene is reported)</td><td>As above, and MGI reports no phenotype of this gene at all.</td></tr>
+            <tr><td>Only the opposite change reported in MGI</td><td>MGI reports the opposite change for this gene, for example <em>decreased</em> where IMPC found <em>increased</em>.</td></tr>
+            <tr><td>Both directions reported in MGI</td><td>MGI reports both the same change and the opposite one.</td></tr>
+        </tbody>
+    </table></div>
+    <p>Only findings marked with a dash get cards. If MGI reports the finding in another kind of mouse, the page says so. Findings reported only in the literature, without an IMPC finding, are on the MGI page of the gene, linked beside its name.</p>
+
+    <h2 id="sex">Zygosity, sex and life stage</h2>
+    <p>Each line under an IMPC finding gives the zygosity, the sex and the life stage of one IMPC call, one line per
+        combination. The zygosity is that of the knockout mice IMPC measured (homozygote, heterozygote or
+        hemizygote). The life stage is that of the test, grouped from the IMPC test schedules (IMPReSS): embryo
+        (E9.5 to E18.5), preweaning, early adult (weeks 8 to 17), middle-aged adult (week 26) or late adult
+        (weeks 49 to 80). The sexes are labelled as follows.</p>
+    <div class="scroll"><table>
+        <thead><tr><th scope="col">Label</th><th scope="col">Meaning</th></tr></thead>
+        <tbody>
+            <tr><td>Female, Male</td><td>IMPC records the finding in that sex.</td></tr>
+            <tr><td>Both</td><td>IMPC records the finding in females and in males.</td></tr>
+            <tr><td>Sexes combined</td><td>IMPC analysed females and males together. It does not mean that each sex shows the phenotype. It is not listed next to <em>Both</em>.</td></tr>
+        </tbody>
+    </table></div>
+
+    <h2 id="rank">Rank</h2>
+    <p>Cards are listed by <a href="#evidence-score">evidence score</a>, highest first. Ties are broken by a fixed order of relation types and then by card ID.</p>
+    <ul>
+        <li>The rank reflects only the evidence that links the two genes. It does not reflect the size or the reproducibility of the IMPC finding.</li>
+        <li>The list follows the order of the <a href="#sets">five sets of cards</a>, and ranks start again at 1 in each set. Within a set, homozygous cards come before heterozygous ones, and each has its own ranks. Cards that reach the threshold only with <a href="#family-tab">protein-family evidence</a> come last, again with their own ranks.</li>
+        <li>If you enter a linked known gene, the remaining cards keep their ranks in the full list.</li>
+        <li>Each phenotype shows its first 10 cards, in both the <em>Phenotype</em> and the <em>Gene</em> view; a button below them shows the rest.</li>
+        <li>At a broader resolution than a single phenotype term, the cards of all terms under it are ranked together. Scores can be compared across terms because each type of evidence has a fixed weight.</li>
+    </ul>
+
+    <h2 id="field-rank">Field rank</h2>
+    <p>In the <em>Gene</em> view, the table of the searched gene as the unknown gene holds its gaps worth aiming at: IMPC finds the phenotype, MGI has no report of it for this gene, and MGI has papers on it for a linked known gene. The field rank orders these gaps by how far they lie from what the gene is usually studied for. Rank 1 is the phenotype whose research field has the fewest papers of the gene.</p>
+    <p>For example, 235 of 381 <em>Maf</em> papers deal with immunity and blood and 12 with liver and bile. An unreported bilirubin finding therefore ranks above an unreported spleen finding.</p>
+    <p>The table of the searched gene as the known gene is ranked in the same way, by the papers of the searched gene. Its phenotypes are already reported in MGI for that gene; the gap is in the linked unknown gene. Rank 1 is the reported phenotype furthest from what the searched gene is usually studied for. The rank says nothing about the fields of the linked unknown genes.</p>
+    <ul>
+        <li>The percentage beside a rank is the share of the papers of the gene that deal with the field: 12 of 381 is 3%. It shows how far apart two ranks are. It is a share within one gene and rests on little where the gene has few papers.</li>
+        <li>Click a rank to see the number of papers behind it, or a dash to see why there is no rank.</li>
+        <li>There are 16 research fields. A paper belongs to the fields of its MeSH terms, of the mouse phenotypes MGI takes from it, and of its experimental GO annotations. One paper can belong to several fields. Papers linked to more than 10 genes are left out, and papers on the human ortholog are included.</li>
+        <li>Ties in the number of papers are broken by the best evidence score among the cards shown for the phenotype. The ranks count only the phenotypes listed in the table.</li>
+        <li>A dash means that the phenotype belongs to no single field, such as edema, decreased body weight or abnormal head morphology, so there is no set of papers to count. It does not mean near or far from the usual field. These phenotypes come last. The column is left out where none of the phenotypes can be ranked, for example for a gene without papers.</li>
+    </ul>
+    <p>We tested the order by hiding the MGI reports of each gene and asking whether its other papers recover the hidden fields. They did so better than the overall popularity of the fields (AUC 0.79 against 0.72). For genes with fewer than 10 papers there was no difference, so their ranks say little. Where the phenotypes of a gene differ by only a few papers, their order says little too.</p>
+    <p>The rank does not say that a finding is important or more likely to be confirmed, and no finding is removed. A paper on the phenotype may exist that MGI does not list.</p>
+
+    <h2 id="evidence-score">Evidence score</h2>
+    <p>The evidence score combines the weights of the evidence that links the two genes. A higher score means that the evidence linking the pair is more typical of gene pairs already known to act together.</p>
+    <p>The weights are sorted from largest to smallest. The largest counts in full, the second is divided by 3, the third by 9, and so on (score = w1 + w2/3 + w3/9 + …). Types of evidence are not independent: a pair with one type often has others, so a plain sum would count the same support more than once. This decayed sum follows the yeast gene network of Lee et al. (2004, Science 306:1555). For example, a pair with a shared pathway (2.37) and co-expression (2.46) scores 2.46 + 2.37/3 = 3.25.</p>
+    <p>The weight of a type of evidence is ln(TP/FP):</p>
+    <ul>
+        <li><strong>TP</strong>: the percentage of published double-mutant gene pairs (pairs already known to act together) that have this evidence. As far as the data allow, each pair is checked with data from before the pair was reported.</li>
+        <li><strong>FP</strong>: the percentage of random gene pairs that have this evidence.</li>
+    </ul>
+    <p>For example, a weight of 2.30 means that the evidence is 10 times as common among the published pairs as among random pairs.</p>
+    <figure>
+        <div class="scroll"><img src="img/evidence-weights.svg" alt="Dot plot of the percentage of published double-mutant pairs (TP) and of control pairs (FP) linked by each of 16 evidence sources, with 95% intervals, on a log scale. Rows are ordered by FP, lowest first. The 13 sources used by TSUGIITO are filled; literature co-mention (PubTator3), shared GO biological process and shared expression site (GXD) are open and grey." width="820" height="560" loading="lazy"></div>
+        <figcaption>TP (orange circles) and FP (grey diamonds) for each source, with 95% intervals from bootstrap resampling of genes; same as Fig 2B of the paper. Rows are ordered by FP, lowest first. Three sources (open symbols, grey names) are more common among the published pairs but link 5% or more of control pairs (dotted line), so TSUGIITO does not use them.</figcaption>
+    </figure>
+    <p>Evidence that may come from the same source is counted only once, with the largest weight:</p>
+    <ul>
+        <li>Physical interaction, Protein complex and Experimental protein links, which rest on the same kind of experiments.</li>
+        <li>Different types of evidence that cite the same paper.</li>
+        <li>One type of evidence found in two databases, such as InterPro and Ensembl paralog.</li>
+    </ul>
+    <p>Hold the pointer over a score in the table to see the weight of each type of evidence. Weights marked "not added" are left out of the score.</p>
+    <p>The table lists the 13 sources in the order of the figure.</p>
+    <div class="scroll"><table>
+        <thead><tr><th scope="col">Evidence</th><th scope="col">Database</th><th scope="col">TP/FP</th><th scope="col">Weight ln(TP/FP)</th></tr></thead>
+        <tbody>
+            <tr><td>Protein family</td><td>Ensembl paralog</td><td class="n">866.2</td><td class="n">6.76</td></tr>
+            <tr><td>Ligand–receptor</td><td>ConnectomeDB</td><td class="n">57.7</td><td class="n">4.06</td></tr>
+            <tr><td>Protein complex</td><td>CORUM</td><td class="n">46.9</td><td class="n">3.85</td></tr>
+            <tr><td>Experimental protein links</td><td>STRING</td><td class="n">39.8</td><td class="n">3.68</td></tr>
+            <tr><td>Direct relation</td><td>SIGNOR</td><td class="n">19.6</td><td class="n">2.97</td></tr>
+            <tr><td>Physical interaction</td><td>IntAct</td><td class="n">23.7</td><td class="n">3.17</td></tr>
+            <tr><td>Shared GO-CC</td><td>GO</td><td class="n">8.9</td><td class="n">2.18</td></tr>
+            <tr><td>Transcriptional regulation</td><td>CollecTRI, TRRUST</td><td class="n">5.0</td><td class="n">1.61</td></tr>
+            <tr><td>Protein family</td><td>InterPro</td><td class="n">54.2</td><td class="n">3.99</td></tr>
+            <tr><td>Physical interaction</td><td>BioGRID, BioGRID human</td><td class="n">16.5</td><td class="n">2.80</td></tr>
+            <tr><td>Co-expression</td><td>COXPRESdb</td><td class="n">11.7</td><td class="n">2.46</td></tr>
+            <tr><td>Shared GO-MF</td><td>GO</td><td class="n">5.1</td><td class="n">1.64</td></tr>
+            <tr><td>Shared pathway</td><td>Reactome</td><td class="n">10.7</td><td class="n">2.37</td></tr>
+        </tbody>
+    </table></div>
+
+    <h2 id="not-tested">What has not been checked</h2>
+    <p>The paper checks only the first <a href="#sets">set of cards</a> (homozygous adults, with a known gene also found by IMPC) against published double mutants. The heterozygous cards and the cards whose known gene comes from other kinds of mutant mice are built by the same rule but have not been checked; for the latter too few published double mutants are available.</p>
+    <p>The last two sets use rules that the paper does not cover, so a card is shown there only when its <a href="#evidence-score">evidence score</a> is at least 2.72. The set from embryos, late adults and hemizygotes is hidden until you tick the box below the table, because only about 30 published pairs could check its rule, which is too few.</p>
+    <p><strong>How the threshold was set.</strong> A check needs gene pairs that are already known to act together, and published double mutants are few. We compared 1,182 published double-mutant pairs that are not from the same gene family with comparison pairs matched for how much each gene had been studied. 2.72 is the lowest score that at most 1% of the comparison pairs reach; 0.82% of them reach it. Of the published pairs, 199 (16.8%) reach it, 21 times as often as the comparison pairs (95% interval 14 to 34). Weights calculated without each published pair give the same numbers. We chose the 1% level after comparing versions of this site built at 0.1% and at 1%.</p>
+    <p><strong>What this check does not show.</strong> The same published pairs were used to choose the types of evidence, so the check is not independent. It was not limited to pairs that share a phenotype, and it left out pairs from the same gene family. It does not tell whether a card of these sets is as likely to be right as a card of the first set. Most published pairs do not reach 2.72, so a missing card does not mean that two genes are unrelated.</p>
+    <p><strong>Cards that rest on one interaction.</strong> A single physical interaction in BioGRID has weight 2.80, just above 2.72. Of the 44,595 cards in the last two sets, 13,276 (30%) rest on such an interaction alone. If the weights are recalculated and this weight falls below 2.72, these cards will disappear together.</p>
+    <p><strong>Not done yet</strong>:</p>
+    <ul>
+        <li>a check with pairs that were used neither to set the rule nor to choose the evidence;</li>
+        <li>any check of the set from embryos, late adults and hemizygotes.</li>
+    </ul>
+
+    <h2 id="re-tested">Findings we tested ourselves</h2>
+    <p>IMPC supplies a statistical test with almost every finding it publishes. Gross pathology — what is seen when an organ is examined after death — is the exception: part of these records come with no test, and the rule IMPC applies to them asks whether a whole organ was abnormal more often in the mutants, not whether the single finding was. 1,556 findings read here rest on such records alone, so we tested each of them ourselves. A card whose finding rests on such a record says so.</p>
+    <p>For one finding we count the mutant animals of that line in which it was recorded, and the wild-type animals of the same centre, the same procedure and the same sex in which it was recorded, and compare the two shares with a one-sided Fisher exact test. Each animal counts once, however many terms it carries, and a broader term and a narrower one are tested separately: <em>abnormal spleen morphology</em> and <em>small spleen</em> each get their own test. A finding passes at P &lt; 0.0001, the level IMPC uses for its own tests. The test is carried out only where at least 4 mutants and more than 60 wild-type animals were examined (more than 30 for an organ of one sex only), the numbers IMPC asks of these records. A finding registered for one sex is tested in that sex; one registered for both passes if either sex passes.</p>
+    <div class="scroll"><table>
+        <thead><tr><th scope="col">Outcome</th><th scope="col">Findings</th><th scope="col">Cards</th><th scope="col">What this site does</th></tr></thead>
+        <tbody>
+            <tr><td>Passes</td><td class="n">434</td><td class="n">800</td><td>Shown as any other card</td></tr>
+            <tr><td>Does not pass</td><td class="n">326</td><td class="n">1,214</td><td>The finding and its cards are left out</td></tr>
+            <tr><td>Cannot be judged</td><td class="n">796</td><td class="n">1,849</td><td>Not shown on this site; kept in the data</td></tr>
+        </tbody>
+    </table></div>
+    <p>A finding that fails can still have cards in the set from embryos, late adults and hemizygotes (22 pairs), because the same gene and phenotype also carry a record from late adults, which this test does not cover. The cards that cannot be judged are not shown, either in the tables or in the counts beside a gene.</p>
+    <p><strong>Why a finding cannot be judged.</strong> Some lines have fewer than 4 animals examined for that organ, and some organs have a small wild-type group. There the test cannot tell a real finding from chance, so we do not list the finding, but we do not throw it away either: its cards stay in the data files of the <a href="https://github.com/larc-tsukuba/TSUGIITO" target="_blank" rel="noopener">repository</a>, marked <code>impc_recheck: "undecided"</code>, so that they can be analysed again or come back when IMPC records more animals. Such a finding is not a weak one: the records do not hold enough animals to decide either way.</p>
+    <p><strong>What this does not tell you.</strong> These 1,556 records are the ones IMPC chose to publish, so the share that passes is not the error rate of gross pathology as a whole. P &lt; 0.0001 is a fixed level, not a correction for testing many findings, and with few mutants the test also misses real findings. It compares counts only: it cannot check what was seen on the bench, and a finding that passes can still be wrong.</p>
+    <p><strong>Data.</strong> The calls are those of IMPC release 25.0; the records of the single animals behind them were read from the IMPC API on 2026-12-07. The verdict of every finding, with the counts behind it, is in the <a href="https://github.com/larc-tsukuba/TSUGIITO" target="_blank" rel="noopener">repository</a>.</p>
+
+    <h2 id="family-tab">Paralogs and shared domains</h2>
+    <p>In the last two <a href="#sets">sets of cards</a>, 13,640 cards reach 2.72 only with protein-family evidence (an Ensembl paralog or a shared InterPro domain). They are listed after all other cards of each phenotype, and their ranks start again at 1. Pairs from the same gene family were left out of the <a href="#not-tested">threshold check</a>, so the threshold has not been checked for these cards. Protein-family evidence also has large weights (6.76 for a paralog, 3.99 for a shared domain), which would otherwise place these cards above the others.</p>
+    <ul>
+        <li>10,517 of these cards are in the set whose known gene comes from MGI papers only, and 3,123 in the set from embryos, late adults and hemizygotes, which is hidden until you tick the box.</li>
+        <li>10,517 of them have no other evidence; 1,704 of these include a paralog and 8,813 rest on shared domains alone. The other 3,123 cards also have evidence that does not reach 2.72 on its own.</li>
+    </ul>
+
+    <h2 id="numbers">Data sources</h2>
+    <div class="scroll"><table>
+        <thead><tr><th scope="col">Source</th><th scope="col">Version</th></tr></thead>
+        <tbody>
+            <tr><td>IMPC knockout phenotypes</td><td>release 25.0</td></tr>
+            <tr><td>IMPC records of single animals (IMPC API), for the <a href="#re-tested">re-test</a></td><td>read 2026-12-07</td></tr>
+            <tr><td>MGI literature annotations</td><td>2026</td></tr>
+            <tr><td>Mammalian Phenotype ontology (kept at one version; MGI annotations with newer terms are not read)</td><td>2026-07-22</td></tr>
+            <tr><td>Papers of each gene (NCBI gene2pubmed) and their MeSH terms (PubMed 2026 baseline), for the <a href="#field-rank">field rank</a></td><td>2026</td></tr>
+            <tr><td>MGI curator descriptions (MouseMine)</td><td>release 1.8-2026-10, read 2026-12-08</td></tr>
+            <tr><td>Mouse strains (IMSR)</td><td>December 2026</td></tr>
+            <tr><td>Molecular relations: SIGNOR, CollecTRI, TRRUST, ConnectomeDB2025, InterPro, Ensembl Compara, Gene Ontology, Reactome, BioGRID, IntAct</td><td>2026</td></tr>
+            <tr><td>Molecular relations: CORUM, STRING v12.0, COXPRESdb Mmu-u v22-05</td><td>CORUM read 2026-09-05</td></tr>
+        </tbody>
+    </table></div>
+    <p>The exact versions, download dates and checksums, and the record of each change to the cards, are in the <a href="https://github.com/larc-tsukuba/TSUGIITO" target="_blank" rel="noopener">repository</a>. MGI data are CC BY 4.0.</p>
+</main>
+</div>
+</body>
+</html>

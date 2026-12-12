@@ -24,7 +24,10 @@ VARIANTS = {  # name: (known-gene colour, underexplored bead drawn as ring)
 }
 
 
-def wordmark(font_path, text, x_center, baseline, cap_height, axes=None, tracking=0.0, max_width=172.0):
+def wordmark(font_path, text, x_center, baseline, cap_height, axes=None, tracking=0.0, max_width=172.0, custom=None):
+    """Outlined wordmark. custom maps a letter index to an SVG fragment drawn in place of that glyph,
+    in font units with y up (the fragment keeps the glyph's advance width)."""
+    custom = custom or {}
     font = TTFont(font_path)
     if "fvar" in font and axes:
         names = {a.axisTag for a in font["fvar"].axes}
@@ -38,13 +41,16 @@ def wordmark(font_path, text, x_center, baseline, cap_height, axes=None, trackin
         shrink = max_width / width
         scale, tracking, width = scale * shrink, tracking * shrink, max_width
         baseline -= (1 - shrink) * cap_height / 2
-    x, parts = x_center - width / 2, []
-    for n in names:
-        pen = SVGPathPen(glyphs)
-        glyphs[n].draw(TransformPen(pen, (scale, 0, 0, -scale, x, baseline)))
-        parts.append(pen.getCommands())
+    x, parts, extra = x_center - width / 2, [], []
+    for k, n in enumerate(names):
+        if k in custom:
+            extra.append(f'<g fill="{NAVY}" transform="matrix({scale:.6f} 0 0 {-scale:.6f} {x:.3f} {baseline:.3f})">{custom[k]}</g>')
+        else:
+            pen = SVGPathPen(glyphs)
+            glyphs[n].draw(TransformPen(pen, (scale, 0, 0, -scale, x, baseline)))
+            parts.append(pen.getCommands())
         x += hmtx[n][0] * scale + tracking
-    return f'<path fill="{NAVY}" d="{" ".join(parts)}"/>', width
+    return f'<path fill="{NAVY}" d="{" ".join(parts)}"/>' + "".join(extra), width
 
 
 def wave(points):

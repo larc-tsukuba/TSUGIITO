@@ -1,5 +1,6 @@
-"""Classify adult homozygous IMPC assertions with eligible MGI literature."""
+"""Classify adult homozygous and heterozygous IMPC assertions with eligible MGI literature."""
 
+import csv
 import mmap
 import re
 import zlib
@@ -8,7 +9,8 @@ from functools import cache
 
 import pandas as pd
 
-from tables import obo, rows, pair_key, pmids, records
+from inputs import input_path
+from tables import HERE, obo, rows, pair_key, pmids, records
 
 ROOT_TERM = "MP:0000001"
 GENE = "marker_accession_id"
@@ -17,9 +19,18 @@ NAMES = ["pipeline_name", "procedure_name"]
 PROCEDURE = "procedure_stable_id"
 ORIGINS = ("Spontaneous", "Chemically induced", "Targeted", "Endonuclease-mediated")
 CHUNK = 150_000
+LIFE_STAGES = HERE / "config/life_stage.tsv"
+SEXES = {"male": "Male", "female": "Female", "not_considered": "Combined analysis"}
+# Alleles that also add a product (toxin, activated protein) are not plain loss of function
+GAIN = {
+    "Inserted expressed sequence",
+    "Constitutively active",
+    "Dominant negative",
+    "Humanized sequence",
+}
 
 
-def adult(frame):
+def adult(frame, zygosity="homozygote"):
     excluded = (
         frame[NAMES]
         .apply(
@@ -31,7 +42,7 @@ def adult(frame):
         r"_(?:EV[LMOP]|GE[LMOP]|GP[LMOP]|EMA|EMB|EMO)_", na=False
     )
     embryonic_age = frame.procedure_name.str.contains(r"\bE\d+(?:\.\d+)?\b", na=False)
-    return frame.zygosity.eq("homozygote") & ~(
+    return frame.zygosity.eq(zygosity) & ~(
         excluded | embryonic_procedure | embryonic_age
     )
 
@@ -83,6 +94,33 @@ def classify(units, lit, opposite, ancestors, names, allow_parent=False):
             else "G3"
         )
     return groups
+
+
+def supporting_reports(gene, term, literature, opposite, ancestors, names):
+    """List the MGI terms that support a finding's status, with their PMIDs.
+
+    "same" holds the finding's term (first) or more specific terms; "opposite" holds
+    the opposite term or more specific ones. PMIDs may be empty.
+    """
+    reverse = opposite.get(term, set())
+    matched = {"same": [], "opposite": []}
+    for reported, references in literature.get(gene, {}).items():
+        lineage = ancestors(reported)
+        entry = [
+            reported,
+            names.get(reported, reported),
+            sorted(references, key=int),
+        ]
+        if term in lineage:
+            matched["same"].append(entry)
+        if reverse & lineage:
+            matched["opposite"].append(entry)
+    exact = {term, *reverse}
+    return {
+        side: sorted(entries, key=lambda e: (e[0] not in exact, e[1], e[0]))
+        for side, entries in matched.items()
+        if entries
+    }
 
 
 def dump_rows(archive, table):
@@ -144,8 +182,8 @@ def reference_years(archive_path, pmid_set):
     return {p: next(iter(values)) for p, values in years.items() if len(values) == 1}
 
 
-def load_literature(data_root, markers, aliases, current, frozen):
-    base = data_root / "phenotype/mgi/raw"
+def eligible_alleles(base):
+    """Loss-of-function alleles made outside the IMPC consortium, and strict null alleles."""
     excluded = set()
     for name, column in (
         ("ALL_IMPC_EM", 0),
@@ -183,6 +221,203 @@ def load_literature(data_root, markers, aliases, current, frozen):
         ):
             if tags & {"Null/knockout", "Hypomorph"} or blank:
                 eligible[aid] = (marker, symbol)
+    return eligible, strict_null
+
+
+def heterozygous_literature(data_root, aliases):
+    """Phenotypes of single-gene heterozygotes (one eligible allele over wild type) in MGI."""
+    base = data_root / "phenotype/mgi/raw"
+    eligible, _ = eligible_alleles(base)
+    genotypes, annotations = defaultdict(set), defaultdict(set)
+    for genotype, symbol, aid, _, term, reference, marker, gid, *_ in rows(
+        base / "MGI_GenePheno.rpt"
+    ):
+        genotypes[gid].add((genotype, symbol, aid, marker))
+        if term.startswith("MP:") and term != "MP:0002169":
+            annotations[gid].add((aliases.get(term, term), reference))
+    literature = defaultdict(lambda: defaultdict(set))
+    for gid, entries in genotypes.items():
+        if len(entries) != 1:
+            continue
+        ((genotype, symbol, aid, marker),) = entries
+        copies = genotype.split("/")
+        wild = [c for c in copies if c == "+" or c.endswith("<+>")]
+        mutant = [c for c in copies if c not in wild]
+        # MGI lists both copies in the symbol column, e.g. "Kdr<+>|Kdr<tm1Jrt>"
+        if (
+            len(wild) == 1
+            and len(mutant) == 1
+            and set(symbol.split("|")) == set(copies)
+            and eligible.get(aid) == (marker, mutant[0])
+        ):
+            for term, references in annotations[gid]:
+                literature[marker][term].update(
+                    p for p in references.split("|") if re.fullmatch(r"[1-9]\d*", p)
+                )
+    return literature
+
+
+def hemizygous_literature(data_root, aliases):
+    """Phenotypes of single-gene hemizygous males (one eligible allele over Y) in MGI."""
+    base = data_root / "phenotype/mgi/raw"
+    eligible, _ = eligible_alleles(base)
+    genotypes, annotations = defaultdict(set), defaultdict(set)
+    for genotype, symbol, aid, _, term, reference, marker, gid, *_ in rows(
+        base / "MGI_GenePheno.rpt"
+    ):
+        genotypes[gid].add((genotype, symbol, aid, marker))
+        if term.startswith("MP:") and term != "MP:0002169":
+            annotations[gid].add((aliases.get(term, term), reference))
+    literature = defaultdict(lambda: defaultdict(set))
+    for gid, entries in genotypes.items():
+        if len(entries) != 1:
+            continue
+        ((genotype, symbol, aid, marker),) = entries
+        if genotype.split("/") == [symbol, "Y"] and eligible.get(aid) == (marker, symbol):
+            for term, references in annotations[gid]:
+                literature[marker][term].update(
+                    p for p in references.split("|") if re.fullmatch(r"[1-9]\d*", p)
+                )
+    return literature
+
+
+def split_outside_brackets(text, separator):
+    """Split on a separator that is not inside <> or (), as in "Tg(Pax6-cre,GFP)2Pgr/0"."""
+    parts, depth, start = [], 0, 0
+    for i, char in enumerate(text):
+        if char in "<(":
+            depth += 1
+        elif char in ">)":
+            depth -= 1
+        elif char == separator and depth == 0:
+            parts.append(text[start:i])
+            start = i + 1
+    return [*parts, text[start:]]
+
+
+def conditional_literature(data_root, aliases):
+    """Phenotypes of conditional knockouts of one gene in MGI, with papers.
+
+    Both copies carry loss-of-function alleles, at least one is conditional-ready, and the only
+    other locus carries a recombinase. Genotypes whose recombinase is not recorded are left out.
+    """
+    base = data_root / "phenotype/mgi/raw"
+    alleles = {
+        row[1]: ({tag.strip() for tag in row[4].split("|")}, row[6])
+        for row in rows(base / "MGI_PhenotypicAllele.rpt")
+    }
+
+    def recombinase(symbol):
+        tags = alleles.get(symbol, (set(), ""))[0]
+        return "Recombinase" in tags or bool(re.search(r"Tg\(.*cre", symbol, re.I))
+
+    literature = defaultdict(lambda: defaultdict(set))
+    for composition, _, _, term, references, *_ in rows(base / "MGI_PhenoGenoMP.rpt"):
+        if not term.startswith("MP:") or term == "MP:0002169":
+            continue
+        loci = [
+            split_outside_brackets(locus, "/")
+            for locus in split_outside_brackets(composition, ",")
+        ]
+        target = [locus for locus in loci if not any(map(recombinase, locus))]
+        if len(target) != 1 or len(target) == len(loci) or len(target[0]) != 2:
+            continue
+        found = [alleles.get(symbol) for symbol in target[0]]
+        if not all(found) or len({marker for _, marker in found}) != 1:
+            continue
+        tags = [tag for tag, _ in found]
+        if (
+            all(
+                t & {"Null/knockout", "Hypomorph", "Conditional ready"} and not t & GAIN
+                for t in tags
+            )
+            and any("Conditional ready" in t for t in tags)
+            and found[0][1].startswith("MGI:")
+        ):
+            literature[found[0][1]][aliases.get(term, term)].update(
+                p for p in references.split("|") if re.fullmatch(r"[1-9]\d*", p)
+            )
+    return literature
+
+
+def life_stage_table():
+    return {
+        (row["pipeline_stable_id"], row["procedure"]): row["life_stage"]
+        for row in records(LIFE_STAGES)
+    }
+
+
+def impc_conditions(data_root, ontology_path):
+    """Every IMPC finding with the zygosity, sex and life stage of each call behind it.
+
+    Returns {(gene, term): set of (zygosity, sex, life stage)} and the gene symbols.
+    """
+    aliases, *_ = ontology(ontology_path)
+    stages = life_stage_table()
+    path = input_path(data_root, "impc_assertions")
+    columns = [GENE, TERM, "marker_symbol", "resource_name", "zygosity", "sex"]
+    columns += ["pipeline_stable_id", PROCEDURE]
+    frame = pd.read_csv(path, usecols=columns, dtype=str, keep_default_na=False)
+    frame = frame[
+        frame.resource_name.eq("IMPC")
+        & frame[GENE].str.startswith("MGI:")
+        & frame[TERM].str.startswith("MP:")
+    ]
+    found, symbols = defaultdict(set), {}
+    for gene, term, symbol, zygosity, sex, pipeline, procedure in frame[
+        [GENE, TERM, "marker_symbol", "zygosity", "sex", "pipeline_stable_id", PROCEDURE]
+    ].itertuples(index=False, name=None):
+        stage = stages.get((pipeline, re.sub(r"_\d+$", "", procedure)), "Unknown")
+        found[gene, aliases.get(term, term)].add(
+            (zygosity.capitalize(), SEXES.get(sex, "Unknown"), stage)
+        )
+        symbols.setdefault(gene, symbol)
+    return found, symbols
+
+
+def known_findings(
+    conditions, symbols, literature, ontology_path, frozen
+):
+    """Findings in any IMPC genotype, sex and life stage, classified against the given literature."""
+    _, names, top, ancestors = ontology(ontology_path)
+    opposite = defaultdict(set)
+    pairs = pd.read_parquet(
+        frozen / "opposite_terms.parquet", columns=["increased_id", "decreased_id"]
+    )
+    for a, b in pairs.itertuples(index=False, name=None):
+        opposite[a].add(b)
+        opposite[b].add(a)
+    units = pd.DataFrame(sorted(conditions), columns=[GENE, TERM])
+    units["marker_symbol"] = units[GENE].map(symbols)
+    units["group"] = classify(units, literature, opposite, ancestors, names)
+    units["organ_ids"] = units[TERM].map(lambda t: "|".join(sorted(ancestors(t) & top)))
+    units["mp_term_name"] = units[TERM].map(names).fillna(units[TERM])
+    return units
+
+
+def reported_findings(conditions, symbols, literature, ontology_path, frozen):
+    """Gene–phenotype pairs reported in MGI for the IMPC terms; an IMPC finding is not required."""
+    _, _, _, ancestors = ontology(ontology_path)
+    terms = {term for _, term in conditions}
+    reported = {
+        (gene, term)
+        for gene, annotations in literature.items()
+        for annotation, refs in annotations.items()
+        if refs
+        for term in ancestors(annotation) & terms
+    }
+    return known_findings(
+        dict.fromkeys(reported),
+        {gene: symbols.get(gene, gene) for gene, _ in reported},
+        literature,
+        ontology_path,
+        frozen,
+    )
+
+
+def load_literature(data_root, markers, aliases, current, frozen):
+    base = data_root / "phenotype/mgi/raw"
+    eligible, strict_null = eligible_alleles(base)
 
     genotypes, annotations = defaultdict(set), defaultdict(set)
     for genotype, symbol, aid, _, term, reference, marker, gid, *_ in rows(
@@ -239,7 +474,58 @@ def load_literature(data_root, markers, aliases, current, frozen):
     return literature, double, strict_double, atlas
 
 
-def classify_assertions(data_root, ontology_path, literature, frozen):
+def pathology_verdicts(frozen, zygosity, aliases):
+    """{(gene, term): verdict} for the findings that rest only on IMPC gross-pathology calls supplied without a
+    statistical test, as TSUGIITO re-tested them (`frozen/pathology_calls.tsv`; lines starting with # are
+    provenance, and the file itself states the criterion). `not_significant` means the finding loses its basis;
+    `undecided` that too few animals were recorded to judge it, which the page treats as a card to hide unless
+    the reader asks for it. Only the zygosity asked for is returned, under the primary term ids."""
+    with open(frozen / "pathology_calls.tsv", encoding="utf-8", newline="") as handle:
+        lines = [line for line in handle if not line.startswith("#")]
+    return {
+        (row["mgi_id"], aliases.get(row["mp_term_id"], row["mp_term_id"])): row["status"]
+        for row in csv.DictReader(lines, delimiter="\t")
+        if row["zygosity"] == zygosity
+    }
+
+
+# life stages left out of the adult findings the re-test covered (`adult`), so their calls keep their standing
+RETEST_OUTSIDE = {"Embryo", "Late adult"}
+RETEST_ZYGOSITIES = ("homozygote", "heterozygote", "hemizygote")
+
+
+def apply_pathology_verdicts(conditions, frozen, aliases):
+    """Take the calls the re-test rejected out of the IMPC conditions, and name the findings whose every remaining
+    call it could not judge.
+
+    `conditions` is {(gene, term): set of (zygosity, sex, life stage)} from `impc_conditions`. A finding left with
+    no call at all drops out, which is what keeps the rejected findings out of the cards of the further known
+    genes as well. Returns the conditions that remain and the findings to mark (`pathology_verdicts`).
+    """
+    verdicts = {}
+    for zygosity in RETEST_ZYGOSITIES:
+        for (gene, term), status in pathology_verdicts(frozen, zygosity, aliases).items():
+            verdicts[zygosity, gene, term] = status
+    kept, undecided = {}, set()
+    for (gene, term), calls in conditions.items():
+        left = {
+            call: ""
+            if call[2] in RETEST_OUTSIDE
+            else verdicts.get((call[0].lower(), gene, term), "")
+            for call in calls
+        }
+        left = {call: status for call, status in left.items() if status != "not_significant"}
+        if not left:
+            continue
+        kept[gene, term] = set(left)
+        if all(status == "undecided" for status in left.values()):
+            undecided.add((gene, term))
+    return kept, undecided
+
+
+def classify_assertions(
+    data_root, ontology_path, literature, frozen, zygosity="homozygote"
+):
     aliases, names, top, ancestors = ontology(ontology_path)
     opposite = defaultdict(set)
     pairs = pd.read_parquet(
@@ -248,10 +534,7 @@ def classify_assertions(data_root, ontology_path, literature, frozen):
     for a, b in pairs.itertuples(index=False, name=None):
         opposite[a].add(b)
         opposite[b].add(a)
-    assertions = (
-        data_root
-        / "phenotype/impc/raw/release-25.0/genotype-phenotype-assertions-ALL.csv.gz"
-    )
+    assertions = input_path(data_root, "impc_assertions")
     columns = [
         GENE,
         TERM,
@@ -267,7 +550,7 @@ def classify_assertions(data_root, ontology_path, literature, frozen):
     ):
         parts.append(
             chunk.loc[
-                adult(chunk)
+                adult(chunk, zygosity)
                 & chunk[GENE].str.startswith("MGI:")
                 & chunk[TERM].str.startswith("MP:")
                 & chunk.resource_name.eq("IMPC")
@@ -276,7 +559,25 @@ def classify_assertions(data_root, ontology_path, literature, frozen):
     calls = pd.concat(parts, ignore_index=True)
     calls[TERM] = calls[TERM].replace(aliases)
     units = calls.groupby([GENE, TERM], sort=True).marker_symbol.first().reset_index()
+    verdicts = pathology_verdicts(frozen, zygosity, aliases)
+    keys = list(units[[GENE, TERM]].itertuples(index=False, name=None))
+    kept = [verdicts.get(key) != "not_significant" for key in keys]
+    dropped = len(kept) - sum(kept)
+    units = units[kept].reset_index(drop=True)
+    units["recheck"] = [
+        "undecided" if verdicts.get(key) == "undecided" else ""
+        for key in units[[GENE, TERM]].itertuples(index=False, name=None)
+    ]
+    print(
+        f"{dropped:,} {zygosity} findings dropped and "
+        f"{sum(units.recheck.eq('undecided')):,} left undecided by the re-test of the gross-pathology calls "
+        f"that carry no statistical test"
+    )
     units["group"] = classify(units, literature, opposite, ancestors, names)
+    units["reports"] = [
+        supporting_reports(gene, term, literature, opposite, ancestors, names)
+        for gene, term in units[[GENE, TERM]].itertuples(index=False, name=None)
+    ]
     units["organ_ids"] = units[TERM].map(
         lambda term: "|".join(sorted(ancestors(term) & top))
     )

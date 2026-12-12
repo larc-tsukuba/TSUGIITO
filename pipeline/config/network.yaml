@@ -1,3 +1,2 @@
-human_threshold: 1.46
 physical_rank: 3
-functional_rank_base: 6
+coexpression_rank: 1000
