@@ -198,6 +198,6 @@ The build preserves the published card IDs used in the paper. The [pipeline guid
 
 ## Licence and citation
 
-The [MIT licence](LICENSE) covers what we made: the code, the pages and our own data, such as the card IDs, the scores and the rules. **It does not cover the data of other databases in this repository and on the site. These stay under the terms of each source.** IMSR allows research and educational use only, CORUM is CC BY-NC 4.0, ConnectomeDB gives two different licences, and TRRUST is CC BY-SA 4.0. The [list of licences](https://larc-tsukuba.github.io/TSUGIITO/notes.html#licences) in the Notes gives the terms of every source.
+The [MIT licence](LICENSE) covers what we made: the code, the pages and our own data, such as the card IDs, the scores and the rules. **It does not cover the data of other databases in this repository and on the site. These stay under the terms of each source.** IMSR allows research and educational use only, CORUM and ConnectomeDB are CC BY-NC 4.0, and TRRUST is CC BY-SA 4.0. The [list of licences](https://larc-tsukuba.github.io/TSUGIITO/notes.html#licences) in the Notes gives the terms of every source.
 
 Each version has its own DOI on Zenodo; please cite the version you used. All versions: Kuno A. TSUGIITO. Zenodo. [doi:10.5281/zenodo.24732717](https://doi.org/10.5281/zenodo.24732717). See also [`CITATION.cff`](CITATION.cff).
