@@ -26,8 +26,8 @@ The separate file `tsugiito_{release}_cards.csv` is made for upload to an AI cha
 ## Rules for reading cards.csv
 
 1. **Ranks restart in every list.** `rank_in_list` orders the cards of one phenotype within one `list_number`. Never compare ranks between phenotypes or between lists; name the list with the rank. Lists are read in the order 1 to 8.
-2. **Within a phenotype and card set, more `known_topic_papers` come first.** Each paper of the linked known gene carrying any of the phenotype's MeSH topics or a narrower term counts once. Zero precedes a missing count. List 8 preserves the original set order before comparing counts. The `evidence_score` filters cards and breaks ties. It is a decayed sum of fixed weights ln(TP/FP). It does not measure the strength of the IMPC finding or the probability that a card is right.
-3. **List 8 holds cards that reach the score threshold (1.188490) only with protein-family evidence.** They can carry other links too. Their scores are high, but the threshold was not checked on pairs of the same family, so they come last.
+2. **Within a phenotype and card set, more `known_topic_papers` come first.** Each paper of the linked known gene carrying any of the phenotype's MeSH topics or a narrower term counts once. Zero precedes a missing count. List 8 preserves the original set order before comparing counts. The `evidence_score` filters cards and breaks ties. It is the sum of nonoverlapping evidence weights ln(TP/FP). It does not measure the strength of the IMPC finding or the probability that a card is right.
+3. **List 8 holds cards that reach the score threshold (1.461706) only with protein-family evidence.** They can carry other links too. Their scores are high, but the threshold was not checked on pairs of the same family, so they come last.
 4. **`shown_by_default` = no** marks findings in embryos, late adults and hemizygotes. The site hides them until a box is ticked, and they have not been checked.
 5. **"Not yet reported in MGI" means "not annotated by MGI".** A paper may report it all the same.
 6. **A gene can have IMPC findings without a card.** They are in findings.csv only.

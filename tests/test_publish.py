@@ -45,3 +45,35 @@ def test_root_of_takes_the_snapshot_with_the_same_files(tmp_path):
     for checksum, root in (("aa", tmp_path / "2027-01"), ("bb", tmp_path / "2027-02"), ("cc", monthly_update.DATA)):
         wanted.write_text(f"{head}mgi\tdata\tmgi.rpt\t{checksum}\n")
         assert monthly_update.root_of(wanted, tmp_path) == root
+
+
+def test_mismatch_stops_before_either_push_even_with_approval(tmp_path, monkeypatch):
+    import json
+
+    version = "2027.01"
+    run = tmp_path / "runs" / version
+    run.mkdir(parents=True)
+    state = {"done": {"commit": 1}, "commit": "a", "new_impc": True,
+             "stopped": False, "licence_pending": []}
+    (run / "state.json").write_text(json.dumps(state))
+    monkeypatch.setattr(sys, "argv", ["publish_release.py", "--home", str(tmp_path), "--version", version,
+                                    "--approved", "--publish"])
+    for name in ("check_identity", "merge", "copy_tree", "checklist", "pending"):
+        monkeypatch.setattr(publish_release, name, lambda *args: None)
+
+    def local_git(repo, command, *args):
+        if command == "push":
+            pytest.fail("a push was attempted")
+        if command == "diff":
+            return ""
+        if command == "show" and args[0].endswith("CITATION.cff"):
+            return 'version: "2027.01"\ndate-released: 2027-01-01'
+        return "abc"
+
+    def mismatch(*args, **kwargs):
+        raise SystemExit("manuscript mismatch")
+
+    monkeypatch.setattr(publish_release, "git", local_git)
+    monkeypatch.setattr(publish_release.manuscript_guard, "check", mismatch)
+    with pytest.raises(SystemExit, match="manuscript mismatch"):
+        publish_release.main()

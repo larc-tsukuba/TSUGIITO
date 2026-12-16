@@ -703,7 +703,7 @@ body:has(article.card-sheet) { overflow: hidden; }
     <button type="button" id="pin-tray-toggle" aria-expanded="false" aria-controls="pin-panel"></button>
 </aside>
 <footer>
-    <p class="note"><a href="notes.html" target="_blank" rel="noopener">Notes</a> ・ <a href="download.html" target="_blank" rel="noopener">Use in AI chat</a></p>
+    <p class="note"><a href="notes.html" target="_blank" rel="noopener">Notes</a> ・ <a href="download.html" target="_blank" rel="noopener">Use in AI chat</a> ・ <a href="study.html#gene=Cyp7a1">Study view (16 fields)</a></p>
     <p class="note"><span id="build-label">TSUGIITO</span> &middot; <a href="https://github.com/larc-tsukuba/TSUGIITO">GitHub</a></p>
 </footer>
 </div>
@@ -2657,7 +2657,7 @@ function renderCard(article, card, geneUrl) {
             known.append(el(doc, "p", "wide-note",
                 `IMPC found this phenotype in embryos, late adults or hemizygotes of ${card.unknown_gene}; `
                 + `${card.known_gene} was chosen from published MGI reports, whether or not IMPC found it.`
-                + " The same minimum score of 1.188490 applies to all sets. "
+                + " The same minimum score of 1.461706 applies to all sets. "
                 + "This group has not been tested: only about 30 pairs of published double mutants can serve as known answers."));
         }
     }

@@ -1,46 +1,46 @@
 {
- "built": "2026-12-15",
+ "built": "2026-12-16",
  "details": "details",
- "digest": "b920343d9733268cd83005148ffca2cabc5c41cfa10a1e837d6fb26fe1ee8946",
+ "digest": "dab1e6d40685c22dd33019cc82d0b4ff01c32fdb54da3dd84cd444cad4fc3d60",
  "impc": "25.0",
- "release": "2026-12-16",
+ "release": "2026-12-16.1",
  "sets": [
   {
-   "cards": 846,
+   "cards": 867,
    "index": "cards_index.json",
    "name": "cards"
   },
   {
-   "cards": 282,
+   "cards": 289,
    "index": "cards_het_index.json",
    "name": "cards_het"
   },
   {
-   "cards": 388,
+   "cards": 393,
    "index": "cards_wide_index.json",
    "name": "cards_wide"
   },
   {
-   "cards": 255,
+   "cards": 256,
    "index": "cards_wide_het_index.json",
    "name": "cards_wide_het"
   },
   {
-   "cards": 25094,
+   "cards": 25429,
    "index": "cards_mgi_index.json",
    "name": "cards_mgi"
   },
   {
-   "cards": 13180,
+   "cards": 13370,
    "index": "cards_mgi_het_index.json",
    "name": "cards_mgi_het"
   },
   {
-   "cards": 11699,
+   "cards": 11851,
    "index": "cards_any_index.json",
    "name": "cards_any"
   }
  ],
  "text": "card_text.json",
- "version": "b920343d9733-2026-12-16"
+ "version": "dab1e6d40685-2026-12-16.1"
 }

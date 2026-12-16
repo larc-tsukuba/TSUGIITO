@@ -9,7 +9,7 @@ What the table holds
 
 Rules
 1. Ranks restart in every list of every phenotype. Give `rank_in_list` together with `list_number`, and never compare ranks between lists.
-2. Read the lists in the order of `list_number` (1 to 6, then 8). Cards in list 8 reach the threshold of `evidence_score` (1.188490) only with protein-family evidence, so a high score there does not make them stronger than cards in other lists. List 7 is not in this table.
+2. Read the lists in the order of `list_number` (1 to 6, then 8). Cards in list 8 reach the threshold of `evidence_score` (1.461706) only with protein-family evidence, so a high score there does not make them stronger than cards in other lists. List 7 is not in this table.
 3. The table leaves out {hidden} unchecked cards for phenotypes found only in embryos, late adults or hemizygotes, and IMPC findings without a card. Say so when a question needs them.
 4. Match gene symbols exactly, ignoring case. If a gene has no row, say that it has no card; do not fill in from memory.
 5. Give `card_id` for every card you name (a number is enough when I ask for a count), and only PMIDs from the same row. `known_gene_pmids` are papers on the linked known gene; `linking_pmids` are papers on the relation.

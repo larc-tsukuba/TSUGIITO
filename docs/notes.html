@@ -42,6 +42,7 @@ figure { margin: 16px 0; } figure img { display: block; width: 100%; min-width: 
     <h2 id="search">How to search</h2>
     <p>Enter a mouse gene symbol in <strong>Gene</strong>, a phenotype name or MP ID in <strong>Phenotype</strong>, or fill in both fields. Choose a suggestion or press Enter to search.</p>
     <p>For example, <a href="./#gene=Maf&amp;phenotype=MP:0001304">Maf and cataract</a> shows only cataract results for Maf. The gene can be the unknown gene or the linked known gene. Clear either field to keep just the other condition.</p>
+    <p>The main search orders phenotypes by increasing MeSH similarity. To reproduce Fig. 4 and Fig. S12, open the <a href="study.html#gene=Cyp7a1">study view for Cyp7a1</a>. It uses the same cards and scores and orders phenotypes by the share of papers in each of 16 research fields. See <a href="study-notes.html#field-rank">how the field order works</a>.</p>
     <p>The grid below the search fields groups phenotypes at three resolutions: organ systems, intermediate phenotypes and MP terms.</p>
     <ul>
         <li><strong>Phenotypes.</strong> Select one or more items in the grid or choose a suggestion in <em>Phenotype</em>. The phenotype table lists the cards of all chosen phenotypes together (see <a href="#rank">Rank</a>). Choose an item again to leave it out; <em>Clear selection</em> leaves them all out. With nothing chosen, every phenotype counts, and each item shows its number of cards.</li>
@@ -67,20 +68,20 @@ figure { margin: 16px 0; } figure img { display: block; width: 100%; min-width: 
     <div class="scroll"><table>
         <thead><tr><th scope="col">Unknown gene: IMPC finding in</th><th scope="col">Linked known gene: phenotype reported in</th><th scope="col">Shown</th><th scope="col">Checked against published double mutants</th><th scope="col">Cards shown</th></tr></thead>
         <tbody>
-            <tr><td>Adult homozygous knockouts</td><td>MGI papers on homozygous knockouts, and also found by IMPC in adult homozygous knockouts</td><td>Score ≥ 1.188490</td><td>Yes, in the paper</td><td class="n">838</td></tr>
-            <tr><td>Adult heterozygous knockouts</td><td>as above</td><td>Score ≥ 1.188490</td><td>No</td><td class="n">277</td></tr>
-            <tr><td>Adult homozygous or heterozygous knockouts</td><td>MGI and IMPC, including additional MGI alleles or other genotypes</td><td>Score ≥ 1.188490</td><td>No: too few published double mutants</td><td class="n">629</td></tr>
-            <tr><td>Adult homozygous or heterozygous knockouts</td><td>MGI papers on eligible mouse models, not found by IMPC</td><td>Score ≥ 1.188490</td><td><a href="#not-tested">Score calibration</a></td><td class="n">36,346</td></tr>
-            <tr><td>Embryos, late adults or hemizygotes</td><td>MGI papers on eligible mouse models, whether or not IMPC found it</td><td>Score ≥ 1.188490, after you tick the box</td><td>No</td><td class="n">11,691</td></tr>
-            <tr><td><strong>Total</strong></td><td></td><td></td><td></td><td class="n"><strong>49,781</strong></td></tr>
+            <tr><td>Adult homozygous knockouts</td><td>MGI papers on homozygous knockouts, and also found by IMPC in adult homozygous knockouts</td><td>Score ≥ 1.461706</td><td>Yes, in the paper</td><td class="n">859</td></tr>
+            <tr><td>Adult heterozygous knockouts</td><td>as above</td><td>Score ≥ 1.461706</td><td>No</td><td class="n">284</td></tr>
+            <tr><td>Adult homozygous or heterozygous knockouts</td><td>MGI and IMPC, including additional MGI alleles or other genotypes</td><td>Score ≥ 1.461706</td><td>No: too few published double mutants</td><td class="n">635</td></tr>
+            <tr><td>Adult homozygous or heterozygous knockouts</td><td>MGI papers on eligible mouse models, not found by IMPC</td><td>Score ≥ 1.461706</td><td><a href="#not-tested">Score calibration</a></td><td class="n">36,857</td></tr>
+            <tr><td>Embryos, late adults or hemizygotes</td><td>MGI papers on eligible mouse models, whether or not IMPC found it</td><td>Score ≥ 1.461706, after you tick the box</td><td>No</td><td class="n">11,843</td></tr>
+            <tr><td><strong>Total</strong></td><td></td><td></td><td></td><td class="n"><strong>50,478</strong></td></tr>
         </tbody>
     </table></div>
     <ul>
         <li>The cards of the last set are hidden until you tick the box <em>Show … untested cards from IMPC embryos, late adults and hemizygotes</em>, which counts them. Late adults are the mice of the <a href="https://www.mousephenotype.org/data/late-adult-data" target="_blank" rel="noopener">IMPC late-adult tests</a> (weeks 49 to 80).</li>
-        <li>In the gene tables, cards that reach 1.188490 only with protein-family evidence are listed after all others; see <a href="#family-tab">Paralogs and shared domains</a>.</li>
+        <li>In the gene tables, cards that reach 1.461706 only with protein-family evidence are listed after all others; see <a href="#family-tab">Paralogs and shared domains</a>.</li>
         <li>Where the known gene comes from a kind of mouse other than the homozygous knockout, the card names it on the line under each published phenotype, as the IMPC finding names its zygosity (for example, <em>Conditional knockout</em> under a phenotype of <em>Chd7</em>), because a conditional knockout removes the gene only in some tissues or at some times.</li>
         <li>In the last three sets, MGI reports neither the phenotype nor its opposite for the unknown gene under the original allele criteria (homozygote, heterozygote, hemizygote or conditional knockout). The first two sets check the homozygous reports only; where MGI reports the phenotype in another kind of mouse, the page says so.</li>
-        <li>A further 1,963 cards are kept in the data but not shown, because their IMPC finding <a href="#re-tested">could not be judged</a>; with them the data hold 51,744 cards.</li>
+        <li>A further 1,977 cards are kept in the data but not shown, because their IMPC finding <a href="#re-tested">could not be judged</a>; with them the data hold 52,455 cards.</li>
     </ul>
 
     <h2 id="mouse-models">Mouse models of the linked known gene</h2>
@@ -182,8 +183,8 @@ figure { margin: 16px 0; } figure img { display: block; width: 100%; min-width: 
         the species it was found in), and co-expression, though it establishes no cause, links two genes already
         reported with the same phenotype. Where IMSR lists no mouse of the known gene that a cross could use, the
         card says so (“IMSR lists no … mouse, so this relation cannot be tested by a cross with the strains IMSR
-        lists”). Of the 51,744 cards in the data, 45,236 (87%) carry an experiment, 1,576 are linked only by a
-        shared GO term, and 996 name no mouse that IMSR lists. Another 5,512 cards show the reported alleles without proposing a knockout cross.</p>
+        lists”). Of the 52,455 cards in the data, 45,444 (87%) carry an experiment, 410 are linked only by a
+        shared GO term, and 996 name no mouse that IMSR lists. Another 5,605 cards show the reported alleles without proposing a knockout cross.</p>
 
     <h2 id="status">Phenotype reports in MGI</h2>
     <p>Among the gene tables, <em>Other IMPC findings</em> lists findings with no linked gene shown. Each row shows the gene, the IMPC phenotype, the <a href="#sex">measurement conditions</a> and whether MGI reports that phenotype for the gene. A report counts when MGI annotates the same MP term or a more specific one below it.</p>
@@ -241,8 +242,8 @@ figure { margin: 16px 0; } figure img { display: block; width: 100%; min-width: 
 
     <h2 id="evidence-score">Evidence score</h2>
     <p>We compared 705 pairs reported in double mutants with alternatives matched for the partner’s phenotype and prior publication count. For each source we used only the comparisons that could be assessed. We kept sources with a matched control frequency strictly below 5%. Each reported pair receives equal weight after averaging across eligible comparisons. TP and FP are the reported and control frequencies. A source receives weight ln(TP/FP).</p>
-    <p>Sort independent weights from largest to smallest. Add the first in full, the second divided by 3, the third divided by 9, and so on. This follows the decayed sum of Lee et al. (2004, Science 306:1555).</p>
-    <p>The same minimum evidence score of 1.188490 applies to every set. Among 42,777 distinct phenotype-matched control pairs, 1,709 (4.00%) passed. At the next lower observed score, 1.147623, 2,391 (5.59%) passed. We chose the lowest observed positive score at which at most 5% passed, keeping ties together. Here the denominator counts each distinct control pair once, including pairs scoring zero.</p>
+    <p>Add the full weights of the evidence groups after merging those that share a paper. Each group contributes its largest weight once.</p>
+    <p>The same minimum evidence score of 1.461706 applies to every set. With the current data, among 42,777 distinct phenotype-matched control pairs, 1,766 (4.13%) passed. At the next lower observed score, 1.147623, 2,448 (5.72%) passed. We chose the lowest observed positive score at which at most 5% passed, keeping ties together. Here the denominator counts each distinct control pair once, including pairs scoring zero.</p>
     <figure><div class="scroll"><img src="img/evidence-weights.svg" alt="Twelve sources below 5% control frequency and four sources shown for context only"></div><figcaption>Frequencies with 95% bootstrap intervals. Open symbols mark the four sources used for context only.</figcaption></figure>
     <p>Evidence that may come from the same source is counted only once, with the largest weight:</p>
     <ul>
@@ -284,7 +285,7 @@ figure { margin: 16px 0; } figure img { display: block; width: 100%; min-width: 
         <tbody>
             <tr><td>Passes</td><td class="n">434</td><td class="n">800</td><td>Shown as any other card</td></tr>
             <tr><td>Does not pass</td><td class="n">326</td><td class="n">1,214</td><td>The finding and its cards are left out</td></tr>
-            <tr><td>Cannot be judged</td><td class="n">796</td><td class="n">1,963</td><td>Not shown on this site; kept in the data</td></tr>
+            <tr><td>Cannot be judged</td><td class="n">796</td><td class="n">1,977</td><td>Not shown on this site; kept in the data</td></tr>
         </tbody>
     </table></div>
     <p>A finding that fails can still have cards in the set from embryos, late adults and hemizygotes (22 pairs), because the same gene and phenotype also carry a record from late adults, which this test does not cover. The cards that cannot be judged are not shown, either in the tables or in the counts beside a gene.</p>

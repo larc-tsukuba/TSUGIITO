@@ -60,7 +60,7 @@ def test_cards_cli_and_assets(tmp_path, monkeypatch, capsys):
     cards = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
     # Missing database tags use the smallest weight of that type. Reactome contributes zero.
     assert [(c["card_id"], c["relation_count"], c["evidence_score"], c["rank_within_term"]) for c in cards] == [
-        ("A2", 2, 2.698693, 1), ("A3", 1, 2.444492, 2), ("A1", 2, 1.830879, 3),
+        ("A2", 2, 3.207096, 1), ("A3", 1, 2.444492, 2), ("A1", 2, 1.830879, 3),
     ]
     card = cards[0]
     assert card["mp_term_id"] == "MP:0000002"
@@ -182,10 +182,10 @@ def test_score_takes_the_largest_weight_within_a_group():
     from tsugiito.hypothesis_builder import score_evidence
 
     # BioGRID, IntAct and CORUM record the same experiments: only CORUM (3.8) counts; the pathway is added as the
-    # second weight, divided by 3
+    # second weight, in full
     card = score_evidence(_scored("A1", ("Physical interaction", ["BioGRID", "IntAct"], []),
                                   ("Protein complex", ["CORUM"], []), ("Shared pathway", ["Reactome"], [])), FOLDS)
-    assert card["evidence_score"] == pytest.approx(3.8 + 2.4 / 3)
+    assert card["evidence_score"] == pytest.approx(3.8 + 2.4)
     assert [(e["type"], e.get("weight"), e.get("counted")) for e in card["linking_evidence"]] == [
         ("Physical interaction", 3.2, False), ("Protein complex", 3.8, True), ("Shared pathway", 2.4, True),
         ("Shared HPO terms", None, None)]
@@ -194,18 +194,18 @@ def test_score_takes_the_largest_weight_within_a_group():
         "evidence_score"] == pytest.approx(6.8)
 
 
-def test_score_is_a_decayed_sum_of_groups_and_counts_a_shared_paper_once():
-    from tsugiito.hypothesis_builder import decayed_sum, score_evidence
+def test_score_sums_groups_and_counts_a_shared_paper_once():
+    from tsugiito.hypothesis_builder import evidence_sum, score_evidence
 
-    assert decayed_sum([1.6, 3.0, 2.8]) == pytest.approx(3.0 + 2.8 / 3 + 1.6 / 9)
+    assert evidence_sum([1.6, 3.0, 2.8]) == pytest.approx(3.0 + 2.8 + 1.6)
     separate = _scored("A1", ("Direct relation", ["SIGNOR"], ["1"]), ("Physical interaction", ["BioGRID"], ["2"]),
                        ("Shared GO-MF", ["GO"], []))
-    assert score_evidence(separate, FOLDS)["evidence_score"] == pytest.approx(3.0 + 2.8 / 3 + 1.6 / 9)
+    assert score_evidence(separate, FOLDS)["evidence_score"] == pytest.approx(3.0 + 2.8 + 1.6)
     # the direct relation and the interaction rest on PMID 2: counted once, with the larger weight (3.0)
     shared = _scored("A2", ("Direct relation", ["SIGNOR"], ["2"]), ("Physical interaction", ["BioGRID"], ["2", "3"]),
                      ("Shared GO-MF", ["GO"], []))
     card = score_evidence(shared, FOLDS)
-    assert card["evidence_score"] == pytest.approx(3.0 + 1.6 / 3)
+    assert card["evidence_score"] == pytest.approx(3.0 + 1.6)
     assert [e.get("counted") for e in card["linking_evidence"]] == [True, False, True, None]
     # papers join groups transitively: regulation shares PMID 3 with the interaction, which shares 2 with the
     # direct relation, so the three count once
@@ -228,7 +228,7 @@ def test_rank_orders_by_score_then_top_relation_then_id():
     cards = [
         _scored("A5", ("Shared GO-MF", ["GO"], [])),
         _scored("A4", ("Protein family", ["InterPro"], [])),
-        # two types (3.0 + 1.6/3) rank below one strong type (InterPro 4.0): the number of types does not count
+        # Two groups with scores 3.0 and 1.6 together outrank InterPro (4.0).
         _scored("A3", ("Direct relation", ["SIGNOR"], []), ("Shared GO-MF", ["GO"], [])),
         _scored("A2", ("Protein family", ["Ensembl paralog"], [])),
         # same score and top relation as A3: the card id decides
@@ -237,14 +237,14 @@ def test_rank_orders_by_score_then_top_relation_then_id():
         _scored("A6", ("Protein family", ["InterPro"], []), top="Shared pathway"),
     ]
     ranked = rank_cards(cards, FOLDS)
-    assert [c["card_id"] for c in ranked] == ["A2", "A4", "A6", "A1", "A3", "A5"]
+    assert [c["card_id"] for c in ranked] == ["A2", "A1", "A3", "A4", "A6", "A5"]
     assert [c["rank_within_term"] for c in ranked] == [1, 2, 3, 4, 5, 6]
 
 
 def test_display_group_tests_the_nonfamily_score_and_sends_family_cards_to_their_tab():
     from tsugiito.hypothesis_builder import DISPLAY_THRESHOLD, display_group
 
-    assert DISPLAY_THRESHOLD == pytest.approx(1.188490)
+    assert DISPLAY_THRESHOLD == pytest.approx(1.461706)
     for prefix in "AHKLMNP":
         assert display_group(_scored(prefix+"1", ("Physical interaction", ["BioGRID"], []))) == "cards"
         assert display_group(_scored(prefix+"2", ("Shared GO-MF", ["GO"], []))) is None
@@ -252,7 +252,11 @@ def test_display_group_tests_the_nonfamily_score_and_sends_family_cards_to_their
                                      ("Shared GO-MF", ["GO"], []))) is None
         assert display_group(_scored(prefix+"4", ("Protein family", ["InterPro"], []))) == "family"
     assert display_group(_scored("A5", ("Co-expression", ["COXPRESdb"], []))) is None
-    for points, expected in [(1.188489, None), (1.188490, "cards")]:
+    # GO-MF plus transcriptional regulation is on the observed six-decimal boundary.
+    boundary = _scored("A6", ("Shared GO-MF", ["GO"], []),
+                       ("Transcriptional regulation", ["CollecTRI"], []))
+    assert display_group(boundary) == "cards"
+    for points, expected in [(1.461705, None), (1.461706, "cards")]:
         assert display_group(_scored("N1", ("Direct relation", ["SIGNOR"], [])),
                              {("Direct relation", "SIGNOR"): ("Direct relation", points)}) == expected
 

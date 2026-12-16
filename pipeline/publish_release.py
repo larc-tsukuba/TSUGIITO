@@ -18,6 +18,7 @@ import time
 import urllib.request
 from pathlib import Path
 
+import manuscript_guard
 from licence_review import checklist, pending
 from monthly_update import GH, check_identity, git, log
 
@@ -139,14 +140,17 @@ def main():
     if not args.publish:
         log("dry run: nothing was pushed")
         return
-    git(repo, "push", "--quiet", "origin", "HEAD:main")
-    git(public, "push", "--quiet", "origin", "main")
+    # Pin both pushes. Approval of an IMPC change cannot waive the manuscript comparison.
+    development = git(repo, "rev-parse", "HEAD")
+    target = git(public, "rev-parse", "HEAD")
+    manuscript_guard.check(public, target, version=args.version)
+    git(repo, "push", "--quiet", "origin", development + ":refs/heads/main")
+    git(public, "push", "--quiet", "origin", target + ":refs/heads/main")
     # the DOI cannot be taken back, so the release waits until the site shows the new data
     if not wait_for(SITE, lambda manifest: manifest.get("release") == args.version, hours=1, pause=60):
         raise SystemExit("pushed, but the site does not show the new version after an hour; no release was made")
     notes = (folder / "release_notes.md").read_text(encoding="utf-8")
-    subprocess.run([GH, "release", "create", args.version, "-R", PUBLIC, "--title", args.version, "--target",
-                    git(public, "rev-parse", "HEAD"), "--notes-file", "-"], input=notes, text=True, check=True, cwd=public)
+    manuscript_guard.create_release(public, target, args.version, notes, GH)
     state["published"] = datetime.date.today().isoformat()
     (folder / "state.json").write_text(json.dumps(state, indent=1) + "\n")
     log("released; waiting for Zenodo")

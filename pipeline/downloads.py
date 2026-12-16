@@ -44,7 +44,7 @@ LISTS = {
         "Embryo, late adult or hemizygous finding; known gene from MGI papers (hidden on the site until a box is ticked)"),
 }
 FAMILY_LIST = (8, "score needs protein family",
-               "Cards of lists 5 to 7 that reach the score threshold of 1.188490 only with protein-family evidence; listed after all other cards")
+               "Cards of lists 5 to 7 that reach the score threshold of 1.461706 only with protein-family evidence; listed after all other cards")
 # relation types the cards show; the other types in the data are not shown on the site
 SHOWN_TYPES = {"Direct relation", "Transcriptional regulation", "Ligand–receptor", "Protein family", "Shared GO-MF",
                "Shared GO-CC", "Shared pathway", "Protein complex", "Physical interaction", "Experimental protein links",

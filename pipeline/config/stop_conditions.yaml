@@ -4,7 +4,7 @@ card_set_change_pct: 10        # 2: change of the number of cards of a set
 vanished_cards_pct: 5          # 3: cards of the previous build that are gone
 evidence_pairs_loss_pct: 20    # 4: loss of gene pairs linked by one type of evidence
 score_correlation: 0.95        # 5: least Spearman correlation of the scores of the cards in both builds
-comparison_pairs_pct: 2.23605  # 6: 1.5 x 1.4907% on 118,200 weighted comparison rows, 2026-12-15 (STRING v12.0, threshold 1.188490)
+comparison_pairs_pct: 2.3427  # 6: 1.5 x 1.5618% on 118,200 weighted comparison rows, 2026-12-16 (STRING v12.0, threshold 1.461706)
 largest_file_mb: 50            # 8
 unread_genes_pct: 2            # 9: genes of the cards without strains read, dataset page or paper counts
 side_table_loss_pct: 20        # 9: loss of rows of a table read from a web service

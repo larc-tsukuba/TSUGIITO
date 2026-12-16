@@ -3,8 +3,8 @@
 # the script: change it here when you change it in the text. Placeholders are the keys of page_counts.values().
 docs/notes.html:
   - '27 IMSR repository reports checked on {exact_day}.'
-  - 'found by IMPC in adult homozygous knockouts</td><td>Score ≥ 1.188490</td><td>Yes, in the paper</td><td class="n">{shown_hom}</td>'
-  - '<td>as above</td><td>Score ≥ 1.188490</td><td>No</td><td class="n">{shown_het}</td>'
+  - 'found by IMPC in adult homozygous knockouts</td><td>Score ≥ 1.461706</td><td>Yes, in the paper</td><td class="n">{shown_hom}</td>'
+  - '<td>as above</td><td>Score ≥ 1.461706</td><td>No</td><td class="n">{shown_het}</td>'
   - '<td>No: too few published double mutants</td><td class="n">{shown_wide}</td>'
   - 'Score calibration</a></td><td class="n">{shown_mgi}</td>'
   - 'after you tick the box</td><td>No</td><td class="n">{shown_any}</td>'

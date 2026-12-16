@@ -653,24 +653,19 @@ def evidence_weight(item, folds):
     return max((options[database] for database in item["databases"]), key=lambda value: value[1], default=None)
 
 
-# The counted weights are combined by a decayed sum: sorted in decreasing order, the i-th weight (from 0) is divided
-# by DECAY**i, w1 + w2/3 + w3/9 + ..., the rank-weighted sum of Lee et al. 2004 (Science 306:1555). A plain sum
-# assumes independent evidence and over-counts overlapping types; D = 3 was chosen by cross-fitting on the reported
-# double-mutant pairs (TSUGIITO-experiments 20261206-01) and fixed (20261206-02).
-DECAY = 3.0
 FAMILY_GROUP = "Protein family"
-# All sets. The lowest observed positive score with <=5% of distinct matched controls passing
-# (1,578 of 42,777, TSUGIITO-experiments 20261214-14, tradeoff.tsv).
-DISPLAY_THRESHOLD = 1.188490
+# Minimum observed score admitting at most 5% of distinct matched controls
+# (1,626 of 42,777 on calibration data, 20261216-01-score-comparison).
+DISPLAY_THRESHOLD = 1.461706
 
 
-def decayed_sum(weights):
-    """w1 + w2/DECAY + w3/DECAY**2 + ... over the weights sorted in decreasing order."""
-    return sum(weight / DECAY ** index for index, weight in enumerate(sorted(weights, reverse=True)))
+def evidence_sum(weights):
+    """Add the full weights of the surviving groups in a reproducible order."""
+    return sum(sorted(weights, reverse=True))
 
 
 def score_evidence(card, folds=None):
-    """Card score of the release ranking: the decayed sum (decayed_sum) of log(TP/FP) over the card's linking evidence.
+    """Card score of the release ranking: the sum of log(TP/FP) over the card's linking evidence.
 
     Evidence from the same experiments is not summed: within a group of the weight table (Physical: BioGRID,
     BioGRID human, IntAct, CORUM and STRING experiments; Protein family: InterPro and Ensembl paralogs) only the
@@ -710,17 +705,17 @@ def score_evidence(card, folds=None):
     for name in sorted(kept.values()):
         counted.append(groups[name]["weight"])
         linking[groups[name]["index"]]["counted"] = True
-    return dict(card, linking_evidence=linking, evidence_score=round(decayed_sum(counted), 6))
+    return dict(card, linking_evidence=linking, evidence_score=round(evidence_sum(counted), 6))
 
 
 def display_group(card, folds=None):
-    """Where a card of any set is shown: "cards" when the decayed score of its counted non-family
+    """Where a card of any set is shown: "cards" when the score of its counted non-family
     evidence reaches DISPLAY_THRESHOLD, "family" when only the score with the protein-family evidence does (listed
     after the other cards of the term), None when neither does."""
     folds = release_folds() if folds is None else folds
     scored = score_evidence(card, folds)
     counted = [evidence_weight(item, folds) for item in scored["linking_evidence"] if item.get("counted")]
-    nonfamily = round(decayed_sum(value for group, value in counted if group != FAMILY_GROUP), 6)
+    nonfamily = round(evidence_sum(value for group, value in counted if group != FAMILY_GROUP), 6)
     if nonfamily >= DISPLAY_THRESHOLD - 1e-9:
         return "cards"
     if scored["evidence_score"] >= DISPLAY_THRESHOLD - 1e-9:

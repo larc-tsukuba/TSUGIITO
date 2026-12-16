@@ -29,6 +29,8 @@ A card is a starting point for an experiment. It is not a finding, and it does n
 
 Enter a symbol in *Gene* and a phenotype name or MP ID in *Phenotype* to combine the two conditions. For example, *Maf* and *cataract* (MP:0001304) show cataract results for *Maf* in either gene role. Clear either field to keep the other condition. The page address preserves both choices.
 
+The main search orders phenotypes by increasing MeSH similarity. The [study view](https://larc-tsukuba.github.io/TSUGIITO/study.html#gene=Cyp7a1) reproduces the order in Fig. 4 and Fig. S12 using the same cards and the 16 research fields.
+
 ### Start from a gene
 
 1. **Enter a mouse gene symbol in *Gene*.** Pick a suggestion or press the search button (the magnifier). Capitalization does not matter. Links beside the gene name open all of its phenotypes in IMPC and in MGI.
@@ -53,13 +55,13 @@ Cards are listed in the order of the table below, and ranks start again at 1 in 
 
 | Unknown gene: IMPC finding in | Linked known gene: phenotype reported in | Shown | Checked against published double mutants |
 |---|---|---|---|
-| Adult homozygous knockouts | MGI papers on homozygous knockouts, and also found by IMPC in adult homozygous knockouts | Score ≥ 1.188490 | Yes, in the paper |
-| Adult heterozygous knockouts | as above | Score ≥ 1.188490 | No |
-| Adult homozygous or heterozygous knockouts | MGI and IMPC, including additional MGI alleles or other genotypes | Score ≥ 1.188490 | No: too few published double mutants |
-| Adult homozygous or heterozygous knockouts | MGI papers on eligible mouse models, not found by IMPC | Score ≥ 1.188490 | Score threshold only (see below) |
-| Embryos, late adults or hemizygotes | MGI papers on eligible mouse models, whether or not IMPC found it | Score ≥ 1.188490, and only after you tick *Show … untested cards from IMPC embryos, late adults and hemizygotes* | No |
+| Adult homozygous knockouts | MGI papers on homozygous knockouts, and also found by IMPC in adult homozygous knockouts | Score ≥ 1.461706 | Yes, in the paper |
+| Adult heterozygous knockouts | as above | Score ≥ 1.461706 | No |
+| Adult homozygous or heterozygous knockouts | MGI and IMPC, including additional MGI alleles or other genotypes | Score ≥ 1.461706 | No: too few published double mutants |
+| Adult homozygous or heterozygous knockouts | MGI papers on eligible mouse models, not found by IMPC | Score ≥ 1.461706 | Score threshold only (see below) |
+| Embryos, late adults or hemizygotes | MGI papers on eligible mouse models, whether or not IMPC found it | Score ≥ 1.461706, and only after you tick *Show … untested cards from IMPC embryos, late adults and hemizygotes* | No |
 
-Cards that reach 1.188490 only with protein-family evidence (a paralog or a shared InterPro domain) are listed after all other cards of a phenotype, with their own ranks. This keeps family-based matches together even when other sources provide little evidence.
+Cards that reach 1.461706 only with protein-family evidence (a paralog or a shared InterPro domain) are listed after all other cards of a phenotype, with their own ranks. This keeps family-based matches together even when other sources provide little evidence.
 
 Use **Linked known gene · mouse model** to filter either search view. In the IMSR table, allele names with an MGI ID link to their MGI records. The download includes the reported genotypes and IMSR stocks matched by allele ID for additional models. A transgene is mapped by the expressed gene, including a unique mouse ortholog of a human gene. Its effect need not be overexpression. The filter matches any supporting report. The card preserves all its evidence. These additional models are outside the double-mutant validation and do not imply a knockout cross. Reports in a different model may exist for the unknown gene.
 
@@ -70,7 +72,7 @@ Where the known gene comes from a kind of mouse other than the homozygous knocko
 Within a phenotype and card group, linked known genes with more papers on the displayed MeSH topics come first. Each PMID counts once across the topics and their narrower terms. Zero precedes missing data. The evidence score determines eligibility and breaks ties, highest first. The order of phenotypes for a searched gene still uses MeSH similarity. Linked unknown genes retain their evidence order.
 
 - **Source weights** are the natural logarithms of the frequencies in published double-mutant pairs divided by the matched control frequencies.
-- **The evidence score** sums weights in decreasing order, with the largest counted in full, the second divided by 3, the third by 9 and so on (Lee et al. 2004).
+- **The evidence score** is the sum of the full weights of the evidence groups after merging overlapping records.
 - **Evidence from the same experiments or the same paper is counted once.** BioGRID, IntAct, CORUM and STRING experiments often record the same binding experiments, and InterPro families and Ensembl paralogs record the same gene family, so only the largest weight of each is counted. When two kinds of evidence cite a common PubMed ID, only the larger weight is counted.
 - **Remaining ties follow the original relation order and card identifier.**
 
@@ -161,25 +163,25 @@ Cards whose known gene is reported in MGI papers but not found by IMPC add six m
 - **"Not yet reported in MGI" means "not annotated by MGI".** A phenotype may be reported in a paper that MGI has not curated.
 - **A relation shows that two genes are connected, not that the connection produces the phenotype.** The cross on the card says how to test it.
 - **The card writes no hypothesis.** Release 1.0.0 carried a *Hypothesis* section written from the relation type by fixed templates. It was removed because a template cannot decide which explanation the records support: where one gene inhibits the other and both knockouts share a phenotype, too much and too little activity are both possible. Which explanation is worth testing depends on what you know about the genes, so that is yours to write.
-- **Coverage is limited.** Of about 27,000 IMPC findings in adult homozygous knockouts that are not yet reported in MGI, 675 have a card of the kind checked in the paper. Phenotype terms for lethality and viability are not included. Most published double-mutant pairs do not reach the score threshold either, so a missing card does not mean that two genes are unrelated.
+- **Coverage is limited.** Of about 27,000 IMPC findings in adult homozygous knockouts that are not yet reported in MGI, 691 have a card of the kind checked in the paper. Phenotype terms for lethality and viability are not included. Most published double-mutant pairs do not reach the score threshold either, so a missing card does not mean that two genes are unrelated.
 
 ## Data in this release
 
-The data hold 51,744 cards; the site shows 49,781 of them.
+The data hold 52,455 cards; the site shows 50,478 of them.
 
 | Cards (rows of the table above) | Number |
 |---|---|
-| Adult homozygous knockouts; known gene also found by IMPC (checked in the paper) | 846 over 111 phenotype terms |
-| Adult heterozygous knockouts; known gene also found by IMPC | 282 |
-| Known gene from other kinds of mutant mice | 643 |
-| Known gene from MGI papers only | 38,274 |
-| Embryos, late adults or hemizygotes | 11,699 |
+| Adult homozygous knockouts; known gene also found by IMPC (checked in the paper) | 867 over 112 phenotype terms |
+| Adult heterozygous knockouts; known gene also found by IMPC | 289 |
+| Known gene from other kinds of mutant mice | 649 |
+| Known gene from MGI papers only | 38,799 |
+| Embryos, late adults or hemizygotes | 11,851 |
 
-The same minimum evidence score of 1.188490 applies to every set. Among 42,777 distinct phenotype-matched control pairs, 1,709 (4.00%) passed. At the next lower observed score, 1.147623, 2,391 (5.59%) passed. We chose the lowest observed positive score at which at most 5% passed, keeping ties together.
+The same minimum evidence score of 1.461706 applies to every set. With the current data, among 42,777 distinct phenotype-matched control pairs, 1,766 (4.13%) passed. At the next lower observed score, 1.147623, 2,448 (5.72%) passed. We chose the lowest observed positive score at which at most 5% passed, keeping ties together.
 
 Control pairs may be biologically related. The control pass rate does not estimate the error rate among cards. Evaluation on independent pairs is still needed.
 
-**Gross pathology findings were tested again.** Part of IMPC's gross pathology (what is seen when an organ is examined after death) comes without a statistical test for the single finding. We tested each of the 1,556 findings that rest on such records alone from the records of the single animals, against wild-type animals of the same centre, procedure and sex (one-sided Fisher exact test, P < 0.0001). 434 findings pass and keep their 800 cards; 326 do not, and their 1,214 cards were removed. 796 findings had too few animals to judge; their 1,963 cards are not shown on the site but stay in the data files, marked `impc_recheck: "undecided"`. The [Notes](https://larc-tsukuba.github.io/TSUGIITO/notes.html#re-tested) on the site give the details.
+**Gross pathology findings were tested again.** Part of IMPC's gross pathology (what is seen when an organ is examined after death) comes without a statistical test for the single finding. We tested each of the 1,556 findings that rest on such records alone from the records of the single animals, against wild-type animals of the same centre, procedure and sex (one-sided Fisher exact test, P < 0.0001). 434 findings pass and keep their 800 cards; 326 do not, and their 1,214 cards were removed. 796 findings had too few animals to judge; their 1,977 cards are not shown on the site but stay in the data files, marked `impc_recheck: "undecided"`. The [Notes](https://larc-tsukuba.github.io/TSUGIITO/notes.html#re-tested) on the site give the details.
 
 **Sources.**
 

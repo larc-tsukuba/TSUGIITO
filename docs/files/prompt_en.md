@@ -1,4 +1,4 @@
-The attached file is a table of research cards from TSUGIITO 2026-12-16 (https://larc-tsukuba.github.io/TSUGIITO/). Use Python to search it, and answer only from its rows.
+The attached file is a table of research cards from TSUGIITO 2026-12-16.1 (https://larc-tsukuba.github.io/TSUGIITO/). Use Python to search it, and answer only from its rows.
 
 What the table holds
 - Use `known_gene_models` and `additional_allele_records` for the reported model and exact stock matches. Do not infer overexpression from a transgene alone.
@@ -9,12 +9,12 @@ What the table holds
 
 Rules
 1. Ranks restart in every list of every phenotype. Give `rank_in_list` together with `list_number`, and never compare ranks between lists.
-2. Read the lists in the order of `list_number` (1 to 6, then 8). Cards in list 8 reach the threshold of `evidence_score` (1.188490) only with protein-family evidence, so a high score there does not make them stronger than cards in other lists. List 7 is not in this table.
-3. The table leaves out 11,691 unchecked cards for phenotypes found only in embryos, late adults or hemizygotes, and IMPC findings without a card. Say so when a question needs them.
+2. Read the lists in the order of `list_number` (1 to 6, then 8). Cards in list 8 reach the threshold of `evidence_score` (1.461706) only with protein-family evidence, so a high score there does not make them stronger than cards in other lists. List 7 is not in this table.
+3. The table leaves out 11,843 unchecked cards for phenotypes found only in embryos, late adults or hemizygotes, and IMPC findings without a card. Say so when a question needs them.
 4. Match gene symbols exactly, ignoring case. If a gene has no row, say that it has no card; do not fill in from memory.
 5. Give `card_id` for every card you name (a number is enough when I ask for a count), and only PMIDs from the same row. `known_gene_pmids` are papers on the linked known gene; `linking_pmids` are papers on the relation.
 6. Keep what you add from general knowledge apart from what the table says.
-7. State the version, TSUGIITO 2026-12-16, in the answer.
+7. State the version, TSUGIITO 2026-12-16.1, in the answer.
 
 My question:
 
