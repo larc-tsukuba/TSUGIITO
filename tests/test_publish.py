@@ -25,7 +25,7 @@ def test_refusal():
 
 
 def test_only_texts_may_change_after_the_build():
-    for name, text in (("docs/index.html", True), ("README.md", True), ("notes/ROADMAP.md", True), ("docs/data/manifest.json", False),
+    for name, text in (("docs/index.html", True), ("docs/download.html", True), ("docs/files/files.json", False), ("README.md", True), ("notes/ROADMAP.md", True), ("docs/data/manifest.json", False),
                        ("pipeline/build.py", False), ("pipeline/README.md", False), ("src/tsugiito/data/imsr_strains.tsv", False)):
         assert bool(publish_release.TEXTS.match(name)) == text, name
 

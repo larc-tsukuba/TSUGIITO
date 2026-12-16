@@ -101,19 +101,19 @@ def unread(web, tables, cards):
     unknown = {card["unknown_mgi"] for card in cards.values()}
     datasets = {gene for gene in unknown if (path := web / "impc_datasets" / f"{gene.split(':')[1]}.json").exists()
                 and path.stat().st_size > 5}
-    papers = json.loads((web / "research_fields.json").read_text(encoding="utf-8"))
+    papers = json.loads((web / "research_topics.json").read_text(encoding="utf-8"))
     ranked = {(card[f"{role}_mgi"]) for card in cards.values() for role in ("unknown", "known")
               if card["mp_term_id"] in papers["terms"]}
     return {"strains": round(100 * len(genes - strains) / len(genes), 2),
             "IMPC dataset pages": round(100 * len(unknown - datasets) / len(unknown), 2),
-            "paper counts": round(100 * len(ranked - papers["genes"].keys()) / len(ranked), 2)}
+            "research topics": round(100 * len(ranked - papers["genes"].keys()) / len(ranked), 2)}
 
 
 def table_rows(tables):
     import gzip
     sizes = {}
     for name in ("imsr_strain_details.tsv", "mgi_notes.tsv.gz", "impc_dataset_ids.tsv.gz", "impc_parameters.tsv",
-                 "research_fields.tsv.gz"):
+                 "research_topics.tsv.gz"):
         opener = gzip.open if name.endswith(".gz") else open
         with opener(tables / name, "rt", encoding="utf-8") as stream:
             sizes[name] = sum(1 for _ in stream)

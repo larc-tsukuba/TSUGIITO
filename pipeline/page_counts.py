@@ -25,7 +25,7 @@ FAMILY = "Protein family"
 GO = {"Shared GO-MF", "Shared GO-CC"}
 # pairs the README explains by name: (unknown gene, known gene, MP term)
 NUMBER, MONTH, DAY = r"\d[\d,]*", r"(?:[A-Z][a-z]+ )?\d{4}", r"\d{4}-\d{2}-\d{2}"
-FORMS = {"mp_version": DAY, "corum_read": DAY, "strain_month": MONTH, "data_month": MONTH, "pathology_read": DAY, "mousemine_read": DAY, "impc_release": r"\d+\.\d+",
+FORMS = {"exact_day": r"\d{1,2} [A-Z][a-z]+ \d{4}", "strain_day": r"\d{1,2} [A-Z][a-z]+ \d{4}", "mp_version": DAY, "corum_read": DAY, "string_version": r"v[\d.]+", "coxpresdb_version": r"v\d+-\d+", "strain_month": MONTH, "data_month": MONTH, "pathology_read": DAY, "mousemine_read": DAY, "impc_release": r"\d+\.\d+",
          "mousemine_release": r"[\d.]+-\d{4}-\d{2}"}  # every other placeholder is a number
 EXAMPLES = [("Mylip", "Vldlr", "MP:0001399"), ("Mylip", "Frmd5", "MP:0001399")]
 
@@ -66,7 +66,9 @@ def card_values(web):
             if shown:
                 genes.update((card["unknown_mgi"], card["known_mgi"]))
             detail = json.loads((web / "details" / card["card_id"][:3] / f"{card['card_id']}.json").read_text(encoding="utf-8"))
-            if detail["designs"]:
+            if card.get("variant_types"):
+                count["additional_models"] += 1
+            elif detail["designs"]:
                 count["with_cross"] += 1
             else:
                 weighted = {item["type"] for item in card["linking_evidence"] if "weight" in item}
@@ -108,7 +110,8 @@ def strain_values(table, genes):
 def values(root, month=None):
     """(every value a sentence can name, the examples whose card is gone)."""
     tables = root / "src" / "tsugiito" / "data"
-    counts, sets, genes = card_values(root / "docs" / "data")
+    web = root / "docs/data"
+    counts, sets, genes = card_values(web)
     counts.update(strain_values(tables / "imsr_strains.tsv", genes))
     frozen = root / "pipeline" / "frozen" / "pathology_calls.tsv"
     verdicts = Counter(row["status"] for row in rows_of(frozen))
@@ -124,9 +127,15 @@ def values(root, month=None):
         papers, terms = topics["genes"].get(gene, (None, {}))
         if place is not None and RETINA in terms:
             counts.update({f"{name}_papers": papers, f"{name}_retina": terms[RETINA][1][place]})
-    text = {"strain_month": month_of(day_in(strains)), "data_month": month,
+    strain_day = str(int(day_in(strains)[-2:])) + " " + month_of(day_in(strains))
+    shard = next((web / "imsr_exact").glob("*.json"), None)
+    exact_date = json.loads(shard.read_text(encoding="utf-8"))["date"] if shard else None
+    exact_day = str(int(exact_date[-2:])) + " " + month_of(exact_date) if exact_date else None
+    text = {"exact_day": exact_day, "strain_day": strain_day, "strain_month": month_of(day_in(strains)), "data_month": month,
             "impc_release": versions["impc_assertions"],
-            "mp_version": day_in(versions["mp_obo"]), "corum_read": day_in(versions["corum"]), "pathology_read": day_in(header_of(frozen)),
+            "mp_version": day_in(versions["mp_obo"]), "corum_read": day_in(versions["corum"]),
+            "string_version": versions["string_links"], "coxpresdb_version": versions["coxpresdb"].split()[-1],
+            "pathology_read": day_in(header_of(frozen)),
             "mousemine_release": re.search(r"release ([\w.-]+)", notes)[1], "mousemine_read": day_in(notes)}
     listed = {(card["unknown_gene"], card["known_gene"], card["mp_term_id"]) for cards in sets.values() for card in cards}
     gone = [" - ".join(example) for example in EXAMPLES if example not in listed]

@@ -9,7 +9,7 @@ sys.path.insert(0, str(REFRESH))
 
 import imsr  # noqa: E402
 import pathology_calls  # noqa: E402
-import field_papers  # noqa: E402
+import topic_papers  # noqa: E402
 from common import rows_of, write_table  # noqa: E402
 
 
@@ -61,12 +61,36 @@ def test_pathology_verdicts():
     assert run(1, 8, ("female", "male"), second=2) == "undecided"  # one sex is too small to judge
 
 
-def test_paper_counts_and_cache(tmp_path):
-    for name, line in (("1.jsonl.gz", '["7", 2026, []]\n["8", 2020, ["Eye"]]\n'), ("2.jsonl.gz", '["7", 2026, ["Lung"]]\n')):
+def test_paper_cache(tmp_path):
+    for name, line in (("1.jsonl.gz", '["7", 2026, []]\n["8", 2020, ["D005123"]]\n'), ("2.jsonl.gz", '["7", 2026, ["D008168"]]\n')):
         (tmp_path / name).write_bytes(gzip.compress(line.encode()))
-    mesh = field_papers.read_cache(tmp_path, {"7", "8"})
-    assert mesh == {"7": (2026, ["Lung"]), "8": (2020, ["Eye"])}
-    rows = list(field_papers.count_papers(
-        {("MGI:1", "G", "MP:1"), ("MGI:1", "G", "MP:2")}, {"G": {"7", "8", "9"}}, {"G": {"9": {"eye"}}}, mesh,
-        {"MP:1": frozenset({"eye"}), "MP:2": frozenset()}.get, lambda heading: frozenset({heading.lower()})))
-    assert rows == [["MGI:1", "G", "MP:1", "eye", 3, 2], ["MGI:1", "G", "MP:2", "", 3, ""]]
+    mesh, unnamed = topic_papers.read_cache(tmp_path, {"7", "8"})
+    assert mesh == {"7": (2026, ["D008168"]), "8": (2020, ["D005123"])} and unnamed == set()  # the later reading wins
+    assert topic_papers.mesh_of(tmp_path, {"7", "8", "9"}, offline=True) == mesh
+
+
+def test_imsr_limit_counts_strains_not_rows(tmp_path, monkeypatch):
+    calls = []
+    body = b"Nomenclature\tStrain ID\n" + b"one\t42\n" * 1200
+    monkeypatch.setattr(imsr, "REPOSITORIES", {"example": 500})
+    monkeypatch.setattr(imsr, "ask", lambda url: calls.append(url) or body)
+    monkeypatch.setattr(imsr.time, "sleep", lambda _: None)
+    imsr.download(tmp_path)
+    assert len(calls) == 1
+
+
+def test_retry_partial_http_response(monkeypatch):
+    import common
+    import io
+
+    attempts = iter([None, b"complete"])
+
+    def open_url(*args, **kwargs):
+        data = next(attempts)
+        if data is None:
+            raise common.IncompleteRead(b"partial")
+        return io.BytesIO(data)
+
+    monkeypatch.setattr(common.urllib.request, "urlopen", open_url)
+    monkeypatch.setattr(common.time, "sleep", lambda _: None)
+    assert common.ask("https://example.org", tries=2) == b"complete"

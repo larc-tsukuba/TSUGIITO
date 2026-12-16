@@ -264,12 +264,27 @@ def known_het(card):
     return card.get("unknown_zygosity") == "heterozygote"
 
 
+# the kinds of report that name a zygosity a cross of two whole-animal mutants can set
+SETTABLE_ZYGOSITY = ("Homozygote", "Heterozygote")
+
+
 def tissue_first(card):
-    """Whether the tissue-limited experiment comes before the whole-animal cross: the known gene's phenotype is
-    reported in a conditional knockout alone, so that experiment, and not the cross of two whole-animal
-    mutants, is the one the cited evidence was recorded in. The whole-animal cross stays, as the next
-    experiment, since IMSR lists a knockout line for the gene either way."""
-    return set(card.get("known_reports") or {}) == {"Conditional knockout"}
+    """Whether the tissue-limited experiment (the floxed allele and a Cre line) comes before the whole-animal
+    cross.
+
+    The experiment the cited evidence was recorded in leads. Where a paper reports the phenotype in homozygotes
+    or in heterozygotes, the whole-animal cross can be made in that zygosity, so it leads. Where the papers
+    report it in neither, as in a conditional knockout or a hemizygote, no whole-animal zygosity follows from
+    them, and the tissue-limited experiment leads instead. The whole-animal cross stays, as the next
+    experiment, since IMSR lists a knockout line for the gene either way.
+
+    A card without `known_reports` is one of the sets of groups 1 and 2, built from the homozygous literature
+    alone, so the whole-animal cross leads there; so does a card whose reports are empty, which names no
+    experiment at all."""
+    reports = card.get("known_reports")
+    if not reports:
+        return False
+    return not any(kind in reports for kind in SETTABLE_ZYGOSITY)
 
 
 def genotypes(card, known_kinds):
@@ -598,9 +613,7 @@ DIRECTED = ("Direct relation", "Ligand–receptor", "Transcriptional regulation"
 # directed types covered by the directed-card audit (notes/directed_audit.json)
 AUDITED = ("Direct relation", "Ligand–receptor")
 
-# Weights of the release ranking, one row per (relation type, database): log_fold = ln(TP/FP), from the reported
-# double-mutant pairs against random pairs (TSUGIITO-experiments 20261203-03, paper Fig 1B and Fig 4C).
-# This table is the single source of the weights.
+# Matched source frequencies and full-precision log ratios, restricted to control frequency < 5%.
 FOLD_TABLE = Path(__file__).resolve().parent / "data" / "evidence_folds.tsv"
 
 
@@ -646,11 +659,9 @@ def evidence_weight(item, folds):
 # double-mutant pairs (TSUGIITO-experiments 20261206-01) and fixed (20261206-02).
 DECAY = 3.0
 FAMILY_GROUP = "Protein family"
-# Display rule of the cards of groups 4 and 5 (cards_mgi, cards_mgi_het, cards_any): a card is shown when
-# the decayed score of its non-family evidence is at least DISPLAY_THRESHOLD, the lowest score passed by at most 1%
-# of the control pairs (TSUGIITO-experiments 20261206-02, outputs/01_threshold.json, Web weights). Cards that reach
-# it only with the protein-family evidence (InterPro, Ensembl paralogs) are listed after the other cards of their term.
-DISPLAY_THRESHOLD = 2.720313
+# All sets. The lowest observed positive score with <=5% of distinct matched controls passing
+# (1,578 of 42,777, TSUGIITO-experiments 20261214-14, tradeoff.tsv).
+DISPLAY_THRESHOLD = 1.188490
 
 
 def decayed_sum(weights):
@@ -703,7 +714,7 @@ def score_evidence(card, folds=None):
 
 
 def display_group(card, folds=None):
-    """Where a card of groups 4 and 5 (sets M, N, P) is shown: "cards" when the decayed score of its counted non-family
+    """Where a card of any set is shown: "cards" when the decayed score of its counted non-family
     evidence reaches DISPLAY_THRESHOLD, "family" when only the score with the protein-family evidence does (listed
     after the other cards of the term), None when neither does."""
     folds = release_folds() if folds is None else folds

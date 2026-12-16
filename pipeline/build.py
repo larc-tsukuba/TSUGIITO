@@ -12,6 +12,8 @@ from pathlib import Path
 
 import pandas as pd
 import yaml
+import additional_alleles
+from aggregate_cache import fingerprint, reuse
 
 from cards import FIELDS, PUNCTUATION, evoke, term_level_known_evidence
 from expression import cell_profiles
@@ -43,6 +45,7 @@ from relations import (
     load_physical,
     load_relations,
     load_string,
+    pair_evidence,
     midrank,
     raw_value,
 )
@@ -472,6 +475,8 @@ def build(
     orth, ligand_ids, scoring = load_relations(
         data_root, ctx, markers, current, ctx["limits"]
     )
+    mapping = fingerprint(sorted(orth.items()))
+    complexes = reuse("corum", "corum", mapping, lambda: corum_pairs(data_root, orth))
     ledger, cell_genes = candidates(
         units,
         lit,
@@ -480,7 +485,7 @@ def build(
         atlas,
         current,
         ctx,
-        corum_pairs(data_root, orth),
+        complexes,
         ligand_ids,
     )
     het_ledger, _ = candidates(
@@ -491,7 +496,7 @@ def build(
         atlas,
         current,
         ctx,
-        corum_pairs(data_root, orth),
+        complexes,
         ligand_ids,
         known_units=units,
     )
@@ -600,7 +605,7 @@ def build(
             atlas,
             current,
             ctx,
-            corum_pairs(data_root, orth),
+            complexes,
             ligand_ids,
             known_units=known_rows,
         )[0]
@@ -621,14 +626,28 @@ def build(
         f"{len(units):,} classified units; {len(ledger):,} eligible candidate rows",
         flush=True,
     )
+    # Freeze the Unknown side before considering additional linked-gene alleles.
+    extra, allele_details = additional_alleles.read_evidence(data_root, frozen, aliases)
+    extra_keys = set()
+    if extra:
+        impc_targets, mgi_targets, all_targets = additional_alleles.additional_targets(
+            conditions, markers, wide_lit, extra, ancestors, ontology_path, frozen
+        )
+        for destination, source, targets in zip(
+            wide_ledgers,
+            (units, het_units, units, het_units, further[further[GENE].isin(markers)]),
+            (impc_targets, impc_targets, mgi_targets, mgi_targets, all_targets),
+        ):
+            additional, _ = candidates(
+                without_reports(source), extra, ancestors, strict_double, atlas,
+                current, ctx, complexes, ligand_ids, known_units=targets,
+            )
+            extra_keys.update((current(y), term) for term, _, _, y, *_ in additional)
+            destination.extend(additional)
     wanted = {pair_key(current(row[2]), current(row[3])) for row in (row for rows_ in (ledger, het_ledger, *wide_ledgers) for row in rows_)}
-    physical, scoring["intact"] = load_physical(data_root, current, wanted, orth)
     ctx["a8"] = dict(
         settings=config("network"),
-        physical=physical,
-        complexes=load_complexes(data_root, orth, current, wanted),
-        string=load_string(data_root, wanted, current),
-        coexpress=load_coexpression(data_root, wanted, current),
+        **pair_evidence(data_root, current, wanted, orth, canonical, scoring),
         impc={},
         hpo={},
     )
@@ -643,16 +662,19 @@ def build(
     for gene, term in units[["marker_symbol", TERM]].itertuples(index=False, name=None):
         if current(gene) in admitted_genes:
             impc[current(gene)].add(term)
-    ctx["a8"].update(hpo=load_disease(data_root, orth)[2], impc=impc)
+    hpo = reuse("disease", "gencc orphanet hpo_annotations hpo_genes_to_disease", mapping,
+                lambda: load_disease(data_root, orth)[2])
+    ctx["a8"].update(hpo=hpo, impc=impc)
     pmids = {
         p
         for annotations in wide_by_symbol.values()
         for refs in annotations.values()
         for p in refs
     }
-    ctx["years"] = reference_years(
+    pmids.update(p for terms in extra.values() for refs in terms.values() for p in refs)
+    ctx["years"] = reuse("years", "mgi_postgres_dump", sorted(pmids), lambda: reference_years(
         data_root / "phenotype/mgi/raw/mgd.postgres.dump", pmids
-    )
+    ))
     known_evidence = term_level_known_evidence(ctx, ontology_path)
     shared = (ctx, current, admitted, known_evidence, ontology_path)
     frozen_ids = set(registry.values())
@@ -697,6 +719,12 @@ def build(
 
     # Cards of groups 3 to 5 (sets K to P): own files, identifiers and ranks.
     wide_ctx = {**ctx, "literature": wide_by_symbol}
+    extra_ctx = {**ctx, "literature": {markers[g]: terms for g, terms in extra.items() if g in markers}}
+
+    def linked_evidence(x, y, term, context):
+        source = extra_ctx if (current(y), term) in extra_keys else context
+        return known_evidence(x, y, term, source)
+
     for prefix, suffix, wide_ledger in zip(
         "KLMNP", ("_wide", "_wide_het", "_mgi", "_mgi_het", "_any"), wide_ledgers
     ):
@@ -712,7 +740,7 @@ def build(
             reference,
             wide_out,
             wide_ctx,
-            *shared[1:],
+            current, admitted, linked_evidence, ontology_path,
             display_rule=prefix in "MNP",
         )
         write_card_ids(out / f"card_ids{suffix}.tsv", wide_registry)
@@ -730,14 +758,17 @@ def build(
         web_cards = json.loads((wide_out / "web/cards.json").read_text(encoding="utf-8"))
         for card in web_cards:
             add_known_reports(card, classes, ancestors, names, ctx["double"], current)
+            if (current(card["known_gene"]), card["mp_term_id"]) in extra_keys:
+                additional_alleles.attach(card, extra, allele_details, ancestors, names, ctx["double"], current)
             # `build-web` wrote the experiments before the reports above existed, and the known gene's zygosity
             # and the order of the experiments both follow from them (hypothesis_builder.known_het,
             # tissue_first), so the experiments are written again now that the card carries its reports
-            experiment = with_experiment(card)
-            card["designs"] = experiment["designs"]
-            card["prediction"] = (
-                experiment["prediction"] if not card["designs"] and design_relation(card) else ""
-            )
+            if not card.get("variant_types"):
+                experiment = with_experiment(card)
+                card["designs"] = experiment["designs"]
+                card["prediction"] = (
+                    experiment["prediction"] if not card["designs"] and design_relation(card) else ""
+                )
             if prefix in "MNP":
                 # the same rule as make_cards, now on the web evidence: a card that only the protein-family
                 # evidence lifts over the threshold goes to the separate tab
@@ -760,6 +791,10 @@ def build(
     sets = {name: json.loads((out / "web" / f"{name}.json").read_text(encoding="utf-8"))
             for name in ("cards", "cards_het", "cards_wide", "cards_wide_het", "cards_mgi", "cards_mgi_het",
                          "cards_any")}
+    # Apply the same rule to all seven sets after directed-evidence review.
+    from evidence_policy import prepare_sets, write_sets
+    sets = prepare_sets(sets, data_root)
+    write_sets(sets, out / "web")
     split = write_web_data(sets, out / "web", built=date.today().isoformat())
     print(f"{split['cards']:,} cards in {split['files']:,} files for the page: "
           f"{split['index bytes'] / 1048576:.1f} MB of index, "

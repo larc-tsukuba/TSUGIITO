@@ -1,1 +1,1 @@
-{"source":"MGI (MouseMine release 1.8-2026-10, read 2026-12-08), CC BY 4.0","genotypes":[],"lines":{}}
+{"source":"MGI (MouseMine release 1.8-2026-10, read 2026-12-08), CC BY 4.0","genotypes":[["Pfn2<tm1Wit>/Pfn2<tm1Wit>","hm","Not Specified","MGI:3715724"]],"lines":{"abnormal response to novel object|17541406":[[0,"mice visit novel object more often than wild-type mice"]]},"alleles":{"Pfn2<tm1Wit>":["abnormal response to novel object|17541406","increased exploration in new environment|17541406"]}}

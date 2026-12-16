@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Use in AI chat | TSUGIITO</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg?v=bow2" />
+<link rel="icon" type="image/png" sizes="180x180" href="./favicon.png?v=bow2" />
+<link rel="apple-touch-icon" href="./favicon.png?v=bow2" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:400,700&display=swap">
+<style>
+:root { color-scheme: light; }
+body { margin: 0; background: #FFEBD8; color: #333; font: 18px/1.6 "Lato", "Arial", "Helvetica", sans-serif; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 24px 16px 40px; }
+main { background: #fff; border-radius: 20px; padding: 28px 40px 44px; }
+.brand { display: block; width: fit-content; margin: 0 auto; line-height: 0; }
+.brand img { height: 100px; width: auto; max-width: 100%; }
+h1 { font-size: 1.6rem; text-align: center; margin: 16px 0 8px; }
+h2 { font-size: 1.25rem; margin: 2em 0 0.4em; padding-bottom: 4px; border-bottom: 2px solid #ddd; scroll-margin-top: 16px; }
+p, ul { margin: 0.5em 0; }
+a { color: #333; text-decoration-color: #bbb; text-underline-offset: 2px; }
+a:hover { color: #d65f00; text-decoration-color: currentColor; }
+nav { text-align: center; }
+nav a { display: inline-block; margin: 4px 10px; }
+.unknown { color: #d65f00; } .known { color: #0072B2; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid #ddd; }
+thead th { background: #f3f3f3; }
+td.n { text-align: right; white-space: nowrap; }
+figure { margin: 16px 0; } figure img { display: block; width: 100%; min-width: 640px; height: auto; } figcaption { font-size: 0.9rem; color: #555; margin-top: 6px; }
+@media (max-width: 640px) { main { padding: 20px 16px 32px; } th, td { padding: 8px 6px; } }
+/* numbered steps, each with its buttons below the sentence */
+.steps { list-style: none; counter-reset: step; margin: 20px 0; padding: 0; }
+.steps > li { counter-increment: step; position: relative; padding: 0 0 22px 48px; }
+.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: #333; color: #fff; font-weight: 700; line-height: 32px; text-align: center; }
+.steps p { margin: 0 0 8px; }
+.button { display: inline-block; margin: 2px 8px 6px 0; padding: 8px 18px; border: 2px solid #333; border-radius: 10px; background: #fff; color: #333; font: 700 1rem/1.4 "Lato", "Arial", sans-serif; text-decoration: none; cursor: pointer; }
+.button:hover { border-color: #d65f00; color: #d65f00; }
+.button.main { background: #333; color: #fff; }
+.button.main:hover { background: #d65f00; border-color: #d65f00; color: #fff; }
+details { margin: 4px 0 0; } summary { cursor: pointer; color: #555; }
+pre { margin: 8px 0; padding: 12px 14px; background: #f6f6f6; border-radius: 10px; font: 0.85rem/1.5 "Lato", "Arial", sans-serif; white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<main>
+    <a class="brand" href="./"><img src="img/tsugiito-logo.svg" alt="TSUGIITO" width="200" height="92"></a>
+    <h1>Use in AI chat</h1>
+    <p>Upload the TSUGIITO card table to an AI chat that accepts CSV files, then ask about the cards in your own words.</p>
+    <ol class="steps">
+        <li>
+            <p>Download the card table.</p>
+            <a class="button main" id="chat-file" download>Card table (CSV)</a>
+            <p id="chat-note"></p>
+        </li>
+        <li>
+            <p>Copy the instructions. They tell the AI how to read the ranks and what not to conclude.</p>
+            <button type="button" class="button" data-prompt="en">Copy in English</button><button type="button" class="button" data-prompt="ja" lang="ja">日本語でコピー</button>
+            <span id="copy-status" role="status"></span>
+            <details><summary>Read the instructions</summary><pre id="prompt-en"></pre><pre id="prompt-ja" lang="ja"></pre></details>
+        </li>
+        <li>
+            <p>Start a new chat, attach the table, paste the instructions, and write your question at the end. For example: <em>Which IMPC findings of Maf are furthest from what has been written about it, and which known genes are linked to them?</em></p>
+        </li>
+    </ol>
+
+    <h2 id="check">Before you rely on an answer</h2>
+    <ul>
+        <li>An AI can misread the table. Look up each card and paper it names on <a href="./">TSUGIITO</a>.</li>
+        <li>A card is a proposal for an experiment. It does not show that the relation between the two genes causes the phenotype.</li>
+        <li>What you type and attach goes to the company that runs the chat, including the names of the genes you work on.</li>
+        <li>The table is a copy of version <span class="release"></span>. Download it again after an update.</li>
+    </ul>
+
+    <h2 id="all">All data</h2>
+    <p>For your own analysis, the archive holds every card shown on the site as tables, with all IMPC findings, the crosses, the mouse strains, the MGI descriptions of the phenotypes, and the sources with their licences.</p>
+    <a class="button" id="full-file" download>All tables (ZIP)</a>
+
+    <h2 id="terms">Terms of use</h2>
+    <p>Use these files for non-commercial research and education. The MIT licence of TSUGIITO does not cover the data of other databases in them; these stay under the terms of each source. IMSR allows research and educational use only, CORUM and ConnectomeDB are CC BY-NC 4.0, and TRRUST is CC BY-SA 4.0. The Notes give the <a href="notes.html#licences">terms of every source</a>.</p>
+</main>
+</div>
+<script type="module">
+const load = async (name) => {
+    const answer = await fetch(`files/${name}`, { cache: "no-cache" });
+    if (!answer.ok) throw new Error(`${name}: ${answer.status}`);
+    return answer;
+};
+const size = (bytes) => `${(bytes / 1e6).toFixed(1)} MB`;
+const status = document.getElementById("copy-status");
+
+load("files.json").then((answer) => answer.json()).then(({ release, chat, full }) => {
+    for (const [id, file, label] of [["chat-file", chat, "Card table (CSV"], ["full-file", full, "All tables (ZIP"]]) {
+        const link = document.getElementById(id);
+        link.href = `files/${file.name}`;
+        link.textContent = `${label}, ${size(file.bytes)})`;
+    }
+    const count = (number) => number.toLocaleString("en-US");
+    document.getElementById("chat-note").textContent = `${count(chat.cards)} cards, version ${release}. `
+        + `The ${count(full.cards - chat.cards)} untested cards that the site hides at first are only in the archive below.`;
+    for (const place of document.querySelectorAll(".release")) place.textContent = release;
+}).catch(() => { document.getElementById("chat-note").textContent = "The files could not be loaded. Reload the page to try again."; });
+
+for (const language of ["en", "ja"]) {
+    const box = document.getElementById(`prompt-${language}`);
+    const text = load(`prompt_${language}.md`).then((answer) => answer.text()).then((prompt) => (box.textContent = prompt));
+    text.catch(() => { box.textContent = "The instructions could not be loaded. Reload the page to try again."; });
+    document.querySelector(`[data-prompt="${language}"]`).addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(await text);
+            status.textContent = language === "ja" ? "コピーしました" : "Copied";
+        } catch {
+            // without access to the clipboard the reader copies the text by hand
+            document.querySelector("details").open = true;
+            getSelection().selectAllChildren(box);
+            status.textContent = "Copy the selected text below.";
+        }
+    });
+}
+</script>
+</body>
+</html>

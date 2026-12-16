@@ -1,1 +1,1 @@
-{}
+{"null":{"total":1,"strains":[["MMRRC","MMRRC:048319-UCD","https://www.mmrrc.org/catalog/sds.php?mmrrc_id=48319",["archived"],"C57BL/6N-A<tm1Brd> Kif1b<tm1b(KOMP)Wtsi>/JMmucd","C57BL/6N","Kif1b<tm1b(KOMP)Wtsi>","Targeted",4,"MGI:5505909"]]},"conditional":{"total":2,"strains":[["MMRRC","MMRRC:057584-UCD","https://www.mmrrc.org/catalog/cellLineSDS.php?mmrrc_id=57584",["ES Cell"],"KOMP ES cell line Kif1b<tm1a(KOMP)Wtsi>","","Kif1b<tm1a(KOMP)Wtsi>","Targeted",1,"MGI:4841217"]]}}

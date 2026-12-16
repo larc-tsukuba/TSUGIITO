@@ -57,9 +57,10 @@ def test_pipeline_smoke(tmp_path):
     ] == [
         ("MP:0000002", "Direct relation", "G3"),
         ("MP:0000003", "Protein family", "G2"),
-        ("MP:0000004", "Co-expression", "G3"),
+
     ]
-    assert [card["card_id"] for card in cards] == ["A000010", "A000005", "A000051"]
+    # A000051 has only co-expression (1.147623) and falls just below the cutoff.
+    assert [card["card_id"] for card in cards] == ["A000010", "A000005"]
     registry = (out / "card_ids.tsv").read_text().splitlines()
     assert registry[-2].endswith("\tA000050")
     assert registry[-1].endswith("\tA000051")

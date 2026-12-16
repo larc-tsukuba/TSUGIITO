@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "pipeline"), str(ROOT / "src")]
 
 import relations  # noqa: E402
-from inputs import input_path  # noqa: E402
+from inputs import input_path, input_version  # noqa: E402
 from tsugiito.hypothesis_builder import count_types, strength_sum  # noqa: E402
 
 ORTH = {(g.upper(), str(i), f"HGNC:{i}"): g for i, g in enumerate(("Aa", "Bb", "Cc"), 1)}
@@ -93,7 +93,7 @@ def test_string_counts_with_physical_interaction():
     ctx = context(physical={("Aa", "Bb"): {"BioGRID": {"11"}}}, string={("Aa", "Bb"): 712})
     rows = relations.find_relations("Aa", "Bb", ctx)
     assert [r["type"] for r in rows] == ["Physical interaction", "Experimental protein links"]
-    assert rows[1]["gate"] and rows[1]["text"] == "STRING v12.0 experimental score 0.712"
+    assert rows[1]["gate"] and rows[1]["text"] == f"STRING {input_version('string_links')} experimental score 0.712"
     assert count_types(r["type"] for r in rows) == 1
     assert strength_sum({"Physical interaction": 0.4, "Experimental protein links": 0.8, "Protein complex": 0.6}) == 0.8
 

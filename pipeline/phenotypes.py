@@ -182,6 +182,61 @@ def reference_years(archive_path, pmid_set):
     return {p: next(iter(values)) for p, values in years.items() if len(values) == 1}
 
 
+def allele_papers(archive_path):
+    """{allele symbol: (MGI allele id, number of papers)}, for every mutant allele of MGI.
+
+    The papers are the references MGI links to the allele that carry a PubMed identifier, each counted once whatever
+    MGI links it for: the list under "All references" on the MGI page of the allele, without the data submissions."""
+    allele_type, reference_type, mgi = b"11", b"1", b"1"
+    with (
+        archive_path.open("rb") as stream,
+        mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_READ) as archive,
+    ):
+        pubmed = {r[0] for r in dump_rows(archive, "acc_logicaldb") if r[1].lower() == b"pubmed"}
+        if len(pubmed) != 1:
+            raise ValueError("Could not uniquely identify the PubMed database")
+        papers, ids = set(), {}
+        for row in dump_rows(archive, "acc_accession"):
+            if row[6] == reference_type and row[4] in pubmed:
+                papers.add(row[5])
+            elif row[6] == allele_type and row[4] == mgi and row[8] == b"1":
+                ids[row[5]] = row[1].decode()
+        linked = defaultdict(set)
+        for row in dump_rows(archive, "mgi_reference_assoc"):
+            if row[3] == allele_type and row[1] in papers:
+                linked[row[2]].add(row[1])
+        return {
+            row[8].decode(): (ids[row[0]], len(linked.get(row[0], ())))
+            for row in dump_rows(archive, "all_allele")
+            if row[0] in ids and row[10] == b"0"
+        }
+
+
+def annotated_alleles(data_root, aliases):
+    """{(gene, MP term, PMID): alleles of that gene in the genotypes MGI annotated with the term from that paper}.
+
+    Alleles that pass the filter of the published phenotypes come first: the others, such as the floxed allele of a
+    conditional knockout, are named only where the paper has none of those for the term."""
+    base = data_root / "phenotype/mgi/raw"
+    eligible, _ = eligible_alleles(base)
+    passing, others = defaultdict(set), defaultdict(set)
+    for _, symbols, aid, _, term, references, marker, *_ in rows(base / "MGI_GenePheno.rpt"):
+        for symbol in symbols.split("|"):
+            if symbol == "+" or symbol.endswith("<+>"):
+                continue
+            found = passing if eligible.get(aid) == (marker, symbol) else others
+            for paper in references.split("|"):
+                found[marker, aliases.get(term, term), paper].add(symbol)
+    gene_of = {row[1]: row[6] for row in rows(base / "MGI_PhenotypicAllele.rpt") if len(row) > 6}
+    for composition, _, _, term, references, *_ in rows(base / "MGI_PhenoGenoMP.rpt"):
+        for locus in split_outside_brackets(composition, ","):
+            for symbol in split_outside_brackets(locus, "/"):
+                if marker := gene_of.get(symbol):
+                    for paper in references.split("|"):
+                        others[marker, aliases.get(term, term), paper].add(symbol)
+    return {key: passing.get(key) or others[key] for key in {*passing, *others}}
+
+
 def eligible_alleles(base):
     """Loss-of-function alleles made outside the IMPC consortium, and strict null alleles."""
     excluded = set()

@@ -26,7 +26,7 @@ from tsugiito.hypothesis_builder import OUTCOME_PATTERNS, RESEARCH_QUESTIONS, st
 # fields a card needs only when it is opened, or not at all on the page; everything else stays in the index.
 # The last four are read by no part of the page today: they are kept with the card so that the data stays
 # complete, and a field moved here that the tables turn out to need would show as a card drawn without it.
-DETAIL_FIELDS = ("known_evidence", "linking_evidence", "known_reports", "structure", "designs", "prediction",
+DETAIL_FIELDS = ("supportive_evidence", "known_evidence", "linking_evidence", "known_reports", "source_alleles", "structure", "designs", "prediction",
                  "research_question", "relation", "audit", "structure_type", "evidence_strength",
                  "unknown_group", "relation_count", "mechanism")
 # the pictogram of these types is drawn from the direction in the evidence text, so the index keeps that text
@@ -62,6 +62,9 @@ def index_evidence(card):
 def index_of(card):
     """The card as the tables, the search and the ranking read it."""
     light = {key: value for key, value in card.items() if key not in DETAIL_FIELDS}
+    # Let both search views filter before the per-card details are fetched.
+    if card.get("known_reports") and not card.get("variant_types"):
+        light["report_types"] = list(card["known_reports"])
     if "linking_evidence" in card:
         light["linking_evidence"] = index_evidence(card)
     return light
@@ -71,6 +74,9 @@ def detail_of(card, shared=None):
     """The fields a card needs when it is opened, without what the page can do without."""
     shared = shared if shared is not None else shared_text()["outcomes"][SHARED_OUTCOMES]
     detail = {key: card[key] for key in DETAIL_FIELDS if key in card}
+    if card.get("variant_types"):
+        # Regenerating designs must not replace the reported allele with a null model.
+        detail.update(designs=[], prediction="")
     detail.pop("research_question", None)  # the same question for every card of a relation type
     if "designs" in detail:
         detail["designs"] = [{"parts": [part if isinstance(part, str) else strain_free(part)
@@ -90,6 +96,7 @@ def merge(index_card, detail, text):
     """The card as the page sees it: the index, the detail and the shared text put back together. The page does
     the same, so this is what the tests compare with the card the pipeline wrote."""
     card = {**index_card, **detail}
+    card.pop("report_types", None)
     card["research_question"] = text["research_questions"].get(card.get("top_relation"), "")
     if "designs" in card:
         card["designs"] = [{"cross": "".join(part if isinstance(part, str) else part["label"]

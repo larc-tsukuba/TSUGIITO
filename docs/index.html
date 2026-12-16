@@ -158,28 +158,42 @@ body { background-color: #FFEBD8; }
 .strain-table { width: 100%; border-collapse: collapse; font-size: 0.88em; }
 /* fixed columns, so that the tables of the two genes line up */
 .strain-table { table-layout: fixed; }
-.strain-table th:nth-child(1) { width: 56%; }
-.strain-table th:nth-child(2) { width: 44%; }
+.strain-table th:nth-child(1) { width: 46%; }
+.strain-table th:nth-child(2) { width: 38%; }
+.strain-table th:nth-child(3) { width: 16%; white-space: normal; }
 .strain-table .strain-meta { color: #777; font-size: 0.9em; }
 .strain-table tr.strain-kind-row td { padding-top: 8px; border-bottom: 1px solid #ddd; }
 .strain-table th { text-align: left; color: #777; font-weight: 600; padding: 2px 8px 4px 0; border-bottom: 1px solid #ccc; white-space: nowrap; }
 .strain-table td { padding: 3px 8px 3px 0; vertical-align: top; border-bottom: 1px solid #eee; }
 .strain-gene-head { font-weight: 700; font-size: 1.05em; margin: 12px 0 4px; text-align: center; }
-.strain-gene-head a { font-weight: 400; font-size: 0.85em; color: #777; margin-left: 8px; }
 .strain-none { margin: 0 0 6px; font-size: 0.9em; color: #777; }
-.strain-unknown .strain-symbol { color: #d65f00; }
+.strain-source { margin: 8px 0 4px; font-size: var(--card-small, 0.9em); font-weight: 600; }
+.strain-stock > div + div { margin-top: 6px; }
+.strain-more { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
+.strain-more::before { content: "\25B6  "; }
+.strain-more[aria-expanded="true"]::before { content: "\25BC  "; }
+.strain-more:hover { text-decoration: underline; }
+.strain-table [hidden] { display: none; }
+.impc-order-centre, .impc-order-match { font-size: var(--card-small, 0.85em); color: #666; }
+.impc-order-match { color: #246489; font-weight: 600; }
+.strain-unknown .strain-symbol, .strain-unknown .impc-order-match { color: #d65f00; }
 .strain-known .strain-symbol { color: #0072B2; }
 .strain-table td.strain-kind { color: #555; font-weight: 600; }
 /* Two-column card: full-width sections have centred headings; the two genes' sections sit side by side, the
    underexplored gene on the left and the known gene on the right as in the head. The layout follows the width of
    the card itself, which the reader can resize, so a narrow card stacks the columns. */
 .hypothesis-page article { container: card / inline-size; }
+.support > .muted { text-align: center; margin: 0 0 .6em; }
 .card-sec.sec-full > h4 { text-align: center; }
 .card-sec h4 .sec-gene.unknown { color: #d65f00; }
 .card-sec h4 .sec-gene.known { color: #0072B2; }
 .card-pair { border-bottom: 2px solid #d0d0d0; }
 .card-pair > .card-sec { border-bottom: none; }
 .card-pair > .card-sec + .card-sec { border-top: 1px dashed #d0d0d0; }
+.impc-order summary, .cited-stocks summary { cursor: pointer; }
+.cited-stocks { font-size: var(--card-small, 0.92em); overflow-wrap: anywhere; }
+.cited-stocks .exact-stock { padding: 4px 0; border-top: 1px solid #ddd; }
+.exact-strain { display: block; color: #505d65; }
 .strain-pair { border-bottom: none; }
 .strain-pair > .strain-column + .strain-column { margin-top: 12px; }
 /* as wide as its widest line and centred under the heading, so that the text is not left of the heading's centre;
@@ -210,12 +224,42 @@ body { background-color: #FFEBD8; }
 }
 .strain-table td.strain-allele, .strain-table td.strain-stock { overflow-wrap: anywhere; }
 .strain-table .strain-states { color: #777; font-size: 0.9em; }
+.strain-table td.strain-papers { text-align: right; }
+.strain-table th:nth-child(3) { text-align: right; }
+.strain-table .strain-cited { color: #0072B2; font-size: 0.9em; font-weight: 600; }
+.strain-table .strain-meta summary { cursor: pointer; }
+.strain-table .strain-cited a { color: inherit; display: inline-block; max-width: 100%; }
 .strain-table tr.strain-note td { color: #777; border-bottom: none; }
 .strain-read { color: #777; font-size: 0.85em; margin: 6px 0 12px; }
-.design-cross { margin: 14px 0 6px; font-weight: 600; }
+/* fixed columns, so that the lines that fold open line up with those above them */
+.cre-table { width: 100%; border-collapse: collapse; font-size: 0.88em; table-layout: fixed; }
+.cre-table caption { text-align: left; padding: 0 0 6px; }
+.cre-table th:nth-child(1), .cre-table td:nth-child(1) { width: 20%; }
+.cre-table th:nth-child(2), .cre-table td:nth-child(2) { width: 18%; }
+.cre-table th:nth-child(3), .cre-table td:nth-child(3) { width: 22%; }
+.cre-table th:nth-child(4), .cre-table td:nth-child(4) { width: 20%; }
+.cre-table th:nth-child(5), .cre-table td:nth-child(5) { width: 20%; }
+.cre-table .cre-states { color: #777; font-size: 0.9em; }
+.cre-table .cre-next { margin-top: 4px; }
+.cre-table td { text-align: left; overflow-wrap: anywhere; }
+.cre-table th { text-align: left; color: #777; font-weight: 600; padding: 2px 10px 4px 0; border-bottom: 1px solid #ccc; }
+.cre-table td { padding: 4px 10px 4px 0; vertical-align: top; border-bottom: 1px solid #eee; }
+.cre-table th:last-child, .cre-table td:last-child { padding-right: 0; }
+.cre-table .cre-meta { color: #777; font-size: 0.9em; }
+.cre-table td.cre-papers .cre-meta { display: block; }
+.cre-paper { margin-top: 3px; }
+.cre-papers summary { cursor: pointer; color: #555; margin-top: 4px; }
+.cre-more { margin: 6px 0 0; }
+.cre-note { color: #777; font-size: 0.85em; margin: 8px 0 0; }
+.design-cross { margin: 14px 0 6px; }
+/* the mice to order in a cross, in the colours of the two genes; the Cre line belongs to neither */
+.design-example, .design-cre { font-weight: 700; color: #333; }
+.design-example.unknown { color: #d65f00; }
+.design-example.known { color: #0072B2; }
+.hypothesis-page .design-example a, .hypothesis-page .design-cre a { color: inherit; }
 .design-cross:first-of-type { margin-top: 0; }
 .design-number { color: #888; }
-.design-mouse { font-weight: 700; white-space: nowrap; }
+.design-mouse { white-space: nowrap; }
 #card sup, #gene-card sup { font-size: 0.78em; line-height: 0; vertical-align: super; }
 /* Keep italic gene symbols clear of their suffixes without inserting a space in the text. */
 .hypothesis-page sup.gene-suffix { margin-inline-start: 0.26em; }
@@ -223,7 +267,7 @@ body { background-color: #FFEBD8; }
 .hypothesis-page a:has(sup.gene-suffix) { text-decoration: none; border-bottom: 0.08em solid #bbb; }
 .hypothesis-page a:has(sup.gene-suffix):hover { border-bottom-color: currentColor; }
 .card-missing { margin: 16px 18px; color: #555; }
-.design-mouse-missing { text-decoration-style: dotted; }
+.design-mouse-missing { text-decoration: underline dotted; }
 .design-outcomes-fold { margin: 0 0 4px; padding-left: 20px; }
 .design-outcomes-fold > summary { cursor: pointer; color: #777; font-size: 0.9em; }
 .design-outcomes { margin: 4px 0; padding-left: 0; list-style: none; }
@@ -374,6 +418,10 @@ button.gene-entry { color: #333; cursor: pointer; }
 td.more-cell { text-align: center; }
 .less-tested { max-width: 780px; margin: 0 auto 24px; text-align: center; }
 .less-tested label { cursor: pointer; }
+.variant-filter { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:7px 10px; margin:0 auto 18px; font-size:14px; }
+.variant-filter select { padding:6px 28px 6px 10px; max-width:100%; border:1px solid #aabac7; border-radius:6px; background-color:white; color:#164968; font:inherit; }
+.variant-filter select:focus-visible { outline:2px solid #276c9b; outline-offset:2px; }
+.variant-tag { display:block; font-size:12px; line-height:1.35; font-weight:500; color:#246289; margin-top:4px; white-space:normal; }
 th a { color: inherit; }
 .other-reports { color: #333; font-size: inherit; }
 .wide-note { color: #777; font-size: 0.9em; }
@@ -486,12 +534,11 @@ th a { color: inherit; }
 .hypothesis-page article .design-number, .hypothesis-page article .design-sign,
 .hypothesis-page article .design-result, .hypothesis-page article .card-head .times { color: var(--card-ink); }
 .hypothesis-page article .reports-side, .hypothesis-page article .strain-table td.strain-kind,
-.hypothesis-page article .design-cross, .hypothesis-page article .design-number,
 .hypothesis-page article .strain-table th, .hypothesis-page article .card-sec h4 { font-weight: 700; }
 .hypothesis-page article .card-sec h4, .hypothesis-page article .gene-node .gene-links,
 .hypothesis-page article .strain-table th, .hypothesis-page article .strain-table .strain-meta,
 .hypothesis-page article .strain-table .strain-states, .hypothesis-page article .strain-table tr.strain-note td,
-.hypothesis-page article .strain-none, .hypothesis-page article .strain-gene-head a,
+.hypothesis-page article .strain-none,
 .hypothesis-page article .ev-more summary, .hypothesis-page article .design-outcomes-fold > summary,
 .hypothesis-page article .design-reading, .hypothesis-page article .muted, .hypothesis-page article .small,
 .hypothesis-page article .wide-note, .hypothesis-page article .card-sec .ev-notes,
@@ -517,6 +564,27 @@ th a { color: inherit; }
     <div id="entry-modes" class="level-tabs" role="group" aria-label="Search by">
         <button type="button" class="level-tab selected" aria-pressed="true" aria-controls="gene-mode" id="gene-tab">Gene</button>
         <button type="button" class="level-tab" aria-pressed="false" aria-controls="phenotype-mode" id="phenotype-tab">Phenotype</button>
+    </div>
+    <div class="variant-filter">
+        <label for="known-variant">Linked known gene · mouse model</label>
+        <select id="known-variant">
+            <option value="">All models</option>
+            <optgroup label="Additional MGI alleles">
+                <option value="expanded">All additional alleles</option>
+                <option value="TG">Transgene / inserted sequence</option>
+                <option value="point">Point mutation</option>
+                <option value="active">Constitutively active</option>
+                <option value="other">Other mutation</option>
+            </optgroup>
+            <optgroup label="Original MGI reports">
+                <option value="original">All original reports</option>
+                <option value="Homozygote">Homozygote</option>
+                <option value="Heterozygote">Heterozygote</option>
+                <option value="Hemizygote">Hemizygote</option>
+                <option value="Conditional knockout">Conditional knockout</option>
+            </optgroup>
+        </select>
+        <a class="heading-help" href="notes.html#mouse-models" target="_blank" rel="noopener" title="How mouse models are classified" aria-label="How mouse models are classified">?</a>
     </div>
     <section id="phenotype-mode" hidden>
         <form id="hypothesis-search" class="hypothesis-form" onsubmit="return false">
@@ -594,7 +662,7 @@ th a { color: inherit; }
     <button type="button" id="pin-tray-toggle" aria-expanded="false" aria-controls="pin-panel"></button>
 </aside>
 <footer>
-    <p class="note"><a href="notes.html" target="_blank" rel="noopener">Notes</a></p>
+    <p class="note"><a href="notes.html" target="_blank" rel="noopener">Notes</a> ・ <a href="download.html" target="_blank" rel="noopener">Use in AI chat</a></p>
     <p class="note"><span id="build-label">TSUGIITO</span> &middot; <a href="https://github.com/larc-tsukuba/TSUGIITO">GitHub</a></p>
 </footer>
 </div>
@@ -719,19 +787,39 @@ function geneFileCache(directory) {
 // The strains IMSR held for a gene, kind by kind, with name, background and allele (pipeline/imsr_strains.py).
 // One small file per gene, fetched with a card of the gene; a gene IMSR was never read for has no file.
 const STRAINS = geneFileCache("imsr");
+const EXACT_IMSR = geneFileCache("imsr_exact");
+const MORE_IMSR = geneFileCache("imsr_more");
+const moreFor = mgi => MORE_IMSR.get(mgi.slice(-2))?.[mgi];
 // the kinds of allele in the order a card lists them (pipeline/imsr_strains.KINDS)
 const STRAIN_KINDS = ["null", "conditional", "point", "overexpression"];
+
+// Load the contact directory only when a card opens. A failed request must not hide IMSR.
+let impcOrders, orderRequest;
+function fetchOrders() {
+    if (!orderRequest) {
+        orderRequest = loadData("impc_orders.json").then(data => { impcOrders = data; })
+            .catch(() => { orderRequest = undefined; });
+    }
+    return orderRequest;
+}
+
+// Cre lines in published MGI genotypes annotated to a phenotype, one file per phenotype
+// (pipeline/cre_lines.py); fetched with a card of that phenotype.
+const CRE = geneFileCache("cre");
 
 // The IMPC supporting-data pages behind each condition line of a finding, one file per underexplored gene
 // (pipeline/impc_datasets.py); without it the lines are not linked.
 const IMPC_DATASETS = geneFileCache("impc_datasets");
 
 /** Everything a card needs beyond its index row: its detail, the curator's notes of the known gene, the strains of
- *  both genes and the IMPC pages of the underexplored gene. Each is a small file; resolves to whether the detail
+ *  both genes and the IMPC pages of the underexplored gene. Resolves to whether the detail
  *  arrived. */
 async function fetchCardFiles(card) {
     const [ready] = await Promise.all([ensureDetails([card]), fetchNotes(card.known_mgi),
-        STRAINS.fetch(card.unknown_mgi), STRAINS.fetch(card.known_mgi), IMPC_DATASETS.fetch(card.unknown_mgi)]);
+        STRAINS.fetch(card.unknown_mgi), STRAINS.fetch(card.known_mgi), IMPC_DATASETS.fetch(card.unknown_mgi),
+        MORE_IMSR.fetch(card.unknown_mgi.slice(-2)), MORE_IMSR.fetch(card.known_mgi.slice(-2)),
+        CRE.fetch(card.mp_term_id).then(file => file?.lines?.some(line => line.imsr > (line.strains?.length ?? 0))
+            ? MORE_IMSR.fetch("cre") : null), EXACT_IMSR.fetch(card.card_id.slice(0, 3)), fetchOrders()]);
     return ready;
 }
 
@@ -804,10 +892,24 @@ let showUntested = false;
 // test of the per-animal records could not judge, too few animals having been examined. The page never lists
 // them; they stay in the data for later analyses and updates (notes.html#re-tested)
 const isUndecided = (card) => card.impc_recheck === "undecided";
-const isShown = (card) => !isUndecided(card) && (showUntested || !isAny(card));
+const variantPicker = document.getElementById("known-variant");
+const variantLabels = { TG: "Transgene / inserted sequence", active: "Constitutively active", point: "Point mutation", other: "Other mutation" };
+function matchesModel(card) {
+    const selected = variantPicker.value;
+    if (!selected) return true;
+    if (card.variant_types) return selected === "expanded" || card.variant_types.includes(selected);
+    return selected === "original" || (card.report_types ?? ["Homozygote"]).includes(selected);
+}
+function modelTag(cell, card) {
+    if (!card.variant_types) return;
+    const tag = el(cell.ownerDocument, "span", "variant-tag", card.variant_types.map(k => variantLabels[k]).join(" · "));
+    tag.title = "Mouse model of the linked known gene " + card.known_gene;
+    cell.append(tag);
+}
+const isShown = (card) => !isUndecided(card) && matchesModel(card) && (showUntested || !isAny(card));
 // cards that reach the display threshold only with protein-family evidence (paralogs, shared InterPro domains;
 // family_tab in the data) are listed after all other cards of a phenotype, since their large weights would place
-// them first although the threshold was not checked on pairs of the same family
+// them first even when no other evidence would qualify the card
 const isFamilyOnly = (card) => Boolean(card.family_tab);
 // a phenotype lists its first cards; the rest open with a button
 const CARDS_FIRST_SHOWN = 10;
@@ -817,7 +919,6 @@ const cardSet = (card) => isAny(card) ? 6 : 2 * (Number(isWide(card)) + Number(i
 // ranks start again in each group: the card sets, then the family-only cards of all sets
 const cardGroup = (card) => isFamilyOnly(card) ? 7 : cardSet(card);
 const byZygosity = (a, b) => cardGroup(a) - cardGroup(b) || cardSet(a) - cardSet(b);
-// zygosity, sex and life stage share one column, written as in the column of the linked gene ("Homozygote · Both · Early adult")
 const CONDITION_HEADING = "Zygosity · Sex · Life stage";
 const STAGE_ORDER = ["Embryo", "Preweaning", "Early adult", "Middle-aged adult", "Late adult", "Unknown"];
 const ZYGOSITY_ORDER = ["Homozygote", "Heterozygote", "Hemizygote"];
@@ -885,7 +986,7 @@ const DKO_DESIGN = new Set(["Protein family", "Protein complex", "Direct relatio
 // relation types that create and rank cards; protein complex, physical interaction and experimental protein
 // links are shown separately but record the same experiments, so only the largest of their weights is added
 const COUNTED = new Set(["Direct relation", "Transcriptional regulation", "Ligand–receptor", "Protein family",
-    "Shared GO-MF", "Shared GO-CC", "Shared pathway", "Protein complex", "Physical interaction", "Experimental protein links",
+    "Shared GO-MF", "Shared GO-CC", "Protein complex", "Physical interaction", "Experimental protein links",
     "Co-expression"]);
 const DOMAIN_NOTES = [
     {
@@ -906,7 +1007,8 @@ const DOMAIN_NOTES = [
 ];
 const GLYPH_KIND = { "Direct relation": "direct", "Transcriptional regulation": "regulation", "Ligand–receptor": "ligand",
     "Protein family": "family", "Shared GO-MF": "function", "Shared GO-CC": "location", "Shared pathway": "pathway", "Protein complex": "complex",
-    "Physical interaction": "physical", "Experimental protein links": "string", "Co-expression": "coexpression" };
+    "Physical interaction": "physical", "Experimental protein links": "string", "Co-expression": "coexpression",
+    "GO-BP": "process", "GXD": "expression-site", "PubTator3": "literature" };
 const LINK = "#8a8a8a";
 
 /** Source gene and sign of a directed relation ("A ->  (+) B [SIGNOR]", "A (ligand) ->  (+) B (receptor)"). */
@@ -1154,6 +1256,7 @@ function renderRows(tbody, cards, onSelect, options = {}) {
         unknown.append(cardButton(row, card, card.unknown_gene, () => onSelect(card, row)));
         const known = el(doc, "td", "known-gene");
         known.append(el(doc, "span", "symbol", card.known_gene));
+        modelTag(known, card);
         // the known gene is chosen from MGI reports alone; its IMPC findings are not shown
         const unknownCell = el(doc, "td", "");
         unknownCell.append(conditionList(doc, unknownOfCard(card)));
@@ -1393,24 +1496,42 @@ function writeGenotypes(doc, node, text) {
     return node;
 }
 
-function mouseLink(doc, part) {
-    const anchor = writeGenotypes(doc, el(doc, "a", "design-mouse", ""), part.label);
-    anchor.href = `https://www.findmice.org/summary?gaccid=${part.mgi}`;
-    anchor.target = "_blank";
-    anchor.rel = "noopener";
-    const strains = (part.strains || []).map((strain) =>
-        `${strain.repository} ${strain.strain} (${strain.states.join(", ")})`);
-    const rest = (part.total || 0) - strains.length;
-    if (rest > 0) strains.push(`and ${rest} more at IMSR`);
-    // the day IMSR was read belongs beside the stock numbers, since that is all they hold for
-    // the month IMSR was read is in the Notes, with the other data versions, not on each genotype
-    if (strains.length) strains.push("As IMSR held them when it was read (see Notes)");
-    // a genotype no repository holds is still named, since the experiment needs it, but is marked as such
-    anchor.title = strains.length ? strains.join("\n")
-        : "No strain of this kind was listed when IMSR was read; its page shows what it holds for this "
-          + "gene now.";
-    if (!strains.length) anchor.classList.add("design-mouse-missing");
-    return anchor;
+// Which kind of mouse a genotype in a cross asks for, read from the genotype itself: the card's own strain
+// table is grouped by the same kinds (pipeline/imsr_strains.KINDS).
+function kindOfGenotype(label) {
+    if (/fl\/fl|fl\/\+/.test(label)) return "conditional";
+    if (/^Tg\(/.test(label)) return "overexpression";
+    return "null";
+}
+
+/** An example of the allele to order for one genotype of a cross: the first strain the card's table lists for
+ * that gene and kind, so the sentence names what the table names first. Nothing when IMSR lists none. */
+function exampleAllele(doc, part, card) {
+    const kind = kindOfGenotype(part.label);
+    const entry = STRAINS.get(part.mgi)?.[kind];
+    if (!entry || !entry.strains.length) return null;
+    const side = part.mgi === card.known_mgi ? "known" : "unknown";
+    const rows = [...entry.strains, ...(moreFor(part.mgi)?.[kind] ?? [])];
+    const { cited, measured } = stockEvidence(card, side);
+    const [visible] = stockGroups(rows, cited, measured);
+    const strain = visible[0][0];
+    const [, , , , , , allele, , , alleleId, componentIds] = strain;
+    if (!allele) return null;
+    const name = el(doc, "span", `design-example ${side}`, "");
+    name.title = "The first allele of this kind in the table above; the others are listed there.";
+    writeStockAlleles(doc, name, allele, alleleId, componentIds);
+    return name;
+}
+
+/** The genotype to make, as plain text: the allele beside it carries the link to the mouse to order. A genotype
+ * no repository holds is still named, since the experiment needs it, but is marked as such. */
+function mouseName(doc, part) {
+    const name = writeGenotypes(doc, el(doc, "span", "design-mouse", ""), part.label);
+    if (!(part.strains || []).length) {
+        name.classList.add("design-mouse-missing");
+        name.title = "No strain of this kind was listed when IMSR was read (see Notes).";
+    }
+    return name;
 }
 
 const KIND_LABELS = { null: "Knockout allele", conditional: "Floxed allele", point: "Point mutation", overexpression: "Transgene with extra copies" };
@@ -1429,30 +1550,310 @@ function writeAllele(doc, node, text) {
     return node;
 }
 
-const STRAIN_COLUMNS = ["Allele", "Stock"];
+/** Keep each MGI link on its own allele. Slashes within a symbol are part of the symbol. */
+function writeStockAlleles(doc, node, allele, alleleId, componentIds) {
+    const parts = allele.split(" / ");
+    const ids = parts.length === 1 ? [alleleId] : componentIds;
+    parts.forEach((part, i) => {
+        if (i) node.append(doc.createTextNode(" / "));
+        const id = ids?.length === parts.length ? ids[i] : "";
+        if (/^MGI:\d+$/.test(id)) {
+            const link = newTabLink("", "https://www.informatics.jax.org/allele/" + id, doc);
+            link.title = id;
+            node.append(writeAllele(doc, link, part));
+        } else {
+            writeAllele(doc, node, part);
+        }
+    });
+}
 
-/** One strain as a row: its allele with the allele type and the genetic background under it, and the repository
- * page that holds it with the states it is held in under it. Two columns, so that the tables of the two genes fit
- * side by side in half a card each; the kind is a row of its own above its strains. */
-function strainRow(doc, mgi, [repository, strain, url, states, name, background, allele, type]) {
+const STRAIN_COLUMNS = ["Allele", "Stock", "Papers in MGI"];
+
+function strainTable(doc, column) {
+    const table = el(doc, "table", "strain-table");
+    const header = table.createTHead().insertRow();
+    for (const label of STRAIN_COLUMNS) header.append(el(doc, "th", "", label));
+    const scroller = el(doc, "div", "strain-scroll");
+    scroller.append(table);
+    column.append(scroller);
+    return table.createTBody();
+}
+
+// Keep the paper link on the allele, even when several stocks carry it.
+function strainRow(doc, mgi, group, pmids, measured, genotypes) {
+    const [, strain, , , name, background, allele, type, papers, alleleId, componentIds] = group[0];
     const row = el(doc, "tr", "");
-    const alleleCell = writeAllele(doc, el(doc, "td", "strain-allele", ""), allele || name || strain);
-    const meta = [type, background].filter(Boolean).join(" · ");
+    const alleleCell = el(doc, "td", "strain-allele");
+    if (allele) writeStockAlleles(doc, alleleCell, allele, alleleId, componentIds);
+    else writeAllele(doc, alleleCell, name || strain);
+    const records = genotypes.get(allele) ?? [];
+    const backgrounds = new Map();
+    for (const [pmid, , bg] of records) {
+        if (!bg) continue;
+        if (!backgrounds.has(bg)) backgrounds.set(bg, new Set());
+        backgrounds.get(bg).add(pmid);
+    }
+    const showStockBackground = group.length > 1 || backgrounds.size > 0;
+    const meta = [type, !showStockBackground && background].filter(Boolean).join(" · ");
     if (meta) alleleCell.append(el(doc, "div", "strain-meta", meta));
+    if (measured) alleleCell.append(el(doc, "div", "impc-order-match", "Phenotyped by IMPC for this finding"));
+    if (pmids?.length) {
+        const mark = el(doc, "div", "strain-cited", "Phenotype reported in ");
+        appendPmids(mark, pmids);
+        alleleCell.append(mark);
+        for (const [bg, sources] of backgrounds) {
+            const line = el(doc, "div", "strain-meta study-background", "Genetic background");
+            if (sources.size < pmids.length) {
+                line.append(" in ");
+                appendPmids(line, [...sources]);
+            } else {
+                line.append(pmids.length === 1 ? " in the study" : " in the studies");
+            }
+            writeAllele(doc, line.appendChild(el(doc, "div", "")), bg);
+            alleleCell.append(line);
+        }
+        // Keep the existing stock order without displaying comparisons in the allele column.
+        const links = moreFor(mgi)?.jax;
+        const matches = stock => records.some(([, id]) => links?.[stock[1]]?.[id] === "Exact");
+        group.sort((a, b) => Number(matches(b)) - Number(matches(a)));
+    }
     row.append(alleleCell);
     const stock = el(doc, "td", "strain-stock");
-    appendLink(stock, strain.startsWith(`${repository}:`) ? strain : `${repository} ${strain}`, url || imsrGeneUrl(mgi));
-    if (states.length) stock.append(el(doc, "div", "strain-states", states.join(", ")));
-    row.append(stock);
-    // the full strain name carries more than the background, and stays one hover away
-    if (name) row.title = name;
+    for (const [repo, number, url, states, fullName, bg] of group) {
+        const item = el(doc, "div", "");
+        appendLink(item, number.startsWith(repo + ":") ? number : repo + " " + number, url || imsrGeneUrl(mgi));
+        const info = [showStockBackground && bg, states.join(", ")].filter(Boolean).join(" · ");
+        if (info) item.append(el(doc, "div", "strain-states", info));
+        if (fullName) item.title = fullName;
+        stock.append(item);
+    }
+    row.append(stock, paperCount(doc, papers, alleleId, allele));
     return row;
 }
 
-/** The strains IMSR held for the two genes of a card: for each gene, in a column of its own (the underexplored gene
- * on the left, the known gene on the right, as in the card head), a heading with its IMSR page, then a table of
- * its strains kind by kind. Within a kind the data put first the strains that can be had most readily (live,
- * then embryo or sperm, then ovaries or ES cells, then archived). A gene IMSR has not yet been read for says so
+function paperCount(doc, papers, alleleId, allele) {
+    // an allele MGI does not record has no count, which is not the same as no paper
+    const count = el(doc, "td", "strain-papers");
+    if (!Number.isInteger(papers)) {
+        count.append(el(doc, "span", "strain-meta", "\u2014"));
+        count.title = allele?.includes(" / ") ? "Paper counts are not combined across alleles."
+            : "No unique MGI allele match was found for this entry";
+    }
+    else if (papers) appendLink(count, papers.toLocaleString("en-US"), `https://www.informatics.jax.org/reference/allele/${alleleId}?typeFilter=Literature`);
+    else count.append("0");
+    return count;
+}
+
+/** Distinct papers reporting a phenotype on this card, keyed by the known gene's allele symbol. */
+function citedAlleles(card) {
+    const cited = new Map();
+    if (card.source_alleles) {
+        for (const { symbol, pmids } of card.source_alleles) {
+            const papers = new Set([...(cited.get(symbol) ?? []), ...pmids]);
+            if (papers.size) cited.set(symbol, [...papers]);
+        }
+        return cited;
+    }
+    const lines = new Map(knownItems(card.known_evidence ?? [])
+        .flatMap(({ term, pmids }) => pmids.map((pmid) => [`${term}|${pmid}`, pmid])));
+    for (const [allele, keys] of Object.entries(NOTES.get(card.known_mgi)?.alleles ?? {})) {
+        const pmids = [...new Set(keys.filter((key) => lines.has(key)).map((key) => lines.get(key)))];
+        if (pmids.length) cited.set(allele, pmids);
+    }
+    return cited;
+}
+
+// Join only on the annotated phenotype, paper and genotype. Never parse a strain name into stock IDs.
+function citedGenotypes(card, cited) {
+    const result = new Map();
+    const seen = new Set();
+    for (const { term, pmids } of knownItems(card.known_evidence ?? [])) {
+        for (const pmid of pmids) {
+            for (const { genotypeId, genotype: [symbol, , background] } of notesOf(card.known_mgi, term, pmid)) {
+                if (!genotypeId || !symbol) continue;
+                for (const [allele, papers] of cited) {
+                    const key = [allele, pmid, genotypeId].join("|");
+                    if (!papers.map(String).includes(pmid) || seen.has(key)) continue;
+                    const matches = card.source_alleles
+                        ? card.source_alleles.some(r => r.symbol === allele && r.genotype_id === genotypeId
+                            && r.pmids.map(String).includes(pmid))
+                        : symbol.split("/").includes(allele);
+                    if (!matches) continue;
+                    seen.add(key);
+                    if (!result.has(allele)) result.set(allele, []);
+                    result.get(allele).push([pmid, genotypeId, background]);
+                }
+            }
+        }
+    }
+    return result;
+}
+
+function stockEvidence(card, side) {
+    const data = EXACT_IMSR.get(card.card_id.slice(0, 3));
+    const exact = data?.version === MANIFEST.version ? data.cards[card.card_id] : null;
+    const cited = side === "known" ? citedAlleles(card) : new Map();
+    const measured = new Set(side === "unknown" && exact ? exact[0] : []);
+    return { data, exact, cited, measured };
+}
+
+// An allele match identifies candidate stocks, not the particular stock used in a study.
+function stockGroups(rows, cited, measured) {
+    const priority = new Map();
+    const others = [];
+    for (const row of rows) {
+        const id = row[9];
+        if (cited.has(row[6]) || measured.has(id)) {
+            // Never merge two stocks by a symbol alone.
+            const key = id || row;
+            if (!priority.has(key)) priority.set(key, []);
+            priority.get(key).push(row);
+        } else {
+            others.push([row]);
+        }
+    }
+    const first = [...priority.values()].sort((a, b) => (b[0][8] ?? -1) - (a[0][8] ?? -1));
+    const places = Math.max(0, 3 - first.reduce((n, group) => n + group.length, 0));
+    return [[...first, ...others.slice(0, places)], others.slice(places)];
+}
+
+function stockToggle(doc, rows) {
+    const button = el(doc, "button", "strain-more");
+    button.type = "button";
+    function show(open) {
+        for (const row of rows) row.hidden = !open;
+        button.setAttribute("aria-expanded", String(open));
+        button.textContent = open ? "Show fewer" : rows.length + " more at IMSR";
+    }
+    show(false);
+    button.addEventListener("click", () => show(button.getAttribute("aria-expanded") !== "true"));
+    return button;
+}
+
+function appendStockDetails(doc, host, stocks) {
+    for (const [repo, stock, strain, url, forms] of stocks) {
+        const line = el(doc, "p", "exact-stock");
+        const name = stock.startsWith(repo + ":") ? stock : repo + " " + stock;
+        if (url) appendLink(line, name, url);
+        else line.append(doc.createTextNode(name));
+        line.append(doc.createTextNode(" · " + forms.join(", ")));
+        writeAllele(doc, line.appendChild(el(doc, "span", "exact-strain")), strain);
+        host.append(line);
+    }
+}
+
+function missingStocks(id, held, stocks) {
+    return held.filter(([repo, number, , , forms]) =>
+        !stocks.some(s => s[9] === id && s[0] === repo && s[1] === number
+            && forms.every(form => s[3].includes(form))));
+}
+
+// Keep measured alleles in the table even if IMPC lists no ordering route.
+function impcOrderList(doc, column, card, side, mgi, evidence, stocks) {
+    const { cited, measured, data, exact } = evidence;
+    const entries = [...(impcOrders?.[mgi] ?? [])];
+    const pending = new Set(side === "unknown" ? exact?.[2] : []);
+    for (const id of measured) {
+        if (!entries.some(e => e.id === id)) entries.push({ id, allele: data.alleles[id][0] });
+    }
+    for (const allele of pending) {
+        if (!entries.some(e => e.allele === allele)) entries.push({ allele });
+    }
+    if (impcOrders && !entries.length) return;
+    const url = geneUrl(mgi) + "#order";
+    const head = el(doc, "div", "strain-source");
+    appendLink(head, "IMPC", url);
+    const help = newTabLink("?", "notes.html#impc-orders", doc);
+    help.className = "heading-help";
+    help.title = "About IMPC orders and allele matching";
+    help.setAttribute("aria-label", help.title);
+    head.append(help);
+    column.append(head);
+    if (!entries.length) return;
+
+    const body = strainTable(doc, column);
+    const group = zygosityOf(card).toLowerCase();
+    const matches = entry => {
+        if (side === "unknown") return exact ? measured.has(entry.id) || pending.has(entry.allele)
+            : entry.terms?.includes(group + "|" + card.mp_term_id) ?? false;
+        if (card.source_alleles) return !!entry.id && card.source_alleles.some(r => r.allele === entry.id);
+        return cited.has(entry.allele);
+    };
+    for (const entry of [...entries].sort((a, b) => matches(b) - matches(a))) {
+        const row = el(doc, "tr", "impc-order");
+        const name = el(doc, "td", "strain-allele");
+        const suffix = entry.allele.match(/<([^<>]+)>$/)?.[1];
+        writeStockAlleles(doc, name, entry.allele || "Allele name not listed", entry.id);
+        if (matches(entry)) {
+            const label = side === "unknown" ? "Phenotyped by IMPC for this finding" : "Used in cited papers";
+            name.append(el(doc, "div", "impc-order-match", label));
+        }
+        const action = el(doc, "td", "strain-stock");
+        if (entry.to === "mouse" && suffix) {
+            const symbol = encodeURIComponent(suffix);
+            appendLink(action, "Order / Contact", "https://www.mousephenotype.org/data/alleles/" +
+                mgi + "/" + symbol + "?alleleSymbol=" + symbol + "#mice");
+        } else if (entry.to === "gene") {
+            appendLink(action, "IMPC gene page", url);
+        } else {
+            action.textContent = impcOrders ? "No contact listed" : "Contact lookup unavailable";
+        }
+        if (entry.centres) action.append(el(doc, "div", "impc-order-centre", entry.centres));
+        if (measured.has(entry.id)) {
+            const held = data.alleles[entry.id][1];
+            const other = missingStocks(entry.id, held, stocks);
+            if (!held.length) {
+                action.append(el(doc, "div", "strain-meta", "No exact IMSR ID match"));
+            } else if (other.length) {
+                const details = el(doc, "details", "strain-meta");
+                details.append(el(doc, "summary", "", "Additional IMSR stocks"));
+                appendStockDetails(doc, details, other);
+                action.append(details);
+            }
+        } else if (pending.has(entry.allele)) {
+            name.append(el(doc, "div", "strain-meta", "IMPC allele ID not released"));
+        }
+        const papers = moreFor(mgi)?.papers?.[entry.id] ?? (entry.id && stocks.find(s => s[9] === entry.id)?.[8]);
+        row.append(name, action, paperCount(doc, papers, entry.id, entry.allele));
+        body.append(row);
+    }
+}
+
+// A missing match in IMSR does not establish that the allele was never deposited.
+function citedStrains(doc, column, data, row, stocks, cited) {
+    if (!row) {
+        column.append(el(doc, "p", "strain-none", "IMSR allele lookup unavailable. Reload the page to retry."));
+        return;
+    }
+    const unmatched = [];
+    const annotated = stocks.filter(s => cited.has(s[6]));
+    for (const id of row[1]) {
+        const [symbol, held] = data.alleles[id];
+        if (!held.length) {
+            unmatched.push(id);
+            continue;
+        }
+        const other = missingStocks(id, held, annotated);
+        if (!other.length) continue;
+        const details = el(doc, "details", "cited-stocks");
+        const summary = el(doc, "summary", "", "Additional IMSR stocks for ");
+        writeStockAlleles(doc, summary, symbol, id);
+        details.append(summary);
+        appendStockDetails(doc, details, other);
+        column.append(details);
+    }
+    if (!unmatched.length) return;
+    const label = unmatched.length === 1 ? "the cited allele" : "these cited alleles";
+    const note = el(doc, "p", "strain-none", `No exact IMSR match for ${label}. See `);
+    unmatched.forEach((id, i) => {
+        if (i) note.append(", ");
+        writeStockAlleles(doc, note, data.alleles[id][0], id);
+    });
+    note.append(" in MGI.");
+    column.append(note);
+}
+
+/** Each column shows IMPC contacts independently of the IMSR table below them. Measured and cited alleles lead each kind. A gene IMSR has not yet been read for says so
  * and points to its IMSR page. The month IMSR was read is given in the Notes, not on the card. */
 function strainList(doc, host, card) {
     const pair = el(doc, "div", "card-pair strain-pair");
@@ -1463,27 +1864,33 @@ function strainList(doc, host, card) {
         pair.append(column);
         const head = el(doc, "div", "strain-gene-head");
         head.append(el(doc, "i", "strain-symbol", gene));
-        appendLink(head, "IMSR", imsrGeneUrl(mgi));
         column.append(head);
         const kinds = STRAINS.get(mgi);
+        const evidence = stockEvidence(card, side);
+        const { data, exact, cited, measured } = evidence;
+        const extra = moreFor(mgi);
+        const genotypes = cited.size ? citedGenotypes(card, cited) : new Map();
+        const rows = kind => [...kinds[kind].strains, ...(extra?.[kind] ?? [])];
+        const stocks = Object.keys(kinds ?? {}).flatMap(rows);
+        impcOrderList(doc, column, card, side, mgi, evidence, stocks);
+        const imsr = el(doc, "div", "strain-source");
+        appendLink(imsr, "IMSR", imsrGeneUrl(mgi));
+        column.append(imsr);
+        const appendCited = () => {
+            if (side === "known") citedStrains(doc, column, data, exact, stocks, cited);
+        };
         if (!kinds) {
             // IMSR was read for the genes of groups 1 and 2 first; the other genes are being read
-            const missing = el(doc, "p", "strain-none", "Not yet read from IMSR for this gene; its ");
-            appendLink(missing, "IMSR page", imsrGeneUrl(mgi));
-            missing.append(" lists the strains held now.");
-            column.append(missing);
+            column.append(el(doc, "p", "strain-none", "No local IMSR list for this gene."));
+            appendCited();
             continue;
         }
         if (!Object.keys(kinds).length) {
-            column.append(el(doc, "p", "strain-none", "None listed."));
+            column.append(el(doc, "p", "strain-none", "No strains of the listed types were found in the general IMSR table."));
+            appendCited();
             continue;
         }
-        const table = el(doc, "table", "strain-table");
-        const thead = el(doc, "thead", "");
-        const columns = el(doc, "tr", "");
-        for (const column of STRAIN_COLUMNS) columns.append(el(doc, "th", "", column));
-        thead.append(columns);
-        const body = el(doc, "tbody", "");
+        const body = strainTable(doc, column);
         for (const kind of STRAIN_KINDS) {
             const entry = kinds[kind];
             if (!entry) continue;
@@ -1492,22 +1899,185 @@ function strainList(doc, host, card) {
             kindCell.colSpan = STRAIN_COLUMNS.length;
             kindRow.append(kindCell);
             body.append(kindRow);
-            entry.strains.forEach((strain) => body.append(strainRow(doc, mgi, strain)));
-            const rest = entry.total - entry.strains.length;
-            if (rest > 0) {
-                const more = el(doc, "tr", "strain-note");
-                const moreCell = el(doc, "td", "");
-                moreCell.colSpan = STRAIN_COLUMNS.length;
-                appendLink(moreCell, `${rest} more at IMSR`, imsrGeneUrl(mgi));
-                more.append(moreCell);
-                body.append(more);
+            const all = rows(kind);
+            const [visible, hidden] = stockGroups(all, cited, measured);
+            const render = group => {
+                const allele = group[0][6];
+                return strainRow(doc, mgi, group, cited.get(allele), measured.has(group[0][9]), genotypes);
+            };
+            body.append(...visible.map(render));
+            if (hidden.length) {
+                const folded = hidden.map(render);
+                body.append(...folded);
+                const cell = body.insertRow().insertCell();
+                cell.parentElement.className = "strain-note";
+                cell.colSpan = STRAIN_COLUMNS.length;
+                cell.append(stockToggle(doc, folded));
+            }
+            if (all.length < entry.total) {
+                const cell = body.insertRow().insertCell();
+                cell.colSpan = STRAIN_COLUMNS.length;
+                cell.textContent = "Additional stocks could not be loaded.";
             }
         }
-        table.append(thead, body);
-        const scroller = el(doc, "div", "strain-scroll");
-        scroller.append(table);
-        column.append(scroller);
+        appendCited();
     }
+}
+
+// A cross of a floxed allele needs a Cre line, and which one is the hardest part of the plan. Where a design
+// says "a tissue Cre line", the line that the published work of this phenotype used most is named in the
+// sentence; the rest stand in the table above it.
+const CRE_PHRASE = "a tissue Cre line";
+
+function nameCreLine(doc, line, text, card) {
+    const top = (CRE.get(card.mp_term_id)?.lines ?? [])[0];
+    const at = top ? text.indexOf(CRE_PHRASE) : -1;
+    if (at < 0) {
+        line.append(doc.createTextNode(text));
+        return;
+    }
+    line.append(doc.createTextNode(text.slice(0, at + CRE_PHRASE.length) + " (e.g. "));
+    const name = writeAllele(doc, el(doc, "span", "design-cre", ""), top.cre);
+    name.title = `One example from the most frequently used Cre lines for ${card.mp_term_name} or a more specific phenotype. `
+        + `Check whether its expression suits the genes on this card.`;
+    if (top.mgi_id) {
+        const link = el(doc, "a", "");
+        link.href = `https://www.informatics.jax.org/allele/${top.mgi_id}`;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.append(...name.childNodes);
+        name.append(link);
+    }
+    line.append(name, doc.createTextNode(")" + text.slice(at + CRE_PHRASE.length)));
+}
+
+const CRE_COLUMNS = ["Cre line", "Stock", "Papers and genes", "Expressed in", "Not expressed in"];
+const CRE_SHOWN = 5;
+const imsrAlleleUrl = (line) => `https://www.findmice.org/summary?query=${encodeURIComponent(line.cre)}`;
+const CRE_TISSUES = 3;
+
+/** Link each PMID to the genes of its own annotated genotypes, including unresolved cases. */
+function crePapers(doc, cell, line) {
+    const pubmed = "https://pubmed.ncbi.nlm.nih.gov/";
+    const words = `${line.of_this_phenotype} of ${line.total_phenotype_papers}`;
+    const query = line.papers.length === 1 ? `${line.papers[0]}/` : `?term=${line.papers.join(",")}`;
+    appendLink(cell, words, pubmed + query);
+    const addPaper = (parent, pmid) => {
+        const entry = el(doc, "div", "cre-paper");
+        appendLink(entry, `PMID ${pmid}`, pubmed + pmid + "/");
+        for (const [id, genes] of line.evidence?.[pmid] ?? []) {
+            const locus = el(doc, "div", "");
+            const label = genes.length ? genes.join(", ") : "Target unclear";
+            appendLink(locus, label, `https://www.informatics.jax.org/allele/genoview/${id}`);
+            locus.title = `MGI genotype ${id}. Check the paper for the role of each gene.`;
+            entry.append(locus);
+        }
+        parent.append(entry);
+    };
+    addPaper(cell, line.papers[0]);
+    if (line.papers.length > 1) {
+        const more = el(doc, "details", "");
+        const count = line.papers.length - 1;
+        more.append(el(doc, "summary", "", `Show ${count} more paper${count === 1 ? "" : "s"}`));
+        more.addEventListener("toggle", () => {
+            if (more.open && more.childElementCount === 1) {
+                line.papers.slice(1).forEach(pmid => addPaper(more, pmid));
+            }
+        });
+        cell.append(more);
+    }
+}
+
+/** One Cre line as a row: its allele with the driver gene under it, the organ systems MGI records it as expressed
+ * and as not expressed in, and the papers and genotypes for this phenotype. */
+function creRow(doc, line) {
+    const row = el(doc, "tr", "");
+    // the line's own MGI page carries its expression, its papers and the repositories that hold it
+    const name = el(doc, "td", "cre-allele");
+    const label = writeAllele(doc, el(doc, "span", "", ""), line.cre);
+    if (line.mgi_id) {
+        const link = el(doc, "a", "");
+        link.href = `https://www.informatics.jax.org/allele/${line.mgi_id}`;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.append(...label.childNodes);
+        name.append(link);
+    } else {
+        name.append(label);
+    }
+    if (line.driver) name.append(el(doc, "div", "cre-meta", `Driver ${line.driver}`));
+    row.append(name);
+    // the stocks IMSR lists for the line, as in the strain tables above
+    const stock = el(doc, "td", "cre-stock");
+    const strains = line.strains ?? [];
+    const itemFor = ([repository, held, url, states], place) => {
+        const entry = el(doc, "div", place ? "cre-next" : "");
+        appendLink(entry, held.startsWith(`${repository}:`) ? held : `${repository} ${held}`, url || imsrAlleleUrl(line));
+        if (states.length) entry.append(el(doc, "div", "cre-states", states.join(", ")));
+        return entry;
+    };
+    stock.append(...strains.map(itemFor));
+    if (!strains.length) stock.append(el(doc, "span", "cre-meta", "not at IMSR"));
+    else if (line.imsr > strains.length) {
+        const rest = MORE_IMSR.get("cre")?.[line.mgi_id];
+        if (rest?.length === line.imsr - strains.length) {
+            const folded = rest.map(itemFor);
+            stock.append(...folded, stockToggle(doc, folded));
+        } else stock.append(el(doc, "div", "cre-meta", "Additional stocks could not be loaded."));
+    }
+    row.append(stock);
+    const papers = el(doc, "td", "cre-papers");
+    crePapers(doc, papers, line);
+    // which term each paper used, since the lines of the more specific terms are here too
+    const terms = line.terms.map(([name, count]) => line.terms.length > 1 ? `${name} (${count})` : name).join(", ");
+    if (terms) papers.append(el(doc, "span", "cre-meta", terms));
+    row.append(papers);
+    // a general driver is recorded in a dozen organ systems; the first few stand in the row and the rest in the tooltip
+    for (const tissues of [line.detected, line.absent]) {
+        const shown = tissues.slice(0, CRE_TISSUES);
+        const cell = el(doc, "td", "cre-tissue", shown.join(", ") || "\u2014");
+        if (tissues.length > shown.length) cell.append(el(doc, "span", "cre-meta", ` +${tissues.length - shown.length} more`));
+        cell.title = tissues.length ? tissues.join(", ") : "MGI records no expression result for this line";
+        row.append(cell);
+    }
+    return row;
+}
+
+/** Cre lines in genotypes annotated to this phenotype, in a table of their
+ * own below the strains. The card names a floxed allele but no Cre line, and this says which lines the published
+ * work of this phenotype used; it does not say which tissue matters for the genes of this card. */
+function creList(doc, host, card) {
+    const file = CRE.get(card.mp_term_id);
+    if (!file || !file.lines.length) return false;
+    const table = el(doc, "table", "cre-table");
+    const caption = el(doc, "caption", "cre-meta",
+        "Papers with this line out of all papers with a Cre line for this phenotype or a more specific one in MGI. "
+        + "A paper may use several lines. Gene links show the MGI genotype. Check the paper to confirm the Cre target.");
+    table.append(caption);
+    const head = el(doc, "tr", "");
+    for (const column of CRE_COLUMNS) head.append(el(doc, "th", column === "Papers and genes" ? "cre-papers" : "", column));
+    const body = el(doc, "tbody", "");
+    file.lines.slice(0, CRE_SHOWN).forEach((line) => body.append(creRow(doc, line)));
+    const thead = el(doc, "thead", "");
+    thead.append(head);
+    table.append(thead, body);
+    host.append(table);
+    const rest = file.lines.slice(CRE_SHOWN);
+    if (rest.length) {
+        const more = el(doc, "details", "cre-more");
+        more.append(el(doc, "summary", "", `Show ${rest.length} more of the ${file.total} lines`));
+        const other = el(doc, "table", "cre-table");
+        const otherBody = el(doc, "tbody", "");
+        more.addEventListener("toggle", () => {
+            if (more.open && !otherBody.childElementCount) {
+                rest.forEach((line) => otherBody.append(creRow(doc, line)));
+            }
+        });
+        other.append(otherBody);
+        more.append(other);
+        host.append(more);
+    }
+    return true;
 }
 
 /** Empty a card and give it a draggable header with pin and close buttons: where both a card and the message
@@ -1825,6 +2395,16 @@ function renderCard(article, card, geneUrl) {
     const link = sec("Linking evidence", { cls: "sec-full" });
     const linkBody = el(doc, "div", "link-body");
     link.append(linkBody);
+    const supportBody = el(doc, "div", "link-body");
+    if (card.supportive_evidence?.length) {
+        const support = sec("Supportive evidence", { cls: "sec-full support" });
+        const help = newTabLink("?", "notes.html#supportive-evidence", doc);
+        help.className = "heading-help";
+        help.title = "About supportive evidence";
+        help.setAttribute("aria-label", help.title);
+        support.querySelector("h4").append(help);
+        support.append(supportBody);
+    }
     const pair = el(doc, "div", "card-pair");
     article.append(pair);
 
@@ -1842,14 +2422,19 @@ function renderCard(article, card, geneUrl) {
     // say what that term looked like in a mouse. Both come from MGI annotations for the term or a descendant
     // of it, so a term that is not the card's own is always a more specific one.
     const known = sec("Published phenotypes in ", { host: pair, gene: card.known_gene, side: "known" });
+    const modelHelp = newTabLink("?", "notes.html#mouse-models", doc);
+    modelHelp.className = "heading-help";
+    modelHelp.title = "Model criteria and limits";
+    modelHelp.setAttribute("aria-label", modelHelp.title);
+    known.querySelector("h4").append(modelHelp);
     // a card resting on another kind of mouse than the homozygous knockout names, under each term, the kind of
     // mouse the papers report it in, as the IMPC column names the zygosity under its finding; one line per term
     // and kind of mouse, so that each paper stays with the mice it reports
     const evidenceItems = knownItems(card.known_evidence);
     const years = Object.assign({}, ...evidenceItems.map((item) => item.years));
     const kitems = isWide(card)
-        ? Object.entries(card.known_reports).flatMap(([label, entries]) => entries.map(([, term, pmids]) => ({
-            term, pmids, years, kind: label === "Conditional knockout"
+        ? Object.entries(card.known_reports).flatMap(([label, entries]) => entries.map(([mp, term, pmids]) => ({
+            mp, term, pmids, years, kind: label === "Conditional knockout"
                 ? "Conditional knockout (gene removed only in some tissues or at some times)" : label,
         })))
         : evidenceItems;
@@ -1870,7 +2455,9 @@ function renderCard(article, card, geneUrl) {
         if (item.kind) li.append(conditionList(doc, [[item.kind]]));
         // what the MP term looked like in those mice, in the curator's own words; the genotype and the genetic
         // background the line was written for are on the line itself, where a reader can rest on it
-        const notes = item.pmids.flatMap((pmid) => notesOf(card.known_mgi, item.term, pmid));
+        const notes = item.pmids.flatMap((pmid) => notesOf(card.known_mgi, item.term, pmid))
+            .filter(note => !card.source_alleles || card.source_alleles.some(r =>
+                r.mp === item.mp && variantLabels[r.kind] === item.kind && r.genotype_id === note.genotypeId));
         if (notes.length) {
             const noteLine = (host, note) => {
                 const line = appendMarkup(doc, el(doc, "li", ""), note.text);
@@ -1899,8 +2486,8 @@ function renderCard(article, card, geneUrl) {
             // the note names the two genes rather than the group number, which the reader of a card has not met
             known.append(el(doc, "p", "wide-note",
                 `IMPC found this phenotype in embryos, late adults or hemizygotes of ${card.unknown_gene}; `
-                + `${card.known_gene} was chosen from MGI papers on any kind of knockout, whether or not IMPC found it.`
-                + " Only pairs whose evidence score reaches 2.72 are shown. "
+                + `${card.known_gene} was chosen from published MGI reports, whether or not IMPC found it.`
+                + " The same minimum score of 1.188490 applies to all sets. "
                 + "This group has not been tested: only about 30 pairs of published double mutants can serve as known answers."));
         }
     }
@@ -1928,15 +2515,13 @@ function renderCard(article, card, geneUrl) {
         }
     }
 
-    // linking evidence: one block per relation type, each item linked to its source, with its ranking weight; the
-    // pictogram stands left of the type, the blocks centred in the card
-    for (const e of card.linking_evidence) {
-        if (!COUNTED.has(e.type)) continue;
+    // Render both sections identically, keeping unscored evidence out of the ranking.
+    function evidenceGroup(e, label = e.type) {
         const group = el(doc, "div", "ev-group");
         group.title = e.text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
         group.innerHTML = glyphFor(card, e);
         const body = el(doc, "div", "");
-        const head = el(doc, "div", "ev-type", e.type);
+        const head = el(doc, "div", "ev-type", label);
         body.append(head);
         const items = linkingItems(e).map((text) => sourceLinks(text.replace(/\[(PMID \d+)\]\([^)]+\)/g, "$1")));
         // papers of a database record whose text names only the database (CollecTRI, TRRUST, SIGNOR, ConnectomeDB):
@@ -1970,7 +2555,19 @@ function renderCard(article, card, geneUrl) {
             }
         }
         group.append(body);
-        linkBody.append(group);
+        return group;
+    }
+    for (const e of card.linking_evidence) {
+        if (COUNTED.has(e.type)) linkBody.append(evidenceGroup(e));
+    }
+    const supportiveLabels = {
+        "Shared pathway": "Shared pathway (Reactome)",
+        "GO-BP": "Shared biological process (GO-BP)",
+        "GXD": "Expression at the same site and stage (GXD)",
+        "PubTator3": "Text-mined relationships (PubTator3)"
+    };
+    for (const e of card.supportive_evidence || []) {
+        supportBody.append(evidenceGroup(e, supportiveLabels[e.type]));
     }
     // No "Regulatory structure" section: it restated one linking-evidence line ("A → (+) B") as a sentence with the
     // same source. What it added, whether the direction was checked against the cited papers, follows here.
@@ -1993,10 +2590,12 @@ function renderCard(article, card, geneUrl) {
     // type by fixed rules (`hypothesis` in the card data) repeated what the evidence already says, and the
     // question written the same way (`research_question`) told the reader what to study. Why a pair is on a card
     // is the linking evidence above; what to study with it is the reader's own. Both fields stay in the data.
-    // the mice IMSR lists for the pair, with the crosses they make possible; shown only where the relation type
-    // gets an experiment
-    const strains = sec("Available mouse strains", { cls: "sec-full" });
+    // Both genes can have IMPC contacts and IMSR records, even on cards without a proposed cross.
+    const strains = sec("Mouse strains and contacts", { cls: "sec-full" });
     strainList(doc, strains, card);
+    // the Cre lines the published work of this phenotype used, for the conditional crosses the card names
+    const cre = sec(`Cre lines used for ${card.mp_term_name}`, { cls: "sec-full" });
+    if (!creList(doc, cre, card)) cre.remove();
     // the crosses get a section of their own across the full width, below the strains they are made from
     const crossesUsed = designRelation(card) && ((card.designs || []).length || card.prediction);
     const pred = crossesUsed ? sec("Crosses these strains make possible", { cls: "sec-full sec-crosses" }) : null;
@@ -2005,7 +2604,14 @@ function renderCard(article, card, geneUrl) {
             const line = el(doc, "p", "design-cross");
             line.append(el(doc, "span", "design-number", `${index + 1}.`), doc.createTextNode(" "));
             for (const part of design.parts || [design.cross]) {
-                line.append(typeof part === "string" ? doc.createTextNode(part) : mouseLink(doc, part));
+                if (typeof part === "string") {
+                    nameCreLine(doc, line, part, card);
+                    continue;
+                }
+                line.append(mouseName(doc, part));
+                // the genotype says which mouse to make; the allele beside it says which one to order
+                const example = exampleAllele(doc, part, card);
+                if (example) line.append(doc.createTextNode(" (e.g. "), example, doc.createTextNode(")"));
             }
             // a cross with extra copies of a gene is proposed only because the relation has a direction, and that
             // direction is the database's own: name the database beside the cross
@@ -2065,7 +2671,7 @@ function termsUnder(index, levels, level, id) {
 
 // the order of relation types used to break ties, as in the release ranking (hypothesis_builder.RELATION_ORDER)
 const RELATION_ORDER = ["Direct relation", "Curated path", "Ligand–receptor", "Transcriptional regulation", "Protein family",
-    "Shared GO-MF", "Shared GO-CC", "Shared pathway", "Protein complex", "Physical interaction", "Experimental protein links",
+    "Shared GO-MF", "Shared GO-CC", "Protein complex", "Physical interaction", "Experimental protein links",
     "Co-expression"];
 
 const relationPriority = (type) => { const i = RELATION_ORDER.indexOf(type); return i < 0 ? RELATION_ORDER.length : i; };
@@ -2306,7 +2912,7 @@ const geneCard = document.getElementById("gene-card");
 const findingStatus = {
     recorded: "Reported in MGI",
     underexplored_annotated_gene: "—",
-    underexplored_unannotated_gene: "— (no phenotype of this gene is reported)",
+    underexplored_unannotated_gene: "— (no phenotype under the original allele criteria)",
     opposite_direction_only: "Only the opposite change reported in MGI",
     both_directions: "Both directions reported in MGI",
 };
@@ -3011,6 +3617,7 @@ function geneRows(body, { mpId, name, cards: unsorted }, role, mgiId, searched) 
         if (role === "unknown" && otherReports(card.unknown_mgi, card.mp_term_id)) {
             gene.append(otherReportDetails(card.unknown_mgi, card.mp_term_id));
         }
+        modelTag(gene, card);
         evidence.append(evidenceChips(card, searched === "known"));
         showTopicPapers(papers, card, role);
         papers.classList.add("linked-papers", `${role}-papers`);
@@ -3036,7 +3643,7 @@ function geneRows(body, { mpId, name, cards: unsorted }, role, mgiId, searched) 
 const untestedLabel = document.getElementById("untested-label");
 /** The checkbox tells how many cards it adds. */
 function updateUntestedLabel() {
-    const count = CARDS.filter((card) => isAny(card) && !isUndecided(card)).length;
+    const count = CARDS.filter((card) => isAny(card) && !isUndecided(card) && matchesModel(card)).length;
     // the group number is a Notes term the reader of the tables has not met, so the label says what the cards are
     untestedLabel.textContent = `Show ${count.toLocaleString("en-US")} untested card${count === 1 ? "" : "s"} from IMPC embryos, late adults and hemizygotes`;
 }
@@ -3058,6 +3665,13 @@ function refreshCards(keepPhenotype) {
     reopenCard(document.getElementById("results"), openCards[0]);
     reopenCard(geneResults, openCards[1]);
 }
+variantPicker.addEventListener("change", () => {
+    geneExpanded.clear();
+    phenotypeExpanded = "";
+    phenotypeExtra = 0;
+    updateUntestedLabel();
+    refreshCards(false);
+});
 document.getElementById("show-untested").addEventListener("change", (event) => {
     showUntested = event.target.checked;
     refreshCards(false);

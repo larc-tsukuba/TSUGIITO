@@ -116,12 +116,72 @@ def test_releases_move_to_the_newest_complete_one():
         fetch_data.ENSEMBL_RELEASES: "release-9/ release-116/ release-117/ release-118/",
         base.replace("116", "117") + "/": "Compara.117.protein_default.tsv.gz",  # 118 has no homologies yet
     }
-    moved, errors = fetch_data.resolve_releases(rows, pages.get)
-    assert errors == []
+    moved, errors, warnings = fetch_data.resolve_releases(rows, pages.get)
+    assert errors == warnings == []
     assert moved == {"IMPC": ("25.0", "26.0"), "Ensembl Compara": ("116", "117")}
     assert rows[1]["local_path"] == "raw/release-26.0/s.csv.gz"
     assert rows[2]["url"].endswith("release-117/tsv/ensembl-compara/homologies/mus_musculus/"
                                    "Compara.117.protein_default.tsv.gz")
+
+
+def string_and_coxpresdb_rows():
+    link = "https://stringdb-downloads.org/download/protein.{0}.v12.0/10090.protein.{0}.v12.0.txt.gz"
+    return [{"key": key, "source": "STRING", "version_or_access_date": "v12.0", "url": link.format(name),
+             "local_path": f"string/10090.protein.{name}.v12.0.txt.gz"}
+            for key, name in (("string_links", "links.full"), ("string_aliases", "aliases"))] + [
+        {"key": "coxpresdb", "source": "CoExpressDB", "version_or_access_date": "Mmu v22-05",
+         "url": "https://zenodo.org/record/1/files/Mmu-u.v22-05.G1-S1.combat_pca.subagging.z.d.zip",
+         "local_path": "raw/CoExpressDB-Mmu-u.v22-05.G1-S1.combat_pca.subagging.z.d.zip"}]
+
+
+def test_string_and_coxpresdb_move_to_the_newest_release():
+    rows = string_and_coxpresdb_rows()
+    page = "".join(f'<a href="https://zenodo.org/record/{n}/files/{name}.combat_pca.subagging.z.d.zip">' for n, name in (
+        (1, "Mmu-u.v22-05.G1-S1"), (2, "Mmu-u.v27-01.G2-S2"), (3, "Mmu-r.v28-01.G3-S3"), (4, "Hsa-u.v28-01.G4-S4")))
+    moved, errors, warnings = fetch_data.resolve_releases(rows, {
+        fetch_data.STRING_RELEASE: '[{"string_version": "12.10"}]', fetch_data.COXPRESDB_FILES: page}.get)
+    assert errors == warnings == []
+    assert moved == {"STRING": ("v12.0", "v12.10"), "COXPRESdb": ("Mmu v22-05", "Mmu v27-01")}
+    assert rows[1]["url"].endswith("protein.aliases.v12.10/10090.protein.aliases.v12.10.txt.gz")
+    assert rows[2]["url"] == "https://zenodo.org/record/2/files/Mmu-u.v27-01.G2-S2.combat_pca.subagging.z.d.zip"
+    assert rows[2]["local_path"] == "raw/CoExpressDB-Mmu-u.v27-01.G2-S2.combat_pca.subagging.z.d.zip"
+
+
+def test_unreadable_string_and_coxpresdb_pages_keep_the_previous_release():
+    rows = string_and_coxpresdb_rows()
+    moved, errors, warnings = fetch_data.resolve_releases(rows, lambda url: None)
+    assert (moved, errors, len(warnings)) == ({}, [], 2) and rows == string_and_coxpresdb_rows()
+
+
+@pytest.mark.parametrize("complete", [True, False])
+def test_string_files_come_from_one_release(tmp_path, monkeypatch, complete):
+    """Both files move to the new release, also when the aliases have the same content; without its aliases both stay."""
+    old, new, remote = tmp_path / "old", tmp_path / "new", tmp_path / "remote"
+    write(remote / "links.v12.5.txt", b"a\tb\n" * 100)
+    if complete:
+        write(remote / "aliases.v12.5.txt", b"a\tc\n" * 100)
+    rows = []
+    for key, name in (("string_links", "links"), ("string_aliases", "aliases")):
+        write(old / f"{name}.v12.0.txt", b"a\tc\n" * 100)
+        rows.append(manifest_row(key, old, "v12.0", f"{name}.v12.0.txt", (remote / f"{name}.v12.0.txt").as_uri())
+                    | {"source": "STRING"})
+    manifest, out = tmp_path / "manifest.tsv", tmp_path / "out.tsv"
+    fetch_data.write_manifest(manifest, FIELDS, rows)
+    monkeypatch.setattr(fetch_data, "read_url", lambda url: None)
+    monkeypatch.setattr(fetch_data.resolve_releases, "__defaults__", (lambda url: '[{"string_version": "12.5"}]',))
+    monkeypatch.setattr(sys, "argv", ["fetch_data.py", str(new), "--manifest", str(manifest), "--snapshot-from", str(old),
+                                      "--manifest-out", str(out)])
+    fetch_data.main()
+    written = fetch_data.read_manifest(out)[1]
+    report = json.loads(out.with_suffix(".json").read_text(encoding="utf-8"))
+    if complete:
+        assert [row["version_or_access_date"] for row in written] == ["v12.5", "v12.5"]
+        assert report["warnings"] == [] and report["releases"] == {"STRING": ["v12.0", "v12.5"]}
+        assert sorted(path.name for path in new.glob("*.txt")) == ["aliases.v12.5.txt", "links.v12.5.txt"]
+        return
+    assert written == rows
+    assert report["changed"] == [] and report["releases"] == {} and len(report["warnings"]) == 2
+    assert sorted(path.name for path in new.glob("*.txt")) == ["aliases.v12.0.txt", "links.v12.0.txt"]
 
 
 def test_biogrid_species_files(tmp_path, monkeypatch):
@@ -132,8 +192,13 @@ def test_biogrid_species_files(tmp_path, monkeypatch):
         return "x"
     monkeypatch.setattr(fetch_data, "download", download)
     item = {"key": "biogrid_mouse", "url": "u", "local_path": "raw/BIOGRID-ORGANISM-Mus_musculus-5.0.261.tab3.txt"}
+    previous = tmp_path / "previous"
+    previous.write_bytes(b"old")
+    (tmp_path / "raw").mkdir()
+    (tmp_path / "raw/BIOGRID-ORGANISM-Mus_musculus-5.0.262.tab3.txt").hardlink_to(previous)
     assert fetch_data.fetch_biogrid([item], tmp_path) == {
         "biogrid_mouse": ("5.0.262", "raw/BIOGRID-ORGANISM-Mus_musculus-5.0.262.tab3.txt", sha(b"Mus_musculus"))}
+    assert previous.read_bytes() == b"old"
     assert not (tmp_path / "biogrid_latest.zip").exists()
 
 

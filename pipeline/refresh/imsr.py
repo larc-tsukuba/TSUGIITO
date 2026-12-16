@@ -185,12 +185,16 @@ def download(raw):
         target = raw / f"{name}.tsv.gz"
         if target.exists():
             continue
-        limit = 2 * rows
+        limit = max(1000, 2 * rows)
         while True:
             body = ask(REPORT.format(name, limit))
             time.sleep(2)
             lines = body.count(b"\n")
-            if lines < limit:
+            # The service limits strains. Multiple allele and gene rows can describe one strain.
+            if not body.startswith(b"Nomenclature\tStrain ID"):
+                raise ValueError(f"Unexpected IMSR report header: {name}")
+            strains = {row.split(b"\t", 2)[1] for row in body.splitlines()[1:] if b"\t" in row}
+            if len(strains) < limit:
                 break
             limit *= 4  # the repository has outgrown the limit
         if not body.startswith(b"Nomenclature") or lines < rows / 2:

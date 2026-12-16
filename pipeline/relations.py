@@ -763,9 +763,7 @@ def load_physical(data_root, current, wanted, orth):
     return physical, scores
 
 
-def load_relations(data_root, ctx, markers, current, settings):
-    orth = project_orthologs(data_root, current)
-    direct, direct_refs = load_signor(data_root, orth)
+def ligand_data(data_root, markers):
     ligands, receptors, ligand_refs = (
         defaultdict(set),
         defaultdict(set),
@@ -790,6 +788,10 @@ def load_relations(data_root, ctx, markers, current, settings):
                 )
         if a.startswith("MGI:") and b.startswith("MGI:") and a != b:
             ligand_ids.add(pair_key(a, b))
+    return ligands, receptors, ligand_refs, ligand_ids
+
+
+def domain_data(data_root, markers, current):
     domains, domain_names = defaultdict(set), {}
     for term, name, marker, gene, *extra in rows(
         data_root / "gene-function/interpro/raw/MGI_InterProDomains.rpt.txt"
@@ -797,6 +799,10 @@ def load_relations(data_root, ctx, markers, current, settings):
         if term.startswith("IPR") and gene and not ({"NOT", "ND"} & set(extra)):
             domains[term].add(markers.get(marker, current(gene)))
             domain_names[term] = name
+    return domains, domain_names
+
+
+def go_data(data_root, markers, current):
     go_names = {
         term: field["name"][0]
         for term, field in obo(data_root / "ontology/go/raw/go-basic.obo").items()
@@ -819,14 +825,52 @@ def load_relations(data_root, ctx, markers, current, settings):
                 go_evidence[gene, term][0] = max(
                     weight, go_evidence[gene, term].get(0, 0)
                 )
-    path_names, pathways = load_pathways(data_root, settings["pathway_max"], current)
-    cc_names, components, cc_limit = cellular_components(data_root, markers, current)
+    return go_names, go, go_evidence, cellular_components(data_root, markers, current)
+
+
+def pair_evidence(data_root, current, wanted, orth, canonical, scoring):
+    from aggregate_cache import fingerprint, reuse
+
+    pairs = fingerprint(sorted(wanted))
+    genes = fingerprint(canonical)
+    mapping = fingerprint(sorted(orth.items()))
+    physical, scoring["intact"] = reuse(
+        "physical", "biogrid_mouse biogrid_human intact_mouse mgi_mrk_swissprot",
+        [pairs, genes, mapping], lambda: load_physical(data_root, current, wanted, orth))
+    return dict(
+        physical=physical,
+        complexes=reuse("complexes", "corum", [pairs, genes, mapping],
+                        lambda: load_complexes(data_root, orth, current, wanted)),
+        string=reuse("string", "string_links string_aliases", [pairs, genes],
+                     lambda: load_string(data_root, wanted, current)),
+        coexpress=reuse("coexpression", "coxpresdb mgi_entrezgene", [pairs, genes],
+                        lambda: load_coexpression(data_root, wanted, current)),
+    )
+
+
+def load_relations(data_root, ctx, markers, current, settings):
+    from aggregate_cache import fingerprint, reuse
+
+    genes = fingerprint(ctx["canonical"])
+    symbols = fingerprint(markers)
+    orth = reuse("orthologs", "mgi_hom_mouse_human", genes, lambda: project_orthologs(data_root, current))
+    direct, direct_refs = reuse("signor", "signor_human signor_mouse", fingerprint(sorted(orth.items())),
+                                lambda: load_signor(data_root, orth))
+    ligands, receptors, ligand_refs, ligand_ids = reuse(
+        "ligands", "connectomedb_mouse", symbols, lambda: ligand_data(data_root, markers))
+    domains, domain_names = reuse(
+        "domains", "mgi_interpro_domains", [symbols, genes], lambda: domain_data(data_root, markers, current))
+    go_names, go, go_evidence, (cc_names, components, cc_limit) = reuse(
+        "go", "go_mgi_gaf go_basic_obo", [symbols, genes], lambda: go_data(data_root, markers, current))
+    path_names, pathways = reuse(
+        "pathways", "reactome_relation reactome_pathways reactome_ncbi mgi_hom_mouse_human",
+        [genes, settings["pathway_max"]], lambda: load_pathways(data_root, settings["pathway_max"], current))
     ctx.update(
         direct=direct,
-        regulation=load_regulation(data_root, current),
+        regulation=reuse("regulation", "collectri_mouse trrust_mouse", genes, lambda: load_regulation(data_root, current)),
         ligands=ligands,
         receptors=receptors,
-        paralogs=load_paralogs(data_root, current),
+        paralogs=reuse("paralogs", "ensembl_paralog mgi_mrk_ensembl", genes, lambda: load_paralogs(data_root, current)),
         indexes={
             "Protein family": annotation_index(
                 domain_names, domains, settings["interpro_max"]

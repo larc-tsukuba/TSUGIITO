@@ -18,6 +18,7 @@ import time
 import urllib.request
 from pathlib import Path
 
+from licence_review import checklist, pending
 from monthly_update import GH, check_identity, git, log
 
 PUBLIC = "larc-tsukuba/TSUGIITO"
@@ -25,7 +26,7 @@ SITE = "https://larc-tsukuba.github.io/TSUGIITO/data/manifest.json"
 ZENODO = "https://zenodo.org/api/records/24732717"  # the concept record leads to its newest version
 NEEDS_APPROVAL = 4
 # changes on main since the build that cannot change the data: only the texts of the pages and the documents
-TEXTS = re.compile(r"(docs/(index|notes)\.html|docs/(img/)?[^/]+\.(svg|png)|image/.*|notes/.*|[^/]+\.md|CITATION\.cff|tests/.*)$")
+TEXTS = re.compile(r"(docs/(index|notes|download)\.html|docs/(img/)?[^/]+\.(svg|png)|image/.*|notes/.*|[^/]+\.md|CITATION\.cff|tests/.*)$")
 
 
 def refusal(state, approved):
@@ -122,6 +123,17 @@ def main():
         return
     check_identity(repo)
     merge(repo, state, args.version)
+    manifest = git(repo, "show", "HEAD:pipeline/data_manifest.tsv")
+    expected = checklist(args.version, state["commit"], manifest)
+    if state.get("licence_pending") != [] or pending(folder, expected):
+        raise SystemExit("licence review incomplete: rerun monthly_update.py")
+    changed = git(repo, "diff", "--name-only", state["commit"], "HEAD", "--", ".", ":(exclude)CITATION.cff")
+    def notice(ref):
+        text = git(repo, "show", ref + ":CITATION.cff")
+        return citation(text, args.version, "2000-01-01")
+
+    if changed or notice("HEAD") != notice(state["commit"]):
+        raise SystemExit("release content changed after licence review: rebuild and review")
     copy_tree(repo, public, args.version)
     log(git(public, "show", "--stat", "--format=%h %an <%ae> %s", "HEAD").splitlines()[-1])
     if not args.publish:

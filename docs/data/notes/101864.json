@@ -1,1 +1,1 @@
-{"source":"MGI (MouseMine release 1.8-2026-10, read 2026-12-08), CC BY 4.0","genotypes":[],"lines":{}}
+{"source":"MGI (MouseMine release 1.8-2026-10, read 2026-12-08), CC BY 4.0","genotypes":[["Dag1<tm1.1Sabl>/Dag1<tm1.1Sabl>","hm","involves: C57BL/6 * CD-1","MGI:7664431"]],"lines":{"decreased embryo size|38616731":[[0,"for E9.5 and E10.5 embryos"]]},"alleles":{"Dag1<tm1.1Sabl>":["decreased embryo size|38616731"],"Dag1<tm2Kcam>":["cornea opacity|19846701"],"Dag1<tm4.1Kcam>":["decreased grip strength|21388311"]}}

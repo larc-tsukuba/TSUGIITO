@@ -1,6 +1,6 @@
 """Watch whether the fixed evidence weights and display threshold still hold on the current databases.
 
-The weights and the threshold (2.72) were set on 1,182 gene pairs with a reported double mutant and on comparison pairs, in which one
+The monitor uses 1,182 reported double-mutant rows and 118,200 weighted comparison rows, in which one
 gene of the pair was replaced by another gene with as many papers. They do not change with an update, but the databases grow,
 and more pairs of unrelated genes can reach the threshold. This script scores the same pairs with the evidence of a data root, by
 the functions and the rule of the build (`hypothesis_builder.display_group`, protein-family evidence left out), and reports the
@@ -22,7 +22,7 @@ from pathlib import Path
 import pandas as pd
 
 from build import config, markers_and_genes, relation_sources
-from relations import find_relations, load_complexes, load_coexpression, load_physical, load_relations, load_string
+from relations import find_relations, load_relations, pair_evidence
 from tables import FROZEN, pair_key
 from tsugiito.hypothesis_builder import RELATION_ORDER, display_group
 
@@ -36,10 +36,8 @@ def evidence_of(data_root, keys, markers, genes):
 
     ctx = dict(limits=config("thresholds"), canonical={}, genes=genes, mp_names={}, aliases={}, curated={}, cells={})
     orth, _, scoring = load_relations(data_root, ctx, markers, current, ctx["limits"])
-    physical, scoring["intact"] = load_physical(data_root, current, keys, orth)
-    ctx["a8"] = dict(settings=config("network"), physical=physical, complexes=load_complexes(data_root, orth, current, keys),
-                     string=load_string(data_root, keys, current), coexpress=load_coexpression(data_root, keys, current),
-                     impc={}, hpo={})
+    ctx["a8"] = dict(settings=config("network"), impc={}, hpo={},
+                     **pair_evidence(data_root, current, keys, orth, {}, scoring))
     return ctx, scoring
 
 

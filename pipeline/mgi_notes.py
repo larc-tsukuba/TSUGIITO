@@ -2,6 +2,7 @@
 
 Run after build.py. Inputs: docs/data/cards*_index.json with the card details beside them, and
 src/tsugiito/data/mgi_notes.tsv.gz, the curator descriptions of single-gene genotypes read from MouseMine.
+The MGI phenotype reports under --data-root name the alleles each paper used.
 Output: docs/data/notes/<number>.json, one file per known gene of the cards, fetched by the page when a card
 of that gene is opened. A gene with no description gets a file with no lines, so that opening its card asks
 for no file that is not there.
@@ -9,9 +10,12 @@ for no file that is not there.
 An MP term says that a mouse had, say, an enlarged spleen; the curator's own line says the spleen was enlarged
 three to five times by ten to fifteen weeks. The card's "Published phenotypes" section is the abstract term,
 and these lines are what it looked like. Only the (term, paper) pairs a card shows are kept, so a gene's file
-holds what its cards can display and nothing else. No randomness.
+holds what its cards can display and nothing else.
 
-python pipeline/mgi_notes.py --web docs/data
+`alleles` says which alleles of the gene each paper described with the phenotype, {allele: ["term|pubmed", ...]}, so that
+a card can mark them among the strains IMSR lists (phenotypes.annotated_alleles). No randomness.
+
+python pipeline/mgi_notes.py --data-root DATA --web docs/data
 """
 import argparse
 import csv
@@ -21,7 +25,10 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
+import phenotypes as ph
+
 HERE = Path(__file__).resolve().parent
+ONTOLOGY = HERE.parent / "src" / "tsugiito" / "data" / "mp.obo"
 NOTE_TABLE = HERE.parent / "src" / "tsugiito" / "data" / "mgi_notes.tsv.gz"
 SOURCE = "MGI (MouseMine release 1.8-2026-10, read 2026-12-08), CC BY 4.0"
 PMID = re.compile(r"PMID (\d+)")
@@ -62,7 +69,19 @@ def notes_of_genes(path, wanted):
     return found
 
 
-def gene_file(lines):
+def alleles_of_lines(data_root, ontology, wanted):
+    """gene -> {allele: ["term|pubmed", ...]}, card lines only."""
+    aliases, names, *_ = ph.ontology(ontology)
+    found = defaultdict(lambda: defaultdict(list))
+    for (gene, term, pubmed), symbols in ph.annotated_alleles(data_root, aliases).items():
+        key = (names.get(term, term), pubmed)
+        if key in wanted.get(gene, ()):
+            for symbol in symbols:
+                found[gene][symbol].append("|".join(key))
+    return {gene: {symbol: sorted(keys) for symbol, keys in sorted(alleles.items())} for gene, alleles in found.items()}
+
+
+def gene_file(lines, alleles):
     """One gene's file: the genotypes it used, then each line's descriptions pointing into that list. A genotype
     is [symbol, zygosity, background, MGI genotype id]; the id opens the MGI genotype page the description is on."""
     genotypes, places, out = [], {}, {}
@@ -75,16 +94,19 @@ def gene_file(lines):
                 genotypes.append(list(genotype))
             written.append([places[genotype], description])
         out[f"{term}|{pubmed}"] = written
-    return {"source": SOURCE, "genotypes": genotypes, "lines": out}
+    return {"source": SOURCE, "genotypes": genotypes, "lines": out, "alleles": alleles}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data-root", type=Path, required=True)
     parser.add_argument("--web", type=Path, required=True)
+    parser.add_argument("--ontology", type=Path, default=ONTOLOGY)
     parser.add_argument("--notes", type=Path, default=NOTE_TABLE)
     args = parser.parse_args()
     wanted = card_lines(args.web)
     found = notes_of_genes(args.notes, wanted)
+    alleles = alleles_of_lines(args.data_root, args.ontology, wanted)
     out = args.web / "notes"
     out.mkdir(parents=True, exist_ok=True)
     for stale in out.glob("*.json"):
@@ -92,20 +114,22 @@ def main():
     written = total = 0
     for gene, lines in found.items():
         path = out / f"{gene.split(':')[-1]}.json"
-        path.write_bytes((json.dumps(gene_file(lines), ensure_ascii=False, separators=(",", ":")) + "\n")
+        path.write_bytes((json.dumps(gene_file(lines, alleles.get(gene, {})), ensure_ascii=False, separators=(",", ":")) + "\n")
                          .encode("utf-8"))
         written += 1
         total += sum(len(entries) for entries in lines.values())
     empty = 0
     for gene in sorted(set(wanted) - set(found)):
         path = out / f"{gene.split(':')[-1]}.json"
-        path.write_bytes((json.dumps(gene_file({}), ensure_ascii=False, separators=(",", ":")) + "\n")
+        path.write_bytes((json.dumps(gene_file({}, alleles.get(gene, {})), ensure_ascii=False, separators=(",", ":")) + "\n")
                          .encode("utf-8"))
         empty += 1
     asked = sum(len(pairs) for pairs in wanted.values())
     reached = sum(len(lines) for lines in found.values())
     print(f"{reached:,} of {asked:,} published-phenotype lines reach a curator description "
           f"({reached / max(asked, 1):.1%})")
+    named = sum(len({key for keys in used.values() for key in keys}) for used in alleles.values())
+    print(f"{named:,} of {asked:,} lines name the allele of the paper")
     print(f"{total:,} descriptions in {written:,} gene files under {out}, and {empty:,} files of genes with none")
 
 

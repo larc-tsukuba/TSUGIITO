@@ -58,12 +58,11 @@ def test_cards_cli_and_assets(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(sys, "argv", ["tsugiito", "cards", "--cards", str(tsv), "--mp-obo", str(obo)])
     cli.main()
     cards = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
-    # without stored databases each type takes its smallest weight: A1 physical (BioGRID) 2.8043 + pathway 2.3689 / 3,
-    # A2 direct relation 2.9745 (two rows, one type) + GO-MF 1.6389 / 3, A3 direct relation alone
+    # Missing database tags use the smallest weight of that type. Reactome contributes zero.
     assert [(c["card_id"], c["relation_count"], c["evidence_score"], c["rank_within_term"]) for c in cards] == [
-        ("A1", 2, 3.593923, 1), ("A2", 2, 3.520823, 2), ("A3", 1, 2.97453, 3),
+        ("A2", 2, 2.698693, 1), ("A3", 1, 2.444492, 2), ("A1", 2, 1.830879, 3),
     ]
-    card = cards[1]
+    card = cards[0]
     assert card["mp_term_id"] == "MP:0000002"
     assert card["mp_term_name"] == "abnormal phenotype"
     assert (card["unknown_gene"], card["unknown_mgi"]) == ("Ctsl", "MGI:107285")
@@ -76,7 +75,7 @@ def test_cards_cli_and_assets(tmp_path, monkeypatch, capsys):
     assert card["known_evidence"][0]["text"] == (
         "osteopetrosis. [PMID 9811821](https://pubmed.ncbi.nlm.nih.gov/9811821/)"
     )
-    assert card["linking_evidence"][0] == {"type": "Direct relation", "text": "SIGNOR", "weight": 2.9745, "counted": True}
+    assert card["linking_evidence"][0] == {"type": "Direct relation", "text": "SIGNOR", "weight": 2.4445, "counted": True}
     assert card["linking_evidence"][1]["counted"] is False
     # IMPC has no parameter for this made-up phenotype, so the cross names the phenotype and scores it
     assert card["prediction"] == ("Cross Ctsl −/− with Ctsk −/− and score abnormal phenotype in each littermate "
@@ -245,18 +244,17 @@ def test_rank_orders_by_score_then_top_relation_then_id():
 def test_display_group_tests_the_nonfamily_score_and_sends_family_cards_to_their_tab():
     from tsugiito.hypothesis_builder import DISPLAY_THRESHOLD, display_group
 
-    assert DISPLAY_THRESHOLD == pytest.approx(2.720313)
-    # one protein interaction in BioGRID (2.8) passes on its own; GO-MF alone (1.6) does not
-    assert display_group(_scored("M1", ("Physical interaction", ["BioGRID"], [])), FOLDS) == "cards"
-    assert display_group(_scored("M2", ("Shared GO-MF", ["GO"], [])), FOLDS) is None
-    # pathway and GO-MF: 2.4 + 1.6/3 = 2.93
-    assert display_group(_scored("M3", ("Shared pathway", ["Reactome"], []), ("Shared GO-MF", ["GO"], [])), FOLDS) == "cards"
-    # a paralog with GO-MF scores 6.8 + 1.6/3 for the order, but without the family only 1.6: the separate tab
-    assert display_group(_scored("M4", ("Protein family", ["Ensembl paralog"], []), ("Shared GO-MF", ["GO"], [])),
-                         FOLDS) == "family"
-    # a shared domain with a pathway: 2.4 without the family, 4.0 + 2.4/3 with it
-    assert display_group(_scored("M5", ("Protein family", ["InterPro"], []), ("Shared pathway", ["Reactome"], [])),
-                         FOLDS) == "family"
+    assert DISPLAY_THRESHOLD == pytest.approx(1.188490)
+    for prefix in "AHKLMNP":
+        assert display_group(_scored(prefix+"1", ("Physical interaction", ["BioGRID"], []))) == "cards"
+        assert display_group(_scored(prefix+"2", ("Shared GO-MF", ["GO"], []))) is None
+        assert display_group(_scored(prefix+"3", ("Shared pathway", ["Reactome"], []),
+                                     ("Shared GO-MF", ["GO"], []))) is None
+        assert display_group(_scored(prefix+"4", ("Protein family", ["InterPro"], []))) == "family"
+    assert display_group(_scored("A5", ("Co-expression", ["COXPRESdb"], []))) is None
+    for points, expected in [(1.188489, None), (1.188490, "cards")]:
+        assert display_group(_scored("N1", ("Direct relation", ["SIGNOR"], [])),
+                             {("Direct relation", "SIGNOR"): ("Direct relation", points)}) == expected
 
 
 def test_release_weights_come_from_the_fold_table():
@@ -265,10 +263,10 @@ def test_release_weights_come_from_the_fold_table():
     from tsugiito.hypothesis_builder import FOLD_TABLE, read_folds
 
     folds = read_folds(FOLD_TABLE)
-    assert folds[("Protein family", "Ensembl paralog")] == ("Protein family", 6.76413)
+    assert folds[("Protein family", "Ensembl paralog")] == ("Protein family", pytest.approx(3.793721))
     assert {group for (kind, _), (group, _) in folds.items() if kind in (
         "Physical interaction", "Protein complex", "Experimental protein links")} == {"Physical"}
-    assert abs(folds[("Direct relation", "SIGNOR")][1] - log(19.5804)) < 1e-4
+    assert abs(folds[("Direct relation", "SIGNOR")][1] - log(11.5246935)) < 1e-4
 
 
 def _directed_card(structure, kind, unknown="Dlgap1", known="Shank2"):
@@ -466,11 +464,14 @@ def test_the_known_gene_carries_the_zygosity_its_phenotype_was_reported_in():
     assert known_het({}) is False and known_het(het) is False
 
 
-def test_the_tissue_limited_experiment_leads_when_only_a_conditional_knockout_is_reported():
+def test_the_tissue_limited_experiment_leads_when_no_whole_animal_zygosity_is_reported():
     from tsugiito.hypothesis_builder import tissue_first
     assert tissue_first({"known_reports": {"Conditional knockout": [["MP:1", "a", ["1"]]]}}) is True
+    # a hemizygous report names no zygosity a cross of two whole-animal mutants can set either
+    assert tissue_first({"known_reports": {"Hemizygote": [["MP:1", "a", ["1"]]]}}) is True
     # a whole-animal report puts the whole-animal cross first again
     assert tissue_first({"known_reports": {"Homozygote": [], "Conditional knockout": []}}) is False
+    assert tissue_first({"known_reports": {"Heterozygote": [], "Hemizygote": []}}) is False
     assert tissue_first({"known_reports": {}}) is False
     assert tissue_first({}) is False
 

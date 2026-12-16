@@ -46,7 +46,8 @@ def result(**changed):
     ({"evidence_pairs": {"Co-expression": [50, 39, -22.0]}}, [4]),
     ({"evidence_pairs": {"Co-expression": [50, 0, -100.0]}}, [4]),
     ({"score_correlation": 0.94}, [5]),
-    ({"comparison_pairs_pct": 2.9}, [6]),
+    ({"comparison_pairs_pct": 2.2360}, []),
+    ({"comparison_pairs_pct": 2.2361}, [6]),
     ({"reused_ids": ["A000001"]}, [7]),
     ({"largest_file_mb": 51.0}, [8]),
     ({"unread_pct": {"strains": 2.1}}, [9]),
@@ -91,3 +92,32 @@ def test_every_published_card_is_in_its_registry():
         registry = {row[5]: (row[0], row[2], row[4]) for row in (line.split("\t") for line in lines)}
         for card in json.loads(path.read_text(encoding="utf-8")):
             assert registry[card["card_id"]] == (card["mp_term_id"], card["unknown_mgi"], card["known_mgi"])
+
+
+def test_exact_imsr_uses_the_new_version_and_only_the_matching_id(tmp_path, monkeypatch):
+    import gzip
+    import json
+    import imsr_exact
+
+    monkeypatch.setattr(imsr_exact, "cre_overflow", lambda: {"MGI:3": 4})
+    raw = tmp_path / "reports"
+    raw.mkdir()
+    (raw / "downloaded_on.txt").write_text("2026-12-15")
+    (tmp_path / "manifest.json").write_text('{"version":"new"}')
+    shards = {"A00": {"A000001": [["MGI:1"], ["MGI:2"], []]}}
+    with pytest.raises(ValueError, match="27"):
+        imsr_exact.write(tmp_path, raw, shards, {})
+    for i in range(27):
+        row = [""] * 14
+        row[1], row[3], row[4], row[7] = "number", "repo", "live", "MGI:1"
+        cre = row.copy()
+        cre[1], cre[7] = str(i % 4), "MGI:3"
+        lines = "\t".join(row) + "\n" + "\t".join(cre)
+        (raw / f"{i}.tsv.gz").write_bytes(gzip.compress(lines.encode()))
+    imsr_exact.write(tmp_path, raw, shards, {})
+    result = json.loads((tmp_path / "imsr_exact/A00.json").read_text())
+    assert result["version"] == "new" and result["date"] == "2026-12-15"
+    assert result["alleles"]["MGI:1"][1][0][-1] == ["live"]
+    assert not result["alleles"]["MGI:2"][1]
+    assert "MGI:3" not in result["alleles"]
+    assert json.loads((tmp_path / "imsr_more/cre.json").read_text()) == {"MGI:3": [["repo", "3", "", ["live"]]]}

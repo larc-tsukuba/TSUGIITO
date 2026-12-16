@@ -6,6 +6,7 @@ repeated. Downloaded files are untrusted data: they are read as data only.
 """
 import csv
 import gzip
+from http.client import IncompleteRead
 import io
 import json
 import sys
@@ -65,7 +66,7 @@ def ask(url, data=None, timeout=300, tries=5):
             request = urllib.request.Request(url, data=data, headers={"User-Agent": AGENT})
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 return response.read()
-        except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
+        except (urllib.error.URLError, TimeoutError, ConnectionError, IncompleteRead) as error:
             code = getattr(error, "code", None)
             if attempt == tries or (code is not None and code < 500 and code != 429):
                 raise

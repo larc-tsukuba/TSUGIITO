@@ -23,7 +23,7 @@ def archive(path):
     """Write the COPY blocks used by the PostgreSQL snapshot reader."""
     blocks = {
         "acc_logicaldb": b"1\tPubMed\n",
-        "acc_accession": b"\n".join(
+        "acc_accession": b"1\tMGI:1\tMGI:\t1\t1\t1\t2\t0\t1\n" + b"\n".join(
             f"0\t{i}\t0\t0\t1\t{i}".encode() for i in range(101, 104)
         )
         + b"\n",
@@ -111,6 +111,7 @@ def materialize(root):
         for i, g in enumerate(GENES, 1)
     ]
     write(data, "mapping/mgi/raw/HOM_MouseHumanSequence.rpt", tsv(hom))
+    write(data, "literature/pubtator3/raw/relation2pubtator3.gz")
     signor = [""] * 29
     for ix, value in {
         0: "GAPA",

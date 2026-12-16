@@ -1,17 +1,16 @@
-# Evidence weights of the card ranking: log_fold = ln(TP/FP), TP/FP = point estimate of the Fig 1B fold. Copied unchanged (below this line) from TSUGIITO-experiments/experiments/20261203-03-double-mutant-evidence/outputs/25_web_folds.tsv (sha256 4553a90bc4f143d5023bd96091e435f0c0fe09332ce057b7fe8e6ebf40d48e34), 2026-12-05.
-web_type	database	group	fold	log_fold	tp_pct	fp_pct	fig1b_row	fig1b_evidence	note	source
-Direct relation	SIGNOR	Direct relation	19.5804	2.97453	2.36887	0.120981	Direct relation (SIGNOR)	B_Direct_relation		TSUGIITO-experiments/experiments/20261203-03-double-mutant-evidence (21_pooled.py, 25_web_fold_table.py), 2026-12-04
-Ligand–receptor	ConnectomeDB	Ligand–receptor	57.6923	4.05512	2.53807	0.0439932	Ligand-receptor (ConnectomeDB)	B_Ligand–receptor		TSUGIITO-experiments/experiments/20261203-03-double-mutant-evidence (21_pooled.py, 25_web_fold_table.py), 2026-12-04
-Transcriptional regulation	CollecTRI	Transcriptional regulation	5.02283	1.61399	2.79188	0.555838	Transcriptional regulation (CollecTRI, TRRUST)	B_Regulation	Fig 1B row pools CollecTRI and TRRUST	TSUGIITO-experiments/experiments/20261203-03-double-mutant-evidence (21_pooled.py, 25_web_fold_table.py), 2026-12-04
-Transcriptional regulation	TRRUST	Transcriptional regulation	5.02283	1.61399	2.79188	0.555838	Transcriptional regulation (CollecTRI, TRRUST)	B_Regulation	Fig 1B row pools CollecTRI and TRRUST	TSUGIITO-experiments/experiments/20261203-03-double-mutant-evidence (21_pooled.py, 25_web_fold_table.py), 2026-12-04
-Protein family	InterPro	Protein family	54.2042	3.99276	40.2197	0.742003	Protein family (InterPro)	InterPro_current		TSUGIITO-experiments/experiments/20261203-03-double-mutant-evidence (21_pooled.py, 25_web_fold_table.py), 2026-12-04
-Protein family	Ensembl paralog	Protein family	866.21	6.76413	28.4091	0.032797	Paralog (Ensembl)	Ensembl_latest		TSUGIITO-experiments/experiments/20261203-03-double-mutant-evidence (21_pooled.py, 25_web_fold_table.py), 2026-12-04
-Shared GO-MF	GO	Shared GO-MF	5.14938	1.63888	5.41401	1.05139	GO molecular function	A_GO_MF_all_ic0.5		TSUGIITO-experiments/experiments/20261203-03-double-mutant-evidence (21_pooled.py, 25_web_fold_table.py), 2026-12-04
-Shared GO-CC	GO	Shared GO-CC	8.86681	2.18232	4	0.451121	GO cellular component	A_GO_CC_all_ic0.5		TSUGIITO-experiments/experiments/20261203-03-double-mutant-evidence (21_pooled.py, 25_web_fold_table.py), 2026-12-04
-Shared pathway	Reactome	Shared pathway	10.6856	2.3689	40.4959	3.78975	Pathway (Reactome)	A_Pathway_Reactome		TSUGIITO-experiments/experiments/20261203-03-double-mutant-evidence (21_pooled.py, 25_web_fold_table.py), 2026-12-04
-Physical interaction	BioGRID	Physical	16.5153	2.80429	12.4324	0.752784	Protein interaction (BioGRID)	A_PPI_BioGRID		TSUGIITO-experiments/experiments/20261203-03-double-mutant-evidence (21_pooled.py, 25_web_fold_table.py), 2026-12-04
-Physical interaction	BioGRID human	Physical	16.5153	2.80429	12.4324	0.752784	Protein interaction (BioGRID)	A_PPI_BioGRID	no Fig 1B row of its own; closest row BioGRID (mouse and human records)	TSUGIITO-experiments/experiments/20261203-03-double-mutant-evidence (21_pooled.py, 25_web_fold_table.py), 2026-12-04
-Physical interaction	IntAct	Physical	23.7012	3.16553	9.0566	0.382115	Protein interaction (IntAct)	A_PPI_IntAct		TSUGIITO-experiments/experiments/20261203-03-double-mutant-evidence (21_pooled.py, 25_web_fold_table.py), 2026-12-04
-Protein complex	CORUM	Physical	46.9027	3.84807	4.48393	0.0956007	Protein complex (CORUM)	B_Complex_CORUM		TSUGIITO-experiments/experiments/20261203-03-double-mutant-evidence (21_pooled.py, 25_web_fold_table.py), 2026-12-04
-Experimental protein links	STRING	Physical	39.7608	3.68288	4.58937	0.115425	Protein links (STRING)	A_STRING_exp		TSUGIITO-experiments/experiments/20261203-03-double-mutant-evidence (21_pooled.py, 25_web_fold_table.py), 2026-12-04
-Co-expression	COXPRESdb	Co-expression	11.738	2.46283	11.5854	0.986995	Co-expression (COXPRESdb)	COXPRESdb_top1		TSUGIITO-experiments/experiments/20261203-03-double-mutant-evidence (21_pooled.py, 25_web_fold_table.py), 2026-12-04
+# Phenotype-matched evidence, 705 reported pairs. TSUGIITO-experiments 20261214-11 and 20261214-14.
+web_type	database	group	fold	log_fold	tp_pct	fp_pct	fig2b_row	fig2b_evidence
+Direct relation	SIGNOR	Direct relation	11.524693499697413	2.4444919941427337	14.347826086956522	1.2449637890442147	SIGNOR	B_Direct_relation
+Ligand–receptor	ConnectomeDB	Ligand–receptor	13.749299267584144	2.6209878604564385	21.311475409836063	1.5500044762339844	ConnectomeDB	B_Ligand–receptor
+Transcriptional regulation	CollecTRI	Transcriptional regulation	2.0119470223634526	0.6991029210575564	7.954545454545454	3.953655521804534	Regulation	B_Regulation
+Transcriptional regulation	TRRUST	Transcriptional regulation	2.0119470223634526	0.6991029210575564	7.954545454545454	3.953655521804534	Regulation	B_Regulation
+Protein family	InterPro	Protein family	10.43378756980593	2.34504934497239	22.910662824207492	2.195814575572544	InterPro	InterPro_current
+Protein family	Ensembl paralog	Protein family	44.42138128183582	3.793720913926888	11.904761904761903	0.2679962117618759	Ensembl	Ensembl_latest
+Shared GO-MF	GO	Shared GO-MF	2.143850586229325	0.762603551521436	4.220779220779221	1.9687842277305647	GO-MF	A_GO_MF_all_ic0.5
+Shared GO-CC	GO	Shared GO-CC	2.3551638312310654	0.8566102924504078	3.5143769968051117	1.4922006487201	GO-CC	A_GO_CC_all_ic0.5
+Physical interaction	BioGRID	Physical	6.415661880600063	1.85874216976783	13.541666666666666	2.110720128131207	BioGRID	A_PPI_BioGRID
+Physical interaction	BioGRID human	Physical	6.415661880600063	1.85874216976783	13.541666666666666	2.110720128131207	BioGRID	A_PPI_BioGRID
+Physical interaction	IntAct	Physical	6.239369667660211	1.8308791624809548	8.641975308641975	1.3850718532410262	IntAct	A_PPI_IntAct
+Protein complex	CORUM	Physical	7.199474447110537	1.974008029900988	15.670289855072465	2.1765880232218384	CORUM	B_Complex_CORUM
+Experimental protein links	STRING	Physical	11.100171590485642	2.4069605668011156	4.848484848484849	0.43679368458057527	STRING	A_STRING_exp
+Co-expression	COXPRESdb	Co-expression	3.1506938095019086	1.1476226855692662	13.150684931506849	4.173901282265772	COXPRESdb	COXPRESdb_top1

@@ -1,9 +1,10 @@
 """Fetch version-pinned inputs, verify an existing read-only archive, or take a new dated snapshot.
 
 The `fetch` column of the manifest says how a snapshot gets an input:
-  download  from its URL. An input with a release in its file name (IMPC, Ensembl Compara) first has its row moved to
-            the newest release, and is not downloaded again while the release stays the same.
+  download  from its URL. An input with a release in its file name (IMPC, Ensembl Compara, STRING, COXPRESdb) first has its
+            row moved to the newest release, and is not downloaded again while the release stays the same.
   biogrid   one species file of the newest BioGRID release, out of the archive of all species.
+  tms       derived together when the Figshare raw file inventory changes.
   manual    carried over from the previous snapshot; a person puts a new version there.
   bundled   part of the repository.
 Every file that changed is inspected (`inspect`) against the one it replaces before the snapshot counts as complete.
@@ -30,12 +31,17 @@ HERE = Path(__file__).resolve().parent
 AGENT = "tsugiito-build/1.0"  # a generic client name; no contact details are sent
 IMPC_RELEASE = "https://www.mousephenotype.org/data/release.json"
 ENSEMBL_RELEASES = "https://ftp.ensembl.org/pub/"
+STRING_RELEASE = "https://string-db.org/api/json/version"
+COXPRESDB_FILES = "https://coxpresdb.jp/download/"
+STRING_KEYS = ("string_links", "string_aliases")
+# inputs with a release in their file name; a file of the same release is not downloaded again
+RELEASED = {"impc_assertions", "impc_statistical_results", "ensembl_paralog", "coxpresdb", *STRING_KEYS}
 # exit statuses of curl: no connection, or one that was broken off; a server that does not send the rest of a file
 BROKEN, NO_RANGE = {5, 6, 7, 16, 18, 28, 35, 52, 55, 56, 92}, 33
 READ_BY_NAME = {"gencc"}  # other columns do no harm: the build stops when one of the columns it reads is missing
 LEAST_SHARE = 0.8  # a new file that holds less than this share of the previous one is taken to be cut off
 # sources that may fail without stopping an update: the previous file is used and the failure reported
-MAY_FAIL = {"signor_human", "signor_mouse", "biogrid_mouse", "biogrid_human"}
+MAY_FAIL = {"signor_human", "signor_mouse", "biogrid_mouse", "biogrid_human", "corum", "orphanet", "coxpresdb", *STRING_KEYS}
 
 
 def digest(path):
@@ -122,9 +128,17 @@ def move_release(item, old, new):
     item["version_or_access_date"] = new
 
 
+def release_number(version):
+    """The numbers of a release name, for comparing two releases: v12.5 is (12, 5)."""
+    return tuple(map(int, re.findall(r"\d+", version)))
+
+
 def resolve_releases(rows, read=read_url):
-    """Move the rows of IMPC and Ensembl Compara to the newest release. Returns {source: (old, new)} and the errors."""
-    keyed, moved, errors = {row.get("key"): row for row in rows}, {}, []
+    """Move the rows of the RELEASED inputs to the newest release. Returns {source: (old, new)}, the errors and the warnings.
+
+    An update cannot go on without knowing the release of IMPC or Ensembl; for STRING and COXPRESdb the previous file is used.
+    """
+    keyed, moved, errors, warnings = {row.get("key"): row for row in rows}, {}, [], []
     if item := keyed.get("impc_assertions"):
         old, text = item["version_or_access_date"], read(IMPC_RELEASE)
         new = json.loads(text)["dataReleaseVersion"] if text else None
@@ -149,7 +163,29 @@ def resolve_releases(rows, read=read_url):
                             local_path=item["local_path"].replace(f"Compara.{old}.", f"Compara.{number}."))
                 moved["Ensembl Compara"] = (old, str(number))
                 break
-    return moved, errors
+    if item := keyed.get("string_links"):
+        old = item["version_or_access_date"]
+        found = re.search(r'"string_version": *"([\d.]+)"', read(STRING_RELEASE) or "")
+        if not found:
+            warnings.append(f"STRING release unknown ({STRING_RELEASE}); {old} is used")
+        elif release_number(new := f"v{found[1]}") > release_number(old):
+            moved["STRING"] = (old, new)
+            for key in STRING_KEYS:
+                move_release(keyed[key], old, new)
+    if item := keyed.get("coxpresdb"):
+        # the page links the file of each mouse release that combines microarray and RNA-seq data (Mmu-u)
+        old = item["version_or_access_date"]
+        files = re.findall(r'"(https://zenodo\.org/records?/\d+/files/(Mmu-u\.(v\d+-\d+)\.[^"/]+\.z\.d\.zip))"',
+                           read(COXPRESDB_FILES) or "")
+        if not files:
+            warnings.append(f"COXPRESdb release unknown ({COXPRESDB_FILES}); {old} is used")
+        else:
+            url, name, version = max(files, key=lambda file: release_number(file[2]))
+            if release_number(version) > release_number(old):
+                folder = item["local_path"].rsplit("/", 1)[0]
+                item.update(url=url, version_or_access_date=f"Mmu {version}", local_path=f"{folder}/CoExpressDB-{name}")
+                moved["COXPRESdb"] = (old, f"Mmu {version}")
+    return moved, errors, warnings
 
 
 def lines_of(path):
@@ -211,7 +247,9 @@ def fetch_biogrid(items, data_root):
                 version = re.search(r"-([\d.]+)\.tab3", member)[1]
                 path = data_root / Path(item["local_path"]).parent / member
                 path.parent.mkdir(parents=True, exist_ok=True)
-                with packed.open(member) as source, path.open("wb") as target:
+                # A resumed snapshot may already have a hard link to the previous release.
+                path.unlink(missing_ok=True)
+                with packed.open(member) as source, path.open("xb") as target:
                     shutil.copyfileobj(source, target)
                 found[item["key"]] = (version, path.relative_to(data_root).as_posix(), digest(path))
     except (zipfile.BadZipFile, StopIteration):
@@ -229,8 +267,9 @@ def snapshot(args, fields, rows):
     """
     today = args.date or datetime.date.today().isoformat()
     errors, warnings, changed = [], [], []
-    moved, unknown = ({}, []) if args.keep_releases else resolve_releases(rows)
+    moved, unknown, unread = ({}, [], []) if args.keep_releases else resolve_releases(rows)
     errors += unknown
+    warnings += unread
     old_rows = {row["key"]: row for row in read_manifest(args.manifest)[1]}
     biogrid_items = [item for item in rows if item["fetch"] == "biogrid"]
     biogrid = fetch_biogrid(biogrid_items, args.data_root) if biogrid_items else {}
@@ -248,13 +287,16 @@ def snapshot(args, fields, rows):
         link_or_copy(args.snapshot_from / old["local_path"], args.data_root / old["local_path"])
         return True
 
+    derived = {row["key"]: row for row in rows if row["fetch"] == "tms"}
+    if derived:
+        from tms import refresh
+        changed.extend(refresh(args, derived, read_url, download, link_or_copy, digest, warnings))
     for item in rows:
-        if item["location"] != "data":
+        if item["location"] != "data" or item["fetch"] == "tms":
             continue
         old = old_rows[item["key"]]
         # a file named after a release that has not changed is the same file
-        pinned = item["key"] in {"impc_assertions", "impc_statistical_results", "ensembl_paralog"} \
-            and item["version_or_access_date"] == old["version_or_access_date"]
+        pinned = item["key"] in RELEASED and item["version_or_access_date"] == old["version_or_access_date"]
         if item["fetch"] == "manual" or pinned:
             keep(item, old)
             continue
@@ -269,7 +311,8 @@ def snapshot(args, fields, rows):
                 journal.write_text(json.dumps(fetched, indent=1) + "\n", encoding="utf-8")
             version = item["version_or_access_date"] if item["version_or_access_date"] != old[
                 "version_or_access_date"] else f"{today} downloaded"
-        if new_hash == old["sha256"]:
+        # a file of a new release can have the content of the previous one (the aliases of STRING 12.0 and 12.5)
+        if new_hash == old["sha256"] and item["key"] not in RELEASED:
             keep(item, old)
             continue
         problem = "download failed" if new_hash is None else inspect(
@@ -291,6 +334,19 @@ def snapshot(args, fields, rows):
             continue
         changed.append(item["key"])
         item.update(sha256=new_hash, version_or_access_date=version, local_path=relative)
+    # the two STRING files belong together: when only one of the new release could be used, both stay at the previous one
+    string = [item for item in rows if item["key"] in STRING_KEYS]
+    if len({item["version_or_access_date"] for item in string}) > 1:
+        for item in string:
+            if item["key"] in changed:
+                (args.data_root / item["local_path"]).unlink(missing_ok=True)
+                changed.remove(item["key"])
+                keep(item, old_rows[item["key"]])
+        warnings.append("STRING: only one file of the new release could be used; both stay at the previous release")
+    # a release whose files could not be used did not move
+    used = {item["source"].replace("CoExpressDB", "COXPRESdb"): item["version_or_access_date"] for item in rows}
+    moved = {source: pair for source, pair in moved.items()
+             if source not in ("STRING", "COXPRESdb") or used[source] == pair[1]}
     write_manifest(args.manifest_out, fields, rows)
     print(f"{len(changed)} inputs changed: {changed}")
     print(f"manifest written to {args.manifest_out}")
@@ -359,7 +415,7 @@ def main():
     parser.add_argument("--accept", nargs="*", default=[], metavar="KEY",
                         help="Inputs whose new file is used although the inspection objects to it")
     parser.add_argument("--keep-releases", action="store_true",
-                        help="Do not look for a newer IMPC or Ensembl release")
+                        help="Do not look for a newer release of IMPC, Ensembl, STRING, TMS or COXPRESdb")
     parser.add_argument("--date", help="Access date written for changed inputs (default: today, YYYY-MM-DD)")
     args = parser.parse_args()
     fields, rows = read_manifest(args.manifest)

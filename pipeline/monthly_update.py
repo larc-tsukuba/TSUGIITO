@@ -5,7 +5,7 @@ Steps, each done once per run (an interrupted run continues where it stopped whe
   fetch     new snapshot of every input beside the previous one, with a new data manifest (fetch_data.py)
   release   only when IMPC has a new release: impc_parameters.tsv and the re-test of the gross-pathology calls
   cards     first build, which gives the genes of the cards
-  refresh   strains (IMSR), curator notes (MouseMine), IMPC dataset pages, papers by research field
+  refresh   strains (IMSR), curator notes (MouseMine), IMPC dataset pages, MeSH research topics of the papers
   build     second build with the refreshed tables, and the files written after the build
   install   put the files of the page, the card ID registries and the numbers of the Notes and README into the working copy
   test      the test suite
@@ -33,6 +33,8 @@ import time
 from importlib import metadata
 from pathlib import Path
 
+from licence_review import checklist, pending
+
 REMOTE = "https://github.com/akikuno/TSUGIITO.git"
 ACCOUNT = "akikuno"
 GH = "/mnt/c/Program Files/GitHub CLI/gh.exe"
@@ -47,10 +49,10 @@ def log(text):
     print(f"{datetime.datetime.now():%m-%d %H:%M} {text}", flush=True)
 
 
-def run(*command, cwd, allowed=(0,), quiet=False):
+def run(*command, cwd, allowed=(0,), quiet=False, aggregates=None):
     """Run a command, with its output in the log of the run; stop on an exit status that is not allowed."""
     result = subprocess.run([str(part) for part in command], cwd=cwd, text=True, capture_output=quiet, check=False, env={
-        **os.environ, "PYTHONHASHSEED": SEED, "PYTHON": sys.executable, "PYTHONUNBUFFERED": "1", "PYTHONDONTWRITEBYTECODE": "1",
+        **os.environ, "TSUGIITO_AGGREGATES": str(aggregates or ""), "PYTHONHASHSEED": SEED, "PYTHON": sys.executable, "PYTHONUNBUFFERED": "1", "PYTHONDONTWRITEBYTECODE": "1",
         "PYTHONPATH": f"{cwd}/src:{cwd}/pipeline"})
     if result.returncode not in allowed:
         raise SystemExit(f"exit status {result.returncode}: {' '.join(map(str, command))}\n{result.stderr if quiet else ''}")
@@ -118,8 +120,13 @@ def manifest_rows(path):
 
 
 def data_files(path):
-    """{key: (path, SHA-256)} of the inputs a manifest expects under the data root."""
-    return {key: (row["local_path"], row["sha256"]) for key, row in manifest_rows(path).items() if row["location"] == "data"}
+    """Include the raw TMS inventory even if an update leaves the aggregate values unchanged."""
+    return {
+        key: (row["local_path"], row["sha256"],
+              row.get("version_or_access_date") if key == "tms_pseudobulk_meta" else None)
+        for key, row in manifest_rows(path).items()
+        if row["location"] == "data" or key == "cell_profiles"
+    }
 
 
 def root_of(manifest, snapshots):
@@ -147,6 +154,13 @@ def prepare(job):
     shutil.copy2(job.manifest, job.dir / "old_manifest.tsv")
 
 
+def profile_table(job):
+    row = manifest_rows(job.manifest)["cell_profiles"]
+    if row["local_path"].startswith("expression/"):
+        return job.data / row["local_path"]
+    return CELL_PROFILES
+
+
 def fetch(job, args):
     old = root_of(job.manifest, job.snapshots)
     if args.keep_inputs:
@@ -164,7 +178,7 @@ def fetch(job, args):
         shutil.copy2(new / "data_manifest.tsv", job.manifest)
         shutil.copy2(new / "data_manifest.json", job.dir / "fetch.json")
         job.state["data_root"] = str(new)
-    job.python("fetch_data.py", job.data, "--check", "--cell-profiles", CELL_PROFILES)
+    job.python("fetch_data.py", job.data, "--check", "--cell-profiles", profile_table(job))
     before, after = (manifest_rows(path)["impc_assertions"]["version_or_access_date"]
                      for path in (job.dir / "old_manifest.tsv", job.manifest))
     job.state["impc"], job.state["new_impc"] = after, before != after
@@ -178,20 +192,70 @@ def new_release(job):
     job.python("refresh/pathology_calls.py", "--data-root", job.data, "--raw", job.cache / f"pathology_{job.state['impc']}")
 
 
+def tree_hash(root, paths):
+    import hashlib
+    checksum = hashlib.sha256()
+    for path in sorted(paths):
+        if path.is_file() and "__pycache__" not in path.parts:
+            checksum.update(str(path.relative_to(root)).encode() + b"\0")
+            with path.open("rb") as stream:
+                checksum.update(hashlib.file_digest(stream, "sha256").digest())
+    return checksum.hexdigest()
+
+
+def build_inputs(repo):
+    """The checked manifest covers external files. Include local code, settings and refreshed tables."""
+    from aggregate_cache import fingerprint
+
+    paths = [repo / "notes/directed_audit.json"]
+    for directory in ("pipeline", "src/tsugiito"):
+        paths.extend((repo / directory).rglob("*"))
+    versions = {name: metadata.version(name) for name in ("pandas", "numpy", "pyarrow", "PyYAML")}
+    return fingerprint([tree_hash(repo, paths), versions, sys.version, SEED])
+
+
+def restore_build(job, out, signature):
+    # Only read prior runs of this installation. Never share writable files between versions.
+    for stage in (("cards",) if out.name == "cards" else ("build", "cards")):
+        for folder in sorted(job.dir.parent.iterdir(), reverse=True):
+            source = folder / stage
+            record = folder / (stage + ".checksums")
+            if source == out or not record.is_file() or not source.is_dir():
+                continue
+            hashes = record.read_text().splitlines()
+            if len(hashes) != 2 or hashes[0] != signature:
+                continue
+            if tree_hash(source, source.rglob("*")) != hashes[1]:
+                continue
+            shutil.copytree(source, out)
+            log(f"Reusing cards from {source}")
+            return stage
+    return None
+
+
 def build(job, out, after):
     shutil.rmtree(out, ignore_errors=True)
-    run("bash", job.repo / "pipeline/run_all.sh", "--data-root", job.data, "--cell-profiles", CELL_PROFILES, "--out", out,
-        cwd=job.repo)
-    if after:
+    record = out.with_suffix(".checksums")
+    record.unlink(missing_ok=True)
+    signature = build_inputs(job.repo)
+    previous = restore_build(job, out, signature) if not job.state.get("trial") else None
+    if previous is None:
+        run("bash", job.repo / "pipeline/run_all.sh", "--data-root", job.data, "--cell-profiles", profile_table(job),
+            "--out", out, cwd=job.repo, aggregates=job.cache / "aggregates/cards")
+    if after and previous != "build":
         run("bash", job.repo / "pipeline/run_after_build.sh", job.data, out / "web", cwd=job.repo)
+    if job.state.get("trial"):
+        return
+    record.write_text(signature + "\n" + tree_hash(out, out.rglob("*")) + "\n")
 
 
 def refresh(job):
     web, raw = job.dir / "cards" / "web", job.snapshots / job.version.replace(".", "-") / "web_services"
     job.python("refresh/imsr.py", "--data-root", job.data, "--web", web, "--raw", raw / "imsr")
+    job.python("refresh/imsr_cre.py", "--data-root", job.data, "--raw", raw / "imsr")
     job.python("refresh/note_table.py", "--raw", raw / "mgi_notes")
     job.python("refresh/impc_dataset_ids.py", "--web", web, "--raw", job.cache / f"impc_hits_{job.state['impc']}")
-    job.python("refresh/field_papers.py", "--data-root", job.data, "--web", web, "--cache", job.cache / "pubmed")
+    job.python("refresh/topic_papers.py", "--data-root", job.data, "--web", web, "--cache", job.cache / "pubmed")
 
 
 def install(job, month):
@@ -206,13 +270,17 @@ def install(job, month):
     manifest.update(release=job.version, impc=job.state["impc"], version=f"{manifest['digest'][:12]}-{job.version}")
     (job.web / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1, sort_keys=True) + "\n",
                                            encoding="utf-8")
+    if not job.state.get("trial"):
+        raw = job.data / "web_services/imsr"
+        job.python("imsr_exact.py", "--data-root", job.data, "--web", job.web, "--raw", raw)
     for registry in sorted(job.build.glob("card_ids*.tsv")):
         shutil.copyfile(registry, job.repo / "pipeline/frozen" / registry.name)
     job.python("page_counts.py", "--report", job.dir / "page_counts.json", *(("--month", month) if month else ()))
+    job.python("downloads.py")
 
 
 def compare(job):
-    job.python("monitor.py", "--data-root", job.data, "--out", job.dir / "monitor.json")
+    job.python("monitor.py", "--data-root", job.data, "--out", job.dir / "monitor.json", aggregates=job.cache / "aggregates/monitor")
     status = job.python("compare_builds.py", "--old-web", job.dir / "old_web", "--new-web", job.web, "--old-tables",
                         job.dir / "old_tables", "--new-tables", job.repo / TABLES, "--data-root", job.data, "--monitor",
                         job.dir / "monitor.json", "--out", job.dir, allowed=(0, 3))
@@ -233,6 +301,24 @@ def commit(job):
     if git(job.repo, "status", "--porcelain"):
         git(job.repo, "commit", "--quiet", "-m", f"Monthly data update {job.version}")
     job.state["commit"] = git(job.repo, "rev-parse", "HEAD")
+
+
+def review_licences(job):
+    state = job.state
+    manifest = git(job.repo, "show", state["commit"] + ":pipeline/data_manifest.tsv")
+    missing = pending(job.dir, checklist(job.version, state["commit"], manifest))
+    state.setdefault("quality_stopped", state["stopped"])
+    state["licence_pending"] = missing
+    state["stopped"] = state["quality_stopped"] or bool(missing)
+    job.save()
+    report = job.dir / "report.md"
+    marker = "<!-- licence-review -->"
+    body = report.read_text(encoding="utf-8").split(marker)[-1].lstrip()
+    if missing:
+        body = ("**Publication blocked: complete licence_review.json**\n\n"
+                + ", ".join(missing) + "\n\n" + marker + "\n" + body)
+        log("licence review pending: " + ", ".join(missing))
+    report.write_text(body, encoding="utf-8")
 
 
 def main():
@@ -256,6 +342,7 @@ def main():
         raise SystemExit("another update is running") from None
     job = Run(args)
     job.state.setdefault("base", args.base)
+    job.state["trial"] = trial
     sys.path[:0] = [str(job.repo / "pipeline"), str(job.repo / "src")]
     job.step("prepare", lambda: prepare(job))
     job.step("fetch", lambda: fetch(job, args))
@@ -269,6 +356,7 @@ def main():
     job.step("compare", lambda: compare(job))
     job.step("report", lambda: job.python("update_report.py", job.dir, "--version", job.version))
     job.step("commit", lambda: commit(job))
+    review_licences(job)
     log("stopped: do not publish" if job.state["stopped"] else "ready")
     raise SystemExit(3 if job.state["stopped"] else 0)
 
