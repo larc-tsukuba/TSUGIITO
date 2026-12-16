@@ -3,7 +3,7 @@
  "details": "details",
  "digest": "b920343d9733268cd83005148ffca2cabc5c41cfa10a1e837d6fb26fe1ee8946",
  "impc": "25.0",
- "release": "2026.12.15-dev",
+ "release": "2026-12-16",
  "sets": [
   {
    "cards": 846,
@@ -42,5 +42,5 @@
   }
  ],
  "text": "card_text.json",
- "version": "b920343d9733-2026.12.15-dev"
+ "version": "b920343d9733-2026-12-16"
 }

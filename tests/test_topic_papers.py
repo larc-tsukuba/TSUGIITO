@@ -80,3 +80,16 @@ def test_a_second_reading_on_one_day_keeps_the_first(tmp_path, monkeypatch):
     have = topic_papers.mesh_of(tmp_path, {"1", "2"}, offline=False)
     assert have == {"1": (2001, ["D008099"]), "2": (2002, ["D005123"])}
     assert sorted(path.name for path in tmp_path.iterdir()) == [f"read_{today}.jsonl.gz", f"read_{today}_1.jsonl.gz"]
+
+
+def test_the_pmids_behind_each_count_are_kept_largest_first():
+    tree = toy_tree()
+    mesh = {str(i): (2020, ["D1", "D3"] if i <= 5 else ["D1"]) for i in range(1, 11)}
+    mesh["11"] = (2020, ["D3"])
+    reports = [("MP:1" if i <= 5 else "MP:2", str(i)) for i in range(1, 11)] + [("MP:2", "11")]
+    pmids = {}
+    row, = research_topics({("MGI:1", "G", "MP:1")}, {"G": {"1", "6", "11"}}, reports, mesh, lambda t: {t}, tree,
+                           np.ones(4), pmids)
+    counts = dict(zip(row[5].split("|"), map(int, row[6].split("|"))))
+    assert pmids == {("MGI:1", "D1"): ["6", "1"], ("MGI:1", "D3"): ["11", "1"]}
+    assert all(len(pmids[("MGI:1", ui)]) == count for ui, count in counts.items())

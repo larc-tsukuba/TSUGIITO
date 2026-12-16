@@ -1,13 +1,13 @@
 {
- "release": "2026.12.15-dev",
+ "release": "2026-12-16",
  "chat": {
-  "name": "tsugiito_2026.12.15-dev_cards.csv",
-  "bytes": 33586759,
+  "name": "tsugiito_2026-12-16_cards.csv",
+  "bytes": 33434399,
   "cards": 38090
  },
  "full": {
-  "name": "tsugiito_2026.12.15-dev_full.zip",
-  "bytes": 11603924,
+  "name": "tsugiito_2026-12-16_full.zip",
+  "bytes": 11594523,
   "cards": 49781
  }
 }

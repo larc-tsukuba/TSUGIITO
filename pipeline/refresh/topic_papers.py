@@ -13,6 +13,7 @@ Topics of a phenotype: the TOPICS descriptors with the largest p_t(d) log(p_t(d)
 p_t(d) > p_all(d), where p_t(d) is the share of the papers of t with descriptor d and p_all(d) that of all the papers of
 config/mp_mesh_papers.tsv.gz; of a descriptor and one above it, the lower one is kept. topic_papers: papers of the gene
 with each topic. The method is that of TSUGIITO-experiments 20261215-08 (distance) and 20261215-09 (topics, rule C).
+The PMIDs behind each count go to --pmids (research_topics.py writes them for the page, which links a count to PubMed).
 
 config/mp_mesh_papers.tsv.gz and config/mesh_idf.tsv.gz are written once a year by refresh/mesh_profiles.py, so that the
 monthly update keeps the weights fixed; the papers of the genes follow gene2pubmed every month.
@@ -28,6 +29,7 @@ less than three requests per second, together with the papers of this year and t
 were read, because NLM adds the terms later. No randomness.
 
 python pipeline/refresh/topic_papers.py --data-root DATA --web WEB --cache CACHE/pubmed [--offline]
+Output: src/tsugiito/data/research_topics.tsv.gz and src/tsugiito/data/topic_pmids.tsv.gz.
 """
 import argparse
 import csv
@@ -67,6 +69,12 @@ HEADER = """# MeSH distance between the research of each IMPC finding that MGI d
 # topics: the 3 MeSH descriptor UIs that most set the phenotype apart from all MGI papers, separated by "|";
 #   topic_papers: papers of the gene with each of them.
 #   distinct_topic_papers: papers with at least one of the topics, counting each PMID once. Empty if unavailable.
+# gene2pubmed {version}; built by pipeline/refresh/topic_papers.py on {today}."""
+PMID_COLUMNS = ["mgi_id", "topic", "papers", "pmids"]
+PMID_HEADER = """# The papers of a gene behind each count of topic_papers in research_topics.tsv.gz: the PubMed papers of the gene with
+#   MeSH terms (as there) that carry the topic or a descriptor below it in the MeSH tree.
+# topic: MeSH descriptor UI; papers: the number of PMIDs; pmids: separated by spaces, the larger first (PubMed numbers
+#   papers in the order they enter it, so the recent ones come first).
 # gene2pubmed {version}; built by pipeline/refresh/topic_papers.py on {today}."""
 
 
@@ -327,8 +335,9 @@ def topic_paper_sets(found, relevant):
     return matches
 
 
-def research_topics(pairs, papers, reports, mesh, mp_up, tree, idf):
-    """One row per pair (see COLUMNS)."""
+def research_topics(pairs, papers, reports, mesh, mp_up, tree, idf, pmids=None):
+    """One row per pair (see COLUMNS). When pmids is a dict, it receives {(MGI ID, topic UI): PMIDs, the larger first}
+    for every topic of the rows with a paper, as the rows are made."""
     vocabulary, _, expand, ancestors = tree
     size = len(vocabulary)
     paper_nodes = {pmid: found for pmid, (_, headings) in mesh.items() if len(found := nodes(headings, expand))}
@@ -355,12 +364,16 @@ def research_topics(pairs, papers, reports, mesh, mp_up, tree, idf):
     for mgi_id, gene, term in sorted(pairs):
         by_gene[(mgi_id, gene)].append(term)
     for (mgi_id, gene), gene_terms in by_gene.items():
-        found = [paper_nodes[pmid] for pmid in sorted(papers.get(gene, ()), key=int) if pmid in paper_nodes]
+        of_gene = [pmid for pmid in sorted(papers.get(gene, ()), key=int) if pmid in paper_nodes]
+        found = [paper_nodes[pmid] for pmid in of_gene]
         have = np.bincount(np.concatenate(found), minlength=size) if found else np.zeros(size, int)
         vector = have / max(len(found), 1) * idf
         vector = vector / (np.linalg.norm(vector) or 1)
         relevant = {node for term in gene_terms for node in shown.get(term, [])}
         matches = topic_paper_sets(found, relevant)
+        if pmids is not None and found:
+            for node in sorted(relevant):
+                pmids[(mgi_id, vocabulary[node])] = [of_gene[i] for i in sorted(matches[node], reverse=True)]
         for term in gene_terms:
             nodes_shown = shown.get(term, [])
             similarity = f"{float(profile[term] @ vector):.4f}" if term in profile and found else ""
@@ -390,6 +403,7 @@ def main():
     parser.add_argument("--cache", type=Path, required=True)
     parser.add_argument("--offline", action="store_true", help="Use the cache alone")
     parser.add_argument("--out", type=Path, default=TABLES / "research_topics.tsv.gz")
+    parser.add_argument("--pmids", type=Path, default=TABLES / "topic_pmids.tsv.gz")
     args = parser.parse_args()
     _, _, mp_up = obo(TABLES / "mp.obo", "MP")
     tree = mesh_tree()
@@ -399,8 +413,12 @@ def main():
     genes = {symbol for _, symbol, _ in pairs}
     wanted = set().union(*(papers.get(gene, set()) for gene in genes)) | {pmid for _, pmid in reports}
     mesh = mesh_of(args.cache, wanted, args.offline)
-    header = HEADER.format(profiles=profiles_line(), version=input_version("gene2pubmed"), today=datetime.date.today())
-    write_table(args.out, header, COLUMNS, research_topics(pairs, papers, reports, mesh, mp_up, tree, idf))
+    version, today = input_version("gene2pubmed"), datetime.date.today()
+    header = HEADER.format(profiles=profiles_line(), version=version, today=today)
+    by_topic = {}
+    write_table(args.out, header, COLUMNS, research_topics(pairs, papers, reports, mesh, mp_up, tree, idf, by_topic))
+    write_table(args.pmids, PMID_HEADER.format(version=version, today=today), PMID_COLUMNS,
+                ([mgi_id, ui, len(found), " ".join(found)] for (mgi_id, ui), found in sorted(by_topic.items())))
 
 
 if __name__ == "__main__":
