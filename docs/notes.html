@@ -37,10 +37,10 @@ figure { margin: 16px 0; } figure img { display: block; width: 100%; min-width: 
 <main>
     <a class="brand" href="./"><img src="img/tsugiito-logo.svg" alt="TSUGIITO" width="200" height="92"></a>
     <h1>Notes</h1>
-    <nav aria-label="On this page"><a href="#card">What a card shows</a><a href="#sets">Which cards are listed</a><a href="#designs">Mouse strains and crosses</a><a href="#status">Phenotype reports in MGI</a><a href="#sex">Zygosity, sex and life stage</a><a href="#rank">Rank</a><a href="#evidence-score">Evidence score</a><a href="#not-tested">What has not been checked</a><a href="#re-tested">Findings we tested ourselves</a><a href="#family-tab">Paralogs and shared domains</a><a href="#numbers">Data sources</a></nav>
+    <nav aria-label="On this page"><a href="#card">What a card shows</a><a href="#sets">Which cards are listed</a><a href="#designs">Mouse strains and crosses</a><a href="#status">Phenotype reports in MGI</a><a href="#sex">Zygosity, sex and life stage</a><a href="#rank">Rank</a><a href="#research-topics">Research topics</a><a href="#evidence-score">Evidence score</a><a href="#not-tested">What has not been checked</a><a href="#re-tested">Findings we tested ourselves</a><a href="#family-tab">Paralogs and shared domains</a><a href="#numbers">Data sources</a></nav>
 
     <h2 id="card">What a card shows</h2>
-    <p>Each card pairs two genes for one phenotype.</p>
+    <p>Each card pairs two genes for one phenotype. Click a row to open its card. Drag the header to move it, or drag either right corner to resize it.</p>
     <ul>
         <li><strong class="unknown">Unknown gene</strong> (orange): IMPC found the phenotype, but it is not yet reported in MGI for this gene.</li>
         <li><strong class="known">Linked known gene</strong> (blue): MGI reports the phenotype for this gene.</li>
@@ -159,7 +159,7 @@ figure { margin: 16px 0; } figure img { display: block; width: 100%; min-width: 
         shared GO term, and 1,033 name no mouse that IMSR lists.</p>
 
     <h2 id="status">Phenotype reports in MGI</h2>
-    <p>In the <em>Gene</em> view, this column says whether MGI already reports each IMPC finding for the gene. A report counts when MGI annotates the same MP term or a more specific one below it.</p>
+    <p>In the <em>Gene</em> view, <em>Other IMPC findings</em> lists findings with no linked gene shown. Each row shows the gene, the IMPC phenotype, the <a href="#sex">measurement conditions</a> and whether MGI reports that phenotype for the gene. A report counts when MGI annotates the same MP term or a more specific one below it.</p>
     <div class="scroll"><table>
         <thead><tr><th scope="col">Label</th><th scope="col">Meaning</th></tr></thead>
         <tbody>
@@ -188,28 +188,29 @@ figure { margin: 16px 0; } figure img { display: block; width: 100%; min-width: 
     </table></div>
 
     <h2 id="rank">Rank</h2>
-    <p>Cards are listed by <a href="#evidence-score">evidence score</a>, highest first. Ties are broken by a fixed order of relation types and then by card ID.</p>
+    <p>Within each phenotype and card group, linked known genes with more papers on the displayed <a href="#research-topics">research topics</a> come first. Each paper with any of these topics or a narrower term counts once, even if several topics match. The total appears above the individual counts. A measured zero comes before a missing count. The <a href="#evidence-score">evidence score</a> determines eligibility and breaks ties, highest first. Remaining ties keep the original relation and card order.</p>
     <ul>
-        <li>The rank reflects only the evidence that links the two genes. It does not reflect the size or the reproducibility of the IMPC finding.</li>
+        <li>The count helps you find background reading. A paper on a topic may not report this phenotype. Rank does not measure experimental success or the size or reproducibility of the IMPC finding.</li>
         <li>The list follows the order of the <a href="#sets">five sets of cards</a>, and ranks start again at 1 in each set. Within a set, homozygous cards come before heterozygous ones, and each has its own ranks. Cards that reach the threshold only with <a href="#family-tab">protein-family evidence</a> come last, again with their own ranks.</li>
         <li>If you enter a linked known gene, the remaining cards keep their ranks in the full list.</li>
         <li>Each phenotype shows its first 10 cards, in both the <em>Phenotype</em> and the <em>Gene</em> view; a button below them shows the rest.</li>
-        <li>At a broader resolution than a single phenotype term, the cards of all terms under it are ranked together. Scores can be compared across terms because each type of evidence has a fixed weight.</li>
+        <li>In broader views, the evidence scores determine the positions reserved for each phenotype. Paper counts order the cards of that phenotype within its positions, so counts from different phenotypes are never compared.</li>
     </ul>
 
-    <h2 id="field-rank">Field rank</h2>
-    <p>In the <em>Gene</em> view, the table of the searched gene as the unknown gene holds its gaps worth aiming at: IMPC finds the phenotype, MGI has no report of it for this gene, and MGI has papers on it for a linked known gene. The field rank orders these gaps by how far they lie from what the gene is usually studied for. Rank 1 is the phenotype whose research field has the fewest papers of the gene.</p>
-    <p>For example, 235 of 381 <em>Maf</em> papers deal with immunity and blood and 12 with liver and bile. An unreported bilirubin finding therefore ranks above an unreported spleen finding.</p>
-    <p>The table of the searched gene as the known gene is ranked in the same way, by the papers of the searched gene. Its phenotypes are already reported in MGI for that gene; the gap is in the linked unknown gene. Rank 1 is the reported phenotype furthest from what the searched gene is usually studied for. The rank says nothing about the fields of the linked unknown genes.</p>
+    <span id="field-rank"></span>
+    <h2 id="research-topics">Research topics and the order of the Gene view</h2>
+    <p>In the <em>Gene</em> view, the table of the searched gene as the unknown gene holds its gaps worth aiming at: IMPC finds the phenotype, MGI has no report of it for this gene, and MGI has papers on it for a linked known gene. The rows are ordered by how far these gaps lie from what has been written about the gene. The first row is the phenotype whose papers are least like the papers of the gene.</p>
+    <p>Papers are compared by their MeSH terms, the subject headings that NLM indexers give to each PubMed paper. The papers of a phenotype are those from which MGI reports it, or a narrower phenotype, for a mutant of one gene; a phenotype needs at least 5 such papers with MeSH terms. The papers of a gene are its papers in NCBI gene2pubmed, including those on its one-to-one human ortholog; papers linked to more than 10 genes are left out. Each set of papers is summarized as the share of its papers with each MeSH term, where a paper also counts for every broader term above its terms in the MeSH tree, and rare terms weigh more. The rows follow the cosine similarity of the two summaries, lowest first.</p>
+    <p><em>Research topics of unknown gene</em> names the three MeSH terms that most set the papers of the phenotype apart from all MGI papers; a click opens the term in the MeSH Browser. The numbers in parentheses are the papers of the searched gene with the term, or a narrower one, and all its papers with MeSH terms. For abnormal retina morphology, for example, 0 of 479 <em>Cyp7a1</em> papers carry Retinal Diseases, against 76 of 98 <em>Cyp4v3</em> papers. The three terms belong to the phenotype; only the numbers differ between genes. In both tables, the first three columns show the searched gene, its phenotype and its paper counts for the research topics. The phenotype comes from IMPC when the searched gene is unknown and from MGI when it is known. The pictograms in <em>Linking evidence</em> follow the order of the genes, with orange for the unknown gene and blue for the known gene. The last two columns show the linked gene and its paper counts. Open the card for zygosity, sex and life stage. The <em>Phenotype</em> view also shows the linked known gene's paper counts in its last column.</p>
+    <p>The table of the searched gene as the known gene is ordered in the same way. Its phenotypes are already reported in MGI for that gene; the gap is in the linked unknown gene. The first row is the reported phenotype furthest from what has been written about the searched gene. Linked unknown genes retain their evidence order within each group.</p>
     <ul>
-        <li>The percentage beside a rank is the share of the papers of the gene that deal with the field: 12 of 381 is 3%. It shows how far apart two ranks are. It is a share within one gene and rests on little where the gene has few papers.</li>
-        <li>Click a rank to see the number of papers behind it, or a dash to see why there is no rank.</li>
-        <li>There are 16 research fields. A paper belongs to the fields of its MeSH terms, of the mouse phenotypes MGI takes from it, and of its experimental GO annotations. One paper can belong to several fields. Papers linked to more than 10 genes are left out, and papers on the human ortholog are included.</li>
-        <li>Ties in the number of papers are broken by the best evidence score among the cards shown for the phenotype. The ranks count only the phenotypes listed in the table.</li>
-        <li>A dash means that the phenotype belongs to no single field, such as edema, decreased body weight or abnormal head morphology, so there is no set of papers to count. It does not mean near or far from the usual field. These phenotypes come last. The column is left out where none of the phenotypes can be ranked, for example for a gene without papers.</li>
+        <li>The similarity compares the rows of one table, for one gene. It rests on little where the gene has few papers.</li>
+        <li>Ties are broken by the best evidence score among the cards shown for the phenotype. The order counts only the phenotypes listed in the table.</li>
+        <li>A dash in a <em>Research topics</em> column means that fewer than 5 MGI papers with MeSH terms report the phenotype, or that the gene has no paper with MeSH terms. Click it to see why. These phenotypes come last.</li>
+        <li>The summaries of the phenotypes and the weights of the MeSH terms are made once a year, from the MGI reports and the MeSH tree of that year, so that a monthly update does not move them. The papers of the genes follow gene2pubmed every month.</li>
     </ul>
-    <p>We tested the order by hiding the MGI reports of each gene and asking whether its other papers recover the hidden fields. They did so better than the overall popularity of the fields (AUC 0.79 against 0.72). For genes with fewer than 10 papers there was no difference, so their ranks say little. Where the phenotypes of a gene differ by only a few papers, their order says little too.</p>
-    <p>The rank does not say that a finding is important or more likely to be confirmed, and no finding is removed. A paper on the phenotype may exist that MGI does not list.</p>
+    <p>We tested the order by hiding the MGI reports of each gene and asking whether its other papers recover the hidden phenotypes (AUC 0.88). One order shared by all genes, which puts first the phenotypes whose papers are least like the papers of genes in general, reached 0.78; much of the result therefore comes from which phenotypes are studied broadly, and the papers of the gene add the rest. Papers up to 2014 also recovered the phenotypes MGI first reported from 2015 on (0.81 against 0.74 for the shared order). For genes with fewer than 10 papers, the gain over the shared order was small in that test (0.04), so their ranks say little.</p>
+    <p>The rank does not say that a finding is important or more likely to be confirmed, and no finding is removed. A paper on the phenotype may exist that MGI does not list. The column does not affect the evidence score.</p>
 
     <h2 id="evidence-score">Evidence score</h2>
     <p>The evidence score combines the weights of the evidence that links the two genes. A higher score means that the evidence linking the pair is more typical of gene pairs already known to act together.</p>
@@ -294,7 +295,7 @@ figure { margin: 16px 0; } figure img { display: block; width: 100%; min-width: 
             <tr><td>IMPC records of single animals (IMPC API), for the <a href="#re-tested">re-test</a></td><td>read 2026-12-07</td></tr>
             <tr><td>MGI literature annotations</td><td>2026</td></tr>
             <tr><td>Mammalian Phenotype ontology (kept at one version; MGI annotations with newer terms are not read)</td><td>2026-07-22</td></tr>
-            <tr><td>Papers of each gene (NCBI gene2pubmed) and their MeSH terms (PubMed 2026 baseline), for the <a href="#field-rank">field rank</a></td><td>2026</td></tr>
+            <tr><td>Papers of each gene (NCBI gene2pubmed) and their MeSH terms (PubMed 2026 baseline), for the <a href="#research-topics">research topics</a></td><td>2026</td></tr>
             <tr><td>MGI curator descriptions (MouseMine)</td><td>release 1.8-2026-10, read 2026-12-08</td></tr>
             <tr><td>Mouse strains (IMSR)</td><td>December 2026</td></tr>
             <tr><td>Molecular relations: SIGNOR, CollecTRI, TRRUST, ConnectomeDB2025, InterPro, Ensembl Compara, Gene Ontology, Reactome, BioGRID, IntAct</td><td>2026</td></tr>

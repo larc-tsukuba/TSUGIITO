@@ -30,9 +30,9 @@ docs/notes.html:
   - '<td>Mouse strains (IMSR)</td><td>{strain_month}</td>'
   - '<td>MGI literature annotations</td><td>{data_month}</td>'
   - 'MGI annotations with newer terms are not read)</td><td>{mp_version}</td>'
-  - '{maf_immunity} of {maf_papers} <em>Maf</em> papers deal with immunity and blood and {maf_liver} with liver and bile.'
-  - 'that deal with the field: {maf_liver} of {maf_papers} is {maf_liver_pct}%.'
-  - 'for the <a href="#field-rank">field rank</a></td><td>{data_month}</td>'
+  - '{cyp7a1_retina} of {cyp7a1_papers} <em>Cyp7a1</em> papers carry Retinal Diseases'
+  - 'against {cyp4v3_retina} of {cyp4v3_papers} <em>Cyp4v3</em> papers'
+  - 'for the <a href="#research-topics">research topics</a></td><td>{data_month}</td>'
   - 'BioGRID, IntAct</td><td>{data_month}</td>'
   - '<td>CORUM read {corum_read}</td>'
 README.md:

@@ -30,6 +30,9 @@ FORMS = {"mp_version": DAY, "corum_read": DAY, "strain_month": MONTH, "data_mont
 EXAMPLES = [("Mylip", "Vldlr", "MP:0001399"), ("Mylip", "Frmd5", "MP:0001399")]
 
 
+RETINA, RETINAL_DISEASES = "MP:0001325", "D012164"
+
+
 def header_of(path):
     opener = gzip.open if path.suffix == ".gz" else open
     with opener(path, "rt", encoding="utf-8") as stream:
@@ -113,12 +116,14 @@ def values(root, month=None):
                   retest_undecided=verdicts["undecided"], retest_findings=sum(verdicts.values()))
     strains, notes = header_of(tables / "imsr_strains.tsv"), header_of(tables / "mgi_notes.tsv.gz")
     versions = {row["key"]: row["version_or_access_date"] for row in rows_of(root / "pipeline" / "data_manifest.tsv")}
-    # the papers of Maf, the example of the field rank: all, immunity and blood (enlarged spleen), liver and bile (bilirubin)
-    papers, fields = json.loads((root / "docs/data/research_fields.json").read_text(encoding="utf-8"))["genes"].get(
-        "MGI:96909", (None, {}))
-    maf = {"maf_papers": papers, "maf_immunity": fields.get("MP:0000691"), "maf_liver": fields.get("MP:0001569")}
-    if all(maf.values()):
-        counts.update(maf, maf_liver_pct=round(100 * maf["maf_liver"] / papers))
+    # the example of the research topics: the papers of Cyp7a1 and Cyp4v3 with Retinal Diseases (D012164), a topic of
+    # abnormal retina morphology (MP:0001325)
+    topics = json.loads((root / "docs/data/research_topics.json").read_text(encoding="utf-8"))
+    place = topics["terms"].get(RETINA, []).index(RETINAL_DISEASES) if RETINAL_DISEASES in topics["terms"].get(RETINA, []) else None
+    for name, gene in (("cyp7a1", "MGI:106091"), ("cyp4v3", "MGI:2142763")):
+        papers, terms = topics["genes"].get(gene, (None, {}))
+        if place is not None and RETINA in terms:
+            counts.update({f"{name}_papers": papers, f"{name}_retina": terms[RETINA][1][place]})
     text = {"strain_month": month_of(day_in(strains)), "data_month": month,
             "impc_release": versions["impc_assertions"],
             "mp_version": day_in(versions["mp_obo"]), "corum_read": day_in(versions["corum"]), "pathology_read": day_in(header_of(frozen)),

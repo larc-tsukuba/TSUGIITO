@@ -29,17 +29,17 @@ A card is a starting point for an experiment. It is not a finding, and it does n
 
 1. **Choose *Gene* and enter a mouse gene symbol.** Pick a suggestion or press the search button (the magnifier). Capitalization does not matter. Links beside the gene name open all of its phenotypes in IMPC and in MGI.
 2. **See how many cards the gene has.** One button counts the cards where your gene is the unknown gene, the other the cards where it is the linked known gene. Each button jumps to its list.
-3. **Start with the findings outside the gene's usual field.** The first table lists the IMPC findings that MGI does not report for your gene but has papers on for a linked known gene. *Field rank* puts first the phenotypes whose research field has the fewest papers of your gene, and gives their share of all its papers. For *Maf*, a liver finding comes before a spleen finding, because most *Maf* papers deal with immunity. The table of your gene as the linked known gene is ordered in the same way. The [notes](https://larc-tsukuba.github.io/TSUGIITO/notes.html#field-rank) explain the rank and its limits.
+3. **Compare research topics.** Each table puts your gene and its phenotype on the left and the linked gene on the right. The pictograms between them follow the same order. The tables start with phenotypes whose papers differ most from your gene's papers in their MeSH terms. Compare the paper counts for the same topics on the two sides. See the [notes](https://larc-tsukuba.github.io/TSUGIITO/notes.html#research-topics) for details.
 4. **Browse the other IMPC findings.** The *Phenotype reports in MGI* column shows whether MGI already reports each finding; a reported finding lists its papers. A dash (—) means not yet reported in MGI. Findings without a card are listed at the end under *Other IMPC findings of … (no linked gene)*.
-5. **Click a gene in the *Linked known gene* column to open the card below the row.** The *Linking evidence* column shows the relation types that link the pair.
+5. **Click a row with a linked gene to open its card.** The *Linking evidence* column shows the relation types that link the pair.
 
 ## Or start from a phenotype
 
 1. **Choose a resolution.** *Top level (organ system)* lists every card of an organ system, for example all behavioural cards. *Intermediate* narrows this to a group of related terms. *Term* gives one Mammalian Phenotype (MP) term, such as *hyperactivity*.
 2. **Choose the phenotype.** Click a term. The number next to each term is its number of cards. Type in *filter by name* to shorten the list.
 3. **Optionally, enter a gene in *Linked known gene* and press *Apply*.** Only the cards whose linked known gene is that gene remain. They keep their ranks in the full list.
-4. **Read the ranked list.** Each row shows the unknown gene with the conditions of its IMPC finding, the linked known gene, the evidence score that ranks the pair, and a small picture of each relation type. Each phenotype shows its first 10 cards; a button below them shows the rest.
-5. **Click a gene in the list to open its card.**
+4. **Read the ranked list.** Each row shows the unknown gene with the conditions of its IMPC finding, the linked known gene, the topic paper counts for the linked gene, and a small picture of each relation type. Each phenotype shows its first 10 cards; a button below them shows the rest.
+5. **Click a row to open its card.**
 
 To come back to a card later, pin it with the pin at its top. Pinned cards stay open and are listed in the corner of the window; the browser keeps the list for your next visit.
 
