@@ -29,7 +29,7 @@ A card is a starting point for an experiment. It is not a finding, and it does n
 
 Enter a symbol in *Gene* and a phenotype name or MP ID in *Phenotype* to combine the two conditions. For example, *Maf* and *cataract* (MP:0001304) show cataract results for *Maf* in either gene role. Clear either field to keep the other condition. The page address preserves both choices.
 
-The main search orders phenotypes by increasing MeSH similarity. The [study view](https://larc-tsukuba.github.io/TSUGIITO/study.html#gene=Cyp7a1) reproduces the order in Fig. 4 and Fig. S12 using the same cards and the 16 research fields.
+To reproduce Fig. 4, open the [default Gene table for *Cyp7a1*](https://larc-tsukuba.github.io/TSUGIITO/#gene=Cyp7a1). The main search orders phenotypes by increasing MeSH similarity. The separate [study view](https://larc-tsukuba.github.io/TSUGIITO/study.html#gene=Cyp7a1) retains the earlier ordering by 16 research fields.
 
 ### Start from a gene
 

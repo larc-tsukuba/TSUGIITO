@@ -72,3 +72,20 @@ def test_the_texts_are_in_the_repository():
     assert all(path.is_file() for path in names)
     ignored = subprocess.run(["git", "check-ignore", *map(str, names)], cwd=ROOT, capture_output=True, text=True)
     assert ignored.returncode == 1, ignored.stdout + ignored.stderr  # 1: none of them is ignored
+
+
+def test_figure_and_family_list_documentation(listed):
+    notes = (ROOT / "docs/notes.html").read_text(encoding="utf-8")
+    assert "Fig. S12" not in notes
+    assert 'Fig. 4, open the <a href="./#gene=Cyp7a1">' in notes
+    with zipfile.ZipFile(FILES / listed["full"]["name"]) as z:
+        guide = z.read(next(n for n in z.namelist() if n.endswith("/README.md"))).decode()
+        row, = [line for line in guide.splitlines() if line.startswith("| 8 |")]
+        assert "any of lists 1 to 7" in row
+        with z.open(next(n for n in z.namelist() if n.endswith("/cards.csv"))) as table:
+            actual = {r["card_id"] for r in csv.DictReader(io.TextIOWrapper(table, encoding="utf-8"))
+                      if r["list_number"] == "8"}
+    expected = {c["card_id"] for name in SETS for c in
+                json.loads((ROOT / f"docs/data/{name}_index.json").read_text(encoding="utf-8"))
+                if c.get("family_tab") and c.get("impc_recheck") != "undecided"}
+    assert actual == expected

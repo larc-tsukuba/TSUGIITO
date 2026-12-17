@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use TSUGIITO, please cite the archived release."
 title: "TSUGIITO: Trait Screens Used to Guide Investigations and Identify Targeted research Opportunities"
-version: "2026-12-16.1"
+version: "2026-12-17.1"
 doi: 10.5281/zenodo.24732717
-date-released: 2026-12-16
+date-released: 2026-12-17
 license: MIT
 repository-code: "https://github.com/larc-tsukuba/TSUGIITO"
 url: "https://larc-tsukuba.github.io/TSUGIITO/"

@@ -1,4 +1,4 @@
-The attached file is a table of research cards from TSUGIITO 2026-12-16.1 (https://larc-tsukuba.github.io/TSUGIITO/). Use Python to search it, and answer only from its rows.
+The attached file is a table of research cards from TSUGIITO 2026-12-17.1 (https://larc-tsukuba.github.io/TSUGIITO/). Use Python to search it, and answer only from its rows.
 
 What the table holds
 - Use `known_gene_models` and `additional_allele_records` for the reported model and exact stock matches. Do not infer overexpression from a transgene alone.
@@ -14,7 +14,7 @@ Rules
 4. Match gene symbols exactly, ignoring case. If a gene has no row, say that it has no card; do not fill in from memory.
 5. Give `card_id` for every card you name (a number is enough when I ask for a count), and only PMIDs from the same row. `known_gene_pmids` are papers on the linked known gene; `linking_pmids` are papers on the relation.
 6. Keep what you add from general knowledge apart from what the table says.
-7. State the version, TSUGIITO 2026-12-16.1, in the answer.
+7. State the version, TSUGIITO 2026-12-17.1, in the answer.
 
 My question:
 
