@@ -95,8 +95,6 @@ On a narrow screen the two columns are stacked, the IMPC gene first. The card st
 
 The phenotype IMPC recorded, with the zygosity, sex and life stage of every call behind it. Where available, each condition links to the supporting IMPC data. *Sexes combined* means that IMPC analysed both sexes together; it does not mean that each sex shows the phenotype.
 
-Below them, **Measured as** or **Scored as** names the IMPC parameter whose own significant call of this gene produced the finding, the procedure it belongs to, and how many other parameters called the same gene and term. A parameter IMPC records as a value is measured, one it scores is scored. The line says what to read in the mouse you already have, whether or not a strain of the linked MGI gene can be obtained.
-
 ### Published phenotypes in the linked MGI gene
 
 The MGI annotations of the linked MGI gene for this phenotype or a more specific one, with links to the papers on PubMed. This is why the linked MGI gene counts as established for the phenotype. Under each annotation, up to three lines say in the MGI curator's own words what the phenotype looked like in those mice, each with a link to the MGI genotype page that holds it.

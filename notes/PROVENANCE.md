@@ -216,4 +216,4 @@ Web version 2026-12-17.1 corrects the link to the default MeSH order in Fig. 4 a
 
 Web version 2026-12-17.2 uses the MeSH ordering only. The earlier 16-field comparator is archived with the manuscript. Selecting a research topic with a nonzero count opens the corresponding gene-specific PMIDs. Card data, papers and scores are unchanged.
 
-Web version 2026-12-18 adds the IMPC measurement or score to findings, clarifies the phenotype hierarchy, expands the PubMed link and folds less frequent Cre phenotype terms. The card data, scores, ranks and source snapshots are unchanged from 2026-12-17.2.
+Web version 2026-12-18 clarifies the phenotype hierarchy, expands the PubMed link and folds less frequent Cre phenotype terms. The card data, scores, ranks and source snapshots are unchanged from 2026-12-17.2.

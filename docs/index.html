@@ -147,8 +147,6 @@ body { background-color: #FFEBD8; }
 .small { font-size: 0.9rem; margin: 6px 0 0; }
 .finding-term { margin: 0; font-weight: 700; color: #d65f00; }
 .finding-id { margin: 2px 0 0; color: #777; }
-.finding-measure { margin: 6px 0 0; }
-.finding-measure-label { color: #777; margin-right: 6px; }
 .card-sec .known-term { color: #0072B2; font-weight: 700; }
 .card-sec ul.conditions { margin: 6px 0 0; }
 /* the kind of mouse under a published phenotype, close to the term it belongs to */
@@ -573,7 +571,7 @@ body:has(article.card-sheet) { overflow: hidden; }
 .hypothesis-page article .strain-table td, .hypothesis-page article .strain-gene-head,
 .hypothesis-page article .strain-table td.strain-kind, .hypothesis-page article .design-cross,
 .hypothesis-page article .design-number, .hypothesis-page article .design-sign, .hypothesis-page article .design-result,
-.hypothesis-page article .card-head .times, .hypothesis-page article .finding-measure,
+.hypothesis-page article .card-head .times,
 .hypothesis-page article .other-reports { font-size: var(--card-body); }
 /* the section headings, grey and in capitals, are 2pt above the other grey text, so that they read as headings */
 .hypothesis-page article section.card-sec h4 { font-size: 16pt; }
@@ -731,14 +729,13 @@ const MANIFEST = await loadJson("data/manifest.json", { cache: "no-cache" });
 const VERSION = MANIFEST.version ? `?v=${MANIFEST.version}` : "";
 // the footer names the release the page shows, or the day of the build for data that is not a release, and the IMPC release
 const versionLabel = MANIFEST.release || MANIFEST.built;
-if (versionLabel) document.getElementById("build-label").textContent = `TSUGIITO (version ${versionLabel}${
-    MANIFEST.impc ? `; IMPC release ${MANIFEST.impc}` : ""})`;
+if (versionLabel) document.getElementById("build-label").textContent = `TSUGIITO (version ${versionLabel})`;
 const loadData = (file) => loadJson(`data/${file}${VERSION}`);
 const loadCardSet = (name) => Promise.all([
     loadData(`cards${name}_index.json`),
     loadData(`hypothesis_levels${name}.json`),
 ]);
-const [mainSets, CONDITIONS, OTHER_REPORTS, CARD_TEXT, SOURCE_IDS, researchTopics, MEASURES] = await Promise.all([
+const [mainSets, CONDITIONS, OTHER_REPORTS, CARD_TEXT, SOURCE_IDS, researchTopics] = await Promise.all([
     Promise.all(MAIN_SETS.map(loadCardSet)),
     loadData("impc_conditions.json"),
     loadData("other_reports.json"),
@@ -748,9 +745,6 @@ const [mainSets, CONDITIONS, OTHER_REPORTS, CARD_TEXT, SOURCE_IDS, researchTopic
     loadData("source_ids.json").catch(() => ({ SIGNOR: {}, ConnectomeDB: {} })),
     // Both search views use the same optional paper counts.
     loadData("research_topics.json").catch(() => undefined),
-    // the measurement behind each finding (pipeline/impc_measures.py); written after the build, so an older
-    // copy is simply absent and a card then names no measurement
-    loadData("impc_measures.json").catch(() => ({ parameters: [], words: [], pairs: {} })),
 ]);
 const mainCards = mainSets.map(([cards]) => cards);
 const mainLevels = mainSets.map(([, levels]) => levels);
@@ -991,22 +985,6 @@ function conditionsOf(gene, term) {
     }).sort((a, b) => rank(a) - rank(b));
 }
 const unknownOfCard = (card) => conditionsOf(card.unknown_mgi, card.mp_term_id);
-
-/** What IMPC measured to call this finding in this gene: the parameter and the procedure it belongs to, and how
- *  many other parameters were significant for the same gene and term. Null where the file is absent or holds no
- *  row for the pair. The term-level table the crosses are written from names the parameter that can give a term
- *  anywhere in IMPC, which for about half of the cards is not the one that gave this gene's call; this is that
- *  one. A reader who cannot obtain the MGI gene's strain can still read this line and measure the same thing in
- *  the line they already have. */
-function measureOf(card) {
-    const entry = MEASURES.pairs?.[`${card.unknown_mgi}|${card.mp_term_id}`];
-    if (!entry) return null;
-    const [parameter, p, effect, , , more, kind] = entry;
-    const [name, procedure] = MEASURES.parameters[parameter] ?? [];
-    // IMPC measures a unidimensional parameter and scores the rest, and the crosses below use the same words
-    const scored = (MEASURES.words[kind] ?? "") !== "unidimensional";
-    return name ? { name, procedure, p, effect, more, scored } : null;
-}
 
 /** MGI reports of other kinds of mice for an IMPC finding that the published rule calls not yet reported. */
 const otherReports = (gene, term) => OTHER_REPORTS[gene]?.[term];
@@ -2632,18 +2610,6 @@ function renderCard(article, card, geneUrl) {
     const conditions = unknownOfCard(card);
     if (conditions.length) finding.append(conditionList(doc, conditions,
         (condition) => impcDataUrls(card.unknown_mgi, card.mp_term_id, condition)));
-    // what was measured to call it in this gene: the abstract term read as an IMPC parameter. It sits under the
-    // finding rather than in a section of its own, so the card gains a line and not a heading
-    const measure = measureOf(card);
-    if (measure) {
-        const line = el(doc, "p", "finding-measure", "");
-        line.append(el(doc, "span", "finding-measure-label", measure.scored ? "Scored as" : "Measured as"),
-            doc.createTextNode(` ${measure.name}`));
-        if (measure.procedure) line.append(el(doc, "span", "muted", ` · ${measure.procedure}`));
-        if (measure.more) line.append(el(doc, "span", "muted", ` · and ${measure.more} other `
-            + `parameter${measure.more === 1 ? "" : "s"}`));
-        finding.append(line);
-    }
 
     // the phenotypes the MGI gene's papers report: the card's own term, and the finer terms below it that
     // say what that term looked like in a mouse. Both come from MGI annotations for the term or a descendant
