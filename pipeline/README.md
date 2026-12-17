@@ -110,3 +110,18 @@ For an exact match of the checked manifest, pipeline, settings, frozen tables, p
 The 1.461706 display rule admitted 1.5618% of 118,200 weighted comparison rows on the original inputs (STRING v12.0). The existing 1.5 multiplier gives an upper limit of 2.3427% for condition 6. The 1,182 reported rows are monitored separately. The comparison share is a drift check, not a false-positive estimate.
 
 After installing a live refresh locally, imsr_exact.py matches IMPC and cited alleles to the 27 full reports from that same run. Each shard carries the final page version and retrieval date. A missing report or unresolved cited ID stops the run. Input-only trials omit this web-service step. Run monthly_update.py directly in a separate --home with a unique --version for a non-publishing rehearsal. It makes a local commit only. Do not invoke the scheduled wrapper for a private test because it also creates an issue.
+
+## Monthly redistribution review
+
+After the local candidate commit, exit 3 blocks publication until an author completes
+`runs/VERSION/licence_review.json` outside the repository. Enter the reviewer and, for
+each entry, dated evidence (terms URL or permission reference and permitted scope)
+and set approved to true only after checking the current provider terms, including
+IMSR and PubMed, attribution, noncommercial and share-alike obligations, downloadable
+derivatives and permanent redistribution through GitHub and Zenodo. Check code and
+data notices separately. Leave unresolved entries false. Never publish private correspondence.
+The manifest does not track remote policy changes. Review each release manually.
+
+Repeat the same monthly command to recheck without rebuilding. Quality stops remain
+in force. Use a fresh run for a changed candidate. The publisher repeats the check
+even with --approved. Only citation version and date may change after review.

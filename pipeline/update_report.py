@@ -57,7 +57,7 @@ def author_report(version, result, monitor, state, fetched, page, moved, outside
     if result["stops"]:
         lines += ["**止める条件に当たったため、公開していない。**", "", *(f"- 条件{n}：{text}" for n, text in result["stops"]), ""]
     else:
-        lines += ["止める条件には当たらなかった。", ""]
+        lines += ["データ品質の停止条件には該当しなかった。", ""]
     if state.get("new_impc"):
         lines += [f"IMPCが新しいリリース（{state['impc']}）になった。公開の前に、著者の確認が要る。Notesの「Findings we tested ourselves」にある"
                   "カード数は計算し直せないので、文章の見直しも要る。", ""]

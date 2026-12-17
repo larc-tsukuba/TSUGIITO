@@ -43,8 +43,10 @@ body { background-color: #FFEBD8; }
     text-wrap: balance;
 }
 .hypothesis-page .lead { color: #666; margin: 0 auto 1.2em; max-width: 60ch; }
+/* no gap when there is nothing to report */
+#gene-status:empty { display: none; }
 .hypothesis-page a { color: #333; text-decoration: underline; text-decoration-color: #bbb; text-underline-offset: 2px; }
-.hypothesis-page a:hover { color: #d65f00; text-decoration-color: currentColor; }
+.hypothesis-page a:hover { text-decoration-color: currentColor; }
 
 /* search form */
 .hypothesis-form {
@@ -145,6 +147,8 @@ body { background-color: #FFEBD8; }
 .small { font-size: 0.9rem; margin: 6px 0 0; }
 .finding-term { margin: 0; font-weight: 700; color: #d65f00; }
 .finding-id { margin: 2px 0 0; color: #777; }
+.finding-measure { margin: 6px 0 0; }
+.finding-measure-label { color: #777; margin-right: 6px; }
 .card-sec .known-term { color: #0072B2; font-weight: 700; }
 .card-sec ul.conditions { margin: 6px 0 0; }
 /* the kind of mouse under a published phenotype, close to the term it belongs to */
@@ -233,7 +237,6 @@ body { background-color: #FFEBD8; }
 .strain-read { color: #777; font-size: 0.85em; margin: 6px 0 12px; }
 /* fixed columns, so that the lines that fold open line up with those above them */
 .cre-table { width: 100%; border-collapse: collapse; font-size: 0.88em; table-layout: fixed; }
-.cre-table caption { text-align: left; padding: 0 0 6px; }
 .cre-table th:nth-child(1), .cre-table td:nth-child(1) { width: 20%; }
 .cre-table th:nth-child(2), .cre-table td:nth-child(2) { width: 18%; }
 .cre-table th:nth-child(3), .cre-table td:nth-child(3) { width: 22%; }
@@ -290,6 +293,8 @@ body { background-color: #FFEBD8; }
 .level-tab { border: 2px solid #ccc; background: #fff; color: #333; border-radius: 10px; padding: 7px 16px; cursor: pointer; font-weight: 700; }
 .level-tab:hover { background: #f3f3f3; border-color: #999; }
 .level-tab.selected { background: #fff; border-color: #ff8c00; color: #d65f00; }
+/* one path through the three levels, in the names the grid shows */
+.level-example { margin: 4px 0 6px; color: #777; font-size: 0.85rem; text-align: center; }
 .picker { display: grid; gap: 10px; max-height: 44vh; overflow: auto; padding: 4px 2px; }
 .picker-group { background: #fff; border: 1px solid #e2e2e2; border-radius: 12px; padding: 8px 12px 10px; }
 .picker-head { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 1rem; color: #333; font-weight: 700; }
@@ -308,7 +313,6 @@ body { background-color: #FFEBD8; }
 .picker-split > span { white-space: nowrap; }
 .picker-split .split-unknown { color: #d65f00; }
 .picker-split .split-known { color: #0072B2; }
-.picker-note { margin: 0 0 6px; color: #777; font-size: 0.9rem; text-align: center; }
 .clear-selection { padding: 6px 12px; border: 2px solid #ccc; border-radius: 10px; background: #fff; color: #333; font: inherit; font-weight: 700; cursor: pointer; }
 .clear-selection:hover { border-color: #999; }
 .clear-selection[hidden] { display: none; }
@@ -447,7 +451,7 @@ td.more-cell { text-align: center; }
 .less-tested { max-width: 780px; margin: 0 auto 24px; text-align: center; }
 .less-tested label { cursor: pointer; }
 .variant-filter { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:7px 10px; margin:0 auto 18px; font-size:14px; }
-.variant-filter select { padding:6px 28px 6px 10px; max-width:100%; border:1px solid #aabac7; border-radius:6px; background-color:white; color:#164968; font:inherit; }
+.variant-filter select { padding:6px 28px 6px 10px; max-width:100%; border:1px solid #aabac7; border-radius:6px; background-color:white; color:#555; font:inherit; }
 .variant-filter select:focus-visible { outline:2px solid #276c9b; outline-offset:2px; }
 .variant-tag { display:block; font-size:12px; line-height:1.35; font-weight:500; color:#246289; margin-top:4px; white-space:normal; }
 th a { color: inherit; }
@@ -569,7 +573,7 @@ body:has(article.card-sheet) { overflow: hidden; }
 .hypothesis-page article .strain-table td, .hypothesis-page article .strain-gene-head,
 .hypothesis-page article .strain-table td.strain-kind, .hypothesis-page article .design-cross,
 .hypothesis-page article .design-number, .hypothesis-page article .design-sign, .hypothesis-page article .design-result,
-.hypothesis-page article .card-head .times,
+.hypothesis-page article .card-head .times, .hypothesis-page article .finding-measure,
 .hypothesis-page article .other-reports { font-size: var(--card-body); }
 /* the section headings, grey and in capitals, are 2pt above the other grey text, so that they read as headings */
 .hypothesis-page article section.card-sec h4 { font-size: 16pt; }
@@ -598,7 +602,6 @@ body:has(article.card-sheet) { overflow: hidden; }
 .hypothesis-page article .design-reading a,
 .hypothesis-page article .muted a, .hypothesis-page article .small a, .hypothesis-page article .wide-note a,
 .hypothesis-page article .card-sec .ev-notes a { color: inherit; }
-.hypothesis-page article a:hover { color: #d65f00; }
 /* the headings of the two columns are centred over their column, as the full-width headings are over the card */
 .hypothesis-page article .card-pair > .card-sec > h4 { text-align: center; }
 </style>
@@ -646,11 +649,11 @@ body:has(article.card-sheet) { overflow: hidden; }
     </div>
     <form id="hypothesis-search" class="hypothesis-form" onsubmit="return false">
         <div class="form-row">
-            <span class="form-label">Resolution</span>
-            <div id="level-tabs" class="level-tabs" role="group" aria-label="Phenotype resolution"></div>
+            <span class="form-label">Browse phenotypes by</span>
+            <div id="level-tabs" class="level-tabs" role="group" aria-label="Phenotype level"></div>
             <button type="button" id="clear-selection" class="clear-selection" hidden>Clear selection</button>
         </div>
-        <p id="picker-note" class="picker-note"></p>
+        <p class="level-example">e.g. vision/eye → abnormal eye morphology → cataract</p>
         <div id="picker" class="picker"></div>
     </form>
     <div class="card-options">
@@ -735,7 +738,7 @@ const loadCardSet = (name) => Promise.all([
     loadData(`cards${name}_index.json`),
     loadData(`hypothesis_levels${name}.json`),
 ]);
-const [mainSets, CONDITIONS, OTHER_REPORTS, CARD_TEXT, SOURCE_IDS, researchTopics] = await Promise.all([
+const [mainSets, CONDITIONS, OTHER_REPORTS, CARD_TEXT, SOURCE_IDS, researchTopics, MEASURES] = await Promise.all([
     Promise.all(MAIN_SETS.map(loadCardSet)),
     loadData("impc_conditions.json"),
     loadData("other_reports.json"),
@@ -745,6 +748,9 @@ const [mainSets, CONDITIONS, OTHER_REPORTS, CARD_TEXT, SOURCE_IDS, researchTopic
     loadData("source_ids.json").catch(() => ({ SIGNOR: {}, ConnectomeDB: {} })),
     // Both search views use the same optional paper counts.
     loadData("research_topics.json").catch(() => undefined),
+    // the measurement behind each finding (pipeline/impc_measures.py); written after the build, so an older
+    // copy is simply absent and a card then names no measurement
+    loadData("impc_measures.json").catch(() => ({ parameters: [], words: [], pairs: {} })),
 ]);
 const mainCards = mainSets.map(([cards]) => cards);
 const mainLevels = mainSets.map(([, levels]) => levels);
@@ -985,6 +991,22 @@ function conditionsOf(gene, term) {
     }).sort((a, b) => rank(a) - rank(b));
 }
 const unknownOfCard = (card) => conditionsOf(card.unknown_mgi, card.mp_term_id);
+
+/** What IMPC measured to call this finding in this gene: the parameter and the procedure it belongs to, and how
+ *  many other parameters were significant for the same gene and term. Null where the file is absent or holds no
+ *  row for the pair. The term-level table the crosses are written from names the parameter that can give a term
+ *  anywhere in IMPC, which for about half of the cards is not the one that gave this gene's call; this is that
+ *  one. A reader who cannot obtain the MGI gene's strain can still read this line and measure the same thing in
+ *  the line they already have. */
+function measureOf(card) {
+    const entry = MEASURES.pairs?.[`${card.unknown_mgi}|${card.mp_term_id}`];
+    if (!entry) return null;
+    const [parameter, p, effect, , , more, kind] = entry;
+    const [name, procedure] = MEASURES.parameters[parameter] ?? [];
+    // IMPC measures a unidimensional parameter and scores the rest, and the crosses below use the same words
+    const scored = (MEASURES.words[kind] ?? "") !== "unidimensional";
+    return name ? { name, procedure, p, effect, more, scored } : null;
+}
 
 /** MGI reports of other kinds of mice for an IMPC finding that the published rule calls not yet reported. */
 const otherReports = (gene, term) => OTHER_REPORTS[gene]?.[term];
@@ -1355,11 +1377,19 @@ function topicList(doc, mgiId, mpId, symbol) {
 }
 
 /** The distinct papers of a gene on at least one research topic of the phenotype, written above the counts of each
- * topic; the number opens them in PubMed. */
+ * topic; the whole phrase, not only the number, opens them in PubMed, like the topic names below it. */
 function topicTotal(doc, n, mgiId, mpId, symbol) {
     const summary = el(doc, "strong", "topic-total");
     const { link, note } = topicCount(doc, n, mgiId, researchTopics.terms[mpId], `${mpId} topics`, symbol);
-    summary.append(link, ` ${n === 1 ? "paper" : "papers"} across topics`);
+    const words = ` ${n === 1 ? "paper" : "papers"} across topics`;
+    if (n) {
+        // the number keeps the colour of the gene's role, as the counts of the topics do
+        link.className = "pubmed-topic";
+        link.replaceChildren(el(doc, "span", "topic-papers", n.toLocaleString("en-US")), words);
+        summary.append(link);
+    } else {
+        summary.append(link, words);
+    }
     summary.title = "Distinct papers on at least one topic. Each PubMed ID counts once.";
     if (!note) return summary;
     const block = el(doc, "div", "topic-total-block");
@@ -2110,6 +2140,8 @@ const CRE_COLUMNS = ["Cre line", "Stock", "Papers and genes", "Expressed in", "N
 const CRE_SHOWN = 5;
 const imsrAlleleUrl = (line) => `https://www.findmice.org/summary?query=${encodeURIComponent(line.cre)}`;
 const CRE_TISSUES = 3;
+// the phenotype terms of the papers of a line shown before the rest fold
+const CRE_TERMS = 3;
 
 /** Link each PMID to the genes of its own annotated genotypes, including unresolved cases. */
 function crePapers(doc, cell, line) {
@@ -2183,9 +2215,18 @@ function creRow(doc, line) {
     row.append(stock);
     const papers = el(doc, "td", "cre-papers");
     crePapers(doc, papers, line);
-    // which term each paper used, since the lines of the more specific terms are here too
-    const terms = line.terms.map(([name, count]) => line.terms.length > 1 ? `${name} (${count})` : name).join(", ");
-    if (terms) papers.append(el(doc, "span", "cre-meta", terms));
+    // which term each paper used, since the lines of the more specific terms are here too; a general driver can
+    // carry dozens of terms, so the most frequent few stand in the row and the rest fold
+    const terms = [...line.terms].sort((a, b) => b[1] - a[1]);
+    const termText = (list) => list.map(([name, count]) => terms.length > 1 ? `${name} (${count})` : name).join(", ");
+    if (terms.length) papers.append(el(doc, "span", "cre-meta", termText(terms.slice(0, CRE_TERMS))));
+    if (terms.length > CRE_TERMS) {
+        const more = el(doc, "details", "cre-terms");
+        const count = terms.length - CRE_TERMS;
+        more.append(el(doc, "summary", "", `Show ${count} more phenotype${count === 1 ? "" : "s"}`),
+            el(doc, "span", "cre-meta", termText(terms.slice(CRE_TERMS))));
+        papers.append(more);
+    }
     row.append(papers);
     // a general driver is recorded in a dozen organ systems; the first few stand in the row and the rest in the tooltip
     for (const tissues of [line.detected, line.absent]) {
@@ -2205,10 +2246,6 @@ function creList(doc, host, card) {
     const file = CRE.get(card.mp_term_id);
     if (!file || !file.lines.length) return false;
     const table = el(doc, "table", "cre-table");
-    const caption = el(doc, "caption", "cre-meta",
-        "Papers with this line out of all papers with a Cre line for this phenotype or a more specific one in MGI. "
-        + "A paper may use several lines. Gene links show the MGI genotype. Check the paper to confirm the Cre target.");
-    table.append(caption);
     const head = el(doc, "tr", "");
     for (const column of CRE_COLUMNS) head.append(el(doc, "th", column === "Papers and genes" ? "cre-papers" : "", column));
     const body = el(doc, "tbody", "");
@@ -2595,6 +2632,18 @@ function renderCard(article, card, geneUrl) {
     const conditions = unknownOfCard(card);
     if (conditions.length) finding.append(conditionList(doc, conditions,
         (condition) => impcDataUrls(card.unknown_mgi, card.mp_term_id, condition)));
+    // what was measured to call it in this gene: the abstract term read as an IMPC parameter. It sits under the
+    // finding rather than in a section of its own, so the card gains a line and not a heading
+    const measure = measureOf(card);
+    if (measure) {
+        const line = el(doc, "p", "finding-measure", "");
+        line.append(el(doc, "span", "finding-measure-label", measure.scored ? "Scored as" : "Measured as"),
+            doc.createTextNode(` ${measure.name}`));
+        if (measure.procedure) line.append(el(doc, "span", "muted", ` · ${measure.procedure}`));
+        if (measure.more) line.append(el(doc, "span", "muted", ` · and ${measure.more} other `
+            + `parameter${measure.more === 1 ? "" : "s"}`));
+        finding.append(line);
+    }
 
     // the phenotypes the MGI gene's papers report: the card's own term, and the finer terms below it that
     // say what that term looked like in a mouse. Both come from MGI annotations for the term or a descendant
@@ -2827,7 +2876,7 @@ function renderCard(article, card, geneUrl) {
 }
 
 // Pure helpers for choosing phenotypes at three resolutions (no DOM access, so they are unit-testable).
-const LEVELS = { top: "Top level (organ system)", mid: "Intermediate", term: "Term" };
+const LEVELS = { top: "Category", mid: "Subcategory", term: "Individual phenotype" };
 
 /** Options for the phenotype select at one resolution: [id, name, number of cards]. */
 function phenotypeOptions(index, levels, level) {
@@ -2997,7 +3046,6 @@ const geneUrl = (mgi) => `https://www.mousephenotype.org/data/genes/${mgi}`;
 const tabs = document.getElementById("level-tabs");
 const picker = document.getElementById("picker");
 const clearButton = document.getElementById("clear-selection");
-const pickerNote = document.getElementById("picker-note");
 // the resolution of the grid and the phenotypes chosen in it: none chosen means no filter, every phenotype; the page
 // opens with none chosen and does not bring back an earlier choice
 let level = "top";
@@ -3057,7 +3105,7 @@ function drawTabs() {
         button.className = "level-tab" + (key === level ? " selected" : "");
         button.textContent = label;
         button.setAttribute("aria-pressed", String(key === level));
-        // another resolution starts with no phenotype chosen
+        // another level starts with no phenotype chosen
         button.addEventListener("click", () => { level = key; selected.clear(); syncPhenotypeInput(); drawTabs(); update(); });
         tabs.append(button);
     }
@@ -3099,13 +3147,9 @@ function drawPicker() {
         chooseGene();
     });
     clearButton.hidden = !selected.size;
-    pickerNote.textContent = genePhenotypes
-        ? `Numbers: phenotypes of ${currentGene}, each counted once per item, in the first of its tables: as IMPC gene, as MGI gene, no linked gene. A phenotype under several items counts in each.`
-        : "Numbers: cards";
 }
 clearButton.addEventListener("click", () => { selected.clear(); syncPhenotypeInput(); update(); });
 
-const IDLE_HINT = "Search by gene, phenotype, or both. You can also select one or more phenotypes below.";
 // the address is written only after the link the page was opened with has been read (followLink)
 let linkRead = false;
 /** Write the state to the address (#gene=Maf&phenotype=MP:0005367,MP:0001399) without a new history entry. */
@@ -3119,7 +3163,7 @@ function writeHash() {
 }
 
 /** Draw the page for the state: the gene tables when a gene is chosen (only the chosen phenotypes), else the phenotype
- * table of the chosen phenotypes, else the grid alone with a hint. */
+ * table of the chosen phenotypes, else the grid alone. */
 function update() {
     const geneMode = Boolean(currentGene);
     document.getElementById("gene-mode").hidden = !geneMode;
@@ -3129,7 +3173,7 @@ function update() {
         genePhenotypes = null;
         closeCard(geneCard);
         geneCardOptions.hidden = true;
-        geneStatus.textContent = selected.size ? "" : IDLE_HINT;
+        geneStatus.textContent = "";
     }
     if (!geneMode && selected.size) present();
     else closeCard(document.getElementById("card"));
