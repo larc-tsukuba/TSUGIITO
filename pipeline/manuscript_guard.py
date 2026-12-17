@@ -52,9 +52,21 @@ def study(folder):
     require(meta["version"] == version, "wrong archive in Online Resource 1")
     counts = (meta["stored"], expected["default_cards"], expected["all_cards"])
     require(counts[1:] == (meta["default"], meta["all"]), "Study counts disagree with the archive")
-    for claim in (f"{counts[0]:,} cards", f"{counts[1]:,} cards", f"{counts[2]:,}", f"minimum score of {meta['threshold']}"):
-        require(claim in text, f"check the manuscript statement for {claim}")
+    check_statements(text, meta)
     return reference, meta
+
+
+def check_statements(text, meta):
+    """Each archived count must appear as a whole number naming what it counts, with the threshold and release."""
+    number = lambda n: rf"(?<![\d,.]){n:,}(?![\d]|,\d)"
+    claims = {f"{meta['stored']:,} cards": number(meta["stored"]) + r" cards\b",
+              # the default set is the research cards a search shows first
+              f"{meta['default']:,} default or research cards": number(meta["default"]) + r" (?:default|research) cards\b",
+              f"{meta['all']:,}": number(meta["all"]),
+              f"minimum score of {meta['threshold']}": r"minimum score of " + re.escape(meta["threshold"]) + r"(?!\d)",
+              f"version {meta['release']}": r"\bversion " + re.escape(meta["release"]) + r"(?![\w.-]*\w)"}
+    for claim, pattern in claims.items():
+        require(re.search(pattern, text), f"check the manuscript statement for {claim}")
 
 
 def fingerprint(raw, prefix=""):

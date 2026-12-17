@@ -65,3 +65,22 @@ def test_release_labels_can_change_without_changing_the_study():
     template = b"# TSUGIITO %s\nFile tsugiito_%s_cards.csv\nTSUGIITO, version %s."
     assert guard.download_hash(template % ((b"dev",) * 3), "dev") == guard.download_hash(
         template % ((b"2027.01",) * 3), "2027.01")
+
+
+def test_statements_name_counts_threshold_and_release():
+    meta = dict(stored=52455, default=38635, all=50478, threshold="1.461706", release="2026-12-18")
+    text = ("All analyses used the archived TSUGIITO version 2026-12-18 (Online Resource 1). "
+            "The study version provided 38,635 research cards. A minimum score of 1.461706. "
+            "Across all 52,455 cards in the archive, coverage rose to 50,478 cards.")
+    guard.check_statements(text, meta)
+    guard.check_statements(text.replace("38,635 research", "38,635 default"), meta)
+    for wrong, reason in [(("38,635 research cards", "38,635 cards"), "38,635"),
+                          (("38,635 research cards", "38,635 stored cards"), "38,635"),
+                          (("38,635", "138,635"), "38,635"),
+                          (("52,455 cards", "52,455.5 cards"), "52,455"),
+                          (("50,478", "50,4780"), "50,478"),
+                          (("1.461706", "1.4617061"), "minimum score"),
+                          (("version 2026-12-18", "version 2026-12-18.2"), "version"),
+                          (("version 2026-12-18", "version 2026-12-17.2"), "version")]:
+        with pytest.raises(SystemExit, match=reason):
+            guard.check_statements(text.replace(*wrong), meta)
