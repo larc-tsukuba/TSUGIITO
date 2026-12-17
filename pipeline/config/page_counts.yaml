@@ -37,9 +37,9 @@ README.md:
   - 'that are not yet reported in MGI, {hom_findings_with_card} have a card of the kind checked in the paper.'
   - 'The data hold {cards} cards; the site shows {shown} of them.'
   - '(checked in the paper) | {cards_hom} over {terms_hom} phenotype terms |'
-  - '| Adult heterozygous knockouts; known gene also found by IMPC | {cards_het} |'
-  - '| Known gene from other kinds of mutant mice | {cards_wide} |'
-  - '| Known gene from MGI papers only | {cards_mgi} |'
+  - '| Adult heterozygous knockouts; MGI gene also found by IMPC | {cards_het} |'
+  - '| MGI gene from other kinds of mutant mice | {cards_wide} |'
+  - '| MGI gene from MGI papers only | {cards_mgi} |'
   - "| Embryos, late adults or hemizygotes | {cards_any} |\n"
   - 'We tested each of the {retest_findings} findings that rest on such records alone'
   - '{retest_undecided} findings had too few animals to judge; their {undecided} cards are not shown'

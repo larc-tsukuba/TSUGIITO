@@ -211,3 +211,5 @@ Evidence summation, 2026-12-16. The development build uses the full sum of the r
 Web version 2026-12-16.1. The main search combines the Gene and Phenotype fields and uses MeSH similarity. The study view uses 16 research fields for comparison. Both read the same seven indexes, card details and repository records. Topic counts were recalculated offline from the pinned inputs and cached PubMed records. This update does not change the archived 2026-12-16 release.
 
 Web version 2026-12-17.1 corrects the link to the default MeSH order in Fig. 4 and the description of list 8 in the download guide. All seven source sets can contribute to list 8. The card data, research topics, ranks, scores and threshold are unchanged from 2026-12-16.1.
+
+Web version 2026-12-17.2 uses the MeSH ordering only. The earlier 16-field comparator is archived with the manuscript. Selecting a research topic with a nonzero count opens the corresponding gene-specific PMIDs. Card data, papers and scores are unchanged.

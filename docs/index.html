@@ -180,7 +180,7 @@ body { background-color: #FFEBD8; }
 .strain-known .strain-symbol { color: #0072B2; }
 .strain-table td.strain-kind { color: #555; font-weight: 600; }
 /* Two-column card: full-width sections have centred headings; the two genes' sections sit side by side, the
-   underexplored gene on the left and the known gene on the right as in the head. The layout follows the width of
+   underexplored gene on the left and the MGI gene on the right as in the head. The layout follows the width of
    the card itself, which the reader can resize, so a narrow card stacks the columns. */
 .hypothesis-page article { container: card / inline-size; }
 .support > .muted { text-align: center; margin: 0 0 .6em; }
@@ -457,8 +457,8 @@ th a { color: inherit; }
 /* gene view: the table keeps the full width and the card opens below the table that was clicked */
 #gene-card { margin: 0 0 1.5rem; }
 #gene-results button.gene { display: inline-block; margin: 2px 8px 2px 0; font-weight: 700; }
-/* phenotype view: laid out like the gene view's table of the unknown gene, the IMPC gene in orange and the linked
-   known gene in blue, as in the logo; separators above rows so a spanning cell never doubles the bottom edge */
+/* phenotype view: laid out like the gene view's table of the IMPC gene, the IMPC gene in orange and the linked
+   MGI gene in blue, as in the logo; separators above rows so a spanning cell never doubles the bottom edge */
 #results td { border-bottom: 0; }
 #results tbody tr + tr > td { border-top: 2px solid #d0d0d0; }
 #results td.unknown-symbol { color: #d65f00; font-weight: 700; }
@@ -624,7 +624,7 @@ body:has(article.card-sheet) { overflow: hidden; }
         </div>
     </form>
     <div class="variant-filter">
-        <label for="known-variant">Linked known gene · mouse model</label>
+        <label for="known-variant">Linked MGI gene · mouse model</label>
         <select id="known-variant">
             <option value="">All models</option>
             <optgroup label="Additional MGI alleles">
@@ -680,12 +680,12 @@ body:has(article.card-sheet) { overflow: hidden; }
                 <thead>
                     <tr>
                         <th scope="col">Rank<a class="heading-help" href="notes.html#rank" target="_blank" rel="noopener" title="About Rank" aria-label="About Rank">?</a></th>
-                        <th scope="col">Unknown gene</th>
+                        <th scope="col">IMPC gene</th>
                         <th scope="col">IMPC phenotype</th>
-                        <th scope="col">Research topics of unknown gene<a class="heading-help" href="notes.html#research-topics" target="_blank" rel="noopener" title="About Research topics of unknown gene" aria-label="About Research topics of unknown gene">?</a></th>
+                        <th scope="col">Research topics of IMPC gene<a class="heading-help" href="notes.html#research-topics" target="_blank" rel="noopener" title="About Research topics of IMPC gene" aria-label="About Research topics of IMPC gene">?</a></th>
                         <th scope="col">Linking evidence</th>
-                        <th scope="col">Linked known gene</th>
-                        <th scope="col">Research topics of known gene<a class="heading-help" href="notes.html#research-topics" target="_blank" rel="noopener" title="About Research topics of known gene" aria-label="About Research topics of known gene">?</a></th>
+                        <th scope="col">Linked MGI gene</th>
+                        <th scope="col">Research topics of MGI gene<a class="heading-help" href="notes.html#research-topics" target="_blank" rel="noopener" title="About Research topics of MGI gene" aria-label="About Research topics of MGI gene">?</a></th>
                     </tr>
                 </thead>
                 <tbody id="cards"></tbody>
@@ -703,7 +703,7 @@ body:has(article.card-sheet) { overflow: hidden; }
     <button type="button" id="pin-tray-toggle" aria-expanded="false" aria-controls="pin-panel"></button>
 </aside>
 <footer>
-    <p class="note"><a href="notes.html" target="_blank" rel="noopener">Notes</a> ・ <a href="download.html" target="_blank" rel="noopener">Use in AI chat</a> ・ <a href="study.html#gene=Cyp7a1">Study view (16 fields)</a></p>
+    <p class="note"><a href="notes.html" target="_blank" rel="noopener">Notes</a> ・ <a href="download.html" target="_blank" rel="noopener">Use in AI chat</a></p>
     <p class="note"><span id="build-label">TSUGIITO</span> &middot; <a href="https://github.com/larc-tsukuba/TSUGIITO">GitHub</a></p>
 </footer>
 </div>
@@ -786,12 +786,12 @@ function fetchDetail(id) {
     return pending;
 }
 
-// What the MGI curator wrote about each published phenotype a card names, one file per known gene
+// What the MGI curator wrote about each published phenotype a card names, one file per MGI gene
 // (pipeline/mgi_notes.py). An MP term says a mouse had an enlarged spleen; the curator's line says how much.
 const NOTES = new Map();
 const noteFetches = new Map();
 
-/** Fetch the notes of one known gene, at most once, and remember a gene that has none. */
+/** Fetch the notes of one MGI gene, at most once, and remember a gene that has none. */
 function fetchNotes(gene) {
     if (!gene || NOTES.has(gene)) return Promise.resolve(NOTES.get(gene));
     let pending = noteFetches.get(gene);
@@ -852,7 +852,7 @@ const CRE = geneFileCache("cre");
 // (pipeline/impc_datasets.py); without it the lines are not linked.
 const IMPC_DATASETS = geneFileCache("impc_datasets");
 
-/** Everything a card needs beyond its index row: its detail, the curator's notes of the known gene, the strains of
+/** Everything a card needs beyond its index row: its detail, the curator's notes of the MGI gene, the strains of
  *  both genes and the IMPC pages of the underexplored gene. Resolves to whether the detail
  *  arrived. */
 async function fetchCardFiles(card) {
@@ -920,12 +920,12 @@ function prefetchDetails(cards, first = 120) {
 }
 const isHet = (card) => card.unknown_zygosity === "heterozygote";
 const zygosityOf = (card) => (isAny(card) ? "Other" : isHet(card) ? "Heterozygote" : "Homozygote");
-// cards of groups 3 to 5 (sets K to P), whose known gene follows a rule other than that of groups 1 and 2: MGI
+// cards of groups 3 to 5 (sets K to P), whose MGI gene follows a rule other than that of groups 1 and 2: MGI
 // papers on any kind of knockout, with or without an IMPC finding. They are listed and ranked after groups 1 and 2.
 const isWide = (card) => Boolean(card.known_rule);
 // group 5: IMPC findings outside the homozygous and heterozygous adult ones
 const isAny = (card) => card.known_rule === "any";
-// groups 4 and 5: known genes chosen from MGI reports alone
+// groups 4 and 5: MGI genes chosen from MGI reports alone
 const isMgiOnly = (card) => card.known_rule === "mgi" || isAny(card);
 // cards outside the tested conditions: closed at first, opened with the checkbox
 let showUntested = false;
@@ -944,7 +944,7 @@ function matchesModel(card) {
 function modelTag(cell, card) {
     if (!card.variant_types) return;
     const tag = el(cell.ownerDocument, "span", "variant-tag", card.variant_types.map(k => variantLabels[k]).join(" · "));
-    tag.title = "Mouse model of the linked known gene " + card.known_gene;
+    tag.title = "Mouse model of the linked MGI gene " + card.known_gene;
     cell.append(tag);
 }
 const isShown = (card) => !isUndecided(card) && matchesModel(card) && (showUntested || !isAny(card));
@@ -1249,7 +1249,6 @@ function appendMarkup(doc, host, text) {
     return host;
 }
 
-const MESH_BROWSER = "https://meshb.nlm.nih.gov/record/ui?ui=";
 const PUBMED = "https://pubmed.ncbi.nlm.nih.gov/";
 // PubMed answers 400 to an address much longer than 8,000 characters; 700 PMIDs make about 6,300
 const PUBMED_MAX = 700;
@@ -1337,14 +1336,18 @@ function topicList(doc, mgiId, mpId, symbol) {
     const list = el(doc, "ul", "research-topics");
     researchTopics.terms[mpId].forEach((ui, i) => {
         const item = el(doc, "li", "");
-        const link = el(doc, "a", "", researchTopics.topics[ui]);
-        link.href = MESH_BROWSER + ui;
-        link.target = "_blank";
-        link.rel = "noopener";
-        const papers = el(doc, "span", "topic-papers", "(");
-        const { link: count, note } = topicCount(doc, found[1][i], mgiId, [ui], researchTopics.topics[ui], symbol);
-        papers.append(count, ` / ${total.toLocaleString("en-US")})`);
-        item.append(link, " ", papers);
+        const n = found[1][i];
+        const label = researchTopics.topics[ui];
+        const papers = el(doc, "span", "topic-papers", `(${n.toLocaleString("en-US")} / ${total.toLocaleString("en-US")})`);
+        if (!n) {
+            item.append(label, " ", papers);
+            list.append(item);
+            return;
+        }
+        const { link, note } = topicCount(doc, n, mgiId, [ui], label, symbol);
+        link.className = "pubmed-topic";
+        link.replaceChildren(label, " ", papers);
+        item.append(link);
         if (note) item.append(note);
         list.append(item);
     });
@@ -1375,15 +1378,15 @@ function showTopicPapers(cell, card, role) {
         cell.title = "No research topics: fewer than 5 MGI papers with MeSH terms report this phenotype, or " + gene + " has no paper";
         return;
     }
-    // the total above the counts in every table, for the unknown and the known gene alike
+    // the total above the counts in every table, for the unknown and the MGI gene alike
     const n = topicPaperTotal(card, role);
     if (n != null) cell.append(topicTotal(cell.ownerDocument, n, card[role + "_mgi"], card.mp_term_id, gene));
     cell.append(list);
     cell.title = "Papers of " + gene + " with each MeSH topic of the phenotype";
 }
 
-/** The phenotype view in the layout of the gene view's table of the unknown gene: one row group per unknown gene and
- * IMPC phenotype, whose rank, symbol, phenotype and paper counts span the group, and one row per linked known gene.
+/** The phenotype view in the layout of the gene view's table of the IMPC gene: one row group per IMPC gene and
+ * IMPC phenotype, whose rank, symbol, phenotype and paper counts span the group, and one row per linked MGI gene.
  * options: rankOf(group), isOpen(group) for a group shown in full, onExpand(group, firstRow), onSelect(card, row, button). */
 function renderPhenotypeGroups(tbody, groups, options) {
     const doc = tbody.ownerDocument;
@@ -1521,7 +1524,7 @@ function linkingItems(entry) {
 }
 
 /** Write the two gene symbols of a card in their colours wherever they stand as words in the plain text of a node
- * (not inside a link): the underexplored gene orange, the known gene blue, as in the head and the pictograms. */
+ * (not inside a link): the underexplored gene orange, the MGI gene blue, as in the head and the pictograms. */
 function colourGenes(node, card) {
     const doc = node.ownerDocument;
     const colour = { [card.unknown_gene]: "gene-unknown", [card.known_gene]: "gene-known" };
@@ -1605,6 +1608,11 @@ function geneNode(doc, letter, symbol, color, impcUrl, mgi) {
     // the symbol is plain text; the gene's IMPC and MGI pages are the two links under it
     const name = el(doc, "div", "gene-name", symbol);
     name.style.color = color;
+    if (letter === "IMPC" || letter === "MGI") {
+        const role = geneRole(letter === "IMPC" ? "unknown" : "known");
+        name.title = role;
+        name.setAttribute("aria-label", role + " " + symbol);
+    }
     box.append(name);
     if (mgi) {
         const links = el(doc, "div", "gene-links");
@@ -1791,7 +1799,7 @@ function paperCount(doc, papers, alleleId, allele) {
     return count;
 }
 
-/** Distinct papers reporting a phenotype on this card, keyed by the known gene's allele symbol. */
+/** Distinct papers reporting a phenotype on this card, keyed by the MGI gene's allele symbol. */
 function citedAlleles(card) {
     const cited = new Map();
     if (card.source_alleles) {
@@ -2560,7 +2568,7 @@ function renderCard(article, card, geneUrl) {
         return s;
     };
     // The card reads from the top: what links the two genes across the full width, then the two genes side by
-    // side as in the head (the underexplored gene on the left, the known gene on the right), then the mice for
+    // side as in the head (the underexplored gene on the left, the MGI gene on the right), then the mice for
     // each gene side by side, then the crosses across the full width. A narrow card stacks the two columns.
     const link = sec("Linking evidence", { cls: "sec-full" });
     const linkBody = el(doc, "div", "link-body");
@@ -2588,7 +2596,7 @@ function renderCard(article, card, geneUrl) {
     if (conditions.length) finding.append(conditionList(doc, conditions,
         (condition) => impcDataUrls(card.unknown_mgi, card.mp_term_id, condition)));
 
-    // the phenotypes the known gene's papers report: the card's own term, and the finer terms below it that
+    // the phenotypes the MGI gene's papers report: the card's own term, and the finer terms below it that
     // say what that term looked like in a mouse. Both come from MGI annotations for the term or a descendant
     // of it, so a term that is not the card's own is always a more specific one.
     const known = sec("Published phenotypes in ", { host: pair, gene: card.known_gene, side: "known" });
@@ -2870,14 +2878,14 @@ function compareKnown(a, b) {
         || b.evidence_score - a.evidence_score || a.rank_within_term - b.rank_within_term;
 }
 
-/** Order within a group of the phenotype view: more papers of the linked known gene first, a missing count after a
+/** Order within a group of the phenotype view: more papers of the linked MGI gene first, a missing count after a
  * measured zero; then the evidence score and the release rank. */
 const byKnownPapers = (a, b) => (knownTopicPapers(b) ?? -1) - (knownTopicPapers(a) ?? -1)
     || b.evidence_score - a.evidence_score || a.rank_within_term - b.rank_within_term;
 
-/** Row groups of the phenotype view, one per unknown gene and IMPC phenotype, in the order of the list (notes: rank):
- * fewer papers of the unknown gene on the research topics first, a missing count last; then more papers of the
- * best linked known gene, a higher best evidence score, and the names. Counts of different phenotypes are compared
+/** Row groups of the phenotype view, one per IMPC gene and IMPC phenotype, in the order of the list (notes: rank):
+ * fewer papers of the IMPC gene on the research topics first, a missing count last; then more papers of the
+ * best linked MGI gene, a higher best evidence score, and the names. Counts of different phenotypes are compared
  * as they are. */
 function phenotypeGroups(cards) {
     const groups = new Map();
@@ -3056,9 +3064,11 @@ function drawTabs() {
 }
 
 /** The table a phenotype of the chosen gene is counted under, one per phenotype so that the split adds up to the
- * number: with cards as the unknown gene first, then as the known gene, then without a linked gene. A phenotype can
+ * number: with cards as the IMPC gene first, then as the MGI gene, then without a linked gene. A phenotype can
  * be in two tables, e.g. with cards for the homozygote and none for the heterozygote. */
-const ROLE_ORDER = [["unknown", "as unknown gene"], ["known", "as known gene"], ["other", "no linked gene"]];
+// The keys stay fixed for stored cards and CSVs. Display labels refer to this phenotype.
+const geneRole = (role) => role === "known" ? "MGI gene" : "IMPC gene";
+const ROLE_ORDER = [["unknown", "as IMPC gene"], ["known", "as MGI gene"], ["other", "no linked gene"]];
 const countedRole = (roles) => ROLE_ORDER.find(([role]) => roles.has(role))[0];
 
 /** The grid. Without a gene each item counts its cards; with a gene, the distinct phenotypes of the gene under it in
@@ -3090,7 +3100,7 @@ function drawPicker() {
     });
     clearButton.hidden = !selected.size;
     pickerNote.textContent = genePhenotypes
-        ? `Numbers: phenotypes of ${currentGene}, each counted once per item, in the first of its tables: as unknown gene, as known gene, no linked gene. A phenotype under several items counts in each.`
+        ? `Numbers: phenotypes of ${currentGene}, each counted once per item, in the first of its tables: as IMPC gene, as MGI gene, no linked gene. A phenotype under several items counts in each.`
         : "Numbers: cards";
 }
 clearButton.addEventListener("click", () => { selected.clear(); syncPhenotypeInput(); update(); });
@@ -3140,7 +3150,7 @@ function present() {
         return;
     }
     status.textContent = "";
-    // one row group per unknown gene and phenotype, ranked over all chosen phenotypes (notes: rank)
+    // one row group per IMPC gene and phenotype, ranked over all chosen phenotypes (notes: rank)
     const all = phenotypeGroups(terms.flatMap((t) => byTerm[t]));
     const rankOf = new Map(all.map((group, i) => [group.key, i + 1]));
     const listKey = [level, [...selected].sort().join(","), showUntested].join("|");
@@ -3216,7 +3226,7 @@ const cardsById = new Map();
 /** Wider-rule cards of an IMPC finding; the findings files list the other cards. */
 const wideCards = new Map();
 const symbolKey = (symbol) => symbol.toLowerCase();
-/** The symbols the search suggests: every gene IMPC tested, and every known gene of a card. */
+/** The symbols the search suggests: every gene IMPC tested, and every MGI gene of a card. */
 function buildSymbols() {
     symbols = [...new Set([
         ...findings.genes.map(([symbol]) => symbol),
@@ -3358,7 +3368,7 @@ function geneSuggestions(query) {
             const listable = cards[role].filter((card) => !isUndecided(card));
             const shown = listable.filter(isShown).length;
             hidden += listable.length - shown;
-            if (shown) counts.append(el(document, "span", `as-${role}`, `${shown} card${shown === 1 ? "" : "s"} as ${role} gene`));
+            if (shown) counts.append(el(document, "span", `as-${role}`, `${shown} card${shown === 1 ? "" : "s"} as ${geneRole(role)}`));
         }
         if (hidden) counts.append(el(document, "span", "plain", `+${hidden} hidden`));
         if (!counts.childElementCount) counts.append(el(document, "span", "plain", "No cards yet"));
@@ -3720,7 +3730,7 @@ function reportDetails(label, reports, mgiId) {
 
 // the MeSH distance between a phenotype and the papers of the searched gene orders the gene tables (notes: research topics)
 /** Heading of a column of research topics with the papers of the gene in one role ("known" or "unknown"). */
-const topicHeading = (role) => `Research topics of ${role} gene`;
+const topicHeading = (role) => `Research topics of ${geneRole(role)}`;
 
 /** The rank of each phenotype: {mpId: {rank, similarity}}. Rank 1 is the phenotype whose MGI papers are least similar
  * in MeSH terms to the papers of the gene; the best evidence score breaks ties. A phenotype without a similarity gets
@@ -3841,7 +3851,7 @@ function presentGene() {
         const shown = listable.filter(isShown).length, hidden = listable.length - shown;
         // a role the gene has no card in is not named, and no count of zero is written
         if (!listable.length) return;
-        const label = `${symbol} as the ${role} gene: ${shown} card${shown === 1 ? "" : "s"}`;
+        const label = `${symbol} as the ${geneRole(role)}: ${shown} card${shown === 1 ? "" : "s"}`;
         const entry = el(document, shown ? "button" : "span", `gene-entry ${role}-entry`, label);
         if (shown) {
             entry.type = "button";
@@ -3854,7 +3864,7 @@ function presentGene() {
     // unknown on the left and known on the right, in the order of the logo (orange left, blue right)
     addEntry("unknown", ownCards, () => geneResults.querySelector(".unknown-gene-cards"));
     addEntry("known", partnerCards, () => geneResults.querySelector(".known-gene-cards"));
-    // the searched gene as the unknown gene: its IMPC findings
+    // the searched gene as the IMPC gene: its IMPC findings
     const own = rows.map(([, term, state, ids, reports, zygosity]) => {
         const [mpId, name, organs] = findings.terms[term];
         const kind = zygosity.startsWith("Homozygote") ? "Homozygote" : zygosity;
@@ -3869,7 +3879,7 @@ function presentGene() {
         const cards = [...ids.map((id) => cardsById.get(id)).filter(Boolean), ...(wideCards.get(`${mgiId}|${mpId}|${kind}`) ?? [])].filter(isShown);
         return { mpId, name, organs, kind, status, cards };
     });
-    // the searched gene as the known gene: one entry per phenotype
+    // the searched gene as the MGI gene: one entry per phenotype
     const partner = new Map();
     for (const card of partnerCards.filter(isShown)) {
         if (!partner.has(card.mp_term_id)) partner.set(card.mp_term_id, []);
@@ -3908,8 +3918,8 @@ function geneSection(sectionId, role, entries, mgiId) {
     const section = el(document, "section", sectionId);
     const searched = role === "known" ? "unknown" : "known";
     const body = geneTable(section, [
-        searched === "known" ? "Known gene" : "Unknown gene", searched === "known" ? "MGI phenotype" : "IMPC phenotype",
-        topicHeading(searched), "Linking evidence", `Linked ${role} gene`, topicHeading(role),
+        geneRole(searched), searched === "known" ? "MGI phenotype" : "IMPC phenotype",
+        topicHeading(searched), "Linking evidence", `Linked ${geneRole(role)}`, topicHeading(role),
     ]);
     const ranks = topicRanks(mgiId, entries);
     const ordered = geneTableOrder(entries);
@@ -4152,7 +4162,7 @@ async function loadFurther() {
 const allCards = Promise.resolve(findingsRequest).catch(() => {}).then(loadFurther);
 
 /** Follow a link to a gene, phenotypes or both (#gene=Maf, #phenotype=MP:0005367,MP:0001399,
- * #gene=Maf&phenotype=MP:0005367) or to a card (#card=A000484). A card opens under its unknown gene once all sets are
+ * #gene=Maf&phenotype=MP:0005367) or to a card (#card=A000484). A card opens under its IMPC gene once all sets are
  * in; so does a phenotype that only the later card sets have. */
 async function followLink() {
     const params = new URLSearchParams(location.hash.slice(1));

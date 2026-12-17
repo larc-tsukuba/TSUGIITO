@@ -14,12 +14,14 @@ The International Mouse Phenotyping Consortium (IMPC) has found tens of thousand
 
 TSUGIITO helps you find one. Start from the gene you study: TSUGIITO lists its IMPC findings, marks which ones are **not reported under the original MGI allele criteria**, and for those it offers candidate partner genes. Each candidate is shown as a **research card** that pairs two genes for one phenotype:
 
-- the **unknown gene** (orange): IMPC found the phenotype in its knockout, but no matching MGI report meets the original criteria for this gene;
-- the **linked known gene** (blue): MGI reports the phenotype for this gene, and a recorded molecular relation links it to the unknown gene.
+- the **IMPC gene** (orange): IMPC found the phenotype in its knockout, but no matching MGI report meets the original criteria for this gene;
+- the **MGI gene** (blue): MGI reports the phenotype for this gene, and a recorded molecular relation links it to the IMPC gene.
+
+The labels refer to a particular phenotype. The same gene can appear in either role. In a gene search, *Linked* identifies the other gene.
 
 A card holds three things, and nothing beyond them:
 
-- **Phenotype evidence.** What IMPC found in the knockout of the unknown gene, and what papers curated by MGI report for the linked known gene.
+- **Phenotype evidence.** What IMPC found in the knockout of the IMPC gene, and what papers curated by MGI report for the linked MGI gene.
 - **Linking evidence.** Scored molecular relations between the two genes, each with its source, its weight in the evidence score, and its direction where one is recorded.
 - **Experimental design.** The mice that can be ordered for both genes and, on most cards, a cross that would test whether the relation produces the phenotype, with the patterns its result could fall into.
 
@@ -29,13 +31,13 @@ A card is a starting point for an experiment. It is not a finding, and it does n
 
 Enter a symbol in *Gene* and a phenotype name or MP ID in *Phenotype* to combine the two conditions. For example, *Maf* and *cataract* (MP:0001304) show cataract results for *Maf* in either gene role. Clear either field to keep the other condition. The page address preserves both choices.
 
-To reproduce Fig. 4, open the [default Gene table for *Cyp7a1*](https://larc-tsukuba.github.io/TSUGIITO/#gene=Cyp7a1). The main search orders phenotypes by increasing MeSH similarity. The separate [study view](https://larc-tsukuba.github.io/TSUGIITO/study.html#gene=Cyp7a1) retains the earlier ordering by 16 research fields.
+To reproduce Fig. 4, open the [Gene table for *Cyp7a1*](https://larc-tsukuba.github.io/TSUGIITO/#gene=Cyp7a1). Phenotypes are ordered by increasing MeSH similarity. Select a research topic or its count to open the matching papers for that gene in PubMed. Topics with no matching papers have no link.
 
 ### Start from a gene
 
 1. **Enter a mouse gene symbol in *Gene*.** Pick a suggestion or press the search button (the magnifier). Capitalization does not matter. Links beside the gene name open all of its phenotypes in IMPC and in MGI.
-2. **See how many cards the gene has.** One button counts the cards where your gene is the unknown gene, the other the cards where it is the linked known gene. Each button jumps to its list.
-3. **Start with the findings furthest from what has been written about the gene.** The first table lists IMPC findings that have a published match for a linked gene. For the gene you entered, no matching report meets the original MGI allele criteria. The table puts first the phenotypes whose MGI papers are least like the papers of your gene in their MeSH terms; *Research topics* names three MeSH terms of each phenotype with the number of your gene's papers that carry each. For *Cyp7a1*, a gene of bile acid synthesis, eye findings such as cataract and abnormal retina morphology come first, because hardly any of its papers carry eye topics. The table of your gene as the linked known gene is ordered in the same way. The [notes](https://larc-tsukuba.github.io/TSUGIITO/notes.html#research-topics) explain the research topics, the order and its limits.
+2. **See how many cards the gene has.** One button counts the cards where your gene is the IMPC gene, the other the cards where it is the linked MGI gene. Each button jumps to its list.
+3. **Start with the findings furthest from what has been written about the gene.** The first table lists IMPC findings that have a published match for a linked gene. For the gene you entered, no matching report meets the original MGI allele criteria. The table puts first the phenotypes whose MGI papers are least like the papers of your gene in their MeSH terms; *Research topics* names three MeSH terms of each phenotype with the number of your gene's papers that carry each. For *Cyp7a1*, a gene of bile acid synthesis, eye findings such as cataract and abnormal retina morphology come first, because hardly any of its papers carry eye topics. The table of your gene as the linked MGI gene is ordered in the same way. The [notes](https://larc-tsukuba.github.io/TSUGIITO/notes.html#research-topics) explain the research topics, the order and its limits.
 4. **Browse the other IMPC findings.** The *Phenotype reports in MGI* column shows whether MGI already reports each finding; a reported finding lists its papers. A dash (—) means no matching MGI report under the original allele criteria. Findings without a card are listed at the end under *Other IMPC findings of … (no linked gene shown)*.
 5. **Click a row with a linked gene to open its card below the row. Click the same row again to close it.** The *Linking evidence* column shows the relation types that link the pair.
 
@@ -44,7 +46,7 @@ To reproduce Fig. 4, open the [default Gene table for *Cyp7a1*](https://larc-tsu
 1. **Enter a name or MP ID in *Phenotype*.** Pick a suggestion or press Enter for an exact match.
 2. **Alternatively, browse the grid.** Choose an organ system, an intermediate phenotype or a specific MP term. Select one or more items to see their cards together.
 3. **To narrow the results to one gene, enter its symbol in *Gene*.** The gene tables include only the selected phenotypes.
-4. **For a phenotype-only search, read the ranked list.** Each row shows the unknown gene with the conditions of its IMPC finding, the linked known gene, the number of distinct papers of the known gene on the displayed topics, and a small picture of each relation type. Each phenotype shows its first 10 cards; a button below them shows the rest.
+4. **For a phenotype-only search, read the ranked list.** Each row shows the IMPC gene with the conditions of its IMPC finding, the linked MGI gene, the number of distinct papers of the MGI gene on the displayed topics, and a small picture of each relation type. Each phenotype shows its first 10 cards; a button below them shows the rest.
 5. **Click a row in the list to open its card.**
 
 To come back to a card later, pin it with the pin at its top. Pinned cards stay open and are listed in the corner of the window; the browser keeps the list for your next visit.
@@ -53,7 +55,7 @@ To come back to a card later, pin it with the pin at its top. Pinned cards stay 
 
 Cards are listed in the order of the table below, and ranks start again at 1 in each row; within a row, homozygous cards come before heterozygous ones, each with its own ranks. The rows differ in where the two genes come from and in how far the rules behind them have been checked.
 
-| Unknown gene: IMPC finding in | Linked known gene: phenotype reported in | Shown | Checked against published double mutants |
+| IMPC gene: IMPC finding in | Linked MGI gene: phenotype reported in | Shown | Checked against published double mutants |
 |---|---|---|---|
 | Adult homozygous knockouts | MGI papers on homozygous knockouts, and also found by IMPC in adult homozygous knockouts | Score ≥ 1.461706 | Yes, in the paper |
 | Adult heterozygous knockouts | as above | Score ≥ 1.461706 | No |
@@ -63,13 +65,13 @@ Cards are listed in the order of the table below, and ranks start again at 1 in 
 
 Cards that reach 1.461706 only with protein-family evidence (a paralog or a shared InterPro domain) are listed after all other cards of a phenotype, with their own ranks. This keeps family-based matches together even when other sources provide little evidence.
 
-Use **Linked known gene · mouse model** to filter either search view. In the IMSR table, allele names with an MGI ID link to their MGI records. The download includes the reported genotypes and IMSR stocks matched by allele ID for additional models. A transgene is mapped by the expressed gene, including a unique mouse ortholog of a human gene. Its effect need not be overexpression. The filter matches any supporting report. The card preserves all its evidence. These additional models are outside the double-mutant validation and do not imply a knockout cross. Reports in a different model may exist for the unknown gene.
+Use **Linked MGI gene · mouse model** to filter either search view. In the IMSR table, allele names with an MGI ID link to their MGI records. The download includes the reported genotypes and IMSR stocks matched by allele ID for additional models. A transgene is mapped by the expressed gene, including a unique mouse ortholog of a human gene. Its effect need not be overexpression. The filter matches any supporting report. The card preserves all its evidence. These additional models are outside the double-mutant validation and do not imply a knockout cross. Reports in a different model may exist for the IMPC gene.
 
-Where the known gene comes from a kind of mouse other than the homozygous knockout, the card names it on the line under each published phenotype, as the IMPC finding names its zygosity (for example, *Conditional knockout* under a phenotype of *Chd7*), because a conditional knockout removes the gene only in some tissues or at some times.
+Where the MGI gene comes from a kind of mouse other than the homozygous knockout, the card names it on the line under each published phenotype, as the IMPC finding names its zygosity (for example, *Conditional knockout* under a phenotype of *Chd7*), because a conditional knockout removes the gene only in some tissues or at some times.
 
 ### How the list is ranked
 
-Within a phenotype and card group, linked known genes with more papers on the displayed MeSH topics come first. Each PMID counts once across the topics and their narrower terms. Zero precedes missing data. The evidence score determines eligibility and breaks ties, highest first. The order of phenotypes for a searched gene still uses MeSH similarity. Linked unknown genes retain their evidence order.
+Within a phenotype and card group, linked MGI genes with more papers on the displayed MeSH topics come first. Each PMID counts once across the topics and their narrower terms. Zero precedes missing data. The evidence score determines eligibility and breaks ties, highest first. The order of phenotypes for a searched gene still uses MeSH similarity. Linked IMPC genes retain their evidence order.
 
 - **Source weights** are the natural logarithms of the frequencies in published double-mutant pairs divided by the matched control frequencies.
 - **The evidence score** is the sum of the full weights of the evidence groups after merging overlapping records.
@@ -80,26 +82,26 @@ The card shows each weight and whether it was added. The paper count helps locat
 
 ## Read a card
 
-The header shows the unknown gene (orange) and the linked known gene (blue), with links to their MGI pages. The card then shows:
+The header shows the IMPC gene (orange) and the linked MGI gene (blue), with links to their MGI pages. The card then shows:
 
 1. *Linking evidence*, across the card.
-2. *IMPC finding in the unknown gene* on the left, beside *Published phenotypes in the linked known gene* on the right.
+2. *IMPC finding in the IMPC gene* on the left, beside *Published phenotypes in the linked MGI gene* on the right.
 3. *Mouse strains and contacts*, with IMPC links and IMSR records for each gene.
 4. *Crosses these strains make possible*, across the card.
 
-On a narrow screen the two columns are stacked, the unknown gene first. The card states no research question: why the pair is on a card is the linking evidence, and what to study with it is yours to decide.
+On a narrow screen the two columns are stacked, the IMPC gene first. The card states no research question: why the pair is on a card is the linking evidence, and what to study with it is yours to decide.
 
-### IMPC finding in the unknown gene
+### IMPC finding in the IMPC gene
 
 The phenotype IMPC recorded, with the zygosity, sex and life stage of every call behind it. Where available, each condition links to the supporting IMPC data. *Sexes combined* means that IMPC analysed both sexes together; it does not mean that each sex shows the phenotype.
 
-### Published phenotypes in the linked known gene
+### Published phenotypes in the linked MGI gene
 
-The MGI annotations of the linked known gene for this phenotype or a more specific one, with links to the papers on PubMed. This is why the linked known gene counts as established for the phenotype. Under each annotation, up to three lines say in the MGI curator's own words what the phenotype looked like in those mice, each with a link to the MGI genotype page that holds it.
+The MGI annotations of the linked MGI gene for this phenotype or a more specific one, with links to the papers on PubMed. This is why the linked MGI gene counts as established for the phenotype. Under each annotation, up to three lines say in the MGI curator's own words what the phenotype looked like in those mice, each with a link to the MGI genotype page that holds it.
 
 ### Linking evidence
 
-The molecular relations that link the two genes. The pictogram puts the unknown gene on the left and the linked known gene on the right.
+The molecular relations that link the two genes. The pictogram puts the IMPC gene on the left and the linked MGI gene on the right.
 
 | Relation type | What it means |
 |---|---|
@@ -132,11 +134,11 @@ No linking evidence for a pair does not mean that the genes are unrelated. The g
 
 ### Mouse strains, contacts and crosses
 
-**Order / Contact** opens the IMPC mouse page for an allele. Confirm with the centre which allele and material it can supply. **Phenotyped by IMPC for this finding** identifies the measured allele. The known gene column marks alleles used in the cited papers. Select the IMPC heading for the full product list, including ES cells and targeting vectors.
+**Order / Contact** opens the IMPC mouse page for an allele. Confirm with the centre which allele and material it can supply. **Phenotyped by IMPC for this finding** identifies the measured allele. The MGI gene column marks alleles used in the cited papers. Select the IMPC heading for the full product list, including ES cells and targeting vectors.
 
 For both genes the card lists the strains that the International Mouse Strain Resource ([IMSR](https://www.findmice.org)) held, by kind of allele (knockout, floxed, point mutation, extra copies of the gene), with the genetic background, the repository stock and whether it is held as live mice or must be recovered from sperm or embryos. Measured or cited alleles come first. Stocks for the same matching allele share a row. The paper link refers to the allele and does not establish which stock the researchers used. Select **more at IMSR** to expand the list. IMSR stock changes, so check the IMSR page linked from the card for what can be ordered now. Most knockouts are held only frozen: of the 6,679 genes on the cards that have a knockout in IMSR, 277 have one as live mice.
 
-Below the strains, each experiment is one sentence: the cross and the IMPC parameter to read in it, with every genotype (such as `Maf +/−` or `Irf4 fl/fl`) linked to the IMSR page of its gene. Each gene enters the cross in the zygosity its phenotype was recorded in: the unknown gene as IMPC tested it, and the known gene as homozygous if any MGI paper used homozygotes, otherwise as heterozygous if a paper used heterozygotes. Where the papers report the known gene only in conditional knockouts, the tissue-limited experiment comes first and the whole-animal cross second. Folded away beside it are the patterns the result could fall into, the same four on every card:
+Below the strains, each experiment is one sentence: the cross and the IMPC parameter to read in it, with every genotype (such as `Maf +/−` or `Irf4 fl/fl`) linked to the IMSR page of its gene. Each gene enters the cross in the zygosity its phenotype was recorded in: the IMPC gene as IMPC tested it, and the MGI gene as homozygous if any MGI paper used homozygotes, otherwise as heterozygous if a paper used heterozygotes. Where the papers report the MGI gene only in conditional knockouts, the tissue-limited experiment comes first and the whole-animal cross second. Folded away beside it are the patterns the result could fall into, the same four on every card:
 
 | Possible outcome | Possible interpretations |
 |---|---|
@@ -147,7 +149,7 @@ Below the strains, each experiment is one sentence: the cross and the IMPC param
 
 The four patterns are examples, not a complete classification, and the interpretations are hypotheses to test, not proof of a pathway. For example, a single knockout already at the limit of the measurement leaves the comparison undecided. The [Notes](https://larc-tsukuba.github.io/TSUGIITO/notes.html#designs) on the site define each word and give the rules that hold for every cross: littermate controls, double heterozygotes where a knockout does not survive, and the controls a tissue-limited knockout needs.
 
-A card carries no cross when its only link is a shared GO term, whose meaning varies from term to term. If a cross has supporting evidence but IMSR lists no usable mouse of the known gene, the card explains why it cannot propose that cross.
+A card carries no cross when its only link is a shared GO term, whose meaning varies from term to term. If a cross has supporting evidence but IMSR lists no usable mouse of the MGI gene, the card explains why it cannot propose that cross.
 
 ## Example: a gene with no phenotype reported in MGI
 
@@ -156,7 +158,7 @@ Choose *Gene* and enter *Mylip*. MGI reports no knockout phenotype of Mylip, and
 1. **Mylip and Vldlr (hyperactivity).** The card shows that Mylip ubiquitinates Vldlr and lowers its amount, and that the Vldlr knockout is hyperactive. Losing Mylip should therefore *raise* Vldlr, the opposite of the change in the Vldlr knockout. This pair is worth an experiment only if you have a reason to expect too much Vldlr to act like too little, or another route from Mylip to the trait.
 2. **Mylip and Frmd5 (hyperactivity).** Both belong to the ezrin/radixin/moesin-like family, and the Frmd5 knockout shows increased vertical activity. The cross asks whether the two genes cover for each other: a double knockout more severe than both single knockouts would fit redundancy, though additive effects can give the same picture.
 
-Cards whose known gene is reported in MGI papers but not found by IMPC add six more: three for hyperactivity (Ldlr, Myo7a, Usp2), one for increased mean corpuscular hemoglobin (Epb41) and one for each of the two alkaline phosphatase findings (Rdx). Four of these (Myo7a, Epb41 and both Rdx cards) rest only on protein-family evidence, so they are listed at the end of their phenotypes. The other three behavioural findings have no card. Comparing the cards shows what each candidate offers before you choose an experiment.
+Cards whose MGI gene is reported in MGI papers but not found by IMPC add six more: three for hyperactivity (Ldlr, Myo7a, Usp2), one for increased mean corpuscular hemoglobin (Epb41) and one for each of the two alkaline phosphatase findings (Rdx). Four of these (Myo7a, Epb41 and both Rdx cards) rest only on protein-family evidence, so they are listed at the end of their phenotypes. The other three behavioural findings have no card. Comparing the cards shows what each candidate offers before you choose an experiment.
 
 ## What TSUGIITO does not tell you
 
@@ -171,10 +173,10 @@ The data hold 52,455 cards; the site shows 50,478 of them.
 
 | Cards (rows of the table above) | Number |
 |---|---|
-| Adult homozygous knockouts; known gene also found by IMPC (checked in the paper) | 867 over 112 phenotype terms |
-| Adult heterozygous knockouts; known gene also found by IMPC | 289 |
-| Known gene from other kinds of mutant mice | 649 |
-| Known gene from MGI papers only | 38,799 |
+| Adult homozygous knockouts; MGI gene also found by IMPC (checked in the paper) | 867 over 112 phenotype terms |
+| Adult heterozygous knockouts; MGI gene also found by IMPC | 289 |
+| MGI gene from other kinds of mutant mice | 649 |
+| MGI gene from MGI papers only | 38,799 |
 | Embryos, late adults or hemizygotes | 11,851 |
 
 The same minimum evidence score of 1.461706 applies to every set. With the current data, among 42,777 distinct phenotype-matched control pairs, 1,766 (4.13%) passed. At the next lower observed score, 1.147623, 2,448 (5.72%) passed. We chose the lowest observed positive score at which at most 5% passed, keeping ties together.
