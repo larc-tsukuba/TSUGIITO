@@ -1,7 +1,7 @@
-"""Write the numbers and versions of the current data into the sentences of the Notes page and the README that state them.
+"""Write the numbers and versions of the current data into the sentences of the Notes page and the card reference.
 
 Run after the files of the page are in place. Inputs: docs/data, the tables in src/tsugiito/data, frozen/pathology_calls.tsv, the data
-manifest, and config/page_counts.yaml, which lists the sentences. Outputs: docs/notes.html and README.md, changed in place.
+manifest, and config/page_counts.yaml, which lists the sentences. Outputs: docs/notes.html and notes/CARD_REFERENCE.md, changed in place.
 A sentence that is missing or stands there twice stops the script. Examples that name a gene are left alone; the cards they name
 and that are gone are listed. No randomness.
 
@@ -23,11 +23,11 @@ GROUPS = {"cards": "hom", "cards_het": "het", "cards_wide": "wide", "cards_wide_
           "cards_mgi_het": "mgi", "cards_any": "any"}
 FAMILY = "Protein family"
 GO = {"Shared GO-MF", "Shared GO-CC"}
-# pairs the README explains by name: (unknown gene, known gene, MP term)
+# pairs used as examples in the documentation: (unknown gene, known gene, MP term)
 NUMBER, MONTH, DAY = r"\d[\d,]*", r"(?:[A-Z][a-z]+ )?\d{4}", r"\d{4}-\d{2}-\d{2}"
 FORMS = {"exact_day": r"\d{1,2} [A-Z][a-z]+ \d{4}", "strain_day": r"\d{1,2} [A-Z][a-z]+ \d{4}", "mp_version": DAY, "corum_read": DAY, "string_version": r"v[\d.]+", "coxpresdb_version": r"v\d+-\d+", "strain_month": MONTH, "data_month": MONTH, "pathology_read": DAY, "mousemine_read": DAY, "impc_release": r"\d+\.\d+",
          "mousemine_release": r"[\d.]+-\d{4}-\d{2}"}  # every other placeholder is a number
-EXAMPLES = [("Mylip", "Vldlr", "MP:0001399"), ("Mylip", "Frmd5", "MP:0001399")]
+EXAMPLES = [("Mylip", "Vldlr", "MP:0001399"), ("Mylip", "Frmd5", "MP:0001399"), ("Cyp7a1", "Cyp4v3", "MP:0001325")]
 
 
 RETINA, RETINAL_DISEASES = "MP:0001325", "D012164"
@@ -176,7 +176,7 @@ def main():
                 path.write_text(after, encoding="utf-8", newline="\n")
     print(f"{len(changed)} lines {'out of date' if args.check else 'changed'}: {', '.join(changed)}")
     for example in gone:
-        print(f"warning: the README explains a card that is gone: {example}")
+        print(f"warning: the documentation mentions a card that is gone: {example}")
     if args.report:
         args.report.write_text(json.dumps({"changed": changed, "gone": gone}, indent=1) + "\n", encoding="utf-8")
     if args.check and changed:

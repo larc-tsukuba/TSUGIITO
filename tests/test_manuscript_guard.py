@@ -127,3 +127,33 @@ def test_web_clearance_does_not_select_a_submission(tmp_path, monkeypatch):
     (tmp_path / "STATUS.md").write_text("No designated submission")
     with pytest.raises(SystemExit, match="author-designated"):
         guard.submission(tmp_path, "HEAD", "2026-01-01", "20260101_00")
+
+def test_documentation_requires_both_reviews_and_unchanged_site(monkeypatch):
+    meta = {"release": "2026-12-22", "default": 38943, "all": 50927}
+    checks = {name: {"passed": True, "evidence": "tested"} for name in
+              ("science", "downloads", "tests", "browser", "redistribution")}
+    archive = {"tree_sha256": "old", "metadata": meta, "development": "1" * 40, "checks": checks}
+    update = dict(archive, tree_sha256="new", development="2" * 40, archive_commit="3" * 40)
+    monkeypatch.setattr(guard, "reviewed_tree", lambda repo, tag: "old")
+    paths = [b"README.md", b"CITATION.cff"]
+
+    def git_bytes(repo, command, *args):
+        assert command in ("rev-parse", "diff")
+        return b"3" * 40 if command == "rev-parse" else b"\0".join(paths) + b"\0"
+
+    monkeypatch.setattr(guard, "git_bytes", git_bytes)
+
+    def verify(review):
+        guard.check_documentation(None, "HEAD", "tag", review, "new", meta)
+
+    approved = dict(archive, documentation=update)
+    verify(approved)
+    for bad in (archive, dict(approved, tree_sha256="other"),
+                dict(approved, documentation=dict(update, tree_sha256="other")),
+                dict(approved, documentation=dict(update, checks={})),
+                dict(approved, documentation=dict(update, archive_commit="4" * 40))):
+        with pytest.raises(SystemExit):
+            verify(bad)
+    paths.append(b"docs/index.html")
+    with pytest.raises(SystemExit, match="outside"):
+        verify(approved)

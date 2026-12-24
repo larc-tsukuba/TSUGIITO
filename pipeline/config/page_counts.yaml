@@ -1,4 +1,4 @@
-# Sentences of the Notes page and the README that state a number or a version of the current data. pipeline/page_counts.py finds
+# Sentences of the Notes page and the card reference that state a number or a version of the current data. pipeline/page_counts.py finds
 # each sentence, whatever its current values, and writes the values of the data. A sentence that is not found exactly once stops
 # the script: change it here when you change it in the text. Placeholders are the keys of page_counts.values().
 docs/notes.html:
@@ -32,12 +32,12 @@ docs/notes.html:
   - 'for the <a href="#research-topics">research topics</a></td><td>{data_month}</td>'
   - 'BioGRID, IntAct</td><td>{data_month}</td>'
   - 'CORUM, STRING {string_version}, COXPRESdb Mmu-u {coxpresdb_version}</td><td>CORUM read {corum_read}</td>'
-README.md:
-  - 'of the {null_genes} genes on the cards that have a knockout in IMSR, {null_live_genes} have one as live mice.'
-  - 'that are without an eligible PMID-linked MGI annotation, {hom_findings_with_card} have a card of the kind checked in the paper.'
-  - 'The data hold {cards} cards; the site shows {shown} of them.'
-  - '(checked in the paper) | {cards_hom} over {terms_hom} phenotype terms |'
-  - '| Adult heterozygous knockouts; MGI gene also found by IMPC | {cards_het} |'
+notes/CARD_REFERENCE.md:
+  - 'Of the {null_genes} genes on the cards that have a knockout in IMSR, {null_live_genes} have one as live mice.'
+  - 'covers {hom_findings_with_card} distinct IMPC gene–phenotype pairs after exclusions.'
+  - 'The data contain {cards} cards. Of these, {shown} are eligible for display.'
+  - 'found by IMPC | {cards_hom} over {terms_hom} phenotype terms |'
+  - '| Adult heterozygous knockouts, MGI gene also found by IMPC | {cards_het} |'
   - '| MGI gene from other kinds of mutant mice | {cards_wide} |'
   - '| MGI gene from MGI papers only | {cards_mgi} |'
   - "| Embryos, late adults or hemizygotes | {cards_any} |\n"

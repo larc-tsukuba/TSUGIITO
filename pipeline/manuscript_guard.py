@@ -191,6 +191,21 @@ def check_review(review, tree, meta):
                 "missing or incomplete review: " + item)
 
 
+def check_documentation(repo, commit, tag, review, tree, meta):
+    """Keep the original archive pinned. A documentation update needs a second full review."""
+    check_review(review, reviewed_tree(repo, tag), meta)
+    update = review.get("documentation")
+    require(update, "missing review for post-release documentation")
+    check_review(update, tree, meta)
+    require(git_bytes(repo, "rev-parse", tag + "^{commit}").decode().strip() == update["archive_commit"],
+            "documentation refers to a different archive")
+    paths = git_bytes(repo, "diff", "--no-renames", "--name-only", "-z", tag, commit).decode().split("\0")
+    allowed = {"CITATION.cff", "README.md", "notes/CARD_REFERENCE.md", "pipeline/config/page_counts.yaml",
+               "pipeline/page_counts.py", "pipeline/manuscript_guard.py", "tests/test_manuscript_guard.py"}
+    require(set(filter(None, paths)) <= allowed and "README.md" in paths,
+            "post-release changes outside the reviewed documentation files")
+
+
 def check(repo, commit, root=None, version=None, before_release=False):
     """Match the exact candidate to a committed review. No unpublished DOI is needed."""
     folder = Path(root or os.environ.get("TSUGIITO_MANUSCRIPTS", ROOT / "manuscript"))
@@ -201,16 +216,21 @@ def check(repo, commit, root=None, version=None, before_release=False):
     require((folder / path).is_file(), "missing release review: " + path)
     review = json.loads(git_bytes(folder, "show", "HEAD:./" + path))
     require(review == json.loads((folder / path).read_bytes()), "uncommitted release review")
-    check_review(review, reviewed_tree(repo, commit), meta)
+    tree = reviewed_tree(repo, commit)
     citation = git_bytes(repo, "show", commit + ":CITATION.cff").decode()
     require(citation.splitlines().count(f'version: "{version}"') == 1, "wrong citation version")
     original = review["citation_sha256"]
     if before_release or sha256(citation.encode()).hexdigest() == original:
+        check_review(review, tree, meta)
         require(sha256(citation.encode()).hexdigest() == original and
                 re.findall(r"(?m)^doi: (.*)$", citation) == [release_citation.CONCEPT],
                 "archive the reviewed citation with the concept DOI")
     else:
         tag = "refs/tags/" + version
+        if tree == review["tree_sha256"]:
+            check_review(review, tree, meta)
+        else:
+            check_documentation(repo, commit, tag, review, tree, meta)
         base = git_bytes(repo, "show", tag + ":CITATION.cff").decode()
         require(sha256(base.encode()).hexdigest() == original and reviewed_tree(repo, tag) == review["tree_sha256"],
                 "tag does not match the reviewed archive")
