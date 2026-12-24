@@ -67,7 +67,7 @@ def test_mismatch_stops_before_either_push_even_with_approval(tmp_path, monkeypa
         if command == "diff":
             return ""
         if command == "show" and args[0].endswith("CITATION.cff"):
-            return 'version: "2027.01"\ndate-released: 2027-01-01'
+            return 'version: "2027.01"\ndate-released: 2027-01-01\ndoi: 10.5281/zenodo.24732717'
         return "abc"
 
     def mismatch(*args, **kwargs):
@@ -77,3 +77,32 @@ def test_mismatch_stops_before_either_push_even_with_approval(tmp_path, monkeypa
     monkeypatch.setattr(publish_release.manuscript_guard, "check", mismatch)
     with pytest.raises(SystemExit, match="manuscript mismatch"):
         publish_release.main()
+
+
+def test_retry_syncs_only_the_existing_release(tmp_path, monkeypatch):
+    import json
+
+    version = "2027.01"
+    run = tmp_path / "runs" / version
+    run.mkdir(parents=True)
+    state = run / "state.json"
+    state.write_text(json.dumps({"done": {"commit": 1}, "published": "2027-01-02",
+                                 "new_impc": False, "stopped": False}))
+    args = ["publish_release.py", "--home", str(tmp_path), "--version", version]
+    monkeypatch.setattr(sys, "argv", args)
+    monkeypatch.setattr(publish_release, "check_identity", lambda repo: None)
+    monkeypatch.setattr(publish_release, "merge", lambda *args: pytest.fail("unexpected merge"))
+    calls = []
+
+    def finish(dev, pub, version, *args):
+        calls.append(version)
+        return "10.5281/zenodo.123456"
+
+    monkeypatch.setattr(publish_release.release_citation, "finish", finish)
+    publish_release.main()
+    assert not calls
+    args.append("--publish")
+    publish_release.main()
+    publish_release.main()
+    assert calls == [version]
+    assert json.loads(state.read_text())["version_doi"] == "10.5281/zenodo.123456"

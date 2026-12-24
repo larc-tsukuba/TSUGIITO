@@ -48,3 +48,16 @@ def test_the_released_table_holds_the_three_verdicts():
         verdicts.update(pathology_verdicts(FROZEN, zygosity, {}))
     assert set(verdicts.values()) == {"significant", "not_significant", "undecided"}
     assert len(verdicts) > 1000, "the released table should cover every finding that rests on untested calls"
+
+
+def test_pmid_requirement_separates_context_for_both_directions():
+    import phenotypes
+    from build import pmid_terms
+    original = {"G": {"T": set(), "U": {"24"}}, "H": {"T": set()}}
+    papers = pmid_terms(original)
+    assert papers == {"G": {"U": {"24"}}}
+    assert pmid_terms(original, cited=False) == {"G": {"T": set()}, "H": {"T": set()}}
+    assert phenotypes.supporting_reports("G", "T", papers, {"T": {"U"}}, lambda t: {t}, {}) == {
+        "opposite": [["U", "U", ["24"]]]
+    }
+    assert "T" in original["G"]

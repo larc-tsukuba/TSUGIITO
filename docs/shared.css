@@ -1,0 +1,599 @@
+/* Three colours in roughly 70 / 25 / 5: base = white panels on the peach page, main = charcoal and greys (text, borders, icons),
+   accent = orange, kept for the brand, the current selection and the underexplored gene. */
+:root { --bg: #FFEBD8; --panel: #ffffff; --fg: var(--ink); --accent: #ff8c00; --accent-dark: #d65f00; color-scheme: light; }
+html { font-size: 100%; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); }
+body { font-size: var(--text-small); }
+/* Three type sizes and three neutral inks for the search, results and reader. */
+:root {
+    --text-small: 1rem;
+    --text-body: 1.125rem;
+    --text-large: 1.375rem;
+    --ink: #222;
+    --secondary: #555;
+    --muted: #707070;
+    --ui-font: "Lato", "Arial", "Helvetica", sans-serif;
+}
+@media (max-width: 760px) {
+    :root { --text-small: 0.875rem; --text-body: 1rem; --text-large: 1.125rem; }
+}
+.hypothesis-page :where(button, input, select) { font-family: var(--ui-font); font-size: var(--text-small); }
+.hypothesis-page :where(input, select) { color: var(--ink); }
+.hypothesis-page :where(input)::placeholder { color: var(--muted); opacity: 1; }
+.hypothesis-page :where(h3, h4) { font-size: var(--text-body); }
+.hypothesis-page small { font-size: var(--text-small); }
+
+.wrap { max-width: 1500px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 40px; }
+.main-container { background: var(--panel); border-radius: 20px; min-width: 0; }
+.note { color: var(--secondary); font: var(--text-small) var(--ui-font); margin: 14px 4px 0; }
+.note a { color: inherit; }
+/* Research cards page, in the TSUMUGI house style: peach page, white rounded panels, Lato, orange accents. */
+body { background-color: #FFEBD8; }
+.hypothesis-page {
+    font-family: "Lato", "Arial", "Helvetica", sans-serif;
+    color: var(--ink);
+    padding: 28px 40px 50px;
+    line-height: 1.5;
+}
+.hypothesis-page .brand { font-weight: 700; letter-spacing: 0.04em; color: #ff8c00; text-decoration: none; }
+.hypothesis-page .brand:hover { text-decoration: none; opacity: 0.85; }
+/* The logo is as wide as the tagline below it: the drawn part of the logo (84.8% of its SVG box) spans the
+   longer tagline line, which is 23.5 em of the tagline size (Comfortaa 700); 27.7 = 23.5 / 0.848. */
+.hypothesis-page { --brand-text-size: var(--text-body); }
+.hypothesis-page .brand { display: block; width: min(100%, calc(var(--brand-text-size) * 27.7)); margin: 0 auto 8px; line-height: 0; }
+.hypothesis-page .brand img { display: block; width: 100%; height: auto; }
+.hypothesis-page .brand-expansion {
+    max-width: 66ch;
+    margin: 0 auto 24px;
+    color: var(--ink);
+    font: 700 var(--brand-text-size)/1.55 "Comfortaa", "Lato", sans-serif;
+    text-align: center;
+    text-wrap: balance;
+}
+.hypothesis-page .lead { color: var(--secondary); margin: 0 auto 1.2em; max-width: 60ch; }
+/* no gap when there is nothing to report */
+#gene-status:empty { display: none; }
+.hypothesis-page a { color: var(--ink); text-decoration: underline; text-decoration-color: #bbb; text-underline-offset: 2px; }
+.hypothesis-page a:hover { text-decoration-color: currentColor; }
+
+/* search form */
+.hypothesis-form {
+    display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end;
+    background: #f7f7f7; border: 1px solid #ddd; border-radius: 14px; padding: 16px 20px; margin: 0 0 1.4em;
+}
+.hypothesis-form label { display: flex; flex-direction: column; gap: 4px; font-size: var(--text-small); color: var(--secondary); min-width: 0; }
+.hypothesis-form select, .hypothesis-form input {
+    border: 2px solid #ccc; border-radius: 10px; padding: 8px 12px; background: #fff; font-size: var(--text-small); min-width: 12rem; max-width: 100%;
+}
+.hypothesis-form select { min-width: 20rem; }
+.hypothesis-form select:focus, .hypothesis-form input:focus { border-color: #ff8c00; outline: none; }
+.hypothesis-form button[type="submit"] {
+    border: 2px solid #333; background: #333; color: #fff; border-radius: 10px; padding: 9px 20px; font-weight: 700; cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.hypothesis-form button[type="submit"]:hover { background: #555; border-color: #555; }
+
+.hypothesis-page h2 { color: var(--ink); font-size: var(--text-large); margin: 0.4em 0 0.1em; }
+.hypothesis-page #status { color: var(--secondary); margin: 0 0 0.8em; }
+
+/* ranked list */
+.hypothesis-table { overflow-x: auto; background: #fff; border: 1px solid #ddd; border-radius: 14px; }
+.hypothesis-page table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.hypothesis-page th {
+    background: #f3f3f3; color: var(--ink); text-align: left; padding: 10px 8px; border-bottom: 2px solid #ccc; font-weight: 700; line-height: 1.25;
+}
+.hypothesis-page td { padding: 9px 8px; border-bottom: 2px solid #d0d0d0; vertical-align: middle; }
+.hypothesis-page tbody tr:last-child td { border-bottom: none; }
+.hypothesis-page th:first-child, .hypothesis-page td:first-child { padding-left: 14px; }
+.hypothesis-page td button.gene {
+    background: none; border: none; padding: 0; font: inherit; font-weight: 700; cursor: pointer;
+}
+.hypothesis-page tr.card-row { cursor: pointer; }
+.hypothesis-page tr.card-hover > td, .hypothesis-page td.shared-hover { background: #f3f7fb; }
+.hypothesis-page tr.card-row :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.hypothesis-page tbody tr.selected td { background: #f3f3f3; }
+.hypothesis-page tbody tr.selected td:first-child { box-shadow: inset 3px 0 0 #ff8c00; }
+.hypothesis-page td.relations .relation { display: flex; align-items: center; white-space: nowrap; margin: 1px 0; }
+.chip { display: inline-block; border-radius: 999px; padding: 2px 11px; font-size: var(--text-small); white-space: nowrap; }
+.chip.consistent { background: #333; color: #fff; }
+.chip.inconsistent { background: #eee; color: var(--secondary); }
+.chip.na { color: var(--muted); border: 1px solid #ddd; }
+.chip.broad { color: var(--secondary); border: 1px solid #bbb; }
+
+/* the card */
+.hypothesis-page article {
+    margin-top: 1.6em; background: #fff; border: 1px solid #ddd; border-radius: 16px; padding: 22px 26px 26px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+.hypothesis-page article:focus { outline: 2px solid #ccc; outline-offset: 2px; }
+.hypothesis-page ul.evidence { padding-left: 0; list-style: none; margin: 4px 0 0; }
+.hypothesis-page ul.evidence li { padding: 5px 0; border-bottom: 2px dashed #d0d0d0; }
+.hypothesis-page ul.evidence li:last-child { border-bottom: none; }
+.hypothesis-page ul.evidence .etype { color: var(--ink); font-weight: 700; margin-right: 6px; }
+.hypothesis-page ul.evidence li.counted .etype::before { content: "●"; color: var(--ink); margin-right: 6px; font-size: 0.7rem; vertical-align: 2px; }
+.hypothesis-page ul.evidence li.shown { color: var(--muted); }
+@media (max-width: 640px) {
+    .hypothesis-page { padding: 18px 16px 40px; }
+    .hypothesis-form select { min-width: 100%; }
+}
+
+/* pictogram card */
+.hypothesis-page td .glyph { vertical-align: middle; height: 24px; width: 40px; margin-right: 4px; }
+.hypothesis-page td .toplabel { vertical-align: middle; }
+.card-head { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 18px 36px; padding-bottom: 14px; border-bottom: 2px solid #ddd; }
+.gene-node { text-align: center; min-width: 72px; }
+.gene-node .gene-name { font-weight: 700; font-size: var(--text-body); margin-top: 4px; }
+.gene-node .gene-name a { color: inherit; }
+.gene-node .gene-links { font-size: var(--text-small); color: var(--muted); }
+.gene-node .gene-links a { color: var(--muted); }
+.card-head .times { font-size: var(--text-large); color: var(--ink); align-self: center; }
+.card-sec { padding: 12px 0 6px; border-bottom: 2px solid #d0d0d0; }
+.card-sec:last-of-type { border-bottom: none; }
+.card-sec h4 { color: var(--muted); font-weight: 700; text-transform: uppercase; font-size: var(--text-small); letter-spacing: 0.08em; margin: 0 0 8px; }
+.known-row { display: flex; gap: 14px; align-items: center; }
+.known-main { font-weight: 700; }
+.known-terms { color: var(--muted); font-size: var(--text-small); }
+.ev-chips { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.ev-chip { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font-size: var(--text-small); color: var(--ink); }
+.hypothesis-page td .ev-chip .glyph, .ev-chip .glyph { width: 44px; height: 27px; margin-right: 0; }
+.glyph-strip { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.glyph-tile { text-align: center; width: 96px; }
+.glyph-tile .glyph { display: block; margin: 0 auto; }
+.glyph-label { color: var(--secondary); font-size: var(--text-small); margin-top: 2px; line-height: 1.2; }
+.ev-group { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 10px; align-items: start; margin-top: 10px; }
+.ev-group:first-of-type { margin-top: 0; }
+.ev-group .glyph { width: 44px; height: 27px; margin-top: 1px; }
+.ev-type { font-weight: 700; color: var(--ink); }
+.hypothesis-page .topic-note { max-width: 12em; color: var(--secondary); font-size: var(--text-small); line-height: 1.35; margin-top: 4px; }
+.hypothesis-page td.topic-cell { font-size: var(--text-small); line-height: 1.35; }
+.hypothesis-page ul.ev-list { margin: 2px 0 0; padding-left: 1.2em; }
+.hypothesis-page ul.ev-list li { padding: 1px 0; overflow-wrap: anywhere; }
+.ev-more { margin-top: 4px; }
+.ev-more summary { cursor: pointer; color: var(--muted); font-size: var(--text-small); }
+.muted { color: var(--muted); }
+.small { font-size: var(--text-small); margin: 6px 0 0; }
+.finding-term { margin: 0; font-weight: 700; color: #d65f00; }
+.finding-id { margin: 2px 0 0; color: var(--muted); }
+.card-sec .known-term { color: #0072B2; font-weight: 700; }
+.card-sec ul.conditions { margin: 6px 0 0; }
+/* the kind of mouse under a published phenotype, close to the term it belongs to */
+.card-sec .ev-list ul.conditions { margin: 2px 0 0; }
+.card-sec .reports-side { margin: 10px 0 2px; font-weight: 600; color: var(--secondary); }
+.card-sec .ev-notes { margin: 2px 0 6px; padding-left: 14px; list-style: none; color: var(--secondary); font-size: var(--text-small); }
+.card-sec .ev-notes li { margin: 1px 0; }
+.card-sec .ev-notes li::before { content: "\2013\00a0"; color: var(--muted); }
+.card-sec .reports-side:first-of-type { margin-top: 0; }
+.strain-scroll { overflow-x: auto; margin: 0 0 6px; }
+.strain-table { width: 100%; border-collapse: collapse; font-size: var(--text-small); }
+/* fixed columns, so that the tables of the two genes line up */
+.strain-table { table-layout: fixed; }
+.strain-table th:nth-child(1) { width: 46%; }
+.strain-table th:nth-child(2) { width: 35%; }
+.strain-table th:nth-child(3) { width: 19%; white-space: normal; }
+.strain-table .strain-meta { color: var(--muted); font-size: var(--text-small); }
+.strain-table tr.strain-kind-row td { padding-top: 8px; border-bottom: 1px solid #ddd; }
+.strain-table th { text-align: left; color: var(--muted); font-weight: 600; padding: 2px 8px 4px 0; border-bottom: 1px solid #ccc; white-space: nowrap; }
+.strain-table td { padding: 3px 8px 3px 0; vertical-align: top; border-bottom: 1px solid #eee; }
+.strain-gene-head { font-weight: 700; font-size: var(--text-body); margin: 12px 0 4px; text-align: center; }
+.strain-none { margin: 0 0 6px; font-size: var(--text-small); color: var(--muted); }
+.strain-source { margin: 8px 0 4px; font-size: var(--card-small); font-weight: 600; }
+.strain-stock > div + div { margin-top: 6px; }
+.strain-more { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
+.strain-more::before { content: "\25B6  "; }
+.strain-more[aria-expanded="true"]::before { content: "\25BC  "; }
+.strain-more:hover { text-decoration: underline; }
+.strain-table [hidden] { display: none; }
+.impc-order-centre, .impc-order-match { font-size: var(--card-small); color: var(--secondary); }
+.impc-order-match { color: #0072B2; font-weight: 600; }
+.strain-unknown .strain-symbol, .strain-unknown .impc-order-match { color: #d65f00; }
+.strain-known .strain-symbol { color: #0072B2; }
+.strain-table td.strain-kind { color: var(--secondary); font-weight: 600; }
+/* Two-column card: full-width sections have centred headings; the two genes' sections sit side by side, the
+   underexplored gene on the left and the MGI gene on the right as in the head. The layout follows the width of
+   the card itself, which the reader can resize, so a narrow card stacks the columns. */
+.hypothesis-page article { container: card / inline-size; }
+.support > .muted { text-align: center; margin: 0 0 .6em; }
+.card-sec.sec-full > h4 { text-align: center; }
+.card-sec h4 .sec-gene.unknown { color: #d65f00; }
+.card-sec h4 .sec-gene.known { color: #0072B2; }
+.card-pair { border-bottom: 2px solid #d0d0d0; }
+.card-pair > .card-sec { border-bottom: none; }
+.card-pair > .card-sec + .card-sec { border-top: 1px dashed #d0d0d0; }
+.impc-order summary, .cited-stocks summary { cursor: pointer; }
+.cited-stocks { font-size: var(--card-small); overflow-wrap: anywhere; }
+.cited-stocks .exact-stock { padding: 4px 0; border-top: 1px solid #ddd; }
+.exact-strain { display: block; color: var(--secondary); }
+.strain-pair { border-bottom: none; }
+.strain-pair > .strain-column + .strain-column { margin-top: 12px; }
+/* as wide as its widest line and centred under the heading, so that the text is not left of the heading's centre;
+   at most 46em, in em so that it keeps its share of the card whatever the card's text size */
+.link-body { width: fit-content; max-width: min(100%, 46em); margin: 0 auto; }
+.hypothesis-page article .gene-unknown { color: #d65f00; }
+.hypothesis-page article .gene-known { color: #0072B2; }
+.more-pmids { border: none; background: none; padding: 0; font: inherit; color: inherit; text-decoration: underline;
+    text-decoration-color: #bbb; text-underline-offset: 2px; cursor: pointer; }
+.link-body .ev-group { grid-template-columns: 72px minmax(0, 1fr); column-gap: 14px; }
+.link-body .ev-group .glyph { width: 72px; height: 44px; margin-top: 0; }
+/* an identifier (R-HSA-9976102, PMID 26278622) is not broken across lines */
+.hypothesis-page .link-body ul.ev-list li a, .link-body a { white-space: nowrap; }
+@container card (min-width: 700px) {
+    .card-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; }
+    .card-pair > .card-sec + .card-sec, .strain-pair > .strain-column + .strain-column {
+        border-top: none; margin-top: 0; border-left: 1px dashed #d0d0d0; padding-left: 20px; margin-left: -20px;
+    }
+    /* the left column is inset by as much as the right one is from the rule between them */
+    .card-pair > .card-sec:first-child { padding-left: 20px; padding-right: 20px; }
+    /* the crosses are text read from the left, so they take the same inset as the left column */
+    .card-sec.sec-crosses { padding-left: 20px; padding-right: 20px; }
+    /* the two gene badges stand over the centres of the two columns below */
+    .hypothesis-page .card-head, .hypothesis-page .card-float .card-head {
+        display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); column-gap: 0;
+        justify-items: center; padding-left: 0; padding-right: 0;
+    }
+}
+.strain-table td.strain-allele, .strain-table td.strain-stock { overflow-wrap: anywhere; }
+.strain-table .strain-states { color: var(--muted); font-size: var(--text-small); }
+.strain-table td.strain-papers { text-align: right; }
+.strain-table th:nth-child(3) { text-align: right; }
+.strain-table .strain-cited { color: #0072B2; font-size: var(--text-small); font-weight: 600; }
+.strain-table .strain-meta summary { cursor: pointer; }
+.strain-table .strain-cited a { color: inherit; display: inline-block; max-width: 100%; }
+.strain-table tr.strain-note td { color: var(--muted); border-bottom: none; }
+.strain-read { color: var(--muted); font-size: var(--text-small); margin: 6px 0 12px; }
+/* fixed columns, so that the lines that fold open line up with those above them */
+.cre-table { width: 100%; border-collapse: collapse; font-size: var(--text-small); table-layout: fixed; }
+.cre-table th:nth-child(1), .cre-table td:nth-child(1) { width: 20%; }
+.cre-table th:nth-child(2), .cre-table td:nth-child(2) { width: 18%; }
+.cre-table th:nth-child(3), .cre-table td:nth-child(3) { width: 22%; }
+.cre-table th:nth-child(4), .cre-table td:nth-child(4) { width: 20%; }
+.cre-table th:nth-child(5), .cre-table td:nth-child(5) { width: 20%; }
+.cre-table .cre-states { color: var(--muted); font-size: var(--text-small); }
+.cre-table .cre-next { margin-top: 4px; }
+.cre-table td { text-align: left; overflow-wrap: anywhere; }
+.cre-table th { text-align: left; color: var(--muted); font-weight: 600; padding: 2px 10px 4px 0; border-bottom: 1px solid #ccc; }
+.cre-table td { padding: 4px 10px 4px 0; vertical-align: top; border-bottom: 1px solid #eee; }
+.cre-table th:last-child, .cre-table td:last-child { padding-right: 0; }
+.cre-table .cre-allele > :is(a, span) { font-weight: 700; }
+.cre-table .cre-meta { color: var(--muted); font-size: var(--text-small); }
+.cre-table td.cre-papers .cre-meta { display: block; }
+.cre-paper { margin-top: 3px; }
+.cre-papers summary { cursor: pointer; color: var(--secondary); margin-top: 4px; }
+.cre-more { margin: 6px 0 0; }
+.cre-note { color: var(--muted); font-size: var(--text-small); margin: 8px 0 0; }
+.design-cross { margin: 14px 0 6px; }
+/* the mice to order in a cross, in the colours of the two genes; the Cre line belongs to neither */
+.design-example, .design-cre { font-weight: 700; color: var(--ink); }
+.design-example.unknown { color: #d65f00; }
+.design-example.known { color: #0072B2; }
+.hypothesis-page .design-example a, .hypothesis-page .design-cre a { color: inherit; }
+.design-cross:first-of-type { margin-top: 0; }
+.design-number { color: var(--muted); }
+.design-mouse { white-space: nowrap; }
+#card sup, #gene-card sup { font-size: inherit; line-height: 0; vertical-align: 0.32em; }
+/* Keep italic gene symbols clear of their suffixes without inserting a space in the text. */
+.hypothesis-page sup.gene-suffix { margin-inline-start: 0.26em; }
+/* A border on the whole link spans the gap between the two text runs. */
+.hypothesis-page a:has(sup.gene-suffix) { text-decoration: none; border-bottom: 0.08em solid #bbb; }
+.hypothesis-page a:has(sup.gene-suffix):hover { border-bottom-color: currentColor; }
+.card-missing { margin: 16px 18px; color: var(--secondary); }
+.design-mouse-missing { text-decoration: underline dotted; }
+.design-outcomes-fold { margin: 0 0 4px; padding-left: 20px; }
+.design-outcomes-fold > summary { cursor: pointer; color: var(--muted); font-size: var(--text-small); }
+.design-outcomes { margin: 4px 0; padding-left: 0; list-style: none; }
+.design-outcomes li { display: flex; gap: 10px; align-items: baseline; margin: 6px 0; }
+.design-sign { flex: none; width: 1.3em; text-align: center; color: var(--secondary); font-size: var(--text-body); }
+.design-body { display: flex; flex-direction: column; }
+.design-result { font-weight: 700; }
+.design-reading { color: var(--secondary); font-size: var(--text-small); }
+.provenance { margin-top: 14px; border-top: 2px solid #d0d0d0; padding-top: 8px; }
+.provenance summary { cursor: pointer; color: var(--ink); font-weight: 700; }
+.provenance h5 { margin: 10px 0 2px; color: var(--secondary); font-size: var(--text-small); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* picker with pictograms */
+.hypothesis-form { flex-direction: column; align-items: stretch; gap: 12px; }
+.form-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.form-label { font-size: var(--text-small); color: var(--secondary); min-width: 5.5rem; }
+.gene-label { font-size: var(--text-small); color: var(--secondary); margin-left: auto; }
+.hypothesis-form input[type="search"] { min-width: 14rem; }
+.level-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.level-tab { border: 2px solid #ccc; background: #fff; color: var(--ink); border-radius: 10px; padding: 7px 16px; cursor: pointer; font-weight: 700; }
+.level-tab:hover { background: #f3f3f3; border-color: #999; }
+.level-tab.selected { background: #fff; border-color: #ff8c00; color: #d65f00; }
+/* one path through the three levels, in the names the grid shows */
+.level-example { margin: 4px 0 6px; color: var(--muted); font-size: var(--text-small); text-align: center; }
+.picker { display: grid; gap: 10px; max-height: 44vh; overflow: auto; padding: 4px 2px; }
+.picker-group { background: #fff; border: 1px solid #e2e2e2; border-radius: 12px; padding: 8px 12px 10px; }
+.picker-head { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: var(--text-small); color: var(--ink); font-weight: 700; }
+.picker-items { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.picker-item {
+    display: inline-flex; align-items: center; gap: 6px; border: 1px solid #ccc; background: #fff; color: var(--ink); font-weight: 400;
+    border-radius: 999px; padding: 4px 10px 4px 12px; cursor: pointer; font-size: var(--text-small); text-align: left;
+}
+.picker-item:hover { background: #f3f3f3; border-color: #999; }
+.picker-item.selected { background: #fff; border-color: #ff8c00; box-shadow: 0 0 0 1px #ff8c00; color: #d65f00; font-weight: 700; }
+.picker-count { font-size: var(--text-small); color: var(--muted); background: #f6f6f6; border-radius: 999px; padding: 1px 7px; }
+.picker-item.selected .picker-count { color: #d65f00; }
+/* with a gene chosen, the phenotypes of the gene: use the muted ink for items without a match */
+.picker-item.empty { color: var(--muted); }
+.picker-split { display: block; margin-top: 3px; font-size: var(--text-small); font-weight: 400; line-height: 1.3; color: var(--muted); }
+.picker-split > span { white-space: nowrap; }
+.picker-split .split-unknown { color: #d65f00; }
+.picker-split .split-known { color: #0072B2; }
+.clear-selection { padding: 6px 12px; border: 2px solid #ccc; border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.clear-selection:hover { border-color: #999; }
+.clear-selection[hidden] { display: none; }
+.search-suggestions .kind { color: var(--muted); font-size: var(--text-small); font-weight: 400; margin-left: 8px; }
+.picker.level-top .picker-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.picker.level-top .picker-item { flex-direction: column; border-radius: 12px; padding: 10px 8px 8px; justify-content: center; text-align: center; }
+.picker-name { min-width: 0; overflow-wrap: break-word; }
+.picker.level-top .picker-name { font-size: var(--text-small); line-height: 1.2; }
+
+/* narrow screens */
+.hypothesis-page { min-width: 0; max-width: 100%; overflow-wrap: break-word; }
+.picker-item { max-width: 100%; }
+.picker-item .picker-name { flex: 1 1 auto; }
+@media (max-width: 640px) {
+    .form-row input { flex: 1 1 10rem; min-width: 0; }
+    .gene-label { margin-left: 0; }
+    .picker { max-height: 50vh; }
+    .picker.level-top .picker-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+/* centred layout: header, form, titles and lists; tables and card text stay left-aligned for reading */
+.hypothesis-page .lead, .hypothesis-page h2, .hypothesis-page #status, .note { text-align: center; }
+.form-row, .level-tabs, .picker-items, .picker-head { justify-content: center; }
+.form-label { min-width: 0; }
+.gene-label { margin-left: 0; }
+.picker-group { text-align: center; }
+/* intermediate and term levels: a grid of at most four aligned columns (fewer on narrow screens), name left and count right */
+.picker:not(.level-top) .picker-items {
+    display: grid; gap: 6px 8px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(220px, calc((100% - 3 * 8px) / 4))), 1fr));
+}
+.picker:not(.level-top) .picker-item { display: flex; width: 100%; border-radius: 10px; text-align: left; }
+.picker:not(.level-top) .picker-count { flex: none; margin-left: auto; }
+/* the filter hides items with the hidden attribute, which the display rules above would otherwise override */
+.picker-item[hidden], .picker:not(.level-top) .picker-item[hidden] { display: none; }
+#entry-modes { margin: 0 0 18px; }
+#gene-mode { font-size: var(--text-body); }
+.hypothesis-page .heading-help {
+    display: inline-grid;
+    place-items: center;
+    width: 1.15em;
+    height: 1.15em;
+    margin-inline-start: 0.35em;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: var(--text-small);
+    line-height: 1;
+    text-decoration: none;
+    vertical-align: super;
+}
+.hypothesis-page .heading-help:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+#gene-results .status-note { color: var(--muted); font-size: var(--text-small); }
+/* Draw separators above rows so a cell spanning the last row never doubles the bottom edge. */
+#gene-results .hypothesis-table { margin-bottom: 1rem; border-bottom: 2px solid #d0d0d0; }
+#gene-results .hypothesis-table td { border-bottom: 0; }
+#gene-results .hypothesis-table tbody tr + tr > td { border-top: 2px solid #d0d0d0; }
+.hypothesis-page .reports summary { cursor: pointer; color: var(--ink); text-decoration: underline; text-decoration-color: #bbb; text-underline-offset: 2px; }
+.hypothesis-page .reports summary:hover { color: #d65f00; text-decoration-color: currentColor; }
+#gene-results .reports ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
+#gene-results .reports li { margin-bottom: 0.25rem; }
+#gene-results .reports .reports-side { margin-top: 0.4rem; font-weight: 600; }
+#gene-results .reports { font-size: inherit; }
+.conditions { list-style: none; margin: 0; padding: 0; font-size: var(--text-small); color: var(--ink); }
+.conditions li + li { margin-top: 4px; }
+#gene-results td .conditions { font-size: inherit; }
+#gene-results td .ev-chip { font-size: inherit; white-space: normal; }
+#gene-results td .ev-chip .glyph { flex: none; width: 64px; height: 39px; }
+#gene-results td .conditions li { min-width: 13ch; }
+.gene-entries { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 0 0 20px; }
+.gene-entry { padding: 10px 16px; border: 2px solid #ccc; border-radius: 12px; background: #fff; color: var(--secondary); font: inherit; max-width: 100%; }
+button.gene-entry { color: var(--ink); cursor: pointer; }
+.gene-entry.unknown-entry { border-color: #d65f00; }
+.gene-entry.known-entry { border-color: #0072B2; }
+.role-heading { margin: 32px 0 8px; }
+#gene-results td.topic-cell { min-width: 12em; }
+#gene-results .topic-cell summary { width: fit-content; cursor: pointer; font-weight: 700; white-space: nowrap; }
+#gene-results .topic-cell summary:hover { color: #d65f00; }
+.gene-entry small { display: block; color: var(--muted); }
+#gene-results .known-gene-cards .known-symbol,
+#gene-results .known-gene-cards .phenotype-cell { color: #0072B2; font-weight: 700; }
+#gene-results .known-gene-cards th:nth-child(5),
+#gene-results .unknown-gene-cards th:nth-child(5) { min-width: 7em; }
+#gene-results .unknown-gene-cards .unknown-symbol,
+#gene-results .unknown-gene-cards .phenotype-cell { color: #d65f00; font-weight: 700; }
+/* the paper shares in the size of the other columns, coloured by the role of the gene they count */
+#gene-results .top-levels, .research-topics { list-style: none; margin: 0; padding: 0; }
+.research-topics li + li { margin-top: 4px; }
+.research-topics .topic-papers { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.research-topics .pubmed-note, .topic-total-block .pubmed-note { display: block; color: var(--secondary); font-size: var(--text-small); font-weight: 400; }
+.topic-total-block { margin-bottom: 2px; }
+.pubmed-note a { white-space: nowrap; }
+#gene-results td.unknown-papers a.pubmed-count, #results td.unknown-papers a.pubmed-count { color: #d65f00; }
+#gene-results td.known-papers a.pubmed-count, #results td.known-papers a.pubmed-count { color: #0072B2; }
+#gene-results td.unknown-papers .topic-papers { color: #d65f00; }
+#gene-results td.known-papers .topic-papers { color: #0072B2; }
+#gene-results .top-levels li { display: flex; align-items: center; gap: 6px; }
+#gene-results .top-levels li + li { margin-top: 4px; }
+#gene-results .top-levels .organ-icon { flex: none; }
+#gene-results .known-gene-cards button.gene { color: #d65f00; }
+#gene-results .unknown-gene-cards button.gene { color: #0072B2; }
+.gene-box { position: relative; min-width: 0; }
+#gene-search button[type="submit"] {
+    display: flex; align-items: center; justify-content: center; gap: 8px; font-size: var(--text-body);
+}
+.search-suggestions { position: absolute; z-index: 50; top: calc(100% + 6px); left: 0; right: 0; margin: 0; padding: 6px; list-style: none; max-height: 420px; overflow-y: auto; background: #fff; border: 1px solid #ccc; border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16); text-align: left; }
+.search-suggestions[hidden] { display: none; }
+.search-suggestions li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 18px; padding: 9px 12px; border-radius: 8px; cursor: pointer; color: var(--ink); }
+.search-suggestions li[aria-selected="true"], .search-suggestions li[role="option"]:hover { background: #fff1e3; }
+.search-suggestions strong { font-size: var(--text-body); }
+.search-suggestions .counts { font-size: var(--text-small); display: flex; flex-wrap: wrap; gap: 2px 16px; }
+.search-suggestions .counts > span::before { content: "●"; margin-right: 5px; }
+.search-suggestions .as-unknown { color: #d65f00; }
+.search-suggestions .as-known { color: #0072B2; }
+.search-suggestions .counts > .plain { color: var(--secondary); }
+.search-suggestions .counts > .plain::before { content: none; }
+@media (max-width: 640px) { .hypothesis-page article.card-float { --card-inset: 14px; padding-bottom: 18px; } }
+.more-cards { padding: 8px 12px; border: 2px solid #ccc; border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.more-cards:hover { border-color: #ff8c00; color: #d65f00; }
+td.more-cell { text-align: center; }
+.less-tested { max-width: 780px; margin: 0 auto 24px; text-align: center; }
+.less-tested label { cursor: pointer; }
+.variant-filter { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:7px 10px; margin:0 auto 8px; font-size: var(--text-small); }
+.variant-filter select { padding:6px 28px 6px 10px; max-width:100%; border:1px solid #aabac7; border-radius:6px; background-color:white; color: var(--secondary); font:inherit; }
+.variant-filter select:focus-visible { outline:2px solid #276c9b; outline-offset:2px; }
+.variant-tag { display:block; font-size: var(--text-small); line-height:1.35; font-weight:500; color:var(--secondary); margin-top:4px; white-space:normal; }
+th a { color: inherit; }
+.other-reports { color: var(--ink); font-size: inherit; }
+.wide-note { color: var(--muted); font-size: var(--text-small); }
+.gene-results-column { min-width: 0; }
+#gene-results button.gene { display: inline-block; margin: 2px 8px 2px 0; font-weight: 700; }
+/* phenotype view: laid out like the gene view's table of the IMPC gene, the IMPC gene in orange and the linked
+   MGI gene in blue, as in the logo; separators above rows so a spanning cell never doubles the bottom edge */
+#results td { border-bottom: 0; }
+#results tbody tr + tr > td { border-top: 2px solid #d0d0d0; }
+#results td.unknown-symbol, #results td.phenotype-cell { color: #d65f00; font-weight: 700; }
+#results td.known-gene button.gene { display: inline-block; margin: 2px 8px 2px 0; color: #0072B2; font-weight: 700; }
+#results td.topic-cell { min-width: 12em; }
+#results td.unknown-papers .topic-papers { color: #d65f00; }
+#results td.known-papers .topic-papers { color: #0072B2; }
+#results td .ev-chip { font-size: inherit; white-space: normal; }
+#results td .ev-chip .glyph { flex: none; width: 64px; height: 39px; }
+#results th:nth-child(5) { min-width: 7em; }
+.hypothesis-table { container-type: inline-size; }
+/* Keep the card outside the scrolling table so its position is relative to the viewport. */
+.hypothesis-page article.card-float {
+    position: fixed; z-index: 45; box-sizing: border-box; margin: 0; padding-top: 0;
+    padding-inline: var(--card-inset, 26px);
+    overscroll-behavior: contain; scroll-padding-top: 58px;
+    overflow: auto; box-shadow: 0 12px 34px rgba(0, 0, 0, 0.24);
+    /* the reader can drag the corner to any size; the size chosen is kept for the next card */
+    resize: both; min-width: 260px; min-height: 140px; max-width: 96vw;
+}
+/* Keep the controls inside the card when it scrolls, moves or changes size. */
+.card-float .card-controls {
+    position: sticky; top: 0; z-index: 2; height: 58px;
+    margin-inline: calc(-1 * var(--card-inset, 26px));
+    background: #fff; border-bottom: 1px solid #eee; margin-bottom: 12px;
+    cursor: grab; touch-action: none;
+}
+.card-resize-top {
+    position: absolute; top: 0; right: 0; width: 22px; height: 22px;
+    cursor: nesw-resize; touch-action: none; color: var(--muted);
+}
+.card-resize-top::before {
+    content: ""; position: absolute; top: 3px; right: 3px; width: 14px; height: 14px;
+    background: repeating-linear-gradient(45deg, currentColor 0 1.5px, transparent 1.5px 4px);
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.card-resize-top:hover, .card-resize-top:focus-visible { color: var(--accent-dark); }
+.card-resize-top:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.hypothesis-page .card-float .card-close {
+    display: flex; align-items: center; justify-content: center; position: absolute; top: 12px; right: 24px; z-index: 1;
+    width: 34px; height: 34px; padding: 0; border: 1px solid #ddd; border-radius: 50%; background: #fff; color: var(--secondary);
+    font: 400 var(--card-body)/1 var(--ui-font); cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.hypothesis-page .card-float .card-close:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.hypothesis-page .card-float .card-close:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+.card-float .card-controls:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: -2px; }
+.card-float.dragging .card-controls { cursor: grabbing; }
+.hypothesis-page .card-float.dragging { user-select: none; }
+.hypothesis-page .card-float .card-pin {
+    display: flex; align-items: center; justify-content: center; position: absolute; top: 12px; left: 12px; z-index: 1;
+    width: 34px; height: 34px; padding: 0; border: 1px solid #ddd; border-radius: 50%; background: #fff; color: var(--secondary);
+    cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.hypothesis-page .card-float .card-pin svg { width: 20px; height: 20px; fill: currentColor; }
+.hypothesis-page .card-float .card-pin:hover { border-color: var(--accent); color: var(--accent-dark); }
+.hypothesis-page .card-float .card-pin[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.hypothesis-page .card-float .card-pin:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+/* on a phone the card fills the screen and stays put: it is not moved or resized, and the × closes it */
+.hypothesis-page article.card-float.card-sheet, .hypothesis-page #gene-card.card-float.card-sheet {
+    position: fixed; margin: 0; width: auto; height: auto; min-width: 0; min-height: 0; max-width: none; resize: none;
+    inset: max(8px, env(safe-area-inset-top, 0px)) max(8px, env(safe-area-inset-right, 0px))
+        max(8px, env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
+}
+.card-sheet .card-controls { cursor: default; touch-action: auto; }
+.card-sheet .card-resize-top { display: none; }
+/* the page behind does not scroll while the card is open, so that a swipe scrolls the card */
+body:has(article.card-sheet) { overflow: hidden; }
+/* the list of pinned cards, kept in the corner of the window like a list of things to come back to */
+#pin-tray { position: fixed; right: 20px; bottom: 20px; z-index: 40; font-family: "Lato", "Arial", sans-serif; }
+#pin-tray-toggle {
+    display: flex; align-items: center; gap: 6px; padding: 8px 14px; border: 2px solid #ccc; border-radius: 999px;
+    background: #fff; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+}
+#pin-tray-toggle:hover, #pin-tray-toggle[aria-expanded="true"] { border-color: var(--accent); color: var(--accent-dark); }
+#pin-tray-toggle svg { width: 18px; height: 18px; fill: currentColor; }
+#pin-panel {
+    position: absolute; right: 0; bottom: calc(100% + 8px); width: min(340px, 90vw); max-height: 60vh; overflow: auto;
+    box-sizing: border-box; padding: 10px 12px; border: 1px solid #ddd; border-radius: 14px; background: #fff;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.24);
+}
+#pin-panel h2 { margin: 2px 4px 8px; color: var(--muted); font-size: var(--text-small); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+#pin-list { list-style: none; margin: 0; padding: 0; }
+#pin-list li { display: flex; align-items: flex-start; gap: 6px; padding: 6px 0; border-bottom: 2px dashed #d0d0d0; }
+#pin-list li:last-child { border-bottom: none; }
+#pin-list .pin-open { flex: 1; min-width: 0; padding: 4px; border: none; border-radius: 8px; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+#pin-list .pin-open:hover { background: #fff3e6; }
+#pin-list .pin-pair { display: block; font-weight: 700; }
+#pin-list .pin-pair .unknown { color: #d65f00; }
+#pin-list .pin-pair .known { color: #0072B2; }
+#pin-list .pin-term { display: block; color: var(--muted); font-size: var(--text-small); }
+#pin-list .pin-status { display: block; color: #d65f00; font-size: var(--text-small); }
+#pin-list .pin-remove {
+    flex: none; width: 26px; height: 26px; margin-top: 4px; padding: 0; border: 1px solid #ddd; border-radius: 50%;
+    background: #fff; color: var(--secondary); font: 400 var(--text-body)/1 var(--ui-font); cursor: pointer;
+}
+#pin-list .pin-remove:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+/* The gene pair titles the card above regular and bold text. */
+.hypothesis-page article { --card-ink: var(--ink); --card-grey: var(--secondary);
+    --text-body:1.125rem; --text-small:var(--text-body); --text-large:1.25rem;
+    --card-body:var(--text-body); --card-small:var(--text-body); font-size:var(--card-body);
+    overflow-wrap:anywhere; }
+.hypothesis-page article .card-sec, .hypothesis-page article .ev-type, .hypothesis-page article ul.ev-list li,
+.hypothesis-page article .conditions, .hypothesis-page article .conditions li, .hypothesis-page article .finding-term,
+.hypothesis-page article .known-term, .hypothesis-page article .reports-side, .hypothesis-page article .strain-table,
+.hypothesis-page article .strain-table td, .hypothesis-page article .strain-gene-head,
+.hypothesis-page article .strain-table td.strain-kind, .hypothesis-page article .design-cross,
+.hypothesis-page article .design-number, .hypothesis-page article .design-sign, .hypothesis-page article .design-result,
+.hypothesis-page article .card-head .times,
+.hypothesis-page article .other-reports { font-size: var(--card-body); }
+/* Section headings use the emphasis size. */
+.hypothesis-page article section.card-sec h4 { font-size: var(--text-large); }
+/* The gene names form the title. */
+.hypothesis-page article .gene-node .gene-name { font-size:1.5rem; }
+.hypothesis-page article .card-sec, .hypothesis-page article .ev-type, .hypothesis-page article .conditions li,
+.hypothesis-page article .reports-side, .hypothesis-page article .strain-table td,
+.hypothesis-page article .strain-table td.strain-kind, .hypothesis-page article .design-cross,
+.hypothesis-page article .design-number, .hypothesis-page article .design-sign,
+.hypothesis-page article .design-result, .hypothesis-page article .card-head .times { color: var(--card-ink); }
+.hypothesis-page article .reports-side, .hypothesis-page article .strain-table td.strain-kind,
+.hypothesis-page article .strain-table th, .hypothesis-page article .card-sec h4 { font-weight: 700; }
+.hypothesis-page article .card-sec h4, .hypothesis-page article .gene-node .gene-links,
+.hypothesis-page article .strain-table th, .hypothesis-page article .strain-table .strain-meta,
+.hypothesis-page article .strain-table .strain-states, .hypothesis-page article .strain-table tr.strain-note td,
+.hypothesis-page article .strain-none,
+.hypothesis-page article .ev-more summary, .hypothesis-page article .design-outcomes-fold > summary,
+.hypothesis-page article .design-reading, .hypothesis-page article .muted, .hypothesis-page article .small,
+.hypothesis-page article .wide-note, .hypothesis-page article .card-sec .ev-notes,
+.hypothesis-page article .card-sec .ev-notes li, .hypothesis-page article .card-sec .ev-notes li::before {
+    color: var(--card-grey); font-size: var(--card-small);
+}
+.hypothesis-page article .card-sec .ev-notes li::before { font-size: inherit; }
+.hypothesis-page article a[href] { color:var(--ink); }
+.hypothesis-page article .design-example a[href] { color:inherit; }
+/* the headings of the two columns are centred over their column, as the full-width headings are over the card */
+.hypothesis-page article .card-pair > .card-sec > h4 { text-align: center; }
+/* Keep the stock, driver and genetic background in regular text. */
+.hypothesis-page article :is(strong, b, .ev-type, .known-main, .known-term, .finding-term,
+    .reports-side, .strain-gene-head, .strain-source, .impc-order-match, .strain-cited,
+    .design-result, .design-example, .design-cre, .provenance summary, .provenance h5,
+    .cre-allele > a, .cre-allele > span, .strain-table td.strain-kind, .strain-table th, .cre-table th) {
+    font-size:var(--text-large); font-weight:700;
+}
+.hypothesis-page article :is(.strain-table,.cre-table) :is(td,th) { overflow-wrap:anywhere; white-space:normal; }
+.hypothesis-page article .strain-allele > strong { line-height:1.65; }
+.hypothesis-page article .heading-help, .hypothesis-page article sub { font-size:inherit; }

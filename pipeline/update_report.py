@@ -59,7 +59,7 @@ def author_report(version, result, monitor, state, fetched, page, moved, outside
     else:
         lines += ["データ品質の停止条件には該当しなかった。", ""]
     if state.get("new_impc"):
-        lines += [f"IMPCが新しいリリース（{state['impc']}）になった。公開の前に、著者の確認が要る。Notesの「Findings we tested ourselves」にある"
+        lines += [f"IMPCが新しいリリース（{state['impc']}）になった。公開の前に、著者の確認が要る。Notesの「Gross pathology records we reanalysed」にある"
                   "カード数は計算し直せないので、文章の見直しも要る。", ""]
     lines += ["## カード", "", f"{old:,}枚から{new:,}枚になった。新しいカードは{result['new_cards']:,}枚、消えたカードは{result['vanished']:,}枚"
               f"（{result['vanished_pct']}%）、スコアが変わったカードは{result['changed_scores']:,}枚。共通のカードのスコアの順位相関は"

@@ -1,6 +1,8 @@
-"""Block publication unless the exact candidate matches the latest manuscript's Online Resource 1.
+"""Verify reviewed Web releases before publication and designated manuscripts before submission.
 
 Read only committed Git objects and the checksummed study archive. Never run code from either.
+The study release is the archive inside Online Resource 1 or, when that cites Zenodo instead, the public commit
+named in its release.json, read from the public clone. A commit ID fixes every file of that commit.
 """
 import argparse
 from hashlib import sha256
@@ -13,6 +15,8 @@ import subprocess
 import tarfile
 import urllib.request
 import zipfile
+
+import release_citation
 
 SCORER = "src/tsugiito/hypothesis_builder.py"
 INPUTS = "pipeline/data_manifest.tsv"
@@ -33,7 +37,7 @@ def latest(root):
     return max(versions, key=lambda p: tuple(map(int, p.name.split("_"))))
 
 
-def study(folder):
+def study(folder, repo):
     checks = {name: digest for digest, name in
               (line.split("  ", 1) for line in (folder / "package.sha256").read_text().splitlines())}
 
@@ -47,13 +51,31 @@ def study(folder):
     with zipfile.ZipFile(io.BytesIO(data)) as bundle:
         expected = json.loads(bundle.read("expected_snapshot.json"))
         version = expected["release"]
-        with bundle.open(f"release-{version}.tar.gz") as raw:
-            reference, meta = fingerprint(raw, f"tsugiito-{version}/")
+        archive = f"release-{version}.tar.gz"
+        if archive in bundle.namelist():
+            with bundle.open(archive) as raw:
+                reference, meta = fingerprint(raw, f"tsugiito-{version}/")
+        else:
+            reference, meta = cited_release(json.loads(bundle.read("release.json")), version, text, repo)
     require(meta["version"] == version, "wrong archive in Online Resource 1")
     counts = (meta["stored"], expected["default_cards"], expected["all_cards"])
     require(counts[1:] == (meta["default"], meta["all"]), "Study counts disagree with the archive")
     check_statements(text, meta)
     return reference, meta
+
+
+def cited_release(record, version, text, repo):
+    """Read the study release from the commit that Online Resource 1 records beside the Zenodo version DOI."""
+    require(record["data_version"] == version, "release.json names another data version")
+    require(re.fullmatch(r"10\.5281/zenodo\.\d+", record["doi"]), "release.json has no Zenodo version DOI")
+    require(re.search(re.escape("https://doi.org/" + record["doi"]) + r"(?!\d)", text),
+            "the manuscript does not cite the DOI in release.json")
+    # a branch or tag could move, so only a full commit ID is accepted
+    require(re.fullmatch(r"[0-9a-f]{40}", record["commit"]), "release.json has no full commit ID")
+    known = subprocess.run(["git", "cat-file", "-e", record["commit"] + "^{commit}"], cwd=repo,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    require(known.returncode == 0, "the public clone does not contain the study commit; fetch it first")
+    return candidate(repo, record["commit"])
 
 
 def check_statements(text, meta):
@@ -149,17 +171,83 @@ def compare(reference, actual):
     require(not differences, " | ".join(differences))
 
 
-def check(repo, commit, root=None, version=None):
-    folder = latest(root or Path(os.environ.get("TSUGIITO_MANUSCRIPTS", ROOT / "manuscript")))
-    reference = study(folder)
+def git_bytes(repo, *args):
+    return subprocess.check_output(["git", *args], cwd=repo)
+
+
+def reviewed_tree(repo, commit):
+    # The only post-release change permitted without a fresh review is the verified citation.
+    entries = git_bytes(repo, "ls-tree", "-r", "-z", commit).split(b"\0")
+    return sha256(b"\0".join(e for e in entries if not e.endswith(b"\tCITATION.cff"))).hexdigest()
+
+
+def check_review(review, tree, meta):
+    require(review["tree_sha256"] == tree, "candidate differs from reviewed development tree")
+    require(re.fullmatch(r"[0-9a-f]{40}", review["development"]), "missing development commit")
+    require(review["metadata"] == meta, "release, cutoff or populations differ from review")
+    for item in ("science", "downloads", "tests", "browser", "redistribution"):
+        evidence = review["checks"].get(item)
+        require(evidence and evidence.get("passed") is True and str(evidence.get("evidence") or "").strip(),
+                "missing or incomplete review: " + item)
+
+
+def check(repo, commit, root=None, version=None, before_release=False):
+    """Match the exact candidate to a committed review. No unpublished DOI is needed."""
+    folder = Path(root or os.environ.get("TSUGIITO_MANUSCRIPTS", ROOT / "manuscript"))
+    _, meta = candidate(repo, commit)
+    version = version or meta["release"]
+    require(re.fullmatch(r"[0-9][0-9.-]*", version) and meta["release"] == version, "wrong release label")
+    path = f"web-releases/{version}.json"
+    require((folder / path).is_file(), "missing release review: " + path)
+    review = json.loads(git_bytes(folder, "show", "HEAD:./" + path))
+    require(review == json.loads((folder / path).read_bytes()), "uncommitted release review")
+    check_review(review, reviewed_tree(repo, commit), meta)
+    citation = git_bytes(repo, "show", commit + ":CITATION.cff").decode()
+    require(citation.splitlines().count(f'version: "{version}"') == 1, "wrong citation version")
+    original = review["citation_sha256"]
+    if before_release or sha256(citation.encode()).hexdigest() == original:
+        require(sha256(citation.encode()).hexdigest() == original and
+                re.findall(r"(?m)^doi: (.*)$", citation) == [release_citation.CONCEPT],
+                "archive the reviewed citation with the concept DOI")
+    else:
+        tag = "refs/tags/" + version
+        base = git_bytes(repo, "show", tag + ":CITATION.cff").decode()
+        require(sha256(base.encode()).hexdigest() == original and reviewed_tree(repo, tag) == review["tree_sha256"],
+                "tag does not match the reviewed archive")
+        with urllib.request.urlopen(release_citation.ZENODO, timeout=60) as response:
+            record = release_citation.archive(json.load(response), version)
+        require(record, "Zenodo has not archived this version")
+        doi, day = record
+        require(citation == release_citation.citation(base, version, day, doi), "incorrect version citation")
+    print(f"Verified Web {version} against {commit}: {meta}", flush=True)
+    return version, meta["digest"]
+
+
+def submission(repo, commit, version, ident):
+    """Check the author's designated export, including the older study when it differs."""
+    folder = Path(os.environ.get("TSUGIITO_MANUSCRIPTS", ROOT / "manuscript"))
+    require(re.fullmatch(r"\d{8}_\d{2,}", ident) and
+            ("投稿版: " + ident) in (folder / "STATUS.md").read_text(encoding="utf-8").splitlines(),
+            "no matching author-designated submission in STATUS.md")
+    check(repo, commit, folder, version)
+    reference = study(folder / ident, repo)
     actual = candidate(repo, commit)
-    compare(reference, actual)
-    if version is not None:
-        require(actual[1]["release"] == version, "wrong release label")
-        citation = subprocess.check_output(["git", "show", commit + ":CITATION.cff"], cwd=repo).decode()
-        require(f'version: "{version}"' in citation.splitlines(), "wrong citation version")
-    print(f"Verified {folder.name} against {commit}: {actual[1]}", flush=True)
-    return folder.name, actual[1]["digest"]
+    if reference[1]["version"] == actual[1]["version"]:
+        compare(reference, actual)
+    else:
+        historical = "refs/tags/" + reference[1]["release"]
+        compare(reference, candidate(repo, historical))
+    text = (folder / ident / "sources" / f"manuscript_draft_{ident}.md").read_text(encoding="utf-8")
+    citation = git_bytes(repo, "show", commit + ":CITATION.cff").decode()
+    doi = re.findall(r"(?m)^doi: (10\.5281/zenodo\.\d+)$", citation)
+    require(len(doi) == 1 and doi[0] != release_citation.CONCEPT and
+            re.search(re.escape("https://doi.org/" + doi[0]) + r"(?!\d)", text),
+            "missing Web version DOI in the article")
+    meta = actual[1]
+    require(re.search(r"\bversion " + re.escape(version) + r"(?![\w.-]*\w)", text), "wrong Web version")
+    for key in ("default", "all"):
+        require(re.search(r"(?<![\d,.])" + f"{meta[key]:,}" + r"(?!\d|,\d)", text), "check Web count: " + key)
+    print(f"Verified {ident} against {commit}", flush=True)
 
 
 def check_live(repo, commit):
@@ -168,7 +256,8 @@ def check_live(repo, commit):
         return subprocess.check_output(["git", "show", commit + ":docs/" + name], cwd=repo)
 
     manifest = json.loads(read("data/manifest.json"))
-    names = ["index.html", "notes.html", "data/manifest.json", "files/files.json"]
+    names = ["index.html", "notes.html", "guide.html", "site.js", "citation-examples.js",
+             "data/manifest.json", "files/files.json", "results.html", "home.js", "contact.js"]
     names += ["data/" + item["index"] for item in manifest["sets"]]
     for name in names:
         with urllib.request.urlopen(SITE + name + "?commit=" + commit, timeout=60) as response:
@@ -179,7 +268,7 @@ def create_release(repo, commit, version, notes, gh):
     """Shared final check for monthly and manually authorized releases. Never move a tag."""
     public = "larc-tsukuba/TSUGIITO"
     require(re.fullmatch(r"[0-9][0-9.-]*", version), "invalid version")
-    check(repo, commit, version=version)
+    check(repo, commit, version=version, before_release=True)
     check_live(repo, commit)
     remote = subprocess.check_output([gh, "api", f"repos/{public}/commits/main", "--jq", ".sha"],
                                      text=True, cwd=repo).strip()
@@ -193,15 +282,34 @@ if __name__ == "__main__":
     parser.add_argument("--web", type=Path, required=True)
     parser.add_argument("--version", required=True)
     parser.add_argument("--live", action="store_true")
-    parser.add_argument("--publish-notes", type=Path,
+    parser.add_argument("--development", type=Path, default=Path(__file__).resolve().parents[1],
+                        help="Clean development checkout for the post-release citation commit")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--sync-citation", action="store_true",
+                        help="Finish citation of an authorized, existing release without creating another")
+    action.add_argument("--publish-notes", type=Path,
                         help="Create an authorized GitHub release after both checks, with notes from this file")
+    action.add_argument("--submission", metavar="YYYYMMDD_NN", help="Verify a designated paper against the live release")
     args = parser.parse_args()
     sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=args.web, text=True).strip()
-    if args.publish_notes:
+    if args.submission:
+        require(args.live, "submission requires --live")
+        submission(args.web, sha, args.version, args.submission)
+        check_live(args.web, sha)
+    elif args.publish_notes or args.sync_citation:
         require(args.live, "publication requires --live")
         require(subprocess.check_output(["gh", "api", "user", "--jq", ".login"],
                                         text=True, cwd=args.web).strip() == "akikuno", "wrong GitHub account")
-        create_release(args.web, sha, args.version, args.publish_notes.read_text(encoding="utf-8"), "gh")
+        git = release_citation.local_git
+        dev = release_citation.preflight(git, args.development, release_citation.DEV, args.version)
+        pub = release_citation.preflight(git, args.web, release_citation.PUBLIC, args.version)
+        require(pub == sha, "public main moved")
+        if args.publish_notes:
+            release_citation.compare_sources(git, args.development, dev, args.web, pub)
+            require(git(args.development, "rev-parse", dev + ":CITATION.cff") ==
+                    git(args.web, "rev-parse", pub + ":CITATION.cff"), "citation differs from development")
+            create_release(args.web, sha, args.version, args.publish_notes.read_text(encoding="utf-8"), "gh")
+        release_citation.finish(args.development, args.web, args.version, check, check_live)
     else:
         check(args.web, sha, version=args.version)
         if args.live:

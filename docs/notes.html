@@ -13,16 +13,12 @@
 body { margin: 0; background: #FFEBD8; color: #333; font: 18px/1.6 "Lato", "Arial", "Helvetica", sans-serif; }
 .wrap { max-width: 900px; margin: 0 auto; padding: 24px 16px 40px; }
 main { background: #fff; border-radius: 20px; padding: 28px 40px 44px; }
-.brand { display: block; width: fit-content; margin: 0 auto; line-height: 0; }
-.brand img { height: 100px; width: auto; max-width: 100%; }
-h1 { font-size: 1.6rem; text-align: center; margin: 16px 0 8px; }
 h2 { font-size: 1.25rem; margin: 2em 0 0.4em; padding-bottom: 4px; border-bottom: 2px solid #ddd; scroll-margin-top: 16px; }
 p, ul { margin: 0.5em 0; }
 a { color: #333; text-decoration-color: #bbb; text-underline-offset: 2px; }
 a:hover { text-decoration-color: currentColor; }
-nav { text-align: center; }
-nav a { display: inline-block; margin: 4px 10px; }
 .unknown { color: #d65f00; } .known { color: #0072B2; }
+code { overflow-wrap:anywhere; }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; margin: 12px 0; }
 th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid #ddd; }
@@ -31,57 +27,117 @@ td.n { text-align: right; white-space: nowrap; }
 figure { margin: 16px 0; } figure img { display: block; width: 100%; min-width: 640px; height: auto; } figcaption { font-size: 0.9rem; color: #555; margin-top: 6px; }
 @media (max-width: 640px) { main { padding: 20px 16px 32px; } th, td { padding: 8px 6px; } }
 </style>
+<link rel="stylesheet" href="site.css?v=5">
+<script type="module" src="site.js?v=8"></script>
+<link rel="stylesheet" href="reader.css?v=8">
+<script type="module" src="reader.js?v=1"></script>
+<script type="module" src="citation-examples.js?v=8"></script>
 </head>
-<body>
-<div class="wrap">
-<main>
+<body id="top">
+<div class="wrap reader-wrap">
+<main class="reader">
     <a class="brand" href="./"><img src="img/tsugiito-logo.svg" alt="TSUGIITO" width="200" height="92"></a>
-    <h1>Notes</h1>
-    <nav aria-label="On this page"><a href="#search">How to search</a><a href="#card">What a card shows</a><a href="#sets">Which cards are listed</a><a href="#designs">Mouse strains and crosses</a><a href="#status">Phenotype reports in MGI</a><a href="#sex">Zygosity, sex and life stage</a><a href="#rank">Rank</a><a href="#evidence-score">Evidence score</a><a href="#not-tested">What has not been checked</a><a href="#re-tested">Findings we tested ourselves</a><a href="#family-tab">Paralogs and shared domains</a><a href="#numbers">Data sources</a></nav>
-
+    <h1>Documents</h1>
+<nav class="chapter-bar" aria-label="On this page">
+    <details><summary>Sections</summary>
+        <div class="chapter-index">
+            <a href="#search" data-number="01">How to search</a>
+            <a href="#card" data-number="02">What a card shows</a>
+            <a href="#sets" data-number="03">Which cards are listed</a>
+            <a href="#mouse-models" data-number="04">Mouse models of the linked MGI gene</a>
+            <a href="#designs" data-number="05">Mouse strains and crosses</a>
+            <a href="#status" data-number="06">Phenotype reports in MGI</a>
+            <a href="#sex" data-number="07">Zygosity, sex and life stage</a>
+            <a href="#rank" data-number="08">How results are ranked</a>
+            <a href="#research-topics" data-number="09">Research topics and the order of the gene tables</a>
+            <a href="#evidence-score" data-number="10">Evidence score</a>
+            <a href="#not-tested" data-number="11">What has not been checked</a>
+            <a href="#supportive-evidence" data-number="12">Supportive evidence</a>
+            <a href="#re-tested" data-number="13">Gross pathology records we reanalysed</a>
+            <a href="#family-tab" data-number="14">Paralogs and shared domains</a>
+            <a href="#how-to-cite" data-number="15">How to cite</a>
+            <a href="#numbers" data-number="16">Data sources</a>
+            <a href="#licences" data-number="17">Licences</a>
+        </div>
+    </details>
+    <span class="chapter-current"></span>
+    <a class="shortcut" href="#search">Search</a>
+    <a class="shortcut" href="#card">Cards</a>
+    <a class="shortcut" href="#rank">Rank</a>
+    <a class="shortcut" href="#evidence-score">Evidence</a>
+    <a class="shortcut" href="#numbers">Sources</a>
+    <a class="shortcut" href="#how-to-cite">How to cite</a>
+    <a class="top-link" href="#top" aria-label="Back to top"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h14M4 12l6-6 6 6M10 6v12"/></svg>Top</a>
+</nav>
     <h2 id="search">How to search</h2>
-    <p>Enter a mouse gene symbol in <strong>Gene</strong>, a phenotype name or MP ID in <strong>Phenotype</strong>, or fill in both fields. Choose a suggestion or press Enter to search.</p>
-    <p>For example, <a href="./#gene=Maf&amp;phenotype=MP:0001304">Maf and cataract</a> shows only cataract results for Maf. The gene can be the IMPC gene or the linked MGI gene. Clear either field to keep just the other condition.</p>
+    <p>Start with a gene, a phenotype or a human disease on the <a href="./">home page</a>. Above the results, choose Disease, Phenotype or Gene. Checkboxes narrow the list immediately. A card must match at least one selection in each field you use. Counts refer to individual choices, so a card may contribute to several counts. More filters includes gene roles, the papers of each gene, mouse models and optional untested cards. Select × to remove an item or Reset filters to clear all filters. See the <a href="guide.html#tutorial">tutorial</a>.</p>
+    <p>In <a href="results.html?advanced">Advanced search</a>, choose a field and enter a term. Select a suggestion or use Add. Use AND to match every field or OR to match any field. Terms within a field use OR by default. Select Search to see the results. Paste a list of gene symbols separated by spaces or commas to search several genes.</p>
+    <p><strong>Matching rules.</strong> Check any item to require it on every card. For the remaining items, OR accepts at least one match in that field and AND requires every item in it. AND or OR combines the remaining fields. Change AND or OR directly between terms. Choose Edit expression to move terms or change parentheses. AND takes precedence over OR. Use Apply to keep the changes. Additional terms in a custom expression join with AND. For example, <a href="./#gene=Maf&amp;phenotype=MP:0001304&amp;diseaseGroup=TSUGIITO%3Adiabetes&amp;op=OR&amp;must=gene%3Amaf">Maf AND (cataract OR Diabetes mellitus)</a> keeps Maf on every card. A card has two mouse genes and one IMPC phenotype, so distinct individual phenotypes cannot both match one card. Reset rules keeps your selections. Closing Matching rules keeps its rules active.</p>
+    <p>Where at least one card matches both categories, paired icons start with a removable filter for the corresponding phenotype or disease category. Paired icons can return the same cards in different orders. Phenotype searches show the lowest MeSH similarities first. Disease searches prioritize direct matches to human phenotypes. Remove the filter to see all cards in the original category. The shared organ system does not establish a disease model.</p>
+    <h3 id="human-disease">Human disease associations</h3>
+    <p>Human disease associations refer to human genes, not established mouse models. The listed mouse phenotypes may be unrelated to the disease.</p>
+    <section id="matched-disease" hidden></section>
+    <p>For example, choose <a href="./#disease=ORPHA%3A35710">glucose-galactose malabsorption</a> or its abbreviation CGGM. The match is to human <em>SLC5A1</em>, via mouse <em>Slc5a1</em> on the MGI side. The IMPC phenotype for <em>Aqp1</em> leads to a comparison, without assigning that disease to <em>Aqp1</em>. Check the original mouse study, including its diet and experimental conditions, and confirm availability with the repository.</p>
+    <p>A gene can match either side of a card. A disease can match either gene, including the other gene on the same card. For example, <a href="./#gene=Aqp1&amp;disease=ORPHA%3A35710">Aqp1 AND glucose-galactose malabsorption</a> finds a card through <em>Slc5a1</em>. Disease searches give priority to direct matches to human phenotypes. Adding a disease filter to a phenotype search preserves its order. The buttons above the table separate cards by the gene whose human ortholog matches the disease. IMPC only and MGI only each exclude cards matching both genes. Both requires a match on each side. Within a disease group, the genes can match different diseases. With OR, All also includes cards matching only another field. A disease search on its own lists phenotypes without a comparison separately.</p>
+    <p>Use Category and Subcategory to include all indexed members of a group. Select Individual disease for direct matches to one ID. The buttons count distinct cards under the current filters. A disease can belong to several groups. A card counted under “Both” may link two different selected diseases. Following a group to a narrower choice replaces that group. Selecting another disease in the search field adds it to the selection.</p>
+    <p>Browse by <a href="https://mondo.monarchinitiative.org/">Mondo</a> body system, process or mechanism, or open the <a href="https://sciences.orphadata.com/classifications/">Orphanet</a> specialties. The <a href="./#diseaseGroup=TSUGIITO%3Adiabetes">Diabetes mellitus</a> shortcut combines the Mondo diabetes group and Orphanet rare diabetes group. It keeps their separate memberships and counts each card once. The two groups differ in scope. The <a href="results.html#diseaseGroup=TSUGIITO%3Ametabolic">Metabolic diseases</a> browsing group combines that shortcut with Mondo metabolic disease (MONDO:0005066). Some syndromes in the diabetes group have no Mondo metabolic classification. The Mondo group remains searchable separately. Kidney and urinary tract diseases is the display name for the Mondo urinary system group (MONDO:0002118), which includes kidney disorders. Some individual diseases have no classification or no comparison card.</p>
+    <p>Each column initially shows up to three diseases. Expand the list for more. Orange shading on the IMPC side and blue shading on the MGI side identify a disease that matches your search or a disease filter, including a member of a selected group. These names appear first, with filter matches at the top. The shading applies to the human gene–disease association. The IMPC phenotype may be unrelated to that disease. See <a href="#phenotype-matches">how human and mouse phenotypes are compared</a>. A <strong>GWAS</strong> label means that a study found a statistical association between a variant in the human gene and the disease. It does not establish causation or indicate the direction of the effect. The links below each disease name open the disease record and, where available, the ClinGen gene–disease assessment or the GWAS Catalog study for the human gene. Separate ClinGen assessments may refer to different modes of inheritance.</p>
+    <h4 id="human-source">Data sources and scope</h4>
+    <ul>
+    <li><a href="https://sciences.orphadata.com/genes/">Orphadata Science</a>. Free access data from Orphanet, © INSERM 1999. We filtered the 14 December 2026 nomenclature, classifications and gene associations to active rare disorders and subtypes with disease-causing germline or somatic variants. We joined these records to the human–mouse orthology file from the Alliance of Genome Resources provided by <a href="https://www.informatics.jax.org/homology.shtml">Mouse Genome Informatics, The Jackson Laboratory</a> (14 December 2026). Both datasets are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. A mouse gene may have several human counterparts.</li>
+    <li><a href="https://search.clinicalgenome.org/kb/gene-validity">ClinGen Gene–Disease Validity</a> (19 December 2026, CC0). Expert assessments of Moderate, Strong or Definitive, with mode of inheritance. These assessments concern human disease and do not establish the effects of a mouse knockout.</li>
+    <li><a href="https://www.ebi.ac.uk/gwas/">NHGRI–EBI GWAS Catalog</a> (<a href="https://doi.org/10.1093/nar/gkae1070">Cerezo et al. 2025</a>, association table dated 8 December 2026, accessed 20 December 2026). We retained published associations with one disease ID, a single rs identifier, a reported P value below 5 × 10⁻⁸ and a predicted protein sequence change. The gene reported by the authors and the single gene containing the variant had to agree with the <a href="https://www.genenames.org/">HGNC</a> entry (18 December 2026). This excludes many noncoding associations. The catalog annotation does not establish a functional effect. <a href="https://www.ebi.ac.uk/about/terms-of-use/">EMBL-EBI terms</a> apply.</li>
+    <li><a href="https://github.com/monarch-initiative/mondo/releases/tag/v2026-12-01">Mondo Disease Ontology</a> (1 December 2026, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Selected human disease names, synonyms and parent paths. We combined sources only through the same Mondo ID or a unique exact mapping. We used disease IDs rather than measurements such as blood glucose levels.</li>
+    </ul>
+    <p>“No mapped human ortholog” means there was no qualifying correspondence in the mapping file. “No association listed” means none met the inclusion criteria in this release. No listing does not rule out an association. Disease annotations do not enter mouse evidence scores, MeSH similarity or card selection.</p>
+    <h3 id="gene-filters">Gene and phenotype filters</h3>
+    <p>For example, <a href="./#gene=Maf&amp;phenotype=MP:0001304">Maf and cataract</a> shows only cataract results for Maf. The gene can be the IMPC gene or the linked MGI gene. Remove either selection to keep the other condition.</p>
     <p>To reproduce Fig. 4, open the <a href="./#gene=Cyp7a1">Gene table for <i>Cyp7a1</i></a>. It lists phenotypes in order of increasing MeSH similarity.</p>
     <p>The grid below the search fields groups phenotypes at three levels of the Mammalian Phenotype Ontology (MP): <em>Category</em>, the top-level MP terms, which mostly correspond to organ systems; <em>Subcategory</em>, the terms one level below; and <em>Individual phenotype</em>, the MP terms of the cards. For example, cataract lies under abnormal eye morphology, which lies under vision/eye. MP is not a strict tree, so a phenotype can lie under more than one category or subcategory and then counts under each.</p>
     <ul>
-        <li><strong>Phenotypes.</strong> Select one or more items in the grid or choose a suggestion in <em>Phenotype</em>. The phenotype table lists the cards of all chosen phenotypes together (see <a href="#rank">Rank</a>). Choose an item again to leave it out; <em>Clear selection</em> leaves them all out. With nothing chosen, every phenotype counts, and each item shows its number of cards.</li>
-        <li><strong>A gene.</strong> Enter a symbol in <em>Gene</em>. Its tables follow: as the IMPC gene, as the MGI gene, and its IMPC findings with no linked gene. Each item of the grid then shows the number of phenotypes of the gene under it, split by the table that lists them (as IMPC gene, as MGI gene, no linked gene). A phenotype in two tables, for example with cards for the homozygote and none for the heterozygote, counts in the first. A phenotype under several items counts in each. Choosing items narrows the tables to those phenotypes; the order of the rows does not change.</li>
-        <li><strong>Links.</strong> The address keeps the gene and the chosen phenotypes, for example <code>#gene=Maf&amp;phenotype=MP:0005367</code>, so that a view can be shared. <code>#card=A000001</code> opens one card under its IMPC gene.</li>
-        <li>An IMPC finding without a card is placed under its category from the IMPC data, and under the subcategories of the card phenotypes above it in MP; a subcategory may therefore miss a few such findings. At the level of individual phenotypes, the grid lists only the terms with cards.</li>
+        <li><strong>Phenotypes.</strong> Select one or more items in the grid or choose a suggestion in <em>Phenotype</em>. The phenotype table lists the cards of all chosen phenotypes together (see <a href="#rank">Result order</a>). Choose an item again to leave it out; <em>Clear selection</em> leaves them all out. With nothing chosen, every phenotype counts, and each item shows its number of cards.</li>
+        <li><strong>A gene.</strong> Enter a symbol in <em>Gene</em>. Switch between IMPC phenotypes and MGI reports for the gene. The IMPC gene stays on the left in both views. Expand Other IMPC phenotypes to see phenotypes without linked genes. Choose More filters → Edit search terms (AND / OR) and open Browse categories to see the phenotype grid for this gene. Each item of the grid then shows the number of phenotypes of the gene under it, split by the table that lists them (as IMPC gene, as MGI gene, no linked gene). A phenotype in two tables, for example with cards for the homozygote and none for the heterozygote, counts in the first. A phenotype under several items counts in each. Choosing items narrows the tables to those phenotypes; the order of the rows does not change.</li>
+        <li><strong>Papers of a gene.</strong> In More filters, <em>IMPC gene papers</em> and <em>MGI gene papers</em> each set a lowest number of papers for that side of the card: All, ≥10, ≥20 or ≥100. The number is all papers with MeSH terms for the gene, the second number of its <a href="#research-topics">Research topics</a> column. All is the default. A threshold hides cards and updates the <a href="#rank">rank</a> of the remaining pairs. Evidence scores stay the same. A side is offered only where the listed cards differ in that number.</li>
+        <li><strong>Links.</strong> The address keeps the query, selected gene role and refinements, for example <code>#gene=Maf&amp;phenotype=MP:0005367</code>, so that a view can be shared. <code>#card=A000001</code> opens a card centered over the gene view. Drag the header to move the card or a right corner to resize it. The next card opens centered at your chosen size. On phones the card fills the screen.</li>
+        <li>An IMPC phenotype without a card is placed under its category from the IMPC data, and under the subcategories of the card phenotypes above it in MP; a subcategory may therefore miss a few such phenotypes. At the level of individual phenotypes, the grid lists only the terms with cards.</li>
     </ul>
 
     <h2 id="card">What a card shows</h2>
     <p>Each card pairs two genes for one phenotype. The labels describe the evidence for that phenotype. The same gene may be the IMPC gene on one card and the MGI gene on another. In a gene search, “Linked” marks the other gene.</p>
     <ul>
-        <li><strong class="unknown">IMPC gene</strong> (orange): IMPC found the phenotype, but there is no matching MGI report under the original allele criteria.</li>
+        <li><strong class="unknown">IMPC gene</strong> (orange): IMPC found the phenotype, but there is no matching MGI annotation with a PubMed ID (PMID) under the applicable genotype criteria.</li>
         <li><strong class="known">MGI gene</strong> (blue): MGI reports the phenotype for this gene.</li>
     </ul>
     <p>A recorded molecular relation links the two genes.</p>
-    <p><strong>How a card is laid out.</strong> The linking evidence comes first, across the card, with a pictogram beside each kind of relation; in the pictogram, too, the orange gene is on the left and the blue gene on the right. Below it the two genes stand side by side: the IMPC finding of the orange gene on the left, the published phenotypes of the blue gene on the right, and under them the mice IMSR lists for each gene. The crosses those mice make possible close the card. On a narrow screen, or on a card made narrow by dragging its corner, the two columns are stacked, the orange gene first. The pin at the top of a card keeps it open and adds it to the list of pinned cards in the corner of the window, which your browser keeps for your next visit.</p>
+    <p><strong>How a card is laid out.</strong> The linking evidence comes first, across the card, with a pictogram beside each kind of relation; in the pictogram, too, the orange gene is on the left and the blue gene on the right. Below it the two genes stand side by side: the IMPC phenotype of the orange gene on the left, the published phenotypes of the blue gene on the right, and under them the mice IMSR lists for each gene. The crosses those mice make possible close the card. On a narrow screen, or on a card made narrow by dragging its corner, the two columns are stacked, the orange gene first. The pin at the top of a card keeps it open and adds it to the list of pinned cards in the corner of the window, which your browser keeps for your next visit.</p>
     <p><strong>Direction of a relation.</strong> An arrow between the two genes shows the direction recorded in the database named beside it (SIGNOR, ConnectomeDB, CollecTRI or TRRUST). We do not check each direction against the cited papers, so read the papers before you plan an experiment on it. The direction does not change the score or the rank. A cross that uses extra copies of a gene depends on it, and names the database the direction comes from.</p>
-    <p><strong>The IMPC finding.</strong> The left column names the phenotype IMPC recorded for the orange gene (its MP term) and the <a href="#sex">zygosity, sex and life stage</a> of every call behind it. Where available, each condition links to the supporting IMPC data.</p>
-    <p><strong>Published phenotypes.</strong> The right column lists what the papers on the MGI gene report, in two parts: <em>Reported as the same phenotype</em> (the card’s own MP term) and <em>More specific than the IMPC finding</em> (terms below it in the MP hierarchy, such as <em>enlarged spleen</em> under <em>abnormal spleen morphology</em>). A part with nothing in it is not shown. Each term comes with the paper and its year. Under a term stands what the MGI curator who read the paper wrote about it — for <em>enlarged spleen</em>, <em>spleen enlarged 3-5X by 10-15 weeks of age</em> — and resting the pointer on such a line gives the genotype, its zygosity and its genetic background. About 70% of the terms on the cards carry such a description. Only mice with a mutation in a single gene are read, so a description never speaks of a double mutant, and descriptions of what was <em>no different</em> from the controls are left out. These phenotypes are what the MGI gene’s mutants showed; they are not established for the orange gene.</p>
+    <p><strong>The IMPC phenotype.</strong> The left column names the phenotype IMPC recorded for the orange gene (its MP term) and the <a href="#sex">zygosity, sex and life stage</a> of every call behind it. Where available, each condition links to the supporting IMPC data.</p>
+    <p><strong>MGI reports on broader phenotypes.</strong> Under the IMPC phenotype, we list papers that MGI annotated directly to an immediate parent MP term for the same gene. These reports provide context. For example, an annotation for an abnormal level alone does not specify whether the level increased or decreased. Parent annotations do not change the classification or the order of cards.</p>
+    <p><strong>Published phenotypes.</strong> The right column lists what the papers on the MGI gene report, using the same MP term or a more specific term. <em>More specific than the IMPC phenotype</em> indicates a descendant in the MP hierarchy, such as <em>enlarged spleen</em> under <em>abnormal spleen morphology</em>. Each term comes with the paper and its year. Under a term stands what the MGI curator who read the paper wrote about it — for <em>enlarged spleen</em>, <em>spleen enlarged 3-5X by 10-15 weeks of age</em> — and resting the pointer on such a line gives the genotype, its zygosity and its genetic background. About 70% of the terms on the cards carry such a description. Only mice with a mutation in a single gene are read, so a description never speaks of a double mutant, and descriptions of what was <em>no different</em> from the controls are left out. These phenotypes are what the MGI gene’s mutants showed; they are not established for the orange gene.</p>
 
     <h2 id="sets">Which cards are listed</h2>
-    <p>The cards fall into five sets, which differ in where the two genes come from and in how far the rules behind them have been checked. The gene tables list them in the order of this table; the phenotype table ranks them together (see <a href="#rank">Rank</a>).</p>
+    <figure class="visual">
+        <a class="panel-zoom" style="--panel-width:440px" href="img/notes/fig-1d.svg" target="_blank" rel="noopener" title="Open Fig. 1d in a new tab"><img src="img/notes/fig-1d.svg" width="231" height="190" loading="lazy" alt="14,928 of 37,589 pairs had a card. Of these, 8,246 had a more specific phenotype reported for the comparison gene."></a>
+        <figcaption><strong>Fig. 1d.</strong> The upper bar counts IMPC pairs without a matching MGI annotation. The lower bar includes only pairs with a research card.</figcaption>
+    </figure>
+    <p>The cards fall into five sets, which differ in where the two genes come from and in how far the rules behind them have been checked. All searches <a href="#rank">rank the visible sets together</a>.</p>
     <div class="scroll"><table>
-        <thead><tr><th scope="col">IMPC gene: IMPC finding in</th><th scope="col">Linked MGI gene: phenotype reported in</th><th scope="col">Shown</th><th scope="col">Checked against published double mutants</th><th scope="col">Cards shown</th></tr></thead>
+        <thead><tr><th scope="col">IMPC gene: phenotype detected in</th><th scope="col">Linked MGI gene: phenotype reported in</th><th scope="col">Shown</th><th scope="col">Checked against published double mutants</th><th scope="col">Cards shown</th></tr></thead>
         <tbody>
-            <tr><td>Adult homozygous knockouts</td><td>MGI papers on homozygous knockouts, and also found by IMPC in adult homozygous knockouts</td><td>Score ≥ 1.461706</td><td>Yes, in the paper</td><td class="n">859</td></tr>
-            <tr><td>Adult heterozygous knockouts</td><td>as above</td><td>Score ≥ 1.461706</td><td>No</td><td class="n">284</td></tr>
-            <tr><td>Adult homozygous or heterozygous knockouts</td><td>MGI and IMPC, including additional MGI alleles or other genotypes</td><td>Score ≥ 1.461706</td><td>No: too few published double mutants</td><td class="n">635</td></tr>
-            <tr><td>Adult homozygous or heterozygous knockouts</td><td>MGI papers on eligible mouse models, not found by IMPC</td><td>Score ≥ 1.461706</td><td><a href="#not-tested">Score calibration</a></td><td class="n">36,857</td></tr>
-            <tr><td>Embryos, late adults or hemizygotes</td><td>MGI papers on eligible mouse models, whether or not IMPC found it</td><td>Score ≥ 1.461706, after you tick the box</td><td>No</td><td class="n">11,843</td></tr>
-            <tr><td><strong>Total</strong></td><td></td><td></td><td></td><td class="n"><strong>50,478</strong></td></tr>
+            <tr><td>Adult homozygous knockouts</td><td>MGI papers on homozygous knockouts, and also found by IMPC in adult homozygous knockouts</td><td>Score ≥ 1.461706</td><td>Yes, in the paper</td><td class="n">872</td></tr>
+            <tr><td>Adult heterozygous knockouts</td><td>as above</td><td>Score ≥ 1.461706</td><td>No</td><td class="n">287</td></tr>
+            <tr><td>Adult homozygous or heterozygous knockouts</td><td>MGI and IMPC, including additional MGI alleles or other genotypes</td><td>Score ≥ 1.461706</td><td>No: too few published double mutants</td><td class="n">638</td></tr>
+            <tr><td>Adult homozygous or heterozygous knockouts</td><td>MGI papers on eligible mouse models, not found by IMPC</td><td>Score ≥ 1.461706</td><td><a href="#not-tested">Score calibration</a></td><td class="n">37,146</td></tr>
+            <tr><td>Embryos, late adults or hemizygotes</td><td>MGI papers on eligible mouse models, whether or not IMPC found it</td><td>Score ≥ 1.461706, when you select Show</td><td>No</td><td class="n">11,984</td></tr>
+            <tr><td><strong>Total</strong></td><td></td><td></td><td></td><td class="n"><strong>50,927</strong></td></tr>
         </tbody>
     </table></div>
     <ul>
-        <li>The cards of the last set are hidden until you tick the box <em>Show … untested cards from IMPC embryos, late adults and hemizygotes</em>, which counts them. Late adults are the mice of the <a href="https://www.mousephenotype.org/data/late-adult-data" target="_blank" rel="noopener">IMPC late-adult tests</a> (weeks 49 to 80).</li>
-        <li>In the gene tables, cards that reach 1.461706 only with protein-family evidence are listed after all others; see <a href="#family-tab">Paralogs and shared domains</a>.</li>
-        <li>Where the MGI gene comes from a kind of mouse other than the homozygous knockout, the card names it on the line under each published phenotype, as the IMPC finding names its zygosity (for example, <em>Conditional knockout</em> under a phenotype of <em>Chd7</em>), because a conditional knockout removes the gene only in some tissues or at some times.</li>
+        <li>The cards of the last set are hidden until you choose <em>Show</em> under <em>Untested cards</em> in More filters, which counts them. Late adults are the mice of the <a href="https://www.mousephenotype.org/data/late-adult-data" target="_blank" rel="noopener">IMPC late-adult tests</a> (weeks 49 to 80).</li>
+        <li>Cards that reach the cutoff only with <a href="#family-tab">protein-family evidence</a> follow the same ranking rules as other cards.</li>
+        <li>Where the MGI gene comes from a kind of mouse other than the homozygous knockout, the card names it on the line under each published phenotype, as the IMPC phenotype names its zygosity (for example, <em>Conditional knockout</em> under a phenotype of <em>Chd7</em>), because a conditional knockout removes the gene only in some tissues or at some times.</li>
         <li>In the last three sets, MGI reports neither the phenotype nor its opposite for the IMPC gene under the original allele criteria (homozygote, heterozygote, hemizygote or conditional knockout). The first two sets check the homozygous reports only; where MGI reports the phenotype in another kind of mouse, the page says so.</li>
-        <li>A further 1,977 cards are kept in the data but not shown, because their IMPC finding <a href="#re-tested">could not be judged</a>; with them the data hold 52,455 cards.</li>
+        <li>A further 1,991 cards are kept in the data but not shown, because their IMPC phenotype <a href="#re-tested">could not be judged</a>; with them the data hold 52,918 cards.</li>
     </ul>
 
     <h2 id="mouse-models">Mouse models of the linked MGI gene</h2>
@@ -92,10 +148,14 @@ figure { margin: 16px 0; } figure img { display: block; width: 100%; min-width: 
     <p>The definition of an IMPC gene still uses the original criteria. The same phenotype may have been published for a different allele. The evidence score describes the molecular link and does not determine the effect of the allele.</p>
 
     <h2 id="designs">Mouse strains and crosses</h2>
+    <figure class="visual">
+        <a class="panel-zoom" style="--panel-width:520px" href="img/notes/fig-1e.svg" target="_blank" rel="noopener" title="Open Fig. 1e in a new tab"><img src="img/notes/fig-1e.svg" width="260" height="190" loading="lazy" alt="IMSR listed the screened allele for 64.4% of cards and both alleles for 29.8%."></a>
+        <figcaption><strong>Fig. 1e.</strong> An IMSR listing identifies a strain to check with the repository. Confirm availability before placing an order.</figcaption>
+    </figure>
     <p id="impc-orders"><strong>IMPC orders.</strong> “Order / Contact” opens the IMPC mouse page for that allele. The centre may list several alleles together. Confirm the allele, material and availability with the centre. Where we could verify only a gene-level route, the link opens the IMPC gene page. The IMPC heading also leads to ES cells and vectors where listed.</p>
-    <p>“Phenotyped by IMPC for this finding” marks the measured allele, even when IMPC lists only one mouse product. The Stock column in the IMPC table gives the contact route and centre. The IMSR table gives repository stock numbers. The match uses the MGI allele ID, gene, phenotype and IMPC analysis group. “Used in cited papers” matches the reported allele by MGI ID or, for reports recorded by symbol, by the full allele symbol. Other entries are for the same gene. IMPC contacts do not affect the choice of crosses.</p>
-    <p><strong>Exact allele matches.</strong> The card compares the alleles measured by IMPC and those reported in the cited papers with the allele ID column of 27 IMSR repository reports checked on 15 December 2026. The IMPC table includes measured alleles even when no order contact is listed. “No exact IMSR ID match” means the reports contain no matching allele ID. This does not rule out availability through IMPC. Below the IMSR table, expand additional stocks for a cited allele or follow its MGI link if no exact allele ID matched the reports. A missing match does not establish that the allele was never deposited. The IMPC record must match the gene, phenotype and screen group. An unreleased ID cannot be checked. A missing ID in a report can hide a stock. A match may involve another genetic background or additional variants. Confirm availability with the repository. Records on both sides refer to separate alleles and do not establish that a double mutant is available.</p>
-    <p><strong>The strains.</strong> For each of the two genes the card lists the strains that <a href="https://www.findmice.org" target="_blank" rel="noopener">IMSR</a> listed on 15 December 2026, by kind of allele: knockout, floxed, point mutation, and transgenes carrying extra copies of the gene. Each row gives the allele with its MGI allele type and genetic background, and the stock with a link to the repository page and the states it is held in; the full strain name is shown when you rest the pointer on the row. Within each kind, the measured or cited alleles come first. Stocks with the same matching allele ID share one row, with the background beside each stock. The table initially shows three stocks, or more if needed to show the matching alleles. Select “more at IMSR” to expand the remaining stocks in place. Where IMSR held no strain of these kinds for a gene, its table says so.</p>
+    <p>“Allele tested by IMPC for this phenotype” marks the measured allele, even when IMPC lists only one mouse product. The Stock column in the IMPC table gives the contact route and centre. The IMSR table gives repository stock numbers. The match uses the MGI allele ID, gene, phenotype and IMPC analysis group. “Used in cited papers” matches the reported allele by MGI ID or, for reports recorded by symbol, by the full allele symbol. Other entries are for the same gene. IMPC contacts do not affect the choice of crosses.</p>
+    <p><strong>Exact allele matches.</strong> The card compares the alleles measured by IMPC and those reported in the cited papers with the allele ID column of 27 IMSR repository reports checked on 15 December 2026. The IMPC table includes measured alleles even when no order contact is listed. An allele may be available through IMPC even if its ID is absent from the IMSR reports. Below the IMSR table, expand additional stocks for a cited allele or follow its MGI link if no exact allele ID matched the reports. A missing match does not establish that the allele was never deposited. The IMPC record must match the gene, phenotype and screen group. An unreleased ID cannot be checked. A missing ID in a report can hide a stock. A match may involve another genetic background or additional variants. Confirm availability with the repository. Records on both sides refer to separate alleles and do not establish that a double mutant is available.</p>
+    <p><strong>The strains.</strong> For each of the two genes the card lists the strains that <a href="https://www.findmice.org" target="_blank" rel="noopener">IMSR</a> listed on 15 December 2026, by kind of allele: knockout, conditional, point mutation, and transgenes carrying extra copies of the gene. Each row gives the allele with its MGI allele type and genetic background, and the stock with a link to the repository page and the states it is held in; the full strain name is shown when you rest the pointer on the row. Within each kind, the measured or cited alleles come first. Stocks with the same matching allele ID share one row, with the background beside each stock. The table initially shows three stocks, or more if needed to show the matching alleles. Select “more at IMSR” to expand the remaining stocks in place. Where IMSR held no strain of these kinds for a gene, its table says so.</p>
     <ul>
         <li><strong>Alleles of the cited papers.</strong> For the MGI gene, “Phenotype reported in” links to the papers that MGI associates with this allele and a phenotype cited on the card. Select “more” to see any additional PMIDs. These strains come first within their kind, and one strain of each such allele is always shown. The PMID identifies evidence for the allele. It does not identify which stock was used. A listed stock may differ in genetic background and history from the mice in the paper. The table can omit reporter or recombinase lines. IMSR may also list another form of the same targeted allele (tm1a, tm1b).</li>
         <li><strong>Genetic background in the study.</strong> Below the paper link, the card shows the genetic background that MGI records for the mice with the reported phenotype, when available. Where the papers differ, each background is listed with its source. The background beside a stock number describes the available strain. For example, the mice in a study may be F1 offspring of two parental strains.</li>
@@ -109,16 +169,16 @@ figure { margin: 16px 0; } figure img { display: block; width: 100%; min-width: 
     <p><strong>Papers and genes.</strong> “1 of 4” means that one of four distinct papers with a Cre line for this phenotype included this line. Each paper counts once per line and once overall. Lines with more papers appear first. Ties are ordered by IMSR availability and then allele symbol. Expand the table after the first five lines to see the rest. A PMID opens the paper in PubMed. Below it, each gene link opens one MGI genotype. We show other gene symbols in that genotype, omitting recombinases, transgene and rearrangement symbols, and reporters unless the reporter allele is also a null or hypomorph. “Target unclear” means no candidate gene could be identified. The listed genes may include additional mutations. Check the paper to establish which gene, if any, Cre modified.</p>
     <p>The Cre allele links to MGI. The table shows IMSR stocks and their preservation states, followed by expression results from the MGI recombinase report. A dash means no result was recorded. A proposed cross may name the first line as an example. Its frequency in the literature does not establish its suitability for the genes on the card.</p>
     <p><strong>Which mice are named in a cross.</strong> Only the kinds of allele IMSR listed for that gene, and only strains held as live mice, sperm, embryos or ovaries; an archived strain is not counted. The kind of each allele comes from its attributes in MGI where MGI records it, and otherwise from the strain name. Reporter, recombinase and gene-trap alleles are left out. A transgene counts as extra copies of a gene only when MGI records that it expresses that gene, because the gene named first inside <code>Tg(…)</code> is usually the promoter: <code>Tg(Col2a1-Npr2*B1)2Gar</code> expresses Npr2 under the Col2a1 promoter and is not extra copies of Col2a1. Transgenes that need a second line to switch them on, that carry a changed sequence, or that express the human gene are left out as well.</p>
-    <p><strong>The crosses.</strong> Each experiment is one sentence: the cross and the measurement to read in it. Beside each genotype the sentence names an example allele, the first of that kind in the strain table, linked to its MGI page; the stocks are in that table. A genotype that no repository listed is marked with a dotted underline: the experiment still needs that mouse, but it would have to be made or found elsewhere. Beside each experiment, folded away, are the patterns the result could fall into. A card states no research question and no hypothesis: why the two genes are on one card is the linking evidence, and what to study with them is yours to decide.</p>
+    <p><strong>The crosses.</strong> Each experiment is one sentence: the cross and the measurement to read in it. Examples link to MGI when an allele ID is available. For a floxed genotype, the card prefers a stock whose strain or allele name indicates flox or tm1c, including stocks under “more at IMSR”. Other genotypes use the first allele of that kind in the table. A genotype that no repository listed is marked with a dotted underline: the experiment still needs that mouse, but it would have to be made or found elsewhere. Beside each experiment, folded away, are the patterns the result could fall into. A card states no research question and no hypothesis: why the two genes are on one card is the linking evidence, and what to study with them is yours to decide.</p>
     <p>These rules hold for every experiment and are not repeated on the cards:</p>
     <ul>
-        <li>Each gene enters the cross in the zygosity its phenotype was recorded in. The IMPC gene is mutated as IMPC tested it. The MGI gene is homozygous if any MGI paper reports the phenotype in homozygotes, and heterozygous if the papers report it only in heterozygotes; where they report it only in hemizygotes or conditional knockouts, it takes the zygosity of the IMPC gene. The same knockout strain is ordered either way; the zygosity decides which littermates to compare.</li>
-        <li>Where the papers report the MGI gene’s phenotype only in conditional knockouts, the tissue-limited experiment comes first, because that is where the cited evidence was recorded. The whole-animal cross follows as the second experiment.</li>
+        <li>For whole-animal crosses, the IMPC genotype follows the screen. The MGI gene is homozygous if any MGI paper reports the phenotype in homozygotes, and heterozygous if the papers report it only in heterozygotes; where they report it only in hemizygotes or conditional knockouts, it takes the zygosity of the IMPC gene. The same knockout strain is ordered either way; the zygosity decides which littermates to compare.</li>
+        <li>The first knockout comparison depends on the stocks listed for both genes. If both have a floxed stock, the card shows two floxed alleles with the same Cre line first. If only one does, the card pairs it with a null allele of the other gene and Cre. Otherwise the whole-animal comparison comes first when listed. A floxed allele replaces one mutant copy in a heterozygote (<code>fl/+</code>) or both copies in a homozygote (<code>fl/fl</code>).</li>
         <li>Compare littermates of the same age and sex, raised together. The genotypes an experiment names — wild type, each single mutant and the double mutant — have to come from the same litters: a difference between colonies would otherwise be read as an interaction. Litter belongs in the analysis, since littermates are not independent.</li>
-        <li>A cross reads the IMPC parameter whose significant call produced the finding, as IMPC read it. A parameter IMPC records as a value is measured (<em>measure Bone Mineral Density</em>); one it scores, such as the gross-pathology observation of an organ, is scored (<em>score Spleen</em>). Where a phenotype is scored and every mutant already shows it, how often it occurs cannot rise further, so a finer measurement of the same organ, where you have one, separates the genotypes better than the score does.</li>
-        <li>A knockout that does not survive to the age of the measurement can be compared as a double heterozygote instead. If neither single heterozygote shows the finding and the double heterozygote does, that is a <em>synthetic phenotype</em> (synthetic haploinsufficiency).</li>
+        <li>A cross reads the IMPC parameter whose significant call produced the phenotype, as IMPC read it. A parameter IMPC records as a value is measured (<em>measure Bone Mineral Density</em>); one it scores, such as the gross-pathology observation of an organ, is scored (<em>score Spleen</em>). Where a phenotype is scored and every mutant already shows it, how often it occurs cannot rise further, so a finer measurement of the same organ, where you have one, separates the genotypes better than the score does.</li>
+        <li>A knockout that does not survive to the age of the measurement can be compared as a double heterozygote instead. If neither single heterozygote shows the phenotype and the double heterozygote does, that is a <em>synthetic phenotype</em> (synthetic haploinsufficiency).</li>
         <li>Reading a departure from the additive expectation takes more animals than reading the difference from wild type. The comparison is a difference of differences, so its standard error is about twice as large and about four times as many animals are needed to see an effect of the same size.</li>
-        <li>A conditional allele is a floxed mouse. Limiting the knockout to one tissue needs a Cre line expressed there, which IMSR lists separately. A card names no tissue and no Cre line: which tissue to use follows from the phenotype and from the biology of the two genes, which the card does not decide.</li>
+        <li>Only stocks listed as live mice, sperm, embryos or ovaries with flox or tm1c indicated in the name count toward this preference. Stocks of uncertain status and knockout-first alleles do not count. A knockout-first allele (tm1a) requires Flp conversion to obtain a floxed allele (tm1c). Check the repository record when the name does not establish flox status. The Cre example comes from the line used in the most papers for the phenotype or its subtypes. Check where the line is active before choosing it.</li>
         <li>A tissue-limited knockout needs its own controls, since the Cre line itself, the floxed allele itself and how completely the recombination works all change the measurement. Compare against littermates carrying the floxed allele without Cre and against the Cre line alone, and check that the gene is actually removed in the tissue measured. Its result tests the function of the gene in that tissue and does not stand in for a knockout in the whole animal.</li>
     </ul>
     <p><strong>How the genotypes are written.</strong> The gene symbol is in italics and its alleles are raised,
@@ -156,16 +216,16 @@ figure { margin: 16px 0; } figure img { display: block; width: 100%; min-width: 
             <tr><td>A shared functional mechanism</td><td>The two genes act on the measurement through the same mechanism, so removing the second one changes nothing further. A pattern that looks like masking also arises this way, so the two are named together.</td></tr>
             <tr><td>Opposing effects</td><td>The two single mutants move the measurement in opposite directions, so a value between them is the additive expectation rather than suppression.</td></tr>
             <tr><td>Synergy</td><td>The double mutant goes beyond the additive expectation.</td></tr>
-            <tr><td>Epistasis</td><td>The effect of one gene stands in for the other, so the double mutant resembles one of the single mutants (masking). Read this way, it needs the other single mutant to show the finding as well. With null alleles the resemblance also orders the two genes; where both genes keep a working copy, a departure from additivity is called epistasis too, and the two senses are not the same claim.</td></tr>
+            <tr><td>Epistasis</td><td>The effect of one gene stands in for the other, so the double mutant resembles one of the single mutants (masking). Read this way, it needs the other single mutant to show the phenotype as well. With null alleles the resemblance also orders the two genes; where both genes keep a working copy, a departure from additivity is called epistasis too, and the two senses are not the same claim.</td></tr>
             <tr><td>Suppression</td><td>The double mutant lies closer to wild type than the single mutants. Where the two single mutants move the measurement in opposite directions, an intermediate value is the additive expectation rather than suppression.</td></tr>
             <tr><td>Synthetic phenotype</td><td>A phenotype appears only in the double mutant, with neither single mutant showing it; in a double heterozygote, synthetic haploinsufficiency. The word names what was seen, not why.</td></tr>
             <tr><td>Functional redundancy</td><td>One gene covers for the other, so a phenotype appears only when both are removed. It is one mechanism behind a synthetic phenotype, and not the only one: two pathways that compensate for each other produce the same picture. Any pair of genes can be redundant, whatever links them on the card.</td></tr>
             <tr><td>Dosage dependence</td><td>The measurement follows the number of working copies, so extra copies move it the other way from losing the gene.</td></tr>
-            <tr><td>Tissue-specific interaction</td><td>The reading holds when the MGI gene is removed only in the tissue the finding appears in. It needs the tissue knockout alone as a control, and the efficiency of the Cre line, the cells it works in and the age of the measurement all affect it.</td></tr>
+            <tr><td>Tissue-specific interaction</td><td>One or both genes are disrupted in the cells where Cre is active. It needs the tissue knockout alone as a control, and the efficiency of the Cre line, the cells it works in and the age of the measurement all affect it.</td></tr>
             <tr><td>No detectable interaction</td><td>The experiment shows no departure from the expectation. With the numbers used, a real departure may still be too small to see.</td></tr>
         </tbody>
     </table></div>
-    <p><strong>When a single mutant does not show the finding again.</strong> Both genes on a card were reported
+    <p><strong>When a single mutant does not show the phenotype again.</strong> Both genes on a card were reported
         with the same phenotype, so it should appear in both single mutants of the cross. Two situations have to be
         kept apart, and only the second is a result of the cross.</p>
     <div class="scroll"><table>
@@ -183,26 +243,26 @@ figure { margin: 16px 0; } figure img { display: block; width: 100%; min-width: 
         the species it was found in), and co-expression, though it establishes no cause, links two genes already
         reported with the same phenotype. Where IMSR lists no mouse of the MGI gene that a cross could use, the
         card says so (“IMSR lists no … mouse, so this relation cannot be tested by a cross with the strains IMSR
-        lists”). Of the 52,455 cards in the data, 45,444 (87%) carry an experiment, 410 are linked only by a
-        shared GO term, and 996 name no mouse that IMSR lists. Another 5,605 cards show the reported alleles without proposing a knockout cross.</p>
+        lists”). Of the 52,918 cards in the data, 45,818 (87%) carry an experiment, 415 are linked only by a
+        shared GO term, and 1,007 name no mouse that IMSR lists. Another 5,678 cards show the reported alleles without proposing a knockout cross.</p>
 
     <h2 id="status">Phenotype reports in MGI</h2>
-    <p>Among the gene tables, <em>Other IMPC findings</em> lists findings with no linked gene shown. Each row shows the gene, the IMPC phenotype, the <a href="#sex">measurement conditions</a> and whether MGI reports that phenotype for the gene. A report counts when MGI annotates the same MP term or a more specific one below it.</p>
+    <p>Among the gene tables, <em>Other IMPC phenotypes</em> lists phenotypes with no linked gene shown. Each row shows the gene, the IMPC phenotype, the <a href="#sex">measurement conditions</a> and whether MGI reports that phenotype for the gene. A match requires an eligible MGI annotation for the same MP term or a more specific term and at least one PubMed ID (PMID). This applies to both directions of change. The card lists annotations without a PMID separately for context. They do not establish a literature match or qualify a comparison gene.</p>
     <div class="scroll"><table>
         <thead><tr><th scope="col">Label</th><th scope="col">Meaning</th></tr></thead>
         <tbody>
             <tr><td>Reported in MGI</td><td>MGI reports the phenotype for this gene; the papers are listed.</td></tr>
-            <tr><td>—</td><td>Not yet reported in MGI: no matching phenotype was found in the MGI mouse studies of this gene. A paper may exist that MGI does not list.</td></tr>
-            <tr><td>— (no phenotype under the original allele criteria)</td><td>As above, and no phenotype meets the original allele criteria for this gene.</td></tr>
+            <tr><td>—</td><td>No eligible MGI annotation with a PMID matches this phenotype. A paper may exist that MGI does not list.</td></tr>
+            <tr><td>— (no eligible phenotype with a PMID)</td><td>No eligible phenotype with a PMID was found for this gene under the original allele criteria.</td></tr>
             <tr><td>Only the opposite change reported in MGI</td><td>MGI reports the opposite change for this gene, for example <em>decreased</em> where IMPC found <em>increased</em>.</td></tr>
             <tr><td>Both directions reported in MGI</td><td>MGI reports both the same change and the opposite one.</td></tr>
         </tbody>
     </table></div>
-    <p>For the underlying data, follow <em>All phenotypes in IMPC</em> beside the gene name above the tables.</p>
-    <p>Only findings marked with a dash get cards. If MGI reports the finding in another kind of mouse, the page says so. Findings reported only in the literature, without an IMPC finding, are on the MGI page of the gene, linked beside its name.</p>
+    <p>For the underlying data, open a card and follow the IMPC data link for the phenotype where available.</p>
+    <p>Only phenotypes marked with a dash get cards. If MGI reports the phenotype in another kind of mouse, the page says so. Findings reported only in the literature, without an IMPC phenotype, are on the MGI gene page.</p>
 
     <h2 id="sex">Zygosity, sex and life stage</h2>
-    <p>Each line under an IMPC finding gives the zygosity, the sex and the life stage of one IMPC call, one line per
+    <p>Each line under an IMPC phenotype gives the zygosity, the sex and the life stage of one IMPC call, one line per
         combination. The zygosity is that of the knockout mice IMPC measured (homozygote, heterozygote or
         hemizygote). The life stage is that of the test, grouped from the IMPC test schedules (IMPReSS): embryo
         (E9.5 to E18.5), preweaning, early adult (weeks 8 to 17), middle-aged adult (week 26) or late adult
@@ -210,48 +270,80 @@ figure { margin: 16px 0; } figure img { display: block; width: 100%; min-width: 
     <div class="scroll"><table>
         <thead><tr><th scope="col">Label</th><th scope="col">Meaning</th></tr></thead>
         <tbody>
-            <tr><td>Female, Male</td><td>IMPC records the finding in that sex.</td></tr>
-            <tr><td>Both</td><td>IMPC records the finding in females and in males.</td></tr>
+            <tr><td>Female, Male</td><td>IMPC records the phenotype in that sex.</td></tr>
+            <tr><td>Both</td><td>IMPC records the phenotype in females and in males.</td></tr>
             <tr><td>Sexes combined</td><td>IMPC analysed females and males together. It does not mean that each sex shows the phenotype. It is not listed next to <em>Both</em>.</td></tr>
         </tbody>
     </table></div>
 
-    <h2 id="rank">Rank</h2>
-    <p>The phenotype table, shown when phenotypes are chosen and no gene, has the columns of the gene table of the IMPC gene. Each IMPC gene and IMPC phenotype forms one group, with one row per linked MGI gene, and the rank numbers the groups. Groups whose IMPC gene has fewer papers on the displayed <a href="#research-topics">research topics</a> come first. Among groups with the same count, the group whose best linked MGI gene has more papers on the topics comes first. Within a group, linked MGI genes with more papers come first. Each paper with any of these topics or a narrower term counts once, even if several topics match; the total appears above the individual counts. A missing count comes after every measured count, zero included. The <a href="#evidence-score">evidence score</a> determines eligibility and breaks the remaining ties, highest first.</p>
+    <span id="similarity" style="display:block"></span>
+    <h3 id="phenotype-matches">Human disease associations and phenotype matches</h3>
+    <p>Each disease is associated with a human ortholog of the mouse gene in that column. The IMPC column compares the mouse phenotype in the row with human phenotypes recorded for that disease. A match does not establish that the mouse models the disease. The MGI column lists diseases associated with the linked gene.</p>
+    <p>Select HPO or Monarch below a disease name to see its human phenotypes. Where neither identifier is available, the link opens the original disease record. External lists can differ in coverage and date. Matching and related human phenotypes appear directly below the source links. A disease filter takes precedence over the original disease search. Without either, all diseases associated with the IMPC gene are eligible. Other diseases of the same gene appear separately.</p>
+    <p><strong>Other IMPC phenotypes</strong> shows additional observations for the same IMPC gene, including phenotypes without a research card. Each maps directly to a human term recorded for this disease by HPOA or Orphadata. We include terms recorded for at most 1% of diseases with annotations from either source, counting each disease once per term or its descendants. This measures how uncommon an annotation is in this collection. It does not measure diagnostic specificity. Additional observations can come from different mice, genotypes, sexes or ages and do not affect row order or match counts.</p>
+    <p>PMIDs next to a mouse phenotype link to publications indexed by MGI for the same gene. We label reports of more specific phenotypes and other genotype groups separately. The reported allele can differ from the IMPC allele. A missing citation does not rule out published evidence.</p>
+    <p>Disease searches put direct matches first. This also applies when the original query combines a disease with other terms. A disease filter added to a phenotype search narrows the list while retaining the default order by MeSH similarity. For a direct match to receive priority, the mouse phenotype must map directly to a human term listed by HPOA or Orphadata for a disease associated with the IMPC gene. In the December 2026 data, 75 of 9,671 disease–gene–phenotype combinations on the IMPC side met this condition across individual disease searches.</p>
+    <p>The results also show direct matches supported only by DisMech (13 more combinations) and related phenotypes (205 more). These do not receive priority by default. Related phenotypes have a broader or narrower mapping, or are immediate parents or children of a directly mapped human term. They can differ in specificity or direction. Ordering does not exclude any cards.</p>
+    <p>Only the IMPC column contributes to match-based ordering. A missing match can reflect unavailable annotations, an unmapped mouse term or no overlap.</p>
+    <p>For the IMPC gene, the card criteria found no eligible PMID-linked MGI annotation for this phenotype or a more specific term. Other publications may exist. A zero in Research topics only refers to papers counted for those topics.</p>
+    <p>We use disease identifiers and explicit equivalents in <a href="https://mondo.monarchinitiative.org/">Mondo</a> (December 2026). We do not transfer annotations from disease subtypes. We exclude negative annotations, non-phenotype terms and terms that repeat the disease name. Sources include HPO annotations (HPOA), <a href="https://www.orphadata.com/_phenotypes/">Orphadata Science</a> (14 December 2026, © INSERM 2026) and <a href="https://github.com/monarch-initiative/dismech/releases/tag/v0.1.50">DisMech v0.1.50</a> (AI-assisted curation, <a href="dismech-license.txt">license</a>). Only Orphadata supplies the diagnostic criterion or pathognomonic sign labels. An unmarked feature may lack this information. These labels do not affect sorting. HPOA and Orphadata may describe the same source records.</p>
+    <p>This service uses the <a href="https://hpo.jax.org/">Human Phenotype Ontology</a> and HPOA (23 June 2026) from the Human Phenotype Ontology Consortium (<a href="https://doi.org/10.1093/nar/gkad1005">Gargano et al. 2024</a>, <a href="https://github.com/TheJacksonLaboratory/hpo-web/blob/main/src/app/static/resources/license/license.component.html">license</a>). We combined the annotations with mappings from <a href="https://w3id.org/sssom/commons/mouse-human/mappings/mp_hp_mgi_all.sssom.tsv">MGI</a> and <a href="https://data.monarchinitiative.org/mappings/upheno-cross-species.sssom.tsv">uPheno</a>. MGI and Orphadata data were filtered and combined under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p>A term match alone cannot show whether a mouse reproduces a disease feature in the same way as a patient. Whole-model PhenoDigm scores do not affect these comparisons or the order of the results.</p>
+    <h2 id="rank">How results are ranked</h2>
+    <figure class="visual">
+        <a class="panel-zoom" style="--panel-width:412px" href="img/notes/fig-2b.svg" target="_blank" rel="noopener" title="Open Fig. 2b in a new tab"><img src="img/notes/fig-2b.svg" width="225" height="242" loading="lazy" alt="Abnormal startle reflex has lower MeSH similarity for Cyp7a1. Increased circulating cholesterol level has lower similarity for Nptn."></a>
+        <figcaption><strong>Fig. 2b.</strong> The same two phenotypes can appear in a different order for each IMPC gene. The lower value comes first within each example.</figcaption>
+    </figure>
+    <p>Each rank identifies one IMPC gene and phenotype in the current results. All cards for that pair share the same rank. The order highlights phenotypes less prominent in the literature on the IMPC gene and links them to MGI genes whose literature more closely resembles that of the phenotype.</p>
+    <ol>
+        <li><strong>Disease searches.</strong> Direct <a href="#phenotype-matches">matches to a human phenotype</a> for the IMPC gene come first. The rules below apply within each group. Adding a disease filter to a phenotype search keeps the phenotype search order.</li>
+        <li><strong>IMPC gene.</strong> Lower <a href="#research-topics">MeSH similarity</a> between the gene and the phenotype comes first.</li>
+        <li><strong>Linked MGI genes.</strong> Within each pair, higher MeSH similarity to the phenotype comes first. When IMPC similarities tie, the pair with the highest MGI similarity among the remaining cards comes first.</li>
+        <li><strong>Remaining ties.</strong> Pairs follow the Mammalian Phenotype hierarchy, then gene name. Tied MGI genes appear alphabetically. At each comparison a missing similarity follows all measured values, including zero.</li>
+    </ol>
+    <p>Rank uses the full MeSH profiles. The displayed paper counts cover up to three selected topics, so their fractions can appear out of order. The <a href="#evidence-score">evidence score</a> determines which cards qualify. It does not determine their rank. Filters can change the best remaining MGI match and the ranks. Expanding a group keeps its rank.</p>
     <ul>
-        <li>The counts point to gaps and to background reading. A paper on a topic may not report this phenotype. Rank does not measure experimental success or the size or reproducibility of the IMPC finding.</li>
-        <li>In broader views, the groups of all phenotypes are ranked together by their counts. The topics differ between phenotypes, and broad topics such as Kidney Diseases have more papers than narrow ones, so counts of different phenotypes are not on the same scale.</li>
+        <li>Rank does not measure the size or reproducibility of an IMPC finding or the likelihood of experimental success.</li>
         <li>The <a href="#sets">sets of cards</a> and the cards with only <a href="#family-tab">protein-family evidence</a> are ranked together with the other cards. Open a card for its zygosity, sex and life stage.</li>
-        <li>With a gene chosen, the tables of the gene take the place of this table (see <a href="#search">How to search</a>).</li>
-        <li>The phenotype table opens on about 200 rows without cutting a group, and the button below it adds as many again. Each group shows its first 10 cards, in the phenotype table and in the gene tables; a button below them shows the rest.</li>
+        <li>Both single-gene tabs use this order by default. On <em>MGI reports</em>, the selected gene is the linked MGI gene. You can also choose <a href="#research-topics">Topic papers</a> to order that tab by paper counts.</li>
+        <li>Each page shows up to 10 cards by default. Choose 10, 20, 30, 50 or 100 under <em>Cards per page</em>. Use the arrows or page numbers above or below the table. If a pair continues on the next page, its rank and IMPC details are repeated.</li>
     </ul>
 
     <h2 id="research-topics">Research topics and the order of the gene tables</h2>
-    <p>The IMPC gene table shows findings without a matching MGI report for the searched gene. Each row links the phenotype to published studies of another gene. The rows are ordered by how far these gaps lie from what has been written about the gene. The first row is the phenotype whose papers are least like the papers of the gene.</p>
-    <p>Papers are compared by their MeSH terms, the subject headings that NLM indexers give to each PubMed paper. The papers of a phenotype are those from which MGI reports it, or a narrower phenotype, for a mutant of one gene; a phenotype needs at least 5 such papers with MeSH terms. The papers of a gene are its papers in NCBI gene2pubmed, including those on its one-to-one human ortholog; papers linked to more than 10 genes are left out. Each set of papers is summarized as the share of its papers with each MeSH term, where a paper also counts for every broader term above its terms in the MeSH tree, and rare terms weigh more. The rows follow the cosine similarity of the two summaries, lowest first.</p>
-    <p><em>Research topics of IMPC gene</em> names the three MeSH terms that most set the papers of the phenotype apart from all MGI papers. The numbers in parentheses are the papers of the searched gene with the term, or a narrower one, and all its papers with MeSH terms. For abnormal retina morphology, for example, 0 of 479 <em>Cyp7a1</em> papers carry Retinal Diseases, against 76 of 98 <em>Cyp4v3</em> papers. Select a topic or its count to open the corresponding papers for that gene in PubMed. Topics with no papers have no link. The total above the topics links to the distinct papers across all three topics. PubMed takes at most 700 IDs in one search: above that, it shows the 700 with the largest IDs, the papers that entered PubMed last, and a link under the number downloads all the IDs as a text file. The three terms belong to the phenotype; only the numbers differ between genes. In both tables, the first three columns show the searched gene, its phenotype and its paper counts for the research topics. The IMPC gene table shows screening findings. The MGI gene table shows phenotypes reported in the literature. The pictograms in <em>Linking evidence</em> follow the order of the genes, with orange for the IMPC gene and blue for the MGI gene. The last two columns show the linked gene and its paper counts. Open the card for zygosity, sex and life stage. The phenotype table has the same columns and orders its groups by the paper counts (see <a href="#rank">Rank</a>).</p>
-    <p>The table of the searched gene as the MGI gene is ordered in the same way. Its phenotypes are already reported in MGI for that gene; the gap is in the linked IMPC gene. The first row is the reported phenotype furthest from what has been written about the searched gene. Linked IMPC genes retain their evidence order within each group.</p>
+    <figure class="visual">
+        <a class="panel-zoom" style="--panel-width:490px" href="img/notes/fig-2a.svg" target="_blank" rel="noopener" title="Open Fig. 2a in a new tab"><img src="img/notes/fig-2a.svg" width="268" height="242" loading="lazy" alt="The MeSH profiles of Cyp7a1 and abnormal startle reflex have a cosine similarity of 0.11."></a>
+        <figcaption><strong>Fig. 2a.</strong> The bars show selected MeSH terms from the study. The calculation uses the full profiles.</figcaption>
+    </figure>
+    <p>The IMPC gene table shows phenotypes without a matching PMID-linked MGI annotation for the searched gene. Each row links the phenotype to published studies of another gene. The rows are ordered by how far these gaps lie from what has been written about the gene. The first row is the phenotype whose papers are least like the papers of the gene.</p>
+    <p>Papers are compared by their MeSH terms, subject headings available for articles indexed with MeSH. The papers of a phenotype are those from which MGI reports it, or a narrower phenotype, for a mutant of one gene; a phenotype needs at least 5 such papers with MeSH terms. The papers of a gene are its papers in NCBI gene2pubmed, including those on its one-to-one human ortholog; papers linked to more than 10 genes are left out. Each set of papers is summarized as the share of its papers with each MeSH term, where a paper also counts for every broader term above its terms in the MeSH tree, and rare terms weigh more. The cosine similarity of the two summaries is the MeSH similarity. The <a href="#rank">default order</a> uses lower similarities first on the IMPC side and higher similarities first on the MGI side.</p>
+    <p>On the MGI reports tab, select <strong>Topic papers</strong> to sort cards by the number of distinct papers across the displayed topics. Cards with fewer papers for the IMPC gene come first. Among ties, cards with more papers for the MGI gene come first. Remaining ties keep the default order. Cards missing either count come last. Zero means no papers matched these topics in the data used here. The count alone cannot establish whether a phenotype has been studied.</p>
+    <p><em>Research topics of IMPC gene</em> names the three MeSH terms that most set the papers of the phenotype apart from all MGI papers. The numbers in parentheses are the papers of the searched gene with the term, or a narrower one, and all its papers with MeSH terms. For abnormal retina morphology, for example, 0 of 479 <em>Cyp7a1</em> papers carry Retinal Diseases, against 76 of 98 <em>Cyp4v3</em> papers. Select a topic or its count to open the corresponding papers for that gene in PubMed. Topics with no papers have no link. In <strong>3</strong>/14 papers across topics, 3 of the gene’s 14 papers with MeSH terms carry at least one of the three topics. We count each paper once, even if it covers multiple topics. Select the fraction to open those papers in PubMed. PubMed takes at most 700 IDs in one search: above that, it shows the 700 with the largest IDs, the papers that entered PubMed last, and a link under the number downloads all the IDs as a text file. The three terms belong to the phenotype; only the numbers differ between genes. Both tabs show the IMPC gene on the left in orange and the MGI gene on the right in blue. The shading marks a matching gene, phenotype or disease. Open a card for zygosity, sex and life stage.</p>
+    <p>On the MGI reports tab, several IMPC genes can share the same phenotype. Each IMPC gene and phenotype has its own rank, even when the linked MGI gene is the same.</p>
     <ul>
-        <li>The similarity compares the rows of one table, for one gene. It rests on little where the gene has few papers.</li>
-        <li>Ties are broken by the best evidence score among the cards shown for the phenotype. The order counts only the phenotypes listed in the table.</li>
+        <li>When a gene has few indexed papers, its MeSH profile and the resulting order can be less stable.</li>
+        <li>For the order of tied or missing values, see <a href="#rank">Rank</a>.</li>
         <li>A dash in a <em>Research topics</em> column means that fewer than 5 MGI papers with MeSH terms report the phenotype, or that the gene has no paper with MeSH terms. Click it to see why. These phenotypes come last.</li>
         <li>The summaries of the phenotypes and the weights of the MeSH terms are made once a year, from the MGI reports and the MeSH tree of that year, so that a monthly update does not move them. The papers of the genes follow gene2pubmed every month.</li>
     </ul>
-    <p>We tested the order by hiding the MGI reports of each gene and asking whether its other papers recover the hidden phenotypes (AUC 0.88). One order shared by all genes, which puts first the phenotypes whose papers are least like the papers of genes in general, reached 0.78; much of the result therefore comes from which phenotypes are studied broadly, and the papers of the gene add the rest. Papers up to 2014 also recovered the phenotypes MGI first reported from 2015 on (0.81 against 0.74 for the shared order). For genes with fewer than 10 papers, the gain over the shared order was small in that test (0.04), so their ranks say little.</p>
-    <p>The rank does not say that a finding is important or more likely to be confirmed, and no finding is removed. A paper on the phenotype may exist that MGI does not list. The column does not affect the evidence score.</p>
+    <p>We assessed the gene profiles by hiding the MGI reports of each gene and asking whether its other papers recover the hidden phenotypes (AUC 0.88). One order shared by all genes, which puts first the phenotypes whose papers are least like the papers of genes in general, reached 0.78; much of the result therefore comes from which phenotypes are studied broadly, and the papers of the gene add the rest. Papers up to 2014 also recovered the phenotypes MGI first reported from 2015 on (0.81 against 0.74 for the shared order). For genes with fewer than 10 papers, the gain over the shared order was small in that test (0.04), so their ranks say little.</p>
+    <p>The rank does not say that a phenotype is important or more likely to be confirmed, and no phenotype is removed. A paper on the phenotype may exist that MGI does not list. The column does not affect the evidence score.</p>
 
     <h2 id="evidence-score">Evidence score</h2>
+    <figure class="visual">
+        <a class="panel-zoom" style="--panel-width:390px" href="img/notes/fig-3c.svg" target="_blank" rel="noopener" title="Open Fig. 3c in a new tab"><img src="img/notes/fig-3c.svg" width="168" height="128" loading="lazy" alt="The Nfkbiz and Tnf pair scores 1.85 from two sources. The Nfkbiz and Ahr pair scores 0.76."></a>
+        <figcaption><strong>Fig. 3c.</strong> Of these two examples, only <i>Nfkbiz</i> and <i>Tnf</i> reach the score cutoff.</figcaption>
+    </figure>
     <p>We compared 705 pairs reported in double mutants with alternatives matched for the partner’s phenotype and prior publication count. For each source we used only the comparisons that could be assessed. We kept sources with a matched control frequency strictly below 5%. Each reported pair receives equal weight after averaging across eligible comparisons. TP and FP are the reported and control frequencies. A source receives weight ln(TP/FP).</p>
     <p>Add the full weights of the evidence groups after merging those that share a paper. Each group contributes its largest weight once.</p>
     <p>The same minimum evidence score of 1.461706 applies to every set. With the current data, among 42,777 distinct phenotype-matched control pairs, 1,766 (4.13%) passed. At the next lower observed score, 1.147623, 2,448 (5.72%) passed. We chose the lowest observed positive score at which at most 5% passed, keeping ties together. Here the denominator counts each distinct control pair once, including pairs scoring zero.</p>
-    <figure><div class="scroll"><img src="img/evidence-weights.svg" alt="Twelve sources below 5% control frequency and four sources shown for context only"></div><figcaption>Frequencies with 95% bootstrap intervals. Open symbols mark the four sources used for context only.</figcaption></figure>
+    <figure><div class="scroll"><a href="img/evidence-weights.svg" target="_blank" rel="noopener"><img loading="lazy" src="img/evidence-weights.svg" alt="Twelve sources below 5% control frequency and four sources shown for context only"></a></div><figcaption>Frequencies with 95% bootstrap intervals. Open symbols mark the four sources used for context only.</figcaption></figure>
     <p>Evidence that may come from the same source is counted only once, with the largest weight:</p>
     <ul>
         <li>Physical interaction, Protein complex and Experimental protein links, which rest on the same kind of experiments.</li>
         <li>Different types of evidence that cite the same paper.</li>
         <li>One type of evidence found in two databases, such as InterPro and Ensembl paralog.</li>
     </ul>
-    <p>Hold the pointer over a score in the table to see the weight of each type of evidence. Weights marked "not added" are left out of the score.</p>
+    <p>The evidence score determines whether a card qualifies. See <a href="#rank">how results are ranked</a> for the order of the cards.</p>
     <p>The 12 sources used for scoring are grouped into eight evidence groups.</p>
     <div class="scroll"><table>
         <thead><tr><th scope="col">Evidence</th><th scope="col">Database</th><th scope="col">TP/FP</th><th scope="col">Weight ln(TP/FP)</th></tr></thead>
@@ -272,29 +364,42 @@ figure { margin: 16px 0; } figure img { display: block; width: 100%; min-width: 
     </table></div>
 
     <h2 id="not-tested">What has not been checked</h2>
+    <figure class="visual">
+        <a class="panel-zoom" style="--panel-width:810px" href="img/notes/fig-3a.svg" target="_blank" rel="noopener" title="Open Fig. 3a in a new tab"><img src="img/notes/fig-3a.svg" width="493" height="121" loading="lazy" alt="The study pairs Nfkbiz with Tnf and compares it with a control pairing of Nfkbiz and Ahr for skin lesions."></a>
+        <figcaption><strong>Fig. 3a.</strong> The comparison uses a matched control. The control genes could still be biologically related.</figcaption>
+    </figure>
     <p>Control pairs can be biologically relevant. The fraction passing the cutoff does not estimate the fraction of displayed cards that are wrong. The same data helped define the score and the cutoff. Performance on independent pairs and the value of individual experiments remain untested.</p>
     <h2 id="supportive-evidence">Supportive evidence</h2>
     <p>Shared Reactome pathways, GO biological processes, GXD expression sites and stages, and relationships extracted from papers by PubTator3 are shown as supportive evidence when available. They do not add points or affect the order of cards.</p>
     <p>These observations can come from other tissues or conditions. For GO and GXD we show up to three specific shared terms or site?stage combinations, starting with those recorded for the fewest genes. PubTator3 links up to five papers and includes human genes mapped to mouse homologs.</p>
 
-    <h2 id="re-tested">Findings we tested ourselves</h2>
-    <p>IMPC supplies a statistical test with almost every finding it publishes. Gross pathology — what is seen when an organ is examined after death — is the exception: part of these records come with no test, and the rule IMPC applies to them asks whether a whole organ was abnormal more often in the mutants, not whether the single finding was. 1,556 findings read here rest on such records alone, so we tested each of them ourselves. A card whose finding rests on such a record says so.</p>
-    <p>For one finding we count the mutant animals of that line in which it was recorded, and the wild-type animals of the same centre, the same procedure and the same sex in which it was recorded, and compare the two shares with a one-sided Fisher exact test. Each animal counts once, however many terms it carries, and a broader term and a narrower one are tested separately: <em>abnormal spleen morphology</em> and <em>small spleen</em> each get their own test. A finding passes at P &lt; 0.0001, the level IMPC uses for its own tests. The test is carried out only where at least 4 mutants and more than 60 wild-type animals were examined (more than 30 for an organ of one sex only), the numbers IMPC asks of these records. A finding registered for one sex is tested in that sex; one registered for both passes if either sex passes.</p>
+    <h2 id="re-tested">Gross pathology records we reanalysed</h2>
+    <p>IMPC supplies a statistical test with almost every phenotype it publishes. Gross pathology — what is seen when an organ is examined after death — is the exception: some records come with no test, and the rule IMPC applies to them asks whether a whole organ was abnormal more often in the mutants, not whether the individual phenotype was. 1,556 zygosity-specific records relied on such calls alone, so we tested each of them ourselves. A card whose phenotype rests on such a record says so.</p>
+    <p>For each phenotype and zygosity, we count the mutant animals of that line in which it was recorded, and the wild-type animals of the same centre, the same procedure and the same sex in which it was recorded, and compare the two shares with a one-sided Fisher exact test. Each animal counts once, however many terms it carries, and a broader term and a narrower one are tested separately: <em>abnormal spleen morphology</em> and <em>small spleen</em> each get their own test. A record passes at P &lt; 0.0001, the level IMPC uses for its own tests. The test is carried out only where at least 4 mutants and more than 60 wild-type animals were examined (more than 30 for an organ of one sex only), the numbers IMPC asks of these records. A record registered for one sex is tested in that sex; one registered for both passes if either sex passes.</p>
     <div class="scroll"><table>
-        <thead><tr><th scope="col">Outcome</th><th scope="col">Findings</th><th scope="col">Cards</th><th scope="col">What this site does</th></tr></thead>
+        <thead><tr><th scope="col">Outcome</th><th scope="col">Records</th><th scope="col">Cards</th><th scope="col">What this site does</th></tr></thead>
         <tbody>
             <tr><td>Passes</td><td class="n">434</td><td class="n">800</td><td>Shown as any other card</td></tr>
-            <tr><td>Does not pass</td><td class="n">326</td><td class="n">1,214</td><td>The finding and its cards are left out</td></tr>
-            <tr><td>Cannot be judged</td><td class="n">796</td><td class="n">1,977</td><td>Not shown on this site; kept in the data</td></tr>
+            <tr><td>Does not pass</td><td class="n">326</td><td class="n">1,214</td><td>The record and its cards are left out</td></tr>
+            <tr><td>Cannot be judged</td><td class="n">796</td><td class="n">1,991</td><td>Not shown on this site; kept in the data</td></tr>
         </tbody>
     </table></div>
-    <p>A finding that fails can still have cards in the set from embryos, late adults and hemizygotes (22 pairs), because the same gene and phenotype also carry a record from late adults, which this test does not cover. The cards that cannot be judged are not shown, either in the tables or in the counts beside a gene.</p>
-    <p><strong>Why a finding cannot be judged.</strong> Some lines have fewer than 4 animals examined for that organ, and some organs have a small wild-type group. There the test cannot tell a real finding from chance, so we do not list the finding, but we do not throw it away either: its cards stay in the data files of the <a href="https://github.com/larc-tsukuba/TSUGIITO" target="_blank" rel="noopener">repository</a>, marked <code>impc_recheck: "undecided"</code>, so that they can be analysed again or come back when IMPC records more animals. Such a finding is not a weak one: the records do not hold enough animals to decide either way.</p>
-    <p><strong>What this does not tell you.</strong> These 1,556 records are the ones IMPC chose to publish, so the share that passes is not the error rate of gross pathology as a whole. P &lt; 0.0001 is a fixed level, not a correction for testing many findings, and with few mutants the test also misses real findings. It compares counts only: it cannot check what was seen on the bench, and a finding that passes can still be wrong.</p>
-    <p><strong>Data.</strong> The calls are those of IMPC release 25.0; the records of the single animals behind them were read from the IMPC API on 2026-12-07. The verdict of every finding, with the counts behind it, is in the <a href="https://github.com/larc-tsukuba/TSUGIITO" target="_blank" rel="noopener">repository</a>.</p>
+    <p>A gene–phenotype pair that fails in adults can still have cards in the set from embryos, late adults and hemizygotes (22 pairs), because the same gene and phenotype also carry a record from late adults, which this test does not cover. The cards that cannot be judged are not shown, either in the tables or in the counts beside a gene.</p>
+    <p><strong>Why a record cannot be assessed.</strong> Some lines have fewer than 4 animals examined for that organ, and some organs have a small wild-type group. There the test cannot tell a real phenotype from chance, so we do not list the phenotype, but we do not throw it away either: its cards stay in the data files of the <a href="https://github.com/larc-tsukuba/TSUGIITO" target="_blank" rel="noopener">repository</a>, marked <code>impc_recheck: "undecided"</code>, so that they can be analysed again or come back when IMPC records more animals. Such a phenotype is not a weak one: the records do not hold enough animals to decide either way.</p>
+    <p><strong>What this does not tell you.</strong> These 1,556 records are the ones IMPC chose to publish, so the share that passes is not the error rate of gross pathology as a whole. P &lt; 0.0001 is a fixed level, not a correction for testing many phenotypes, and with few mutants the test also misses real phenotypes. It compares counts only: it cannot check what was seen on the bench, and a phenotype that passes can still be wrong.</p>
+    <p><strong>Data.</strong> The calls are those of IMPC release 25.0; the records of the single animals behind them were read from the IMPC API on 2026-12-07. The verdict for each record, with the counts behind it, is in the <a href="https://github.com/larc-tsukuba/TSUGIITO" target="_blank" rel="noopener">repository</a>.</p>
 
     <h2 id="family-tab">Paralogs and shared domains</h2>
-    <p>Within a phenotype of the gene tables, cards that reach the cutoff only with protein-family evidence are listed after the other cards. This applies to every set. The phenotype table ranks them with the other cards by their paper counts (see <a href="#rank">Rank</a>). An Ensembl paralog has weight 3.79 and a shared InterPro family has weight 2.35.</p>
+    <p>An Ensembl paralog has weight 3.79 and a shared InterPro family has weight 2.35. These weights contribute to card eligibility. Cards that qualify only through this evidence follow the same <a href="#rank">ranking rules</a> as other cards.</p>
+
+<h2 id="how-to-cite">How to cite</h2>
+<p>Select a question to see examples for your Methods. Use the terms and version from your study. Cite the release you used and include its DOI from <a href="https://doi.org/10.5281/zenodo.24732717" target="_blank" rel="noopener">Zenodo</a>.</p>
+<div class="archive-reference">
+    <div><strong>Suggested reference (all versions)</strong><button type="button" aria-live="polite">Copy</button></div>
+    <p>Kuno, A. (2026). <cite>TSUGIITO: Trait Screens Used to Guide Investigations and Identify Targeted research Opportunities</cite>. Zenodo. <a href="https://doi.org/10.5281/zenodo.24732717" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.24732717</a></p>
+</div>
+<h3>Examples of how to cite TSUGIITO in the Methods section</h3>
+<div class="citation-examples"></div>
 
     <h2 id="numbers">Data sources</h2>
     <div class="scroll"><table>
@@ -334,5 +439,54 @@ figure { margin: 16px 0; } figure img { display: block; width: 100%; min-width: 
     </table></div>
 </main>
 </div>
+<script type="module">
+import {extendDiseases, indexDiseases} from "./disease.js";
+const params = new URLSearchParams(location.search);
+const mouse = params.get("mouse"), id = params.get("disease");
+const section = document.getElementById("matched-disease");
+function link(text, url) {
+    const a = document.createElement("a");
+    a.textContent = text;
+    a.href = url;
+    return a;
+}
+if (mouse && id) {
+    section.hidden = false;
+    section.textContent = "Loading sources…";
+    try {
+        const [base, extension] = await Promise.all(["disease", "disease_extension"].map(async file => {
+            const r = await fetch("data/" + file + ".json", {cache:"no-cache"});
+            if (!r.ok) throw Error("Data unavailable");
+            return r.json();
+        }));
+        const entry = indexDiseases(extendDiseases(base, extension)).entries.get(id);
+        if (!entry?.matches.has(mouse)) {
+            section.textContent = "No association listed for this gene and disease.";
+        } else {
+            const title = document.createElement("h4");
+            title.append(mouse + " · ", link(entry.name, entry.url));
+            const list = document.createElement("ul");
+            for (const row of entry.matches.get(mouse)) {
+                const li = document.createElement("li");
+                li.append(row.human + " (" + row.id + ") · ");
+                if (row.source === "GWAS") {
+                    li.append(link("GWAS Catalog " + row.study, row.url), " · " + row.rs + " · " +
+                        row.type.replaceAll("_"," ") + " · P = " + row.p + " · statistical association");
+                } else if (row.source === "ClinGen") {
+                    li.append(link("ClinGen", row.url), " · " + row.assessment + " · " + row.type + " · " + row.date);
+                } else {
+                    li.append(link("Orphanet " + id, row.url), " · " + row.assessment.replace(/ in$/, ""));
+                }
+                if (row.pmids?.length) li.append(" · ", link("PubMed " + row.pmids.join(", "),
+                    "https://pubmed.ncbi.nlm.nih.gov/?term=" + encodeURIComponent(row.pmids.join(" OR "))));
+                list.append(li);
+            }
+            section.replaceChildren(title, list, link("Search for this disease", "./#disease=" + encodeURIComponent(id)));
+        }
+    } catch {
+        section.textContent = "Could not load human disease data. Reload to retry.";
+    }
+}
+</script>
 </body>
 </html>

@@ -1,0 +1,78 @@
+<!-- TSUGIITO Figure 3c / 20261219-06-fig3-drawing/outputs/Fig3_v10.svg / 2026-12-24_74c78c84b922839e -->
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="325 122 168 128" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="axes_1">
+   <g id="line2d_15">
+    <path d="M 334 162  L 490 162  " clip-path="url(#p6faa32d480)" style="fill: none; stroke: #000000; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_16">
+    <path d="M 334 223  L 490 223  " clip-path="url(#p6faa32d480)" style="fill: none; stroke: #000000; stroke-width: 0.7"/>
+   </g>
+   <g id="text_75">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Arial'; text-anchor: start" x="344" y="136" transform="rotate(-0 344 136)">Scoring both pairs with</text>
+   </g>
+   <g id="text_76">
+    <text style="font-style: italic; font-weight: 700; font-size: 9px; font-family: 'Arial'; text-anchor: start" x="446.495937" y="136" transform="rotate(-0 446.495937 136)">Nfkbiz</text>
+   </g>
+   <g id="text_77">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: start" x="334" y="156" transform="rotate(-0 334 156)">Evidence source</text>
+   </g>
+   <g id="text_78">
+    <text style="font-style: italic; font-weight: 700; font-size: 9px; font-family: 'Arial'; text-anchor: middle" x="446" y="156" transform="rotate(-0 446 156)">Tnf</text>
+   </g>
+   <g id="text_79">
+    <text style="font-style: italic; font-weight: 700; font-size: 9px; font-family: 'Arial'; text-anchor: middle" x="477" y="156" transform="rotate(-0 477 156)">Ahr</text>
+   </g>
+   <g id="text_80">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: start" x="334" y="180" transform="rotate(-0 334 180)">Transcriptional regulation</text>
+   </g>
+   <g id="text_81">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="446" y="180" transform="rotate(-0 446 180)">0.70</text>
+   </g>
+   <g id="text_82">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="477" y="180" transform="rotate(-0 477 180)">–</text>
+   </g>
+   <g id="text_83">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: start" x="334" y="197" transform="rotate(-0 334 197)">Co-expression</text>
+   </g>
+   <g id="text_84">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="446" y="197" transform="rotate(-0 446 197)">1.15</text>
+   </g>
+   <g id="text_85">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="432.5" y="197" transform="rotate(-0 432.5 197)">+</text>
+   </g>
+   <g id="text_86">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="477" y="197" transform="rotate(-0 477 197)">–</text>
+   </g>
+   <g id="text_87">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: start" x="334" y="214" transform="rotate(-0 334 214)">GO molecular function</text>
+   </g>
+   <g id="text_88">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="446" y="214" transform="rotate(-0 446 214)">–</text>
+   </g>
+   <g id="text_89">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="477" y="214" transform="rotate(-0 477 214)">0.76</text>
+   </g>
+   <g id="text_90">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Arial'; text-anchor: start" x="334" y="236" transform="rotate(-0 334 236)">Evidence score</text>
+   </g>
+   <g id="text_91">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Arial'; text-anchor: middle" x="446" y="236" transform="rotate(-0 446 236)">1.85</text>
+   </g>
+   <g id="text_92">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Arial'; text-anchor: middle" x="477" y="236" transform="rotate(-0 477 236)">0.76</text>
+   </g>
+   <g id="text_173">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'Arial'; text-anchor: start" x="328" y="136" transform="rotate(-0 328 136)">c</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p6faa32d480">
+   <rect x="0" y="0" width="493.228346" height="558"/>
+  </clipPath>
+ </defs>
+</svg>

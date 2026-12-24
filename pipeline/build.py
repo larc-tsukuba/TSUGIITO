@@ -365,6 +365,16 @@ def undecided_keys(units):
     return set(chosen[[GENE, TERM]].itertuples(index=False, name=None))
 
 
+def pmid_terms(literature, *, cited=True):
+    """Partition aggregated gene–term annotations, retaining the source data for display."""
+    result = {}
+    for gene, annotations in literature.items():
+        terms = {term: refs for term, refs in annotations.items() if bool(refs) == cited}
+        if terms:
+            result[gene] = terms
+    return result
+
+
 def heterozygous_units(
     data_root, ontology_path, lit, frozen, units, ancestors, names, aliases
 ):
@@ -380,7 +390,7 @@ def heterozygous_units(
     shared = [key in homozygous for key in zip(het[GENE], het[TERM])]
     shared_keys = sorted(zip(het[GENE][shared], het[TERM][shared]))
     het = het[[not flag for flag in shared]].reset_index(drop=True)
-    reported = heterozygous_literature(data_root, aliases)
+    reported = pmid_terms(heterozygous_literature(data_root, aliases))
     groups, reports = [], []
     for unit in het.itertuples(index=False):
         records = [
@@ -435,6 +445,14 @@ def build(
     lit, double, strict_double, atlas = load_literature(
         data_root, markers, aliases, initial_current, frozen
     )
+    raw_classes = {
+        "Homozygote": lit,
+        "Heterozygote": heterozygous_literature(data_root, aliases),
+        "Hemizygote": hemizygous_literature(data_root, aliases),
+        "Conditional knockout": conditional_literature(data_root, aliases),
+    }
+    classes = {label: pmid_terms(data) for label, data in raw_classes.items()}
+    lit = classes["Homozygote"]
     units, ancestors = classify_assertions(data_root, ontology_path, lit, frozen)
     het_units, shared_units = heterozygous_units(
         data_root, ontology_path, lit, frozen, units, ancestors, names, aliases
@@ -510,12 +528,6 @@ def build(
     # units, so naming those findings under both zygosities cannot reach another card
     for keys in ctx["recheck"].values():
         keys |= unjudged
-    classes = {
-        "Homozygote": lit,
-        "Heterozygote": heterozygous_literature(data_root, aliases),
-        "Hemizygote": hemizygous_literature(data_root, aliases),
-        "Conditional knockout": conditional_literature(data_root, aliases),
-    }
     wide_lit = defaultdict(lambda: defaultdict(set))
     for source in classes.values():
         for marker, annotations in source.items():
@@ -530,9 +542,6 @@ def build(
     )
     current_units = pd.concat([units, het_units])
     listed = set(current_units[[GENE, TERM]].itertuples(index=False, name=None))
-    write_other_reports(
-        current_units, unreported, classes, frozen, ancestors, names, out / "web"
-    )
     further = known[
         pd.Series(
             [key not in listed for key in zip(known[GENE], known[TERM])],
@@ -549,6 +558,10 @@ def build(
         for key in zip(further[GENE], further[TERM])
     ]
     opposite = opposite_terms(frozen)
+    write_other_reports(
+        pd.concat([current_units, further]), unreported, classes, frozen, ancestors, names,
+        out / "web", raw_classes,
+    )
     further["reports"] = [
         {}
         if unit.group in {"G2", "G3"}
@@ -833,22 +846,25 @@ def opposite_terms(frozen):
     return opposite
 
 
-def write_other_reports(units, unreported, classes, frozen, ancestors, names, web):
+def write_other_reports(units, unreported, classes, frozen, ancestors, names, web, raw_classes=None):
     """MGI reports of other kinds of mice for findings that the published rule calls not yet reported.
 
     {gene: {term: {kind of mouse: {"same" or "opposite": [[term, name, [PMID, ...]], ...]}}}}
     """
     opposite = opposite_terms(frozen)
     found = defaultdict(dict)
+    uncited = {label: pmid_terms(data, cited=False) for label, data in (raw_classes or {}).items()}
     for unit in units[units.group.isin(["G2", "G3"])].itertuples(index=False):
         key = unit.marker_accession_id, unit.mp_term_id
-        if key in unreported:
-            continue
         reports = {
             label: matched
             for label, literature in classes.items()
-            if (matched := supporting_reports(*key, literature, opposite, ancestors, names))
+            if key not in unreported and (matched := supporting_reports(*key, literature, opposite, ancestors, names))
         }
+        # Preserve context without using these records for eligibility or ranking.
+        for label, literature in uncited.items():
+            if matched := supporting_reports(*key, literature, opposite, ancestors, names):
+                reports[f"MGI annotation without PMID ({label})"] = matched
         if reports:
             found[key[0]][key[1]] = reports
     web.mkdir(parents=True, exist_ok=True)

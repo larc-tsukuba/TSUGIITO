@@ -1,0 +1,140 @@
+name: Deliver private contact messages
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+    inputs:
+      check:
+        description: Create and close one synthetic delivery test
+        type: boolean
+        default: false
+permissions:
+  issues: write
+concurrency:
+  group: private-contact-delivery
+  cancel-in-progress: false
+jobs:
+  deliver:
+    if: github.repository == 'akikuno/TSUGIITO-contact' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - name: Deliver queued messages
+        shell: python3 {0}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INBOX_TOKEN: ${{ secrets.INBOX_TOKEN }}
+          CHECK: ${{ inputs.check || false }}
+        run: |
+          import datetime
+          import json
+          import os
+          import re
+          import sys
+          import uuid
+          from urllib.request import Request, build_opener, HTTPRedirectHandler
+
+          REPO = "akikuno/TSUGIITO-contact"
+          WORKER = "https://tsugiito-contact-dev.akuno.workers.dev/inbox/"
+          API = "https://api.github.com/repos/" + REPO
+          BOT = "github-actions[bot]"
+
+
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+
+
+          def request(url, secret, method, data=None):
+              if not secret:
+                  raise RuntimeError("Missing configuration")
+              headers = {"Authorization": "Bearer " + secret, "User-Agent": "TSUGIITO-contact",
+                         "Content-Type": "application/json", "Accept": "application/json"}
+              body = None if data is None else json.dumps(data).encode()
+              req = Request(url, data=body, headers=headers, method=method)
+              with build_opener(NoRedirect).open(req, timeout=8) as res:
+                  return json.loads(res.read() or b"null")
+
+
+          def github(path="", method="GET", data=None):
+              return request(API + path, os.environ["GH_TOKEN"], method, data)
+
+
+          def inbox(op, data=None):
+              return request(WORKER + op, os.environ["INBOX_TOKEN"], "POST", data or {})
+
+
+          def private_repo():
+              repo = github()
+              if not (repo["private"] and repo["has_issues"] and repo["full_name"] == REPO):
+                  raise RuntimeError("Private repository required")
+
+
+          def marker(key):
+              return "<!-- tsugiito-contact-" + str(uuid.UUID(key)) + " -->"
+
+
+          def existing(batch):
+              # Read both open and closed issues. A lost acknowledgement must never
+              # cause the same item to be posted again by the next scheduled job.
+              start = min(item["received"] for item in batch) / 1000 - 86400
+              since = datetime.datetime.fromtimestamp(start, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+              result = {}
+              page = 1
+              while True:
+                  rows = github(f"/issues?state=all&since={since}&per_page=100&page={page}")
+                  for row in rows:
+                      if (row.get("user") or {}).get("login") == BOT and "pull_request" not in row:
+                          result[(row.get("body") or "").partition("\n")[0].strip()] = row
+                  if len(rows) < 100:
+                      return result
+                  page += 1
+
+
+          def render(item):
+              title = " ".join(item["subject"].split()).replace("@", "＠").replace("#", "＃")
+              body = marker(item["id"]) + "\n\nTSUGIITO contact form\n\n"
+              # Indent every line so untrusted Markdown cannot embed images or link previews.
+              body += "\n".join("    " + line for line in item["message"].splitlines())
+              if item["email"]:
+                  body += "\n\nReply address\n\n    " + item["email"]
+              return {"title": "[Contact] " + title, "body": body}
+
+
+          def run():
+              if os.environ["GITHUB_REPOSITORY"] != REPO or os.environ["GITHUB_REF"] != "refs/heads/main":
+                  raise RuntimeError("Unexpected execution context")
+              private_repo()
+              probe = None
+              if os.environ.get("CHECK") == "true":
+                  probe = str(uuid.uuid5(uuid.NAMESPACE_URL, REPO + "/" + os.environ["GITHUB_RUN_ID"]))
+                  inbox("check", {"id": probe})
+              batch = inbox("pull")
+              if not batch and not probe:
+                  print("Inbox is empty.")
+                  return
+              seen = existing(batch) if batch else {}
+              for item in batch:
+                  tag = marker(item["id"])
+                  issue = seen.get(tag)
+                  if not issue:
+                      private_repo()
+                      issue = github("/issues", "POST", render(item))
+                      if not issue["body"].startswith(tag) or issue["user"]["login"] != BOT:
+                          raise RuntimeError("Unexpected issue response")
+                      seen[tag] = issue
+                  if item.get("probe") and issue["state"] != "closed":
+                      github("/issues/" + str(int(issue["number"])), "PATCH", {"state": "closed"})
+                  inbox("ack", {"id": item["id"]})
+              if probe and marker(probe) not in seen:
+                  raise RuntimeError("Test missing from batch")
+              print("Confirmed deliveries:", len(batch))
+
+
+          if __name__ == "__main__":
+              try:
+                  run()
+              except Exception as exc:
+                  # Keep form contents, server responses and credentials out of logs.
+                  print("Delivery incomplete. Retrying on next run.", type(exc).__name__, file=sys.stderr)
+                  sys.exit(1)

@@ -1,0 +1,157 @@
+#gene-search, #hypothesis-search { margin-bottom:16px; }
+#gene-search .form-row {
+    display:grid; grid-template-columns:minmax(0, 0.8fr) repeat(2, minmax(0, 1.15fr)) auto;
+    align-items:start; gap:14px; width:100%; max-width:1500px; margin:0 auto;
+}
+#gene-search .form-label { text-align:left; font-size: var(--text-body); font-weight:700; color: var(--ink); line-height:1.4; margin-bottom:5px; }
+#gene-search input { font-size: var(--text-body); height:46px; min-width:0; width:100%; box-sizing:border-box; }
+#gene-search .search-suggestions { max-height:min(52vh,460px); }
+.search-suggestions .kind { color: var(--secondary); margin:0; }
+.search-suggestions strong { overflow-wrap:anywhere; font-size: var(--text-small); }
+.search-field { min-width:0; }
+.search-actions { display:flex; gap:12px; align-items:center; justify-content:center; margin-top:calc(1.4 * var(--text-body) + 5px); }
+.search-actions button { cursor:pointer; font:700 var(--text-small) var(--ui-font); height:46px; }
+.logic { display:flex; align-items:center; gap:2px; }
+.logic button {
+    display:inline-flex; gap:7px; padding:0 10px; align-items:center; justify-content:center;
+    color:var(--secondary); border:0; border-radius:8px; background:transparent;
+}
+.logic button span {
+    box-sizing:border-box; width:19px; height:19px; border-radius:50%;
+    display:grid; place-content:center; background:white; border:2px solid var(--muted);
+}
+.logic button[aria-checked=true] { color:var(--ink); }
+.logic button[aria-checked=true] span { background:var(--ink); border-color:var(--ink); }
+.logic button[aria-checked=true] span::before {
+    content:""; width:5px; height:9px; margin-top:-2px;
+    border:solid white; border-width:0 2px 2px 0; transform:rotate(45deg);
+}
+.logic button:hover { background:#eaeaea; }
+@media (forced-colors: active) {
+    .logic button[aria-checked=true] span::before { border-color:ButtonText; }
+}
+#gene-search input:focus { border-color:#555; }
+#gene-search button:focus-visible { outline:2px solid #333; outline-offset:2px; }
+#gene-search .search-suggestions li[aria-selected=true], #gene-search .search-suggestions li[role=option]:hover { background:#eee; }
+#gene-search .search-suggestions li { overflow-wrap:anywhere; }
+#clear-all { padding:0 4px; color: var(--ink); background:transparent; border:0; text-decoration:underline; text-underline-offset:3px; }
+#clear-all:disabled { color: var(--muted); text-decoration:none; cursor:default; }
+.search-field:has(.query-tag) input::placeholder { color:transparent; }
+.query-tags:not(:empty) { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.query-tag { display:flex; align-items:center; gap:10px; text-align:left; max-width:100%; overflow-wrap:anywhere; cursor:pointer; border:1px solid #ccc; border-radius:7px; background:white; color: var(--ink); padding:7px 10px; font:700 var(--text-small)/1.25 var(--ui-font); }
+.query-tag::after { content:"×"; font-size: var(--text-large); line-height:1; }
+.query-tag:hover { background:#333; color:#fff; border-color:#333; }
+@media (max-width:1120px) {
+    #gene-search .form-row { grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+    .search-actions { grid-column:1/-1; margin-top:0; }
+}
+@media (max-width:760px) {
+    #gene-search .form-row { grid-template-columns:minmax(0,1fr); }
+    #gene-search { padding:12px; }
+    #gene-search .form-label { font-size: var(--text-small); margin-bottom:3px; }
+    #gene-search input { height:42px; padding:8px 10px; font-size: var(--text-body); }
+    .search-actions { gap:8px; flex-wrap:wrap; }
+    .logic button { padding:0 7px; }
+    #gene-search button[type=submit] { font-size: var(--text-small); padding:8px 12px; }
+    #gene-search button[type=submit] svg { width:18px; height:18px; }
+    #gene-search button[type=submit] { gap:4px; }
+    .logic button { gap:5px; }
+    .variant-filter label[for=known-variant] { flex-basis:100%; text-align:center; }
+    .variant-filter #known-variant { max-width:calc(100% - 40px); }
+}
+#extra-findings summary { cursor:pointer; font-weight:600; color: var(--secondary); }
+#extra-findings > details { margin-top:12px; padding:12px 16px; border:1px solid #cfdbdd; border-radius:8px; }
+.mapping { display:grid; grid-template-columns:minmax(150px, 20%) 1fr; padding-top:8px; }
+.assoc-label { display:block; color: var(--secondary); font:var(--text-small)/1.45 var(--ui-font); }
+.human-evidence { font:var(--text-small)/1.42 var(--ui-font); font-style:normal; text-align:left; color: var(--secondary); overflow-wrap:anywhere; }
+.mapping a { text-decoration:underline; color: var(--ink); }
+.associations { overflow-wrap:anywhere; }
+.associations .disease-name { display:block; }
+.associations .disease-name + .disease-name, .more-diseases, .more-diseases summary + .disease-name { margin-top:4px; }
+.associations .more-diseases > summary { cursor:pointer; font-weight:700; }
+.associations .more-diseases > summary:hover { color:#d65f00; }
+#status:empty { display:none; }
+.association-cell { min-width:10rem; max-width:18rem; }
+#gene-status .associations { display:block; padding:10px 0; text-align:center; }
+#gene-status .assoc-label { margin-top:10px; font-weight:700; }
+@media(max-width:760px) {
+    .assoc-label { text-align:left; margin:6px 0; }
+    .mapping { display:block; }
+}
+#hypothesis-search .form-label { flex-direction:row; align-items:center; gap:8px; }
+#browse-kind { min-width:0; width:auto; font:inherit; padding:7px 10px; background:white; color: var(--ink); border:1px solid #adbdc7; border-radius:7px; }
+#disease-path:empty { display:none; }
+#disease-path:not(:empty) { text-align:center; margin:0 auto; font-size: var(--text-small); line-height:1.55; }
+#disease-path a { color: var(--ink); }
+#picker[data-diseases] .picker-item { min-height:36px; }
+#hypothesis-search:has(#picker[data-diseases]) { display:grid; grid-template-columns:minmax(0,1fr); }
+#picker[data-diseases]:not(:empty) { display:block; }
+#picker:empty, .variant-filter label[hidden] { display:none; }
+#extra-findings { overflow-wrap:anywhere; }
+.match-status { display:block; margin-top:4px; }
+#results .associations, #gene-results .associations { font-weight:400; }
+#picker .picker-count { color: var(--secondary); }
+
+/* Keep both human associations visible with the gene and phenotype columns.
+   Size by column: the first header row spans groups of columns. */
+@media (min-width:1200px) {
+    .wrap { max-width:1920px; }
+    .hypothesis-page { padding-inline:clamp(12px, 1.5vw, 32px); }
+}
+@media (width > 760px) {
+    :is(#results,.unknown-gene-cards,.known-gene-cards) table {
+        table-layout:fixed; width:100%; overflow-wrap:anywhere; font-size:var(--text-body);
+    }
+    :is(#results,#gene-results) .hypothesis-table :is(td,th),
+    #results :is(th,td) { padding-inline:clamp(5px,.45vw,9px); box-sizing:border-box; }
+    :is(#results,#gene-results) :is(td.topic-cell, .association-cell, th) { min-width:0; }
+    :is(#results,#gene-results) td .ev-chip { max-width:100%; align-items:center; }
+    :is(#results,#gene-results) td .ev-chip .glyph { width:clamp(32px,2.5vw,48px); height:auto; }
+    :is(#results,#gene-results) td .ev-chip > :not(.glyph) { min-width:0; }
+    :is(#results,#gene-results) td button.gene { max-width:100%; overflow-wrap:anywhere; margin-inline:0; text-align:left; }
+    #gene-results .topic-cell summary { white-space:normal; }
+    .comparison .symbol-col { width:8%; }
+    .comparison .disease-col { width:16%; }
+    .comparison :is(.phenotype-col,.evidence-col) { width:13%; }
+    :is(#results,#gene-results) .comparison th.link-heading { min-width:0; }
+    :is(#results,#gene-results) td .ev-chip { flex-direction:column; text-align:center; gap:1px; }
+    .comparison .ev-chips { flex-direction:column; row-gap:8px; }
+}
+
+/* Tablet tables keep the same eight columns. Give names room and place
+   each evidence icon above its label so it cannot crowd out the text. */
+@media (760px < width < 1200px) {
+    .hypothesis-page:has(#results) { padding-inline:clamp(8px,1vw,12px); }
+    .comparison .symbol-col { width:9.5%; }
+    :is(#results,#gene-results) .hypothesis-table :is(td,th),
+    #results :is(th,td) { padding-inline:clamp(3px,.4vw,5px); }
+    :is(#results,#gene-results) .card-row :is(.query-hit,.phenotype-hit,.disease-name.matched) { padding-inline:3px; }
+}
+@media (760px < width <= 1440px) {
+    :is(#results,.unknown-gene-cards,.known-gene-cards) table { font-size:var(--text-small); }
+}
+/* Keep details beside the selected values. Compact mode retains the expression. */
+#gene-search .field-title { display:flex; justify-content:space-between; align-items:center; gap:4px; min-height:calc(1.4 * var(--text-body)); margin-bottom:5px; }
+#gene-search .field-title label { margin:0; }
+#gene-search .field-title select { min-width:0; padding:2px 5px; color: var(--ink); font-size: var(--text-small); border:1px solid #bbb; border-radius:6px; }
+.search-links { display:grid; gap:3px; }
+#gene-search .search-links button, #reset-rules { height:auto; background:none; color: var(--ink); border:0; font:700 var(--text-small)/1.35 var(--ui-font); text-decoration:underline; text-underline-offset:3px; padding:0 4px; cursor:pointer; }
+#gene-search .search-links button:disabled { color: var(--muted); cursor:default; text-decoration:none; }
+#rules-toggle::after { content:""; display:inline-block; width:6px; height:6px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); margin:0 2px 3px 7px; }
+#rules-toggle[aria-expanded=true]::after { transform:rotate(225deg); margin-bottom:0; }
+#rules-summary { width:100%; max-width:1500px; box-sizing:border-box; margin:auto; color: var(--ink); font-size: var(--text-small); line-height:1.5; text-align:left; overflow-wrap:anywhere; }
+#rules-summary:not([hidden]) { display:flex; flex-wrap:wrap; align-items:center; gap:4px 16px; border-top:1px solid #ddd; padding-top:8px; }
+#rules-hint { color: var(--secondary); flex-basis:100%; font-size: var(--text-small); }
+#rule-text { font-weight:600; }
+#rule-text:empty { display:none; }
+#rule-count { color: var(--secondary); font-variant-numeric:tabular-nums; }
+.choice { display:flex; min-width:0; max-width:100%; }
+#gene-search .must { cursor:pointer; display:flex; align-items:center; flex-direction:row; gap:6px; background:#fff; border:1px solid #ccc; border-right:0; border-radius:7px 0 0 7px; padding:6px 0 6px 9px; font:700 var(--text-small)/1.25 var(--ui-font); color: var(--ink); overflow-wrap:anywhere; text-align:left; }
+#gene-search .must input { width:17px; height:17px; flex:none; padding:0; margin:0; cursor:pointer; accent-color:#333; }
+#gene-search .must:has(:checked) { background:#eee; }
+.must + .query-tag { flex:none; border-radius:0 7px 7px 0; border-left:0; }
+@media(max-width:760px) {
+    #gene-search .field-title { min-height:22px; margin-bottom:3px; }
+    #gene-search .search-links button { min-height:25px; font-size: var(--text-small); }
+    .must + .query-tag { min-height:40px; }
+}

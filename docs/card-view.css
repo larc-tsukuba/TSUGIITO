@@ -1,0 +1,157 @@
+/* The floating card is independently resizable. Use its width for every breakpoint. */
+.hypothesis-page article.card-float {
+    --card-inset: 0px;
+    --rule: 1px solid #ddd;
+    --pad: clamp(12px, 1.55vw, 24px);
+    --impc: #d65f00;
+    --mgi: #0072b2;
+    container: card / inline-size;
+    line-height: 1.42;
+}
+.card-float [hidden] { display: none !important; }
+.card-float .card-controls { margin: 0; }
+.card-nav {
+    display: flex; align-items: center; justify-content: center; height: 100%;
+    gap: 18px; margin: 0 64px; pointer-events: none;
+}
+.card-nav button, .cre-pages button {
+    background: white; color: var(--secondary); font: 700 16px/1.3 var(--ui-font);
+    border: 0; padding: 8px 2px; cursor: pointer;
+}
+.card-nav button { pointer-events: auto; border-bottom: 3px solid transparent; }
+.card-nav button[aria-current], .card-nav button:hover { border-color: currentColor; color: var(--ink); }
+.card-float :is(.card-wait, .card-missing, .wide-note), .card-float > .other-reports { margin: 12px var(--pad); }
+.hypothesis-page article.card-float .card-head, .card-float .card-overview {
+    display: grid; grid-template-columns: minmax(0,28fr) minmax(0,32fr) minmax(0,40fr);
+    gap: 0; padding: 0;
+}
+.hypothesis-page article.card-float .card-head { align-items: center; border: 0; padding-block: 14px; }
+.card-float .gene-node { min-width: 0; padding-inline: 6px; }
+.card-float .gene-node svg { display: block; width: 62px; height: 62px; margin: auto; }
+.hypothesis-page article.card-float .gene-node .gene-name { font-size: 24px; }
+.hypothesis-page article.card-float .gene-links a { color: var(--secondary); }
+.card-bridge {
+    width: 100%; text-align: center;
+    background: linear-gradient(to right, var(--impc) 50%, var(--mgi) 50%) center / 100% 2px no-repeat;
+}
+.card-bridge img { width: 64px; max-width: 82%; vertical-align: middle; }
+.card-overview > * { padding: var(--pad); min-width: 0; }
+.card-overview { border-top: var(--rule); }
+.card-overview .card-sec { border: 0; }
+.card-evidence { border-inline: var(--rule); }
+.card-evidence .card-sec { padding: 0; }
+.hypothesis-page article.card-float .card-sec h4 {
+    color: var(--ink); letter-spacing: normal; font-size: var(--text-large); line-height: 1.3;
+    text-transform: none; margin: 0; text-align: left;
+}
+.card-overview .card-sec > h4 { padding-bottom: 14px; }
+.card-float .link-body { margin: 0; width: auto; }
+.card-float .link-body .ev-group { grid-template-columns: 40px minmax(0,1fr); column-gap: 7px; }
+.card-float .link-body .ev-group .glyph { width: 40px; height: 26px; }
+.hypothesis-page article.card-float .link-body a { white-space: normal; }
+.hypothesis-page article.card-float ul.ev-list { list-style: none; padding: 0; color: var(--secondary); }
+.card-overview .support { margin-top: 16px; border-top: var(--rule); padding-top: 14px; }
+.support-fold .link-body { margin-top: 12px; }
+.card-float summary { cursor: pointer; }
+.card-float :is(.resource-fold,.support-fold,.report-fold,.report-entry) > summary {
+    display: flex; align-items: center; gap: 8px; list-style: none;
+}
+.card-float :is(.resource-fold,.support-fold,.report-fold,.report-entry) > summary::-webkit-details-marker { display: none; }
+.card-float :is(.resource-fold,.support-fold,.report-fold,.report-entry) > summary::after {
+    content: ""; flex: none; width: 9px; height: 9px; border: solid var(--secondary);
+    border-width: 0 2px 2px 0; transform: rotate(45deg); margin: 0 6px 5px 2px;
+}
+.card-float :is(.resource-fold,.support-fold,.report-fold,.report-entry)[open] > summary::after {
+    transform: rotate(225deg); margin-block: 5px 0;
+}
+.hypothesis-page article.card-float .card-sec summary > :first-child { margin-right: auto; min-width: 0; }
+.card-float .item-count { font-size: 16px; padding: 2px 7px; color: var(--secondary); background: #f3f4f5; border-radius: 5px; white-space: nowrap; }
+.card-float .report-hint { margin: 6px 0; color: var(--secondary); font-size: 16px; }
+.card-float input.card-filter {
+    display: block; font: 16px/1.4 var(--ui-font); color: var(--ink); padding: 9px 12px;
+    width: 100%; min-width: 0; border-radius: 8px; border: 1px solid #bbb; box-sizing: border-box;
+}
+.report-fold .card-filter { margin-block: 10px; }
+.report-items { max-height: clamp(265px, 33vh, 420px); overflow-y: auto; scrollbar-width: thin; }
+.report-entry { border-bottom: var(--rule); }
+.report-entry > summary { padding: 9px 2px; }
+.report-entry > summary:hover { background: #f5f9fc; }
+.report-meta { display: block; margin-top: 3px; font-size: 16px; color: var(--secondary); }
+.report-body { border-left: 3px solid #b4dcf3; padding-left: 10px; margin: 0 5px 12px 0; }
+.card-float .resource-fold { border: 0; border-top: var(--rule); padding: 0; }
+/* Leave equal space on both sides of the title, even with a Cre count on the right. */
+.card-float .card-sec.resource-fold > summary {
+    position: relative; flex-direction: column; padding: 15px calc(var(--pad) + 24px); background: #f9f9f9;
+}
+.hypothesis-page article.card-float .resource-fold > summary > h4:first-child {
+    margin: 0; text-align: center;
+}
+.card-float .resource-fold > summary::after { position: absolute; right: var(--pad); top: calc(50% - 6px); }
+@container card (min-width: 676px) {
+    .card-float .card-sec.cre-section > summary { padding-inline: calc(var(--pad) + 132px); }
+    .cre-section > summary > .item-count { position: absolute; right: calc(var(--pad) + 30px); top: 50%; transform: translateY(-50%); }
+}
+.resource-fold[open] > summary { border-bottom: var(--rule); }
+.resource-fold > summary:hover { background: #f3f4f5; }
+.card-float .strain-pair { border: 0; gap: 0; }
+.card-float .strain-pair > .strain-column, .card-float .strain-pair > .strain-column + .strain-column {
+    min-width: 0; padding: 14px var(--pad); margin: 0;
+}
+.card-float .strain-gene-head { background: #fff1e4; color: var(--impc); border-radius: 7px; margin: 0 0 10px; padding: 6px; }
+.card-float .strain-known .strain-gene-head { background: #e6f3fb; color: var(--mgi); }
+.card-float :is(.strain-table,.cre-table) :is(td,th) { padding: 8px; }
+.card-float :is(.strain-table,.cre-table) th { background: #f4f5f6; }
+.card-float .cre-content { padding: 14px var(--pad); }
+.cre-bar, .cre-pages { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.cre-bar { justify-content: space-between; margin-bottom: 12px; }
+.cre-bar input { max-width: 440px; }
+.cre-pages { justify-content: center; font-size: 16px; }
+.cre-table + p + .cre-pages { margin-top: 12px; }
+.cre-pages button { border: 1px solid #bbb; border-radius: 6px; font-size: 20px; padding: 5px 14px; }
+.cre-pages button:disabled { opacity: .4; cursor: default; }
+.card-float td details > summary { color: var(--secondary); font-size: 16px; margin-block: 6px; }
+.cre-studies[open] { max-height: 280px; overflow-y: auto; }
+.card-float .sec-crosses > :not(summary) { margin-inline: var(--pad); }
+.card-float .sec-crosses { padding-bottom: 16px; }
+.card-float .design-mouse.unknown { color: var(--impc); }
+.card-float .design-mouse.known { color: var(--mgi); }
+@container card (max-width: 940px) {
+    .card-float .link-body .ev-group { display: block; }
+    .card-float .strain-pair { display: block; }
+    .card-float .strain-pair > .strain-column + .strain-column { border-left: 0; }
+    .card-float .cre-table, .card-float .cre-table tbody { display: block; width: 100%; }
+    .card-float .cre-table tr {
+        display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border: var(--rule);
+        border-radius: 9px; margin-bottom: 12px;
+    }
+    .card-float .cre-table thead, .card-float .cre-table thead tr {
+        position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+    }
+    .card-float .cre-table tr td { width: auto; border: 0; padding: 10px; }
+    .card-float .cre-allele { grid-column: 1/-1; background: #f5f5f5; }
+    .cre-table td:not(.cre-allele)::before { content: attr(data-label); display: block; font-weight: bold; }
+}
+@container card (max-width: 675px) {
+    .hypothesis-page article.card-float .card-head { grid-template-columns: minmax(0,1fr) 16% minmax(0,1fr); }
+    .card-float .card-overview { display: block; }
+    .card-float .card-evidence { border-inline: none; border-block: var(--rule); }
+    .card-float .link-body .ev-group { display: grid; }
+    .card-nav { gap: 6px; margin: 0 51px; }
+    .card-nav button { font-size: 14px; }
+    .card-float .gene-node svg { width: 52px; height: 52px; }
+    .card-float .report-items { max-height: 44vh; }
+}
+@container card (max-width: 495px) {
+    .card-float .card-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+    .card-float .card-nav button { padding: 3px 0; font-size: 13px; }
+    .card-float .cre-table tr { grid-template-columns: minmax(0,1fr); }
+    .card-float .strain-table,.card-float .strain-table tbody,.card-float .strain-table tr,.card-float .strain-table td {
+        display: block; width: 100%; text-align: left;
+    }
+    .card-float .strain-table thead { display: none; }
+    .card-float .strain-table tr { border-bottom: var(--rule); padding-block: 8px; }
+    .card-float .strain-table tr td { border: none; padding: 3px; }
+    .strain-table .strain-stock::before { content: "Stock"; }
+    .strain-table .strain-papers::before { content: "Papers in MGI"; }
+    .strain-table :is(.strain-stock,.strain-papers)::before { font-weight: bold; display: block; margin-top: 5px; }
+}

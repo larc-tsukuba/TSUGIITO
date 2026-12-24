@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>How to use TSUGIITO</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg?v=bow2" />
+<link rel="icon" type="image/png" sizes="180x180" href="./favicon.png?v=bow2" />
+<link rel="apple-touch-icon" href="./favicon.png?v=bow2" />
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:400,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&amp;display=swap">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="disease.css">
+<link rel="stylesheet" href="site.css?v=5">
+<script type="module" src="site.js?v=8"></script>
+<link rel="stylesheet" href="reader.css?v=8">
+<script type="module" src="reader.js?v=1"></script>
+<script type="module" src="citation-examples.js?v=8"></script>
+</head><body id="top"><div class="wrap reader-wrap"><main class="main-container hypothesis-page reader guide">
+<a class="brand" href="./"><img src="img/tsugiito-logo.svg" alt="TSUGIITO" width="200" height="92"></a>
+<h1>How to use TSUGIITO</h1>
+<nav class="chapter-bar" aria-label="On this page">
+    <details><summary>Sections</summary>
+        <div class="chapter-index">
+            <a href="#start" data-number="01">Start a search</a>
+            <a href="#reading" data-number="02">Read a card</a>
+            <a href="#filters" data-number="03">Filter and rank results</a>
+            <a href="#advanced" data-number="04">Advanced search</a>
+            <a href="#tutorial" data-number="05">Tutorial</a>
+            <a href="#how-to-cite" data-number="06">How to cite</a>
+            <a href="#help" data-number="07">Help</a>
+            <a href="#contact" data-number="08">Contact</a>
+        </div>
+    </details>
+    <span class="chapter-current"></span>
+    <a class="shortcut" href="#start">Search</a>
+    <a class="shortcut" href="#reading">Cards</a>
+    <a class="shortcut" href="#filters">Filters</a>
+    <a class="shortcut" href="#tutorial">Tutorial</a>
+    <a class="shortcut" href="#help">Help</a>
+    <a class="shortcut" href="#how-to-cite">How to cite</a>
+    <a class="top-link" href="#top" aria-label="Back to top"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h14M4 12l6-6 6 6M10 6v12"/></svg>Top</a>
+</nav>
+<section id="start"><h2>Start a search</h2>
+    <figure class="visual">
+        <div class="diagram">
+            <a class="node" href="results.html#diseaseGroup=TSUGIITO%3Adiabetes"><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="img/notes/keys.svg#disease"/></svg><strong>Human disease</strong><small>Diabetes mellitus</small></a>
+            <a class="node" href="results.html#phenotype=MP:0001399&amp;level=term"><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="img/notes/keys.svg#mouse"/></svg><strong>Mouse phenotype</strong><small>Hyperactivity</small></a>
+            <a class="node" href="results.html#gene=Maf"><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="img/notes/keys.svg#dna"/></svg><strong>Mouse gene</strong><small><i>Maf</i></small></a>
+        </div>
+        <figcaption>Choose an example to open its results.</figcaption>
+    </figure>
+<p>Start with a <a href="./#by-disease">human disease</a>, a <a href="./#by-phenotype">mouse phenotype</a> or a <a href="./#by-gene">mouse gene</a>. Use just one search box or choose a category icon. When both categories have cards in common, a shared icon opens those cards. Remove the extra filter with × to see the whole category. The icon groups cards by organ system and does not establish that the phenotype models the disease. Select a suggestion or press Search.</p>
+</section>
+<section id="reading"><h2>Read a card</h2>
+<p>We count an MGI match only when the annotation links to a PubMed record. An IMPC gene–phenotype pair combines one screened gene with one abnormal phenotype detected in its mutants. Several cards can share the same pair. Each card connects an <strong class="impc">IMPC gene–phenotype association</strong> with a <strong class="mgi">published MGI phenotype</strong> in another mutant. Open a row to see the evidence linking the genes, measurements, publications and mouse strain records. Pin a card to revisit it on this browser.</p>
+</section>
+<section id="filters"><h2>Filter and rank results</h2>
+<p>Above the results, open <strong>Disease</strong>, <strong>Phenotype</strong> or <strong>Gene</strong> and check one or more items. Results update immediately. Within a field, any selected item can match. Each field you use must match. Counts beside options can overlap. Select × to remove one item or Reset filters to start again.</p>
+<p>Use the arrows or page numbers to browse results. Choose <strong>Cards per page</strong> to change the default of 10. Choose <strong>Excel</strong> or <strong>TSV</strong> to download all cards that match your filters across all pages. Each row in the Cards sheet or TSV file represents one card. Cards with the same IMPC gene and phenotype share a rank. Use the card ID to find evidence, topic counts and disease associations in the other Excel sheets. Select the <a href="notes.html#rank">question mark next to Rank</a> to see how cards are ordered. Lower MeSH similarity to the phenotype comes first for IMPC genes. Within each IMPC gene and phenotype, linked MGI genes with higher similarity come first. Disease searches give priority to direct matches to human phenotypes.</p>
+<p>For a disease search, choose <strong>IMPC only</strong> or <strong>MGI only</strong> to see cards where the human ortholog of just that gene matches. <strong>Both</strong> requires a match on each side. <strong>All</strong> restores the full selection.</p>
+<p><strong>More filters</strong> contains gene roles, the papers of each gene, mouse models and the option to include untested cards.</p>
+</section>
+<section id="advanced"><h2>Advanced search</h2>
+<p>To change the original query, choose <strong>Edit search terms (AND / OR)</strong> under More filters. You can also start an <a href="results.html?advanced">Advanced search</a> from the home page. Choose a field, type a term and pick a suggestion or select Add. Change AND or OR between terms. Choose Edit expression to change parentheses or reorder the selected terms, then Apply. Select Search to run the expression. Use Browse categories to find terms by group. A new search starts without result filters.</p></section>
+<section id="tutorial"><h2>Tutorial</h2>
+<h3>Start with a disease</h3>
+<ol>
+<li>Open <a href="results.html#diseaseGroup=TSUGIITO%3Adiabetes">Diabetes mellitus</a>. You can start without a gene name.</li>
+<li>Open Disease and select type 2 diabetes mellitus. Then open Phenotype, type “glucose tolerance” and select abnormal glucose tolerance.</li>
+<li>Compare the remaining rows. Find <a href="results.html#card=M013769">Adgra1 and Gipr</a>. The human disease link is through GIPR. A disease association does not establish that the listed mouse phenotype models that disease.</li></ol>
+<h3>Start with a phenotype</h3>
+<p>Search for <a href="results.html#phenotype=MP:0001399&amp;level=term">hyperactivity</a> or choose an organ system and narrow the selection. Open a paper count to see the corresponding literature.</p>
+<h3>Start with a gene</h3>
+<p>Search for <a href="results.html#gene=Maf">Maf</a>. Switch between phenotypes for Maf in IMPC and reports for Maf in MGI. The IMPC gene stays on the left. To compare genes, paste comma-separated symbols. Try <a href="results.html#gene=Maf&amp;gene=Gsk3b">Maf or Gsk3b</a>. Each card appears once.</p></section>
+<section id="how-to-cite"><h2>How to cite</h2>
+<p>Select a question to see examples for your Methods. Use the terms and version from your study. Cite the release you used and include its DOI from <a href="https://doi.org/10.5281/zenodo.24732717" target="_blank" rel="noopener">Zenodo</a>.</p>
+<div class="archive-reference">
+    <div><strong>Suggested reference (all versions)</strong><button type="button" aria-live="polite">Copy</button></div>
+    <p>Kuno, A. (2026). <cite>TSUGIITO: Trait Screens Used to Guide Investigations and Identify Targeted research Opportunities</cite>. Zenodo. <a href="https://doi.org/10.5281/zenodo.24732717" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.24732717</a></p>
+</div>
+<h3>Examples of how to cite TSUGIITO in the Methods section</h3>
+<div class="citation-examples"></div>
+</section>
+<section id="help"><h2>Help</h2>
+<details><summary>What do IMPC and MGI mean?</summary><p>IMPC is the International Mouse Phenotyping Consortium. Its screens provide the phenotypes on the left. Mouse Genome Informatics (MGI) curates the published mouse phenotypes on the right.</p></details>
+<details><summary>Why are there no results?</summary><p>Remove one filter at a time, check the spelling or select a broader category. Some IMPC phenotypes lack a comparison gene. For a single gene, check Other IMPC phenotypes.</p></details>
+<details><summary>Why do I see an unexpected phenotype?</summary><p>Either gene can be associated with a human disease through its human ortholog. The disease name links to the human evidence. Use the phenotype filter to focus on the phenotype of interest. See <a href="notes.html#human-disease">disease sources and scope</a>.</p></details>
+<details><summary>What do the numbers mean?</summary><p>The result count is the number of distinct cards. Two genes can share a card. The paper counts concern research topics. See <a href="notes.html#rank">result order</a> and <a href="notes.html#research-topics">research topics</a>.</p></details></section>
+<section id="contact">
+<h2>Contact</h2>
+<p><a href="https://github.com/larc-tsukuba/TSUGIITO/issues">Open a public issue on GitHub</a> with a GitHub account.</p>
+</section>
+</main>
+</div>
+</body></html>

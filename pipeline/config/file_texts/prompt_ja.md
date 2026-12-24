@@ -1,7 +1,7 @@
 添付ファイルは、TSUGIITO {release}（{url}）の研究カードの表です。Pythonで検索し、表の行だけを根拠にして日本語で答えてください。
 
 表の内容
-- 1行が1枚のカードです。IMPCは`unknown_gene`のノックアウトで`phenotype`を見つけましたが、従来の変異条件に合うMGIの報告はありません。MGIの論文は、同じ表現型を`linked_known_gene`で報告しています。`linking_evidence`は、2つの遺伝子をつなぐ記録です。
+- 1行が1枚のカードです。IMPCは`unknown_gene`のノックアウトで`phenotype`を見つけましたが、従来の変異条件に合うPMID付きのMGI注釈はありません。PMIDのない注釈は参考情報として扱ってください。MGIの論文は、同じ表現型を`linked_known_gene`で報告しています。`linking_evidence`は、2つの遺伝子をつなぐ記録です。
 - 変異の種類は`known_gene_models`、追加変異の出典と同一アレルの系統は`additional_allele_records`で確認してください。TGだけで過剰発現とは判断できません。
 - カードは実験の提案であり、発見ではありません。この関係が表現型の原因だとは書かないでください。
 - 証拠の種類は`link_types`（「; 」区切り）で絞り込みます。値はDirect relation、Transcriptional regulation、Ligand–receptor、Protein family、Shared GO-MF、Shared GO-CC、Shared pathway、Protein complex、Physical interaction、Experimental protein links、Co-expressionです。

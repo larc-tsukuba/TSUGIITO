@@ -19,12 +19,13 @@ import urllib.request
 from pathlib import Path
 
 import manuscript_guard
+import release_citation
+from release_citation import citation
 from licence_review import checklist, pending
 from monthly_update import GH, check_identity, git, log
 
 PUBLIC = "larc-tsukuba/TSUGIITO"
 SITE = "https://larc-tsukuba.github.io/TSUGIITO/data/manifest.json"
-ZENODO = "https://zenodo.org/api/records/24732717"  # the concept record leads to its newest version
 NEEDS_APPROVAL = 4
 # changes on main since the build that cannot change the data: only the texts of the pages and the documents
 TEXTS = re.compile(r"(docs/(index|notes|download)\.html|docs/(img/)?[^/]+\.(svg|png)|image/.*|notes/.*|[^/]+\.md|CITATION\.cff|tests/.*)$")
@@ -37,15 +38,6 @@ def refusal(state, approved):
     if state["stopped"]:
         raise SystemExit("the update met a stop condition")
     return "IMPC has a new release" if state["new_impc"] and not approved else None
-
-
-def citation(text, version, day):
-    """CITATION.cff for this version. The DOI in it names all versions together, as the DOI of this one exists only afterwards."""
-    text, versions = re.subn(r"(?m)^version: .*$", f'version: "{version}"', text)
-    text, days = re.subn(r"(?m)^date-released: .*$", f"date-released: {day}", text)
-    if (versions, days) != (1, 1):
-        raise SystemExit("CITATION.cff has another form")
-    return text
 
 
 def merge(repo, state, version):
@@ -119,8 +111,19 @@ def main():
     if reason := refusal(state, args.approved):
         log(f"the author's approval is needed: {reason}")
         raise SystemExit(NEEDS_APPROVAL)
+
+    def sync_citation():
+        check_identity(repo)
+        check_identity(public)
+        doi = release_citation.finish(repo, public, args.version, manuscript_guard.check,
+                                      manuscript_guard.check_live, git)
+        state["version_doi"] = doi
+        (folder / "state.json").write_text(json.dumps(state, indent=1) + "\n")
+
     if state.get("published"):
         log(f"{args.version} is published already")
+        if args.publish and not state.get("version_doi"):
+            sync_citation()
         return
     check_identity(repo)
     merge(repo, state, args.version)
@@ -143,7 +146,7 @@ def main():
     # Pin both pushes. Approval of an IMPC change cannot waive the manuscript comparison.
     development = git(repo, "rev-parse", "HEAD")
     target = git(public, "rev-parse", "HEAD")
-    manuscript_guard.check(public, target, version=args.version)
+    manuscript_guard.check(public, target, version=args.version, before_release=True)
     git(repo, "push", "--quiet", "origin", development + ":refs/heads/main")
     git(public, "push", "--quiet", "origin", target + ":refs/heads/main")
     # the DOI cannot be taken back, so the release waits until the site shows the new data
@@ -153,11 +156,7 @@ def main():
     manuscript_guard.create_release(public, target, args.version, notes, GH)
     state["published"] = datetime.date.today().isoformat()
     (folder / "state.json").write_text(json.dumps(state, indent=1) + "\n")
-    log("released; waiting for Zenodo")
-    doi = wait_for(ZENODO, lambda record: record["metadata"].get("version") == args.version and record["doi"], hours=24, pause=900)
-    if doi is None:
-        raise SystemExit("Zenodo has no record of this version after 24 hours")
-    log(f"archived as https://doi.org/{doi}")
+    sync_citation()
 
 
 if __name__ == "__main__":

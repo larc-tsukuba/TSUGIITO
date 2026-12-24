@@ -1,4 +1,4 @@
-"""A difference or missing paper must block the public push and the DOI-producing release."""
+"""Verify Web publication separately from submission of the manuscript."""
 from pathlib import Path
 import sys
 
@@ -16,7 +16,26 @@ def test_latest_is_not_the_last_passing_revision(tmp_path):
     latest = guard.latest(tmp_path)
     assert latest.name == "20261216_10"
     with pytest.raises(FileNotFoundError):
-        guard.study(latest)
+        guard.study(latest, tmp_path)
+
+
+def test_cited_release_is_pinned_to_one_public_commit(tmp_path, monkeypatch):
+    git = lambda *a: guard.subprocess.check_output(["git", *a], cwd=tmp_path, text=True).strip()
+    git("init", "-q")
+    git("-c", "user.name=t", "-c", "user.email=t@example.org", "commit", "-q", "--allow-empty", "-m", "study")
+    commit = git("rev-parse", "HEAD")
+    monkeypatch.setattr(guard, "candidate", lambda repo, sha: ("files of", sha))
+    record = dict(data_version="abc-2026-12-18", doi="10.5281/zenodo.123", commit=commit)
+    text = "archived on Zenodo (https://doi.org/10.5281/zenodo.123)."
+    assert guard.cited_release(record, "abc-2026-12-18", text, tmp_path) == ("files of", commit)
+    for change, reason in [(dict(data_version="abc-2026-12-17"), "another data version"),
+                           (dict(doi="10.5281/zenodo.12"), "does not cite"),
+                           (dict(doi="pending"), "no Zenodo version DOI"),
+                           (dict(commit="HEAD"), "full commit ID"),
+                           (dict(commit=commit[:10]), "full commit ID"),
+                           (dict(commit="0" * 40), "does not contain")]:
+        with pytest.raises(SystemExit, match=reason):
+            guard.cited_release(dict(record, **change), "abc-2026-12-18", text, tmp_path)
 
 
 def test_changed_card_with_identical_counts_and_manifest():
@@ -84,3 +103,27 @@ def test_statements_name_counts_threshold_and_release():
                           (("version 2026-12-18", "version 2026-12-17.2"), "version")]:
         with pytest.raises(SystemExit, match=reason):
             guard.check_statements(text.replace(*wrong), meta)
+
+
+def test_web_review_requires_the_exact_tree_and_complete_checks():
+    meta = {"release": "2026-01-01", "default": 10, "all": 11}
+    checks = {name: {"passed": True, "evidence": "tested"} for name in
+              ("science", "downloads", "tests", "browser", "redistribution")}
+    review = {"tree_sha256": "abc", "metadata": meta, "development": "1" * 40, "checks": checks}
+    guard.check_review(review, "abc", meta)
+    with pytest.raises(SystemExit):
+        guard.check_review(review, "changed", meta)
+    with pytest.raises(SystemExit):
+        guard.check_review(review, "abc", dict(meta, all=10))
+    for item in checks.values():
+        item["passed"] = False
+        with pytest.raises(SystemExit):
+            guard.check_review(review, "abc", meta)
+        item["passed"] = True
+
+
+def test_web_clearance_does_not_select_a_submission(tmp_path, monkeypatch):
+    monkeypatch.setenv("TSUGIITO_MANUSCRIPTS", str(tmp_path))
+    (tmp_path / "STATUS.md").write_text("No designated submission")
+    with pytest.raises(SystemExit, match="author-designated"):
+        guard.submission(tmp_path, "HEAD", "2026-01-01", "20260101_00")

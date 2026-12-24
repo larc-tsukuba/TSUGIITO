@@ -273,6 +273,7 @@ def install(job, month):
     if not job.state.get("trial"):
         raw = job.data / "web_services/imsr"
         job.python("imsr_exact.py", "--data-root", job.data, "--web", job.web, "--raw", raw)
+        job.python("card_parts.py", "--web", job.web)
     for registry in sorted(job.build.glob("card_ids*.tsv")):
         shutil.copyfile(registry, job.repo / "pipeline/frozen" / registry.name)
     job.python("page_counts.py", "--report", job.dir / "page_counts.json", *(("--month", month) if month else ()))

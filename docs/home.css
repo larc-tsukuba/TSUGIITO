@@ -1,0 +1,58 @@
+.home-grid { max-width:1080px; display:grid; grid-template-columns:1fr 1fr; grid-template-areas:"ph dis" "gene gene"; gap:18px; margin:4px auto 22px; }
+.entry { background:#f7f7f7; border:1px solid #ddd; border-radius:16px; padding:20px 24px; min-width:0; }
+.entry[data-kind="gene"] { grid-area:gene; }
+.entry[data-kind="disease"] { grid-area:dis; }
+.entry[data-kind="phenotype"] { grid-area:ph; }
+.entry label { display:block; font-weight:700; font-size:var(--text-large); margin-bottom:12px; }
+.entry .lookup { position:relative; display:flex; gap:10px; }
+.lookup input { flex:1; min-width:0; border:1px solid #aaa; border-radius:9px; background:white; font-size:var(--text-body); padding:10px 13px; height:46px; }
+.lookup button { display:flex; gap:8px; align-items:center; background:#222; color:white; border:none; border-radius:9px; padding:0 18px; font-weight:bold; font-size:var(--text-body); cursor:pointer; }
+.lookup button:hover { background:#555; }
+.lookup ul { position:absolute; top:100%; left:0; right:0; list-style:none; margin:4px 0 0; padding:8px; max-height:min(45vh,350px); overflow:auto; background:white; z-index:36; box-shadow:0 5px 20px #0002; border-radius:10px; border:1px solid #ccc; }
+.lookup ul a { color:#222; text-decoration:none; font-weight:bold; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px; overflow-wrap:anywhere; }
+.lookup ul li:hover,.lookup ul li[aria-selected=true] { background:#f0f0f0; }
+.lookup ul small { color:#555; font-weight:400; text-align:right; }
+.home-grid .subline,.quick { display:flex; gap:8px 16px; flex-wrap:wrap; align-items:center; margin:14px 0 0; }
+.home-grid .subline { justify-content:space-between; }
+.quick button { border:0; padding:0; font-weight:bold; color:#222; background:none; cursor:pointer; text-underline-offset:3px; text-decoration:underline; }
+#organs,#disease-categories { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px; }
+#organs a,#disease-categories a { display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:11px; text-align:center; border:1px solid #ccc; background:white; padding:6px; gap:4px; min-height:118px; color:#222; text-decoration:none; overflow-wrap:anywhere; line-height:1.25; }
+#organs a:hover,#disease-categories a:hover { border-color:#d65f00; box-shadow:inset 0 0 0 1px #d65f00; }
+
+
+#saved { width:fit-content; max-width:100%; margin:10px auto; }
+#saved a { display:block; padding:5px; }
+#saved summary { text-align:center; cursor:pointer; font-weight:bold; }
+.home-more { text-align:center; }
+.home-more a { font-weight:bold; }
+@media(max-width:1050px) {
+    .home-grid { gap:12px; }
+    .entry { padding:16px; }
+    .lookup button svg { display:none; }
+    .lookup button { padding:0 12px; }
+}
+@media(max-width:900px) {
+    .home-grid { grid-template-columns:1fr; grid-template-areas:"ph" "dis" "gene"; max-width:590px; }
+    .entry label { margin-bottom:8px; }
+}
+@media(max-width:520px) {
+    #organs,#disease-categories { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .entry { padding:12px; }
+    .lookup input { padding:8px; }
+    .lookup { gap:6px; }
+    .lookup ul a { flex-wrap:wrap; gap:4px; }
+    .entry .subline { margin-top:10px; }
+}
+
+#organs, #disease-categories { max-height:310px; overflow-y:auto; scrollbar-gutter:stable; }
+#organs svg,#disease-categories svg { flex:none; }
+#organs span,#disease-categories span { display:flex; align-items:center; min-height:3.45em; text-wrap:balance; line-height:1.15; }
+@media(min-width:901px) {
+    #by-gene { display:grid; grid-template-columns:auto minmax(320px,1fr) auto; align-items:center; gap:18px; }
+    #by-gene label,#by-gene .quick { margin:0; }
+    .home-grid { align-items:start; }
+}
+@media(max-width:520px) {
+    #organs,#disease-categories { max-height:295px; }
+    .entry .subline { column-gap:6px; }
+}

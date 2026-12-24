@@ -89,3 +89,25 @@ def test_figure_and_family_list_documentation(listed):
                 json.loads((ROOT / f"docs/data/{name}_index.json").read_text(encoding="utf-8"))
                 if c.get("family_tab") and c.get("impc_recheck") != "undecided"}
     assert actual == expected
+
+
+def test_downloads_use_current_topic_counts_and_list_ranks(listed):
+    sys.path.insert(0, str(ROOT / "pipeline"))
+    from downloads import shown_cards
+
+    cards = {c["card_id"]: c for c in shown_cards()}
+
+    def check(stream):
+        for row in csv.DictReader(stream):
+            card = cards[row["card_id"]]
+            papers = card["known_topic_papers"]
+            assert row["known_topic_papers"] == ("" if papers is None else str(papers)), row["card_id"]
+            assert int(row["list_number"]) == card["list"][0]
+            assert int(row["rank_in_list"]) == card["rank"], row["card_id"]
+            assert row["evidence_score"] == format(card["evidence_score"], ".4f")
+
+    with (FILES / listed["chat"]["name"]).open(encoding="utf-8-sig", newline="") as stream:
+        check(stream)
+    with zipfile.ZipFile(FILES / listed["full"]["name"]) as z:
+        with z.open(f"tsugiito_{listed['release']}/cards.csv") as table:
+            check(io.TextIOWrapper(table, encoding="utf-8-sig", newline=""))

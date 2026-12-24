@@ -76,11 +76,19 @@ The build is compared with the one before it. An update is not published when th
 
 `monitor.py` reports how many of the fixed comparison pairs and of the pairs with a published double mutant (`frozen/monitor_pairs.tsv.gz`) reach the display threshold with the evidence of the current inputs. The threshold was set with evidence rewound to the year before each double mutant was reported, so this share is higher than the 1% of its definition; it is a value to watch from month to month, not a new test of the threshold. `page_counts.py` writes the numbers and versions in the Notes of the site and in the README from the data, at the places listed in [page_counts.yaml](config/page_counts.yaml). `downloads.py` packs the cards into the files of the page "Use in AI chat" (`docs/files`), with the texts in [config/file_texts](config/file_texts). The [MCP server](../mcp/README.md) holds its own copy of the data and is brought up to date by hand.
 
-### Manuscript agreement before publication
+### Web release and submission checks
 
-The publisher reads the latest YYYYMMDD_NN directory under `TSUGIITO_MANUSCRIPTS` (default `E:/TSUGIITO-experiments/manuscript` or its WSL mount). It checks the article source and Online Resource 1 against the package checksums. The article counts and cutoff must agree with the study archive. The candidate commit must match the archived scoring code, input manifest, browser, Notes, data and downloads. Only release labels, cache keys and packaging metadata can change. New data or a changed interface require a new matching manuscript package. Missing evidence blocks publication even with `--approved`. Dry runs do not grant clearance.
+Before publication, commit a review under `manuscript/web-releases/VERSION.json` in the experiments repository. The guard verifies the reviewed Git tree (excluding the separately checked citation), development commit ID, release metadata and recorded checks for scientific inputs, downloads, tests, browser behaviour and redistribution. Monthly updates also require the separate licence review. Missing or incomplete evidence blocks publication.
 
-For a manual release, run `python pipeline/manuscript_guard.py --web PUBLIC_CLONE --version VERSION` before pushing the checked commit. After deployment add `--live` to compare the delivered page, Notes, metadata and indexes. Only after the separate distribution-rights review and authorization to publish, append `--publish-notes FILE` to the live command. This repeats both checks and pins the release to the verified public main commit. Never invoke GitHub Release directly. The check does not grant distribution rights or permission to publish.
+After archiving, add the version DOI to the article and verify each analysis against the release it used. Before submission, record the author's explicit selection as `投稿版: YYYYMMDD_NN` in STATUS.md and run the live check with `--submission YYYYMMDD_NN`. It verifies package checksums, the archived study and its claims, and the public version and DOI. Check figures, examples and supplementary material against the corresponding releases as well.
+
+For a manual release, first commit and push the new website version in development. Run `python pipeline/release_citation.py --prepare VERSION` in that clean development checkout. Review, commit and push the prepared `CITATION.cff` in development before copying the checked version to the public clone. This sets the release label and date and restores the all-versions DOI so that an older version DOI cannot enter a new tag. The monthly merge does this automatically.
+
+Run `python pipeline/manuscript_guard.py --web PUBLIC_CLONE --version VERSION` before pushing the checked commit. After deployment add `--live` to compare the delivered page, Notes, metadata and indexes. Only after the separate distribution-rights review and authorization to publish, append `--publish-notes FILE` to the live command. This repeats both checks and pins the release to the verified public main commit. Never invoke GitHub Release directly. The check does not grant distribution rights or permission to publish.
+
+Both publication paths wait up to 24 hours for Zenodo after creating the release. Run the manual command from development or specify its clean checkout with `--development DEV_CLONE`. The record must match the version, the TSUGIITO concept DOI, the record ID and the public GitHub tag. The publisher checks the reviewed tree and live site again, commits the version DOI and publication date to `CITATION.cff` on development main, then copies that committed file to public main. The original tag and archive remain unchanged. The public guides read the public citation file and show the version DOI only when the page version matches. Until then, or if the file cannot be read, the guides label the reference as applying to all versions.
+
+If Zenodo is late, use `--live --sync-citation` in place of `--live --publish-notes FILE` for the same authorized release. For a monthly run with the release recorded in `state.json` but no `version_doi`, rerun the same authorized publication command. Neither retry creates a release. Both clones must be clean and current. If a push failed, review any unpushed citation commit before retrying.
 
 `publish_release.py --version 2027.01 --publish` merges a finished update into `main`, copies the repository to larc-tsukuba/TSUGIITO, waits until the site shows the new version, makes the GitHub release, and waits for the DOI from Zenodo. It refuses a run that met a stop condition, a run with a new IMPC release unless `--approved` is given, and a run built before the code or the data on `main` changed. Without `--publish` it prepares both clones and pushes nothing. `scheduled_update.sh` is what the task scheduler runs on the first Saturday of a month; it publishes only with `PUBLISH=1`, and opens an issue in the development repository whenever the author is needed.
 
@@ -124,4 +132,30 @@ The manifest does not track remote policy changes. Review each release manually.
 
 Repeat the same monthly command to recheck without rebuilding. Quality stops remain
 in force. Use a fresh run for a changed candidate. The publisher repeats the check
-even with --approved. Only citation version and date may change after review.
+even with --approved. Only the citation version, release date and the reset to the all-versions DOI may change before tagging. The verified version DOI and publication date are added after archiving.
+
+## Optional comparison indexes
+
+After generating the card sets and both disease indexes, run the following
+from the repository root with Python 3.11 or newer and the build dependencies.
+Use the same input snapshot as the cards. Add `--check` to compare regenerated
+bytes. Both indexes carry the card manifest version. A missing or stale
+index leaves the search usable without that annotation.
+
+```sh
+python pipeline/parent_reports.py DATA_ROOT
+python pipeline/model_similarity.py DATA_ROOT .cache/phenodigm-20261223.json --fetch
+```
+
+The first command extracts cited direct parent annotations from the existing
+MGI single-gene literature classes using MP is_a edges. It never propagates
+a sibling paper or changes eligibility. The second joins individual IMPC
+assertions to [IMPC PhenoDigm](https://www.mousephenotype.org/help/programmatic-data-access/phenodigm-results/)
+by marker, allele, zygosity and stage. It keeps only associated ORPHA IDs.
+The [IMPC data](https://www.mousephenotype.org/help/) are CC BY 4.0. Scores
+are the mean of the two normalized components. See docs/notes.html#similarity.
+The 2026-12-23 Solr response had 110,028 rows and SHA-256
+`ee56a53aaf7b46d3e28b862326158be2194f9bbba96e2a4f04f277660c7591fe`.
+The endpoint changes over time. Preserve the response for an exact rebuild.
+Use a new cache name for each refresh, and check the source terms and data
+before replacing the derived index.

@@ -1,0 +1,93 @@
+<!-- TSUGIITO Figure 1d / 20261224-02-fig1de/outputs/Fig1.svg / 2026-12-24_74c78c84b922839e -->
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="1 418 231 190" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="axes_1">
+   <g id="patch_40">
+    <path d="M 22 468 L 222 468 L 222 491 L 22 491 z " clip-path="url(#pd55c2bd47c)" style="fill: #d9d9d9"/>
+   </g>
+   <g id="patch_41">
+    <path d="M 22 468 L 101.427492 468 L 101.427492 491 L 22 491 z " clip-path="url(#pd55c2bd47c)" style="fill: #d65f00"/>
+   </g>
+   <g id="line2d_22">
+    <path d="M 22 491 L 22 545 " clip-path="url(#pd55c2bd47c)" style="fill: none; stroke: #8c8c8c; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_23">
+    <path d="M 101.427492 491 L 222 525 L 222 545 " clip-path="url(#pd55c2bd47c)" style="fill: none; stroke: #8c8c8c; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_44">
+    <path d="M 22 545 L 222 545 L 222 568 L 22 568 z " clip-path="url(#pd55c2bd47c)" style="fill: #d9d9d9"/>
+   </g>
+   <g id="patch_45">
+    <path d="M 22 545 L 132.476956 545 L 132.476956 568 L 22 568 z " clip-path="url(#pd55c2bd47c)" style="fill: #d65f00"/>
+   </g>
+   <g id="line2d_24">
+    <path d="M 22 568 L 222 568 " clip-path="url(#pd55c2bd47c)" style="fill: none; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_25">
+    <path d="M 22 568 L 22 571 " clip-path="url(#pd55c2bd47c)" style="fill: none; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_26">
+    <path d="M 72 568 L 72 571 " clip-path="url(#pd55c2bd47c)" style="fill: none; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_27">
+    <path d="M 122 568 L 122 571 " clip-path="url(#pd55c2bd47c)" style="fill: none; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_28">
+    <path d="M 172 568 L 172 571 " clip-path="url(#pd55c2bd47c)" style="fill: none; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_29">
+    <path d="M 222 568 L 222 571 " clip-path="url(#pd55c2bd47c)" style="fill: none; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_58">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial'; text-anchor: start" x="5.67" y="432" transform="rotate(-0 5.67 432)">d</text>
+   </g>
+   <g id="text_98">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Arial'; text-anchor: start; fill: #333333" x="22" y="432" transform="rotate(-0 22 432)">Gene–phenotype pairs</text>
+   </g>
+   <g id="text_101">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial'; text-anchor: start; fill: #333333" x="22" y="462" transform="rotate(-0 22 462)">With a research card</text>
+   </g>
+   <g id="text_102">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: end; fill: #333333" x="222" y="462" transform="rotate(-0 222 462)">14,928/37,589</text>
+   </g>
+   <g id="text_103">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Arial'; text-anchor: middle; fill: #ffffff" x="61.713746" y="482.5" transform="rotate(-0 61.713746 482.5)">39.7%</text>
+   </g>
+   <g id="text_107">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial'; text-anchor: start; fill: #333333" x="27" y="539" transform="rotate(-0 27 539)">More specific phenotype reported</text>
+   </g>
+   <g id="text_108">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: end; fill: #333333" x="217" y="539" transform="rotate(-0 217 539)">8,246/14,928</text>
+   </g>
+   <g id="text_109">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Arial'; text-anchor: middle; fill: #ffffff" x="77.238478" y="559.5" transform="rotate(-0 77.238478 559.5)">55.2%</text>
+   </g>
+   <g id="text_114">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle; fill: #333333" x="22" y="580" transform="rotate(-0 22 580)">0%</text>
+   </g>
+   <g id="text_115">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle; fill: #333333" x="72" y="580" transform="rotate(-0 72 580)">25%</text>
+   </g>
+   <g id="text_116">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle; fill: #333333" x="122" y="580" transform="rotate(-0 122 580)">50%</text>
+   </g>
+   <g id="text_117">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle; fill: #333333" x="172" y="580" transform="rotate(-0 172 580)">75%</text>
+   </g>
+   <g id="text_118">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle; fill: #333333" x="222" y="580" transform="rotate(-0 222 580)">100%</text>
+   </g>
+   <g id="text_124">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle; fill: #333333" x="122" y="599" transform="rotate(-0 122 599)">Gene–phenotype pairs (%)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pd55c2bd47c">
+   <rect x="0" y="0" width="493.228346" height="609"/>
+  </clipPath>
+ </defs>
+</svg>

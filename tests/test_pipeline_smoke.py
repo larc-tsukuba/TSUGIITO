@@ -231,7 +231,11 @@ def test_published_pairs():
         for card in cards:
             assert card["unknown_mgi"] != card["known_mgi"]
             if suffix not in ("", "_het"):
-                assert card["mp_term_id"] not in reported.get(card["unknown_mgi"], {})
+                # Context on a further card can only contain annotations without a reference.
+                context = reported.get(card["unknown_mgi"], {}).get(card["mp_term_id"], {})
+                for label, reports in context.items():
+                    assert label.startswith("MGI annotation without PMID (")
+                    assert reports and all(not refs for side in reports.values() for _, _, refs in side)
         if suffix not in ("", "_het"):
             for card in cards[::200]:
                 detail = json.loads((data / card_path(card["card_id"])).read_text(encoding="utf-8"))

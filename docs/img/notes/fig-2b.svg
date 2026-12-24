@@ -1,0 +1,159 @@
+<!-- TSUGIITO Figure 2b / 20261219-04-fig2-startle/outputs/Fig2_startle.svg / 2026-12-24_74c78c84b922839e -->
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="268 5 225 242" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="axes_1">
+   <g id="line2d_12">
+    <path d="M 277 100  L 485 100  " clip-path="url(#p74535b1ff5)" style="fill: none; stroke: #000000; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_13">
+    <path d="M 277 100  L 277 103  " clip-path="url(#p74535b1ff5)" style="fill: none; stroke: #000000; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_14">
+    <path d="M 318.6 100  L 318.6 103  " clip-path="url(#p74535b1ff5)" style="fill: none; stroke: #000000; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_15">
+    <path d="M 360.2 100  L 360.2 103  " clip-path="url(#p74535b1ff5)" style="fill: none; stroke: #000000; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_16">
+    <path d="M 401.8 100  L 401.8 103  " clip-path="url(#p74535b1ff5)" style="fill: none; stroke: #000000; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_17">
+    <path d="M 443.4 100  L 443.4 103  " clip-path="url(#p74535b1ff5)" style="fill: none; stroke: #000000; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_18">
+    <path d="M 485 100  L 485 103  " clip-path="url(#p74535b1ff5)" style="fill: none; stroke: #000000; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_19">
+    <path d="M 277 199  L 485 199  " clip-path="url(#p74535b1ff5)" style="fill: none; stroke: #000000; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_20">
+    <path d="M 277 199  L 277 202  " clip-path="url(#p74535b1ff5)" style="fill: none; stroke: #000000; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_21">
+    <path d="M 318.6 199  L 318.6 202  " clip-path="url(#p74535b1ff5)" style="fill: none; stroke: #000000; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_22">
+    <path d="M 360.2 199  L 360.2 202  " clip-path="url(#p74535b1ff5)" style="fill: none; stroke: #000000; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_23">
+    <path d="M 401.8 199  L 401.8 202  " clip-path="url(#p74535b1ff5)" style="fill: none; stroke: #000000; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_24">
+    <path d="M 443.4 199  L 443.4 202  " clip-path="url(#p74535b1ff5)" style="fill: none; stroke: #000000; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_25">
+    <path d="M 485 199  L 485 202  " clip-path="url(#p74535b1ff5)" style="fill: none; stroke: #000000; stroke-width: 0.7"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 296.810034 100  L 300.810034 96  L 304.810034 100  L 300.810034 104  z " clip-path="url(#p74535b1ff5)" style="fill: #d65f00"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 369.344791 103.4  L 373.344791 96  L 377.344791 103.4  z " clip-path="url(#p74535b1ff5)" style="fill: #d65f00"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 329.936313 202.4  L 333.936313 195  L 337.936313 202.4  z " clip-path="url(#p74535b1ff5)" style="fill: #d65f00"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 393.726738 199  L 397.726738 195  L 401.726738 199  L 397.726738 203  z " clip-path="url(#p74535b1ff5)" style="fill: #d65f00"/>
+   </g>
+   <g id="text_18">
+    <text style="font-style: italic; font-weight: 700; font-size: 10px; font-family: 'Arial'; text-anchor: middle" x="381" y="31" transform="rotate(-0 381 31)">Cyp7a1</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="277" y="113" transform="rotate(-0 277 113)">0</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="318.6" y="113" transform="rotate(-0 318.6 113)">0.2</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="360.2" y="113" transform="rotate(-0 360.2 113)">0.4</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="401.8" y="113" transform="rotate(-0 401.8 113)">0.6</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="443.4" y="113" transform="rotate(-0 443.4 113)">0.8</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="485" y="113" transform="rotate(-0 485 113)">1</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="300.810034" y="67" transform="rotate(-0 300.810034 67)">Abnormal</text>
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="300.810034" y="77" transform="rotate(-0 300.810034 77)">startle reflex</text>
+   </g>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Arial'; text-anchor: middle" x="300.810034" y="91" transform="rotate(-0 300.810034 91)">0.11</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="373.344791" y="57" transform="rotate(-0 373.344791 57)">Increased</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="373.344791" y="67" transform="rotate(-0 373.344791 67)">circulating</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="373.344791" y="77" transform="rotate(-0 373.344791 77)">cholesterol level</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 9px; font-family: 'Arial'; text-anchor: middle" x="373.344791" y="91" transform="rotate(-0 373.344791 91)">0.46</text>
+   </g>
+   <g id="text_32">
+    <text style="font-style: italic; font-weight: 700; font-size: 10px; font-family: 'Arial'; text-anchor: middle" x="381" y="130" transform="rotate(-0 381 130)">Nptn</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="277" y="212" transform="rotate(-0 277 212)">0</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="318.6" y="212" transform="rotate(-0 318.6 212)">0.2</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="360.2" y="212" transform="rotate(-0 360.2 212)">0.4</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="401.8" y="212" transform="rotate(-0 401.8 212)">0.6</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="443.4" y="212" transform="rotate(-0 443.4 212)">0.8</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="485" y="212" transform="rotate(-0 485 212)">1</text>
+   </g>
+   <g id="text_39">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="333.936313" y="156" transform="rotate(-0 333.936313 156)">Increased</text>
+   </g>
+   <g id="text_40">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="333.936313" y="166" transform="rotate(-0 333.936313 166)">circulating</text>
+   </g>
+   <g id="text_41">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="333.936313" y="176" transform="rotate(-0 333.936313 176)">cholesterol level</text>
+   </g>
+   <g id="text_42">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Arial'; text-anchor: middle" x="333.936313" y="190" transform="rotate(-0 333.936313 190)">0.27</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="397.726738" y="166" transform="rotate(-0 397.726738 166)">Abnormal</text>
+   </g>
+   <g id="text_44">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="397.726738" y="176" transform="rotate(-0 397.726738 176)">startle reflex</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 9px; font-family: 'Arial'; text-anchor: middle" x="397.726738" y="190" transform="rotate(-0 397.726738 190)">0.58</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 8.5px; font-family: 'Arial'; text-anchor: middle" x="381" y="231" transform="rotate(-0 381 231)">MeSH similarity</text>
+   </g>
+   <g id="text_108">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'Arial'; text-anchor: start" x="271" y="21" transform="rotate(-0 271 21)">b</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p74535b1ff5">
+   <rect x="0" y="0" width="493.228346" height="500.314961"/>
+  </clipPath>
+ </defs>
+</svg>

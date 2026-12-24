@@ -29,19 +29,19 @@ URL = "https://larc-tsukuba.github.io/TSUGIITO/"
 # number, short name in the table, meaning in the README. The sets are in the order of the page (docs/index.html: cardSet); family-only cards of every set form list 8
 LISTS = {
     "cards": (1, "adult hom; known MGI+IMPC",
-        "Adult homozygous finding; MGI gene from MGI homozygous knockouts and IMPC (checked against published double mutants)"),
+        "Adult homozygous phenotype; MGI gene from MGI homozygous knockouts and IMPC (checked against published double mutants)"),
     "cards_het": (2, "adult het; known MGI+IMPC",
-        "Adult heterozygous finding; MGI gene from MGI homozygous knockouts and IMPC"),
+        "Adult heterozygous phenotype; MGI gene from MGI homozygous knockouts and IMPC"),
     "cards_wide": (3, "adult hom; known MGI+IMPC other mice",
-        "Adult homozygous finding; MGI gene from MGI and IMPC, other kinds of mutant mice"),
+        "Adult homozygous phenotype; MGI gene from MGI and IMPC, other kinds of mutant mice"),
     "cards_wide_het": (4, "adult het; known MGI+IMPC other mice",
-        "Adult heterozygous finding; MGI gene from MGI and IMPC, other kinds of mutant mice"),
+        "Adult heterozygous phenotype; MGI gene from MGI and IMPC, other kinds of mutant mice"),
     "cards_mgi": (5, "adult hom; known MGI only",
-        "Adult homozygous finding; MGI gene from MGI papers only"),
+        "Adult homozygous phenotype; MGI gene from MGI papers only"),
     "cards_mgi_het": (6, "adult het; known MGI only",
-        "Adult heterozygous finding; MGI gene from MGI papers only"),
+        "Adult heterozygous phenotype; MGI gene from MGI papers only"),
     "cards_any": (7, "embryo, late adult or hemi; known MGI only",
-        "Embryo, late adult or hemizygous finding; MGI gene from MGI papers (hidden on the site until a box is ticked)"),
+        "Embryo, late adult or hemizygous phenotype; MGI gene from MGI papers (hidden on the site until a box is ticked)"),
 }
 FAMILY_LIST = (8, "score needs protein family",
                "Cards from any of lists 1 to 7 that reach the score threshold of 1.461706 only with protein-family evidence. These cards appear last in the download.")
@@ -94,7 +94,7 @@ def conditions_of(conditions, gene, term):
 
 def reports_text(reports):
     """{kind: [[term ID, name, PMIDs]]} -> 'name [kind] (PMID 1, PMID 2)'."""
-    return "; ".join(f"{name} [{kind}] ({', '.join(f'PMID {p}' for p in pmids)})"
+    return "; ".join(f"{name} [{kind}] ({', '.join(f'PMID {p}' for p in pmids) or 'no PMID'})"
                      for kind, entries in reports.items() for _, name, pmids in entries)
 
 

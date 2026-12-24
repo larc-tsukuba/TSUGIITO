@@ -217,3 +217,5 @@ Web version 2026-12-17.1 corrects the link to the default MeSH order in Fig. 4 a
 Web version 2026-12-17.2 uses the MeSH ordering only. The earlier 16-field comparator is archived with the manuscript. Selecting a research topic with a nonzero count opens the corresponding gene-specific PMIDs. Card data, papers and scores are unchanged.
 
 Web version 2026-12-18 clarifies the phenotype hierarchy, expands the PubMed link and folds less frequent Cre phenotype terms. The card data, scores, ranks and source snapshots are unchanged from 2026-12-17.2.
+
+Development web version 2026-12-20 adds human disease search, separate entry points for genes, phenotypes and diseases, and faster search indexes. Grouped results use the papers and evidence scores of the cards remaining after filtering. The underlying cards, stored ranks, scores and threshold are unchanged from 2026-12-18. The disease associations are available on the website and are not included in the card downloads.

@@ -1,1 +1,1 @@
-{"source":"MGI (MouseMine release 1.8-2026-10, read 2026-12-08), CC BY 4.0","genotypes":[],"lines":{},"alleles":{"Inhba<tm1Zuk>":["absent suckling reflex|7885473"]}}
+{"source":"MGI (MouseMine release 1.8-2026-10, read 2026-12-08), CC BY 4.0","genotypes":[["Inhba<tm1Zuk>/Inhba<+>","ht","B6.129S7-Inhba<tm1Zuk>","MGI:5319780"]],"lines":{"increased body weight|20810712":[[0,"in males"]]},"alleles":{"Inhba<tm1Zuk>":["absent suckling reflex|7885473","increased body weight|20810712"]}}

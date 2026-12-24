@@ -20,8 +20,6 @@ h2 { font-size: 1.25rem; margin: 2em 0 0.4em; padding-bottom: 4px; border-bottom
 p, ul { margin: 0.5em 0; }
 a { color: #333; text-decoration-color: #bbb; text-underline-offset: 2px; }
 a:hover { color: #d65f00; text-decoration-color: currentColor; }
-nav { text-align: center; }
-nav a { display: inline-block; margin: 4px 10px; }
 .unknown { color: #d65f00; } .known { color: #0072B2; }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; margin: 12px 0; }
@@ -42,6 +40,8 @@ figure { margin: 16px 0; } figure img { display: block; width: 100%; min-width: 
 details { margin: 4px 0 0; } summary { cursor: pointer; color: #555; }
 pre { margin: 8px 0; padding: 12px 14px; background: #f6f6f6; border-radius: 10px; font: 0.85rem/1.5 "Lato", "Arial", sans-serif; white-space: pre-wrap; overflow-wrap: anywhere; }
 </style>
+<link rel="stylesheet" href="site.css?v=5">
+<script type="module" src="site.js?v=8"></script>
 </head>
 <body>
 <div class="wrap">
@@ -57,12 +57,12 @@ pre { margin: 8px 0; padding: 12px 14px; background: #f6f6f6; border-radius: 10p
         </li>
         <li>
             <p>Copy the instructions. They tell the AI how to read the ranks and what not to conclude.</p>
-            <button type="button" class="button" data-prompt="en">Copy in English</button><button type="button" class="button" data-prompt="ja" lang="ja">日本語でコピー</button>
+            <button type="button" class="button" data-prompt="en">Copy in English</button>
             <span id="copy-status" role="status"></span>
             <details><summary>Read the instructions</summary><pre id="prompt-en"></pre><pre id="prompt-ja" lang="ja"></pre></details>
         </li>
         <li>
-            <p>Start a new chat, attach the table, paste the instructions, and write your question at the end. For example: <em>Which IMPC findings of Maf are furthest from what has been written about it, and which MGI genes are linked to them?</em></p>
+            <p>Start a new chat, attach the table, paste the instructions, and write your question at the end. For example: <em>Which IMPC phenotypes of Maf are furthest from what has been written about it, and which MGI genes are linked to them?</em></p>
         </li>
     </ol>
 
@@ -75,7 +75,7 @@ pre { margin: 8px 0; padding: 12px 14px; background: #f6f6f6; border-radius: 10p
     </ul>
 
     <h2 id="all">All data</h2>
-    <p>For your own analysis, the archive holds every card shown on the site as tables, with all IMPC findings, the crosses, the mouse strains, the MGI descriptions of the phenotypes, and the sources with their licences.</p>
+    <p>For your own analysis, the archive holds every card shown on the site as tables, with all IMPC phenotypes, the crosses, the mouse strains, the MGI descriptions of the phenotypes, and the sources with their licences.</p>
     <a class="button" id="full-file" download>All tables (ZIP)</a>
 
     <h2 id="terms">Terms of use</h2>
@@ -107,10 +107,10 @@ for (const language of ["en", "ja"]) {
     const box = document.getElementById(`prompt-${language}`);
     const text = load(`prompt_${language}.md`).then((answer) => answer.text()).then((prompt) => (box.textContent = prompt));
     text.catch(() => { box.textContent = "The instructions could not be loaded. Reload the page to try again."; });
-    document.querySelector(`[data-prompt="${language}"]`).addEventListener("click", async () => {
+    document.querySelector(`[data-prompt="${language}"]`)?.addEventListener("click", async () => {
         try {
             await navigator.clipboard.writeText(await text);
-            status.textContent = language === "ja" ? "コピーしました" : "Copied";
+            status.textContent = "Copied";
         } catch {
             // without access to the clipboard the reader copies the text by hand
             document.querySelector("details").open = true;

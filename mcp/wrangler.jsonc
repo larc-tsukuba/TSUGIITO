@@ -1,0 +1,9 @@
+{
+    "$schema": "./node_modules/wrangler/config-schema.json",
+    "name": "tsugiito-mcp",
+    "main": "src/worker.js",
+    "compatibility_date": "2026-12-01",
+    "assets": { "directory": "./data", "binding": "ASSETS", "run_worker_first": true },
+    // no log of the questions
+    "observability": { "enabled": false }
+}

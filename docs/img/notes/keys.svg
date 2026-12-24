@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<symbol id="disease" viewBox="0 0 64 48"><path d="M32 43 12 24C-1 9 19-5 32 10 45-5 65 9 52 24Z" fill="#fff0de"/><path d="M5 22h17l5-7 6 15 6-11 4 3h16"/></symbol>
+<symbol id="mouse" viewBox="0 0 64 48"><path d="M14 31C-3 33 3 10 14 14"/><path d="M13 29C13 12 39 9 49 21l11 11Q46 43 23 37Q13 36 13 29Z" fill="#fff"/><path d="M37 22c-12-13 9-23 11-11q1 5-4 8" fill="#ffe2c3"/><circle cx="49" cy="26" r="1.4" fill="currentColor"/><path d="m52 34 9 3m-33 1-4 3m19-4-3 4"/></symbol>
+<symbol id="dna" viewBox="0 0 64 48"><path d="M11 4c0 22 42 18 42 40M53 4c0 22-42 18-42 40"/><path d="M13 9h38M18 15h28M18 33h28M13 39h38" stroke="#bf641b"/></symbol>
+</svg>
